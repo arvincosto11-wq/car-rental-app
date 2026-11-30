@@ -255,6 +255,30 @@ lines, and the age rules are covered by tests.
 
 **Risk:** medium. Mostly additive, but the tax line touches every price shown.
 
+### BUILT, 2026-12-01
+
+All five, with 1,411 checks passing. What was decided along the way:
+
+- **Two ages, not one.** 18 to hold an account, 21 to drive a rental yourself,
+  with a per-day surcharge to 24. Conflating them would have turned away a
+  19-year-old booking a trip with one of our drivers, which is ordinary business.
+- **The waiver is one product, not tiers.** Tiers mean publishing what each one
+  covers, and that sentence is a claim about an insurance product we do not sell.
+  Declining is recorded; "never asked" is stored as a third value, because the
+  decline is the half that gets argued about after a dent.
+- **Two vehicle documents, not three.** Registration and proof of insurance. No
+  title: we do not hold titles for vehicles their owners own, and a field nobody
+  fills still looks like evidence.
+- **Tax rates are placeholders** — 5.6% plus 3.25%, set in `Settings`, correctable
+  through the settings route. Arizona's real rates vary by city and county and
+  nobody has looked them up. That is a research job, not a build one.
+
+**Still open:** extending a booking adds days at the vehicle's rate and applies
+neither tax, nor the surcharge, nor the waiver to them. `extendBooking.js` has
+its own payment ladder and was not rebuilt on the shared quote. There is no admin
+screen for the tax, surcharge, waiver or hold settings yet — the route accepts
+them, nothing in the UI sends them.
+
 ---
 
 ## Phase 7 — Locations
