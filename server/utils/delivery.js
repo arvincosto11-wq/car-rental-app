@@ -1,39 +1,37 @@
 // What it costs to have a vehicle brought to you, or collected from you.
 //
-// The business works out of one place (Salugan, Camalig). Anywhere else is
-// somebody driving the vehicle there and back, so it is priced by how far
-// that is. Three decisions are baked in here rather than left to each
-// screen that quotes a number:
+// The business works out of one place. Anywhere else is somebody driving
+// the vehicle there and back, so it is priced by how far that is. Three
+// decisions are baked in here rather than left to each screen that quotes
+// a number:
 //
-//   Straight-line distance is not road distance. A pin 10 distance away as the
-//   crow flies is further than that by road — rivers, the mountain, the
-//   way Albay's roads actually run. Multiplying by a factor is the standard
-//   rough correction and it is deliberately generous: quoting less than the
-//   trip really costs is the expensive mistake.
+//   Straight-line distance is not road distance. A pin ten miles away as
+//   the crow flies is further than that by road — the way the streets
+//   actually run, and what the freeway does or does not do between here
+//   and there. Multiplying by a factor is the standard rough correction
+//   and it is deliberately generous: quoting less than the trip really
+//   costs is the expensive mistake.
 //
-//   The first few kilometres are free. A business that charges $25 to cross
-//   its own barangay loses the booking over $25, and the driver was going
-//   to be there anyway.
+//   The first couple of miles are free. A business that charges to cross a
+//   few blocks loses the booking over pocket change, and the driver was
+//   going to be there anyway.
 //
 //   Past some distance it is not a delivery, it is a different business.
-//   That boundary is what answers "what happens if somebody books from
-//   outside Albay" — they are told we don't go that far, before they pay,
-//   rather than after.
+//   That boundary is what answers "what if somebody books from the other
+//   side of the state" — they are told we don't go that far before they
+//   pay, rather than after.
 //
 // Every number above is a setting, because none of them is ours to decide.
 // Defaults here are only what applies before anybody has set anything.
 //
-// This file is copied verbatim between client and server, and imports
-// only its siblings distance.js and money.js. The quote shown while
-// choosing a place and
-// the quote charged at checkout have to be the same number, and the server
-// recomputes it either way — see routes/bookings.js, which never trusts a
-// fee that arrived from a browser.
-
-// Mean radius of the earth. Haversine on a sphere is accurate to well
-// under a percent at these distances, and the road factor below is a far
-// bigger approximation than the shape of the planet.
-
+// The unit is a setting too, and the names in here never say which one it
+// is — see utils/distance.js.
+//
+// This file is copied verbatim between client and server, and imports only
+// its siblings distance.js and money.js. The quote shown while choosing a
+// place and the quote charged at checkout have to be the same number, and
+// the server recomputes it either way — see routes/bookings.js, which never
+// trusts a fee that arrived from a browser.
 import { haversine, formatDistance } from './distance.js';
 import { roundMoney } from './money.js';
 
@@ -118,7 +116,7 @@ export function legQuote(point, settings) {
 
 // Both legs together, which is what goes on the booking. Priced
 // separately because they are two separate trips: somebody delivering to
-// Tabaco and collecting from Legazpi drives both, and charging once would
+// Mesa and collecting from Scottsdale drives both, and charging once would
 // be charging for the shorter of the two.
 export function deliveryQuote(pickupPoint, returnPoint, settings) {
   const pickup = legQuote(pickupPoint, settings);

@@ -25,9 +25,9 @@ const settingsSchema = new mongoose.Schema({
   // from this point, so moving the pin reprices every future quote — and
   // deliberately not past bookings, which carry the fee they were quoted.
   base: {
-    label: { type: String, default: 'Salugan, Camalig, Albay' },
-    lat: { type: Number, default: 13.1769 },
-    lng: { type: Number, default: 123.6553 },
+    label: { type: String, default: 'Phoenix, Arizona' },
+    lat: { type: Number, default: 33.4484 },
+    lng: { type: Number, default: -112.0740 },
   },
 
   delivery: {
@@ -35,13 +35,14 @@ const settingsSchema = new mongoose.Schema({
     // asking for a place at all rather than offering one that always costs
     // nothing.
     enabled: { type: Boolean, default: true },
-    // Kilometres nobody is charged for. Crossing our own barangay should
-    // not carry a fee.
-    freeDistance: { type: Number, default: 3 },
-    ratePerUnit: { type: Number, default: 25 },
-    // Past this we say no, before they pay rather than after. This is what
-    // answers "somebody booked from outside Albay".
-    maxDistance: { type: Number, default: 60 },
+    // Distance nobody is charged for, in whatever unit the deployment
+    // measures in. Crossing a couple of blocks should not carry a fee.
+    freeDistance: { type: Number, default: 2 },
+    ratePerUnit: { type: Number, default: 3 },
+    // Past this we say no, before they pay rather than after. Twenty-five
+    // miles covers the Phoenix metro and stops short of Tucson, which is a
+    // location of its own rather than a long drive.
+    maxDistance: { type: Number, default: 25 },
     // Straight-line distance understates a real drive. See utils/delivery.js.
     roadFactor: { type: Number, default: 1.3 },
   },
