@@ -6,6 +6,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../theme';
 import api from '../api';
 import { ImageIcon, InfoIcon, MailIcon, PhoneIcon, PinIcon, CloseIcon, TickIcon } from './adminConsignIcons';
 import { money, currencySymbol } from '../utils/money';
+import { distanceLabel } from '../utils/distance';
 
 // Deciding on one application.
 //
@@ -88,7 +89,7 @@ const ConsignmentDrawer = ({ application: a, ownerPercent, onClose, onDecided })
   const facts = [
     ['Plate', a.plateNumber || '—'],
     ['Colour', a.color || '—'],
-    ['Mileage', a.mileage ? `${Number(a.mileage).toLocaleString()} km` : '—'],
+    ['Mileage', a.mileage ? `${Number(a.mileage).toLocaleString()} ${distanceLabel()}` : '—'],
     ['Category', a.category || '—'],
     ['Transmission', a.transmission || '—'],
     ['Fuel type', a.fuelType || '—'],

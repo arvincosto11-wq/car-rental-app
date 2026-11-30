@@ -81,7 +81,11 @@ export default function run() {
   group('moving, and not tracked at all');
   const driving = stopped({ speed: 42, ignitionOn: true });
   check('no duration while moving', dwellState(driving, now).state, 'moving');
-  check('shows the speed instead', dwellLabel(driving, now), '42 km/h');
+  // The tracker reports km/h wherever it is fitted, so this is converted
+  // rather than relabelled: 42 km/h is 26 mph, and calling it 42 would
+  // overstate it by sixty per cent on a screen used to judge whether a
+  // vehicle is moving.
+  check('shows the speed instead, in the local unit', dwellLabel(driving, now), '26 mph');
   check('a placeholder position is not a reading', dwellState({ isMock: true, updatedAt: now }, now).state, 'untracked');
   check('nor is a car that never reported', dwellState({ updatedAt: null }, now).state, 'untracked');
   check('and neither gets a label', dwellLabel({ isMock: true, updatedAt: now }, now), '');

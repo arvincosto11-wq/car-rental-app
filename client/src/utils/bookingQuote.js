@@ -19,6 +19,7 @@ import { computeBookingPrice } from './promo.js';
 import { deliveryQuote } from './delivery.js';
 import { daysBetween } from './phTime.js';
 import { money, ceilMoney } from './money.js';
+import { formatDistance } from './distance.js';
 
 // A fifth of the total, taken to book. Rounded UP so the balance left to
 // settle is never a few centavos more than the stated remainder.
@@ -89,10 +90,10 @@ export const quoteBooking = ({
     lines.push({ key: 'discount', label: promoLabel || 'Discount', amount: -discountAmount });
   }
   if (delivery.ok && delivery.pickup.fee > 0) {
-    lines.push({ key: 'delivery', label: `Delivery · ${delivery.pickup.km} km`, amount: delivery.pickup.fee });
+    lines.push({ key: 'delivery', label: `Delivery · ${formatDistance(delivery.pickup.distance)}`, amount: delivery.pickup.fee });
   }
   if (delivery.ok && delivery.return.fee > 0) {
-    lines.push({ key: 'collection', label: `Collection · ${delivery.return.km} km`, amount: delivery.return.fee });
+    lines.push({ key: 'collection', label: `Collection · ${formatDistance(delivery.return.distance)}`, amount: delivery.return.fee });
   }
 
   return {

@@ -38,6 +38,7 @@ import ModalClose from '../components/ModalClose';
 import { FuelGlyph } from '../components/Glyphs';
 import { BRAND } from '../brand';
 import { money } from '../utils/money';
+import { formatDistance } from '../utils/distance';
 
 // Booking-modal icons — hand-drawn inline SVG, like the rest of the site.
 const ModalIcon = ({ children, size = 17 }) => (
@@ -500,13 +501,13 @@ const CarDetail = () => {
       )}
       {delivery.pickup.fee > 0 && (
         <div style={s.breakdownRow}>
-          <span>Delivery to you ({delivery.pickup.km} km)</span>
+          <span>Delivery to you ({formatDistance(delivery.pickup.distance)})</span>
           <span>{money(delivery.pickup.fee)}</span>
         </div>
       )}
       {delivery.return.fee > 0 && (
         <div style={s.breakdownRow}>
-          <span>Collection from you ({delivery.return.km} km)</span>
+          <span>Collection from you ({formatDistance(delivery.return.distance)})</span>
           <span>{money(delivery.return.fee)}</span>
         </div>
       )}
@@ -2195,7 +2196,7 @@ const CarDetail = () => {
             <div style={s.noteHead}>Pickup or delivery</div>
             <p style={s.noteBody}>
               Collect at our {deliverySettings?.base?.label || 'Salugan'} office, or have it brought to
-              you{deliverySettings?.enabled ? ` for ${money(deliverySettings.ratePerKm || 25)} a kilometre by road` : ''}.
+              you{deliverySettings?.enabled ? ` for ${money(deliverySettings.ratePerUnit || 25)} a kilometre by road` : ''}.
             </p>
           </div>
           <div style={s.note}>

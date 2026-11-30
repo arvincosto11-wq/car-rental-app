@@ -62,14 +62,14 @@ const bookingSchema = new mongoose.Schema({
     label: { type: String, default: '' },
     lat: { type: Number, default: null },
     lng: { type: Number, default: null },
-    km: { type: Number, default: 0 },
+    distance: { type: Number, default: 0 },
     fee: { type: Number, default: 0 },
   },
   returnPlace: {
     label: { type: String, default: '' },
     lat: { type: Number, default: null },
     lng: { type: Number, default: null },
-    km: { type: Number, default: 0 },
+    distance: { type: Number, default: 0 },
     fee: { type: Number, default: 0 },
   },
   // Both legs together. Part of totalPrice, but kept separately so the

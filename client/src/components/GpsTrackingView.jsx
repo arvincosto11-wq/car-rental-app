@@ -7,6 +7,7 @@ import { GOLD, GOLD_DARK, goldInk } from '../theme';
 import { dwellState, dwellLabel, formatDwell, MIN_REPORTABLE_MS } from '../utils/dwell';
 import Skeleton from './Skeleton';
 import api from '../api';
+import { formatSpeed } from '../utils/distance';
 
 const LEGAZPI_CENTER = [13.1391, 123.7438];
 
@@ -313,7 +314,7 @@ const GpsTrackingView = () => {
                       ) : (
                         <>
                           <dt style={s.popKey}>Speed</dt>
-                          <dd style={s.popVal}>{Math.round(car.gps.speed ?? 0)} km/h</dd>
+                          <dd style={s.popVal}>{formatSpeed(car.gps.speed ?? 0)}</dd>
                           <dt style={s.popKey}>Ignition</dt>
                           <dd style={s.popVal}>{car.gps.ignitionOn ? 'ON' : 'OFF'}</dd>
                           {d.ms !== null && d.ms >= MIN_REPORTABLE_MS && (

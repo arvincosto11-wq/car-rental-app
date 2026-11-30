@@ -12,6 +12,7 @@ import api from '../../api';
 import { money, currencySymbol, currencyCode } from '../../utils/money';
 import { formatDateInZone, formatTimeInZone, phHour } from '../../utils/phTime';
 import { BRAND } from '../../brand';
+import { formatDistance } from '../../utils/distance';
 
 const MONTH_DAY = { month: 'short', day: 'numeric' };
 const MONTH_DAY_YEAR = { month: 'short', day: 'numeric', year: 'numeric' };
@@ -472,7 +473,7 @@ const Dashboard = () => {
   const detailFor = (key, item) => {
     if (key === 'inspections') return item.note || 'Inspection';
     if (key === 'deliveries') {
-      return `${item.leg} · ${item.place?.label || 'No address'}${item.place?.km ? ` · ${item.place.km} km` : ''}`;
+      return `${item.leg} · ${item.place?.label || 'No address'}${item.place?.distance ? ` · ${formatDistance(item.place.distance)}` : ''}`;
     }
     if (item.bookingType === 'with-driver') return `With driver${item.driver ? ` · ${item.driver}` : ' · none assigned'}`;
     return item.place ? `Self-drive · ${item.place.label}` : 'Self-drive · collects at the base';

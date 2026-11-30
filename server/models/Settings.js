@@ -37,11 +37,11 @@ const settingsSchema = new mongoose.Schema({
     enabled: { type: Boolean, default: true },
     // Kilometres nobody is charged for. Crossing our own barangay should
     // not carry a fee.
-    freeKm: { type: Number, default: 3 },
-    ratePerKm: { type: Number, default: 25 },
+    freeDistance: { type: Number, default: 3 },
+    ratePerUnit: { type: Number, default: 25 },
     // Past this we say no, before they pay rather than after. This is what
     // answers "somebody booked from outside Albay".
-    maxKm: { type: Number, default: 60 },
+    maxDistance: { type: Number, default: 60 },
     // Straight-line distance understates a real drive. See utils/delivery.js.
     roadFactor: { type: Number, default: 1.3 },
   },

@@ -24,6 +24,7 @@ import { unbookable } from '../../utils/vehicleAvailability';
 import { isPromoVisible, promoOffer, promoDateRange } from '../../utils/promo';
 import ModalClose from '../../components/ModalClose';
 import { money, currencySymbol } from '../../utils/money';
+import { distanceLabel } from '../../utils/distance';
 
 const DASH_CH = '—';
 
@@ -1556,7 +1557,7 @@ const ManageCars = ({ view = 'active' }) => {
                       onChange={(e) => setEditForm({...editForm, seats: sanitizeDigits(e.target.value, 2)})} />
                   </div>
                   <div style={styles.field}>
-                    <label style={styles.label} htmlFor="mc-edit-mileage">Mileage (km)</label>
+                    <label style={styles.label} htmlFor="mc-edit-mileage">Odometer ({distanceLabel()})</label>
                     <input id="mc-edit-mileage" style={styles.input} type="text" inputMode="numeric" placeholder="e.g. 35000" value={editForm.mileage}
                       onChange={(e) => setEditForm({...editForm, mileage: sanitizeDigits(e.target.value, 7)})} />
                   </div>

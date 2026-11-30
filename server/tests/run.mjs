@@ -10,6 +10,7 @@
 import { report } from './harness.mjs';
 import { setCurrency } from '../utils/money.js';
 import { setTimezone, setTimeLocale } from '../utils/phTime.js';
+import { setDistanceUnit } from '../utils/distance.js';
 import phTime from './phTime.test.mjs';
 import availability from './availability.test.mjs';
 import pricing from './pricing.test.mjs';
@@ -44,6 +45,7 @@ import calendarDay from './calendarDay.test.mjs';
 setCurrency({ code: 'USD', locale: 'en-US' });
 setTimezone('America/Phoenix');
 setTimeLocale('en-US');
+setDistanceUnit('mi');
 
 const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite, calendarDay];
 

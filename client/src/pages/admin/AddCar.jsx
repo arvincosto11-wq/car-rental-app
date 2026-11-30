@@ -11,6 +11,7 @@ import ColorPicker, { CAR_COLORS } from '../../components/ColorPicker';
 import { formatPlateNumber, sanitizeDigits, sanitizeDecimal } from '../../utils/inputMasks';
 import { INSPECTION_CHECKS } from '../../utils/appointments';
 import { money, currencySymbol } from '../../utils/money';
+import { distanceLabel } from '../../utils/distance';
 
 // Adding a vehicle, either one of ours or one somebody has just brought in.
 //
@@ -601,7 +602,7 @@ const AddCar = () => {
                   onChange={(e) => setForm({...form, plateNumber: formatPlateNumber(e.target.value)})} required />
               </div>
               <div style={s.field}>
-                <label style={s.label} htmlFor="ac-mileage">Mileage (km)</label>
+                <label style={s.label} htmlFor="ac-mileage">Odometer ({distanceLabel()})</label>
                 <input id="ac-mileage" style={s.input} type="text" inputMode="numeric" placeholder="e.g. 35000" value={form.mileage}
                   onChange={(e) => setForm({...form, mileage: sanitizeDigits(e.target.value, 7)})} />
               </div>

@@ -374,7 +374,7 @@ router.post('/', protect, async (req, res) => {
       label: String(sent?.label || '').trim().slice(0, 120),
       lat: point ? point.lat : null,
       lng: point ? point.lng : null,
-      km: leg.km,
+      distance: leg.distance,
       fee: leg.fee,
     });
 

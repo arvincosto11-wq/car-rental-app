@@ -5,7 +5,7 @@
 // that is. Three decisions are baked in here rather than left to each
 // screen that quotes a number:
 //
-//   Straight-line distance is not road distance. A pin 10 km away as the
+//   Straight-line distance is not road distance. A pin 10 distance away as the
 //   crow flies is further than that by road — rivers, the mountain, the
 //   way Albay's roads actually run. Multiplying by a factor is the standard
 //   rough correction and it is deliberately generous: quoting less than the
@@ -23,8 +23,9 @@
 // Every number above is a setting, because none of them is ours to decide.
 // Defaults here are only what applies before anybody has set anything.
 //
-// This file has no imports so the client keeps an identical copy (see
-// client/src/utils/delivery.js). The quote shown while choosing a place and
+// This file is copied verbatim between client and server, and imports
+// only its siblings distance.js and money.js. The quote shown while
+// choosing a place and
 // the quote charged at checkout have to be the same number, and the server
 // recomputes it either way — see routes/bookings.js, which never trusts a
 // fee that arrived from a browser.
@@ -32,20 +33,26 @@
 // Mean radius of the earth. Haversine on a sphere is accurate to well
 // under a percent at these distances, and the road factor below is a far
 // bigger approximation than the shape of the planet.
-const EARTH_RADIUS_KM = 6371;
+
+import { haversine, formatDistance } from './distance.js';
+import { roundMoney } from './money.js';
 
 export const DEFAULTS = {
   enabled: true,
-  // Salugan, Camalig, Albay — a starting point, not a surveyed one. Admin
-  // moves the pin to where the vehicles actually are.
-  base: { label: 'Salugan, Camalig, Albay', lat: 13.1769, lng: 123.6553 },
-  freeKm: 3,
-  ratePerKm: 25,
-  maxKm: 60,
+  // Downtown Phoenix — a starting point, not a surveyed one. Admin moves
+  // the pin to where the vehicles actually are.
+  base: { label: 'Phoenix, Arizona', lat: 33.4484, lng: -112.0740 },
+  // Two miles free, $3 a mile after that, out to twenty-five.
+  //
+  // The old figures were kilometres chosen for a town: three free out of
+  // sixty. Twenty-five miles covers the Phoenix metro — Scottsdale, Tempe,
+  // Mesa and Sky Harbor are all inside it — and stops short of Tucson,
+  // which is a different location rather than a long delivery.
+  freeDistance: 2,
+  ratePerUnit: 3,
+  maxDistance: 25,
   roadFactor: 1.3,
 };
-
-const toRad = (deg) => (deg * Math.PI) / 180;
 
 const num = (value, fallback) => (typeof value === 'number' && Number.isFinite(value) ? value : fallback);
 
@@ -58,17 +65,6 @@ export function isPoint(p) {
     && typeof p.lng === 'number' && Number.isFinite(p.lng) && Math.abs(p.lng) <= 180;
 }
 
-// Great-circle distance between two points, in kilometres.
-export function haversineKm(a, b) {
-  if (!isPoint(a) || !isPoint(b)) return null;
-  const dLat = toRad(b.lat - a.lat);
-  const dLng = toRad(b.lng - a.lng);
-  const lat1 = toRad(a.lat);
-  const lat2 = toRad(b.lat);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
-  return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
-}
-
 // Fills in whatever the settings document is missing, so one unset field
 // can never make a quote come back as NaN.
 export function deliverySettings(saved) {
@@ -76,24 +72,24 @@ export function deliverySettings(saved) {
   // or the already-flattened form the API serves and the browser holds.
   // Without this, passing a flattened object back through would find no
   // .delivery and quietly answer with the defaults — the browser would show
-  // $25/km while the server charged whatever was really set, and both would
+  // $25/distance while the server charged whatever was really set, and both would
   // look correct in isolation.
   const d = saved?.delivery || saved || {};
   const base = saved?.base || {};
   return {
     enabled: d.enabled !== false,
     base: isPoint(base) ? { label: base.label || DEFAULTS.base.label, lat: base.lat, lng: base.lng } : DEFAULTS.base,
-    freeKm: Math.max(0, num(d.freeKm, DEFAULTS.freeKm)),
-    ratePerKm: Math.max(0, num(d.ratePerKm, DEFAULTS.ratePerKm)),
-    maxKm: Math.max(0, num(d.maxKm, DEFAULTS.maxKm)),
+    freeDistance: Math.max(0, num(d.freeDistance, DEFAULTS.freeDistance)),
+    ratePerUnit: Math.max(0, num(d.ratePerUnit, DEFAULTS.ratePerUnit)),
+    maxDistance: Math.max(0, num(d.maxDistance, DEFAULTS.maxDistance)),
     roadFactor: Math.max(1, num(d.roadFactor, DEFAULTS.roadFactor)),
   };
 }
 
 // What one leg — a pickup, or a return — costs.
 //
-//   km            road-allowed distance from base, rounded to 1 decimal
-//   chargeableKm  what is left after the free allowance
+//   distance            road-allowed distance from base, rounded to 1 decimal
+//   chargeable  what is left after the free allowance
 //   fee           pesos, whole
 //   ok            false when it is further than we go
 //
@@ -102,21 +98,21 @@ export function deliverySettings(saved) {
 // never be an error.
 export function legQuote(point, settings) {
   const s = deliverySettings(settings);
-  if (!point) return { km: 0, chargeableKm: 0, fee: 0, ok: true, atBase: true };
-  if (!isPoint(point)) return { km: 0, chargeableKm: 0, fee: 0, ok: false, atBase: false, reason: 'invalid' };
+  if (!point) return { distance: 0, chargeable: 0, fee: 0, ok: true, atBase: true };
+  if (!isPoint(point)) return { distance: 0, chargeable: 0, fee: 0, ok: false, atBase: false, reason: 'invalid' };
 
-  const straight = haversineKm(s.base, point);
-  const km = Math.round(straight * s.roadFactor * 10) / 10;
-  if (!s.enabled) return { km, chargeableKm: 0, fee: 0, ok: false, atBase: false, reason: 'disabled' };
-  if (km > s.maxKm) return { km, chargeableKm: 0, fee: 0, ok: false, atBase: false, reason: 'too_far' };
+  const straight = haversine(s.base, point);
+  const distance = Math.round(straight * s.roadFactor * 10) / 10;
+  if (!s.enabled) return { distance, chargeable: 0, fee: 0, ok: false, atBase: false, reason: 'disabled' };
+  if (distance > s.maxDistance) return { distance, chargeable: 0, fee: 0, ok: false, atBase: false, reason: 'too_far' };
 
-  const chargeableKm = Math.max(0, Math.round((km - s.freeKm) * 10) / 10);
+  const chargeable = Math.max(0, Math.round((distance - s.freeDistance) * 10) / 10);
   return {
-    km,
-    chargeableKm,
-    fee: Math.round(chargeableKm * s.ratePerKm),
+    distance,
+    chargeable,
+    fee: roundMoney(chargeable * s.ratePerUnit),
     ok: true,
-    atBase: km === 0,
+    atBase: distance === 0,
   };
 }
 
@@ -142,7 +138,7 @@ export function deliveryQuote(pickupPoint, returnPoint, settings) {
 export function deliveryRefusal(reason, settings) {
   const s = deliverySettings(settings);
   if (reason === 'too_far') {
-    return `That's further than we deliver — we go up to ${s.maxKm} km from ${s.base.label}. Please call us to arrange it.`;
+    return `That's further than we deliver — we go up to ${formatDistance(s.maxDistance)} from ${s.base.label}. Please call us to arrange it.`;
   }
   if (reason === 'disabled') {
     return `We're only handing over at ${s.base.label} at the moment.`;

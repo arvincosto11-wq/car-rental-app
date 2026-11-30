@@ -1,3 +1,4 @@
+import { formatSpeed } from './distance.js';
 // How long a vehicle has been sitting still, and whether we can stand
 // behind the figure.
 //
@@ -100,13 +101,13 @@ export function formatDwell(duration) {
   return remH ? `${days}d ${remH}h` : `${days}d`;
 }
 
-// The whole phrase, e.g. "Parked 3h 20m", "Idling 14m+", "42 km/h".
+// The whole phrase, e.g. "Parked 3h 20m", "Idling 14m+", "26 mph".
 // Returns '' for a vehicle with no real tracker, which the caller words
 // its own way.
 export function dwellLabel(gps, now = new Date()) {
   const d = dwellState(gps, now);
   if (d.state === 'untracked') return '';
-  if (d.state === 'moving') return `${Math.round(gps.speed)} km/h`;
+  if (d.state === 'moving') return formatSpeed(gps.speed);
 
   const word = d.state === 'idling' ? 'Idling' : 'Parked';
   // Too short, or too uncertain to put a number on: the state alone is

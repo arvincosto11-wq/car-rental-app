@@ -7,8 +7,8 @@ import { instantFrom } from '../utils/phTime.js';
 // places the delivery tests price, so a change there shows up here as a
 // changed total rather than a silently different quote.
 const OFFICE = null;
-const LEGAZPI = { lat: 13.1391, lng: 123.7438 };
-const TABACO = { lat: 13.3587, lng: 123.7330 };
+const SCOTTSDALE = { lat: 33.4942, lng: -111.9261 };   // 11.8 mi, $29
+const MESA = { lat: 33.4152, lng: -111.8315 };         // 18.4 mi, $49
 const MANILA = { lat: 14.5995, lng: 120.9842 };
 
 // Nothing saved: the defaults, which is what the system quotes on the day
@@ -90,25 +90,25 @@ export default function run() {
 
   group('delivery is added after the discount, never inside it');
   const delivered = quoteBooking({
-    car: promoCar, ...span(20, 23), pickupPoint: LEGAZPI, returnPoint: OFFICE, settings: unset,
+    car: promoCar, ...span(20, 23), pickupPoint: SCOTTSDALE, returnPoint: OFFICE, settings: unset,
   });
   // 15% of the RENTAL is 900. Were the fee inside the discount it would be
-  // 15% of 6,265 — and a promo would quietly be paying for the drive out.
+  // 15% of 6,029 — and a promo would quietly be paying for the drive out.
   check('the discount is still 15% of the rental alone', delivered.discountAmount, 900);
-  check('the fee is the full fee', delivered.deliveryFee, 265);
-  check('total', delivered.totalPrice, 5365);
+  check('the fee is the full fee', delivered.deliveryFee, 29.4);
+  check('total', delivered.totalPrice, 5129.4);
   check('a delivery line appears', delivered.lines[2].key, 'delivery');
-  check('with the distance on it', delivered.lines[2].label, 'Delivery · 13.6 km');
+  check('with the distance on it', delivered.lines[2].label, 'Delivery · 11.8 mi');
   check('and no collection line, since it comes back to the office', delivered.lines.length, 3);
 
   group('two drives are two lines');
   const bothLegs = quoteBooking({
-    car: plainCar, ...span(20, 23), pickupPoint: LEGAZPI, returnPoint: TABACO, settings: unset,
+    car: plainCar, ...span(20, 23), pickupPoint: SCOTTSDALE, returnPoint: MESA, settings: unset,
   });
-  check('delivery out and collection back', bothLegs.deliveryFee, 903);
-  check('delivery line', bothLegs.lines[1].amount, 265);
-  check('collection line', bothLegs.lines[2].amount, 638);
-  check('total', bothLegs.totalPrice, 6903);
+  check('delivery out and collection back', bothLegs.deliveryFee, 78.6);
+  check('delivery line', bothLegs.lines[1].amount, 29.4);
+  check('collection line', bothLegs.lines[2].amount, 49.2);
+  check('total', bothLegs.totalPrice, 6078.6);
 
   group('somewhere we do not serve is refused, not quoted');
   const far = quoteBooking({ car: plainCar, ...span(20, 23), pickupPoint: MANILA, settings: unset });
@@ -175,12 +175,12 @@ export default function run() {
   check('backwards is zero, not negative', daysFor(instantFrom('2026-09-23', 7), instantFrom('2026-09-20', 7)), 0);
 
   group('the quote works off the admin settings, not hard-coded rates');
-  // Doubling the rate per km must double the fee. The design handoff assumed
-  // $20/km with a 40 km limit; the real figures are admin's.
+  // Doubling the rate per mile must double the fee. The figures are
+  // admin's; only the arithmetic is ours.
   const dearer = quoteBooking({
-    car: plainCar, ...span(20, 23), pickupPoint: LEGAZPI,
-    settings: { delivery: { ...DEFAULTS, ratePerKm: DEFAULTS.ratePerKm * 2 } },
+    car: plainCar, ...span(20, 23), pickupPoint: SCOTTSDALE,
+    settings: { delivery: { ...DEFAULTS, ratePerUnit: DEFAULTS.ratePerUnit * 2 } },
   });
-  check('twice the rate, twice the fee', dearer.deliveryFee, 530);
-  check('and the total follows', dearer.totalPrice, 6530);
+  check('twice the rate, twice the fee', dearer.deliveryFee, 58.8);
+  check('and the total follows', dearer.totalPrice, 6058.8);
 }

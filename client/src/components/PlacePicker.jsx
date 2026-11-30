@@ -7,6 +7,7 @@ import { legQuote, deliveryRefusal } from '../utils/delivery';
 import { lookupPlaces, MIN_QUERY } from '../utils/geocode';
 import { BRAND } from '../brand';
 import { money } from '../utils/money';
+import { formatDistance } from '../utils/distance';
 
 // Same divIcon approach as the GPS map: Leaflet's default marker images
 // don't resolve under Vite.
@@ -201,10 +202,10 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) 
               {/* The free allowance drawn as a ring, so "the first few
                   kilometres cost nothing" is something you can see rather
                   than a sentence to take on trust. */}
-              {settings.freeKm > 0 && (
+              {settings.freeDistance > 0 && (
                 <Circle
                   center={[base.lat, base.lng]}
-                  radius={(settings.freeKm / settings.roadFactor) * 1000}
+                  radius={(settings.freeDistance / settings.roadFactor) * 1000}
                   pathOptions={{ color: gold, weight: 1, fillColor: gold, fillOpacity: 0.07 }}
                 />
               )}
@@ -214,7 +215,7 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) 
           </div>
           <p style={s.hint}>
             Search above, or tap the map where you want the vehicle. The shaded ring is free;
-            past it we charge {money(settings.ratePerKm)} per kilometre.
+            past it we charge {money(settings.ratePerUnit)} per kilometre.
           </p>
 
           {value && (
@@ -231,8 +232,8 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) 
               {quote.ok ? (
                 <div style={s.quote} id={describedBy}>
                   <span>
-                    {quote.km} km from {base.label}
-                    {quote.chargeableKm < quote.km && ` · first ${settings.freeKm} km free`}
+                    {formatDistance(quote.distance)} from {base.label}
+                    {quote.chargeable < quote.distance && ` · first ${formatDistance(settings.freeDistance)} free`}
                   </span>
                   <span style={s.fee}>{quote.fee > 0 ? `${money(quote.fee)}` : 'Free'}</span>
                 </div>

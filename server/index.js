@@ -22,6 +22,7 @@ import { BRAND, LOCALE, CLIENT_URL } from './config/brand.js';
 import { setOfficePhone } from './utils/documents.js';
 import { setCurrency } from './utils/money.js';
 import { setTimezone, setTimeLocale } from './utils/phTime.js';
+import { setDistanceUnit } from './utils/distance.js';
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ setOfficePhone(BRAND.phone);
 setCurrency(LOCALE);
 setTimezone(LOCALE.timezone);
 setTimeLocale(LOCALE.locale);
+setDistanceUnit(LOCALE.distanceUnit);
 
 const app = express();
 

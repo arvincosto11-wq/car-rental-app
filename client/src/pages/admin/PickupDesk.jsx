@@ -11,6 +11,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, GOLD_TINT, GOLD_TINT_DARK, goldInk} from '../
 import api from '../../api';
 import { handoverBlock, handoverBlockMessage } from '../../utils/handoverGuard';
 import { money } from '../../utils/money';
+import { formatDistance } from '../../utils/distance';
 
 // The counter, as its own job.
 //
@@ -370,13 +371,13 @@ const PickupDesk = () => {
             {booking.pickupPlace?.lat != null && (
               <div>
                 <strong>Deliver to:</strong> {booking.pickupPlace.label || 'pinned on the map'}
-                {' · '}{booking.pickupPlace.km} km
+                {' · '}{formatDistance(booking.pickupPlace.distance)}
               </div>
             )}
             {booking.returnPlace?.lat != null && (
               <div>
                 <strong>Collect from:</strong> {booking.returnPlace.label || 'pinned on the map'}
-                {' · '}{booking.returnPlace.km} km
+                {' · '}{formatDistance(booking.returnPlace.distance)}
               </div>
             )}
             {booking.deliveryFee > 0 && <div>Charged {money(booking.deliveryFee)} on this booking.</div>}

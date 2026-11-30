@@ -183,7 +183,7 @@ router.get('/today', protect, adminOnly, async (req, res) => {
     ]);
 
     const onDay = (date) => phYmd(date) === today;
-    const place = (p) => (p && p.label ? { label: p.label, km: p.km || 0 } : null);
+    const place = (p) => (p && p.label ? { label: p.label, distance: p.distance || 0 } : null);
     const base = (b) => ({
       id: b._id,
       client: b.user?.name || 'Unknown',

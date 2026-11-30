@@ -11,6 +11,7 @@ import { legQuote } from '../../utils/delivery';
 import { useUIFeedback } from '../../context/UIFeedbackContext';
 import api from '../../api';
 import { money } from '../../utils/money';
+import { formatDistance } from '../../utils/distance';
 
 const pin = (color) => L.divIcon({
   className: '',
@@ -103,9 +104,9 @@ const DeliverySettings = () => {
   const flat = {
     enabled: form.delivery.enabled,
     base: form.base,
-    freeKm: Number(form.delivery.freeKm) || 0,
-    ratePerKm: Number(form.delivery.ratePerKm) || 0,
-    maxKm: Number(form.delivery.maxKm) || 0,
+    freeDistance: Number(form.delivery.freeDistance) || 0,
+    ratePerUnit: Number(form.delivery.ratePerUnit) || 0,
+    maxDistance: Number(form.delivery.maxDistance) || 0,
     roadFactor: Number(form.delivery.roadFactor) || 1,
   };
   // Two real places, priced with whatever is currently in the form, so the
@@ -151,17 +152,17 @@ const DeliverySettings = () => {
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               />
               <ClickCatcher onPick={(lat, lng) => setBase({ lat, lng })} />
-              {flat.freeKm > 0 && (
+              {flat.freeDistance > 0 && (
                 <Circle
                   center={[form.base.lat, form.base.lng]}
-                  radius={(flat.freeKm / flat.roadFactor) * 1000}
+                  radius={(flat.freeDistance / flat.roadFactor) * 1000}
                   pathOptions={{ color: gold, weight: 1, fillColor: gold, fillOpacity: 0.07 }}
                 />
               )}
-              {flat.maxKm > 0 && (
+              {flat.maxDistance > 0 && (
                 <Circle
                   center={[form.base.lat, form.base.lng]}
-                  radius={(flat.maxKm / flat.roadFactor) * 1000}
+                  radius={(flat.maxDistance / flat.roadFactor) * 1000}
                   pathOptions={{ color: '#9ca3af', weight: 1, dashArray: '5 5', fill: false }}
                 />
               )}
@@ -195,18 +196,18 @@ const DeliverySettings = () => {
             <span>Offer delivery. Off means handover at your base only.</span>
           </label>
 
-          {numberField('freeKm', 'Free distance', 'Kilometres nobody is charged for. The shaded ring on the map.', '')}
-          {numberField('ratePerKm', 'Rate per kilometre', 'Pesos charged for each kilometre past the free distance.', '')}
-          {numberField('maxKm', 'Furthest you go', 'Past this, booking is refused with a note to call you. The dashed ring.', '')}
+          {numberField('freeDistance', 'Free distance', 'Kilometres nobody is charged for. The shaded ring on the map.', '')}
+          {numberField('ratePerUnit', 'Rate per kilometre', 'Pesos charged for each kilometre past the free distance.', '')}
+          {numberField('maxDistance', 'Furthest you go', 'Past this, booking is refused with a note to call you. The dashed ring.', '')}
           {numberField('roadFactor', 'Road allowance', 'Roads are longer than straight lines. 1.3 adds 30% to every measured distance. Never below 1.', '')}
 
           <div style={s.example}>
             {samples.map((x) => (
               <div key={x.name}>
                 {x.name} — {x.ok ? (
-                  <>{x.km} km · <span style={s.exampleFee}>{x.fee > 0 ? `${money(x.fee)}` : 'free'}</span></>
+                  <>{formatDistance(x.distance)} · <span style={s.exampleFee}>{x.fee > 0 ? `${money(x.fee)}` : 'free'}</span></>
                 ) : (
-                  <span>{x.km} km · too far</span>
+                  <span>{formatDistance(x.distance)} · too far</span>
                 )}
               </div>
             ))}

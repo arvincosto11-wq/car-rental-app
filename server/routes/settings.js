@@ -104,13 +104,13 @@ router.put('/', protect, adminOnly, async (req, res) => {
 
     if (delivery) {
       if (delivery.enabled !== undefined) current.delivery.enabled = !!delivery.enabled;
-      current.delivery.freeKm = Math.max(0, asNumber(delivery.freeKm, current.delivery.freeKm));
-      current.delivery.ratePerKm = Math.max(0, asNumber(delivery.ratePerKm, current.delivery.ratePerKm));
-      current.delivery.maxKm = Math.max(0, asNumber(delivery.maxKm, current.delivery.maxKm));
+      current.delivery.freeDistance = Math.max(0, asNumber(delivery.freeDistance, current.delivery.freeDistance));
+      current.delivery.ratePerUnit = Math.max(0, asNumber(delivery.ratePerUnit, current.delivery.ratePerUnit));
+      current.delivery.maxDistance = Math.max(0, asNumber(delivery.maxDistance, current.delivery.maxDistance));
       // Under 1 would say the road is shorter than the straight line, which
       // would have us quoting less than every drive actually costs.
       current.delivery.roadFactor = Math.max(1, asNumber(delivery.roadFactor, current.delivery.roadFactor));
-      if (current.delivery.freeKm > current.delivery.maxKm) {
+      if (current.delivery.freeDistance > current.delivery.maxDistance) {
         return res.status(400).json({ message: 'The free distance cannot be further than the furthest you deliver.' });
       }
     }
