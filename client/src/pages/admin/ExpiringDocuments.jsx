@@ -5,7 +5,7 @@ import AdminLayout from '../../components/AdminLayout';
 import { SkeletonListCard } from '../../components/Skeleton';
 import usePageTitle from '../../hooks/usePageTitle';
 import { GOLD, GOLD_DARK, goldInk } from '../../theme';
-import { phYmd } from '../../utils/phTime';
+import { phYmd, localeTag } from '../../utils/phTime';
 import api from '../../api';
 
 // Days between two Philippine calendar days. Counted as days on a
@@ -15,10 +15,10 @@ const daysApart = (fromYmd, toYmd) => Math.round(
   (new Date(`${toYmd}T00:00:00Z`) - new Date(`${fromYmd}T00:00:00Z`)) / 86400000,
 );
 
-const fmtDay = (iso) => new Date(`${phYmd(iso)}T00:00:00Z`).toLocaleDateString('en-GB', {
+const fmtDay = (iso) => new Date(`${phYmd(iso)}T00:00:00Z`).toLocaleDateString(localeTag(), {
   weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC',
 });
-const fmtShort = (iso) => new Date(`${phYmd(iso)}T00:00:00Z`).toLocaleDateString('en-GB', {
+const fmtShort = (iso) => new Date(`${phYmd(iso)}T00:00:00Z`).toLocaleDateString(localeTag(), {
   day: 'numeric', month: 'short', timeZone: 'UTC',
 });
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -163,7 +163,7 @@ const ExpiringDocuments = () => {
   const dayFrom = (days) => {
     const d = new Date(`${today}T00:00:00Z`);
     d.setUTCDate(d.getUTCDate() + days);
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    return d.toLocaleDateString(localeTag(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
   };
   const ticks = [
     tickAt(-BACK, dayFrom(-BACK), '0', false),
@@ -309,7 +309,7 @@ const ExpiringDocuments = () => {
     emptyWhen: { fontSize: '12px', color: text3 },
   };
 
-  const todayLabel = new Date(`${today}T00:00:00Z`).toLocaleDateString('en-GB', {
+  const todayLabel = new Date(`${today}T00:00:00Z`).toLocaleDateString(localeTag(), {
     weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC',
   });
 

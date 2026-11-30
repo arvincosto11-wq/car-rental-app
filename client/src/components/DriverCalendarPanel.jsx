@@ -5,7 +5,7 @@ import useModalA11y from '../hooks/useModalA11y';
 import AvailabilityCalendar from './AvailabilityCalendar';
 import DriverAvatar from './DriverAvatar';
 import { GOLD, GOLD_DARK, ON_GOLD } from '../theme';
-import { formatMoment } from '../utils/phTime';
+import { formatMoment, localeTag } from '../utils/phTime';
 import ModalClose from './ModalClose';
 
 // One driver's diary: the trips they are on, and the days they are off.
@@ -36,13 +36,13 @@ const readableRange = (startYmd, endYmd) => {
     return new Date(y, m - 1, d);
   };
   const opts = { month: 'long', day: 'numeric' };
-  if (!endYmd || endYmd === startYmd) return day(startYmd).toLocaleDateString('en-PH', opts);
+  if (!endYmd || endYmd === startYmd) return day(startYmd).toLocaleDateString(localeTag(), opts);
   const from = day(startYmd);
   const to = day(endYmd);
   // Same month reads better without repeating it.
   return from.getMonth() === to.getMonth()
-    ? `${from.getDate()} – ${to.toLocaleDateString('en-PH', opts)}`
-    : `${from.toLocaleDateString('en-PH', opts)} – ${to.toLocaleDateString('en-PH', opts)}`;
+    ? `${from.getDate()} – ${to.toLocaleDateString(localeTag(), opts)}`
+    : `${from.toLocaleDateString(localeTag(), opts)} – ${to.toLocaleDateString(localeTag(), opts)}`;
 };
 
 const DriverCalendarPanel = ({ driver, isDark, onClose, onChanged }) => {

@@ -15,10 +15,14 @@
 // client/src/utils/drivers.js). What the form refuses and what the server
 // refuses have to be the same thing.
 
-// A Philippine mobile, the two ways people write one. Same rule the
-// registration form has always used.
-export const PH_MOBILE = /^(09\d{9}|\+639\d{9})$/;
-export const PHONE_ERROR = 'Enter a valid PH mobile number (e.g. 09171234567 or +639171234567).';
+// A US phone number, the three ways people write one: (602) 555-0142,
+// 602-555-0142, or bare digits with or without the country code. Same rule
+// the registration form uses.
+//
+// The area code cannot begin with 0 or 1 — that is what separates a typo
+// from a number somebody could actually dial.
+export const US_PHONE = /^(\+?1[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
+export const PHONE_ERROR = 'Enter a valid US phone number (e.g. (602) 555-0142).';
 
 export const MAX_NAME = 80;
 
@@ -41,7 +45,7 @@ export function driverProblem({ name, phone } = {}) {
 
   const cleanPhone = tidyPhone(phone);
   if (!cleanPhone) return 'Please enter a phone number we can reach them on.';
-  if (!PH_MOBILE.test(cleanPhone)) return PHONE_ERROR;
+  if (!US_PHONE.test(cleanPhone)) return PHONE_ERROR;
 
   return null;
 }

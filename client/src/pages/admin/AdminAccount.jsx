@@ -9,6 +9,7 @@ import api from '../../api';
 import Skeleton from '../../components/Skeleton';
 import PasswordInput from '../../components/PasswordInput';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
+import { localeTag } from '../../utils/phTime';
 
 // The admin's own account, which had no screen at all until recently — the
 // sidebar went straight from the last operations page to Logout.
@@ -36,7 +37,7 @@ const initialsOf = (name) => {
 };
 
 const prettyDate = (value) => (value
-  ? new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  ? new Date(value).toLocaleDateString(localeTag(), { day: 'numeric', month: 'short', year: 'numeric' })
   : '');
 
 const UploadIcon = () => (

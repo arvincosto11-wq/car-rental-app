@@ -8,13 +8,18 @@ export default function run() {
   suite('Drivers');
 
   group('a driver worth writing down');
-  const driver = (over = {}) => ({ name: 'Juan Dela Cruz', phone: '09171234567', ...over });
+  const driver = (over = {}) => ({ name: 'Maria Alvarez', phone: '(602) 555-0142', ...over });
   check('an ordinary one', driverProblem(driver()), null);
-  check('the +63 spelling', driverProblem(driver({ phone: '+639171234567' })), null);
+  check('the +1 spelling', driverProblem(driver({ phone: '+1 602 555 0142' })), null);
   // How people actually type a number. Rejecting this would be rejecting
   // the number, not the typing.
-  check('spaces in the number', driverProblem(driver({ phone: '0917 123 4567' })), null);
-  check('dashes in the number', driverProblem(driver({ phone: '0917-123-4567' })), null);
+  check('spaces in the number', driverProblem(driver({ phone: '602 555 0142' })), null);
+  check('dashes in the number', driverProblem(driver({ phone: '602-555-0142' })), null);
+  check('bare digits', driverProblem(driver({ phone: '6025550142' })), null);
+  // An area code cannot begin with 0 or 1, which is what separates a typo
+  // from a number somebody could dial.
+  check('an impossible area code is refused', !!driverProblem(driver({ phone: '(102) 555-0142' })), true);
+  check('and a Philippine mobile no longer passes', !!driverProblem(driver({ phone: '09171234567' })), true);
 
   group('what it refuses');
   check('no name', !!driverProblem(driver({ name: '' })), true);

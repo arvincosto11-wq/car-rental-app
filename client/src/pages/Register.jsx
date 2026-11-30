@@ -14,10 +14,11 @@ import usePageTitle from '../hooks/usePageTitle';
 import useResendCooldown from '../hooks/useResendCooldown';
 import useEmailAvailable from '../hooks/useEmailAvailable';
 import { CarGlyph } from '../components/Glyphs';
+import { US_PHONE, PHONE_ERROR as DRIVER_PHONE_ERROR } from '../utils/drivers';
 
-const PHONE_REGEX = /^(09\d{9}|\+639\d{9})$/;
+const PHONE_REGEX = US_PHONE;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_ERROR = 'Enter a valid PH mobile number (e.g. 09171234567 or +639171234567).';
+const PHONE_ERROR = DRIVER_PHONE_ERROR;
 const MIN_AGE_YEARS = 18;
 
 const TAKEN_MESSAGE = 'That email already has an account. Log in instead, or use a different address.';
@@ -516,7 +517,7 @@ const Register = () => {
                         id="reg-phone"
                         style={inputStyle('phone')}
                         type="tel"
-                        placeholder="09171234567"
+                        placeholder="(602) 555-0142"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         onBlur={(e) => handleBlur('phone', e.target.value)}
@@ -577,7 +578,7 @@ const Register = () => {
                           id="reg-emergency-number"
                           style={inputStyle('emergencyContactNumber')}
                           type="tel"
-                          placeholder="09171234567"
+                          placeholder="(602) 555-0142"
                           value={form.emergencyContactNumber}
                           onChange={(e) => setForm({ ...form, emergencyContactNumber: e.target.value })}
                           onBlur={(e) => handleBlur('emergencyContactNumber', e.target.value)}
