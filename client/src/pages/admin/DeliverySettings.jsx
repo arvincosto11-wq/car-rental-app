@@ -78,6 +78,9 @@ const DeliverySettings = () => {
     map: { height: '320px', borderRadius: '10px', overflow: 'hidden', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}` },
     field: { marginBottom: '14px' },
     label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: isDark ? '#e4e6eb' : '#374151' },
+    // The unit, beside the name of the field rather than after the
+    // sentence under it. Which unit it is comes from configuration.
+    unit: { fontWeight: '500', color: isDark ? '#8a8d91' : '#9ca3af' },
     hint: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '4px', lineHeight: 1.5 },
     input: {
       width: '100%', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
@@ -120,7 +123,9 @@ const DeliverySettings = () => {
 
   const numberField = (key, label, hint, suffix) => (
     <div style={s.field}>
-      <label style={s.label} htmlFor={`ds-${key}`}>{label}</label>
+      <label style={s.label} htmlFor={`ds-${key}`}>
+        {label}{suffix ? <span style={s.unit}> ({suffix})</span> : null}
+      </label>
       <input
         id={`ds-${key}`}
         type="number"
@@ -130,7 +135,7 @@ const DeliverySettings = () => {
         value={form.delivery[key]}
         onChange={(e) => setDelivery(key, e.target.value === '' ? '' : Number(e.target.value))}
       />
-      <p style={s.hint}>{hint}{suffix}</p>
+      <p style={s.hint}>{hint}</p>
     </div>
   );
 
@@ -197,7 +202,7 @@ const DeliverySettings = () => {
             <span>Offer delivery. Off means handover at your base only.</span>
           </label>
 
-          {numberField('freeDistance', 'Free distance', `${distanceWord(2)} nobody is charged for. The shaded ring on the map.`, distanceLabel())}
+          {numberField('freeDistance', 'Free distance', `How far you will go for nothing. The shaded ring on the map.`, distanceLabel())}
           {numberField('ratePerUnit', `Rate per ${distanceWord(1)}`, `Charged for each ${distanceWord(1)} past the free distance.`, currencySymbol())}
           {numberField('maxDistance', 'Furthest you go', 'Past this, booking is refused with a note to call you. The dashed ring.', distanceLabel())}
           {numberField('roadFactor', 'Road allowance', 'Roads are longer than straight lines. 1.3 adds 30% to every measured distance. Never below 1.', '')}
