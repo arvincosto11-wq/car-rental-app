@@ -87,6 +87,12 @@ const BookingsCalendar = () => {
     return `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
   };
 
+  // Today's date where the business is, as a square, so it can be compared
+  // against the ones the grid builds. Declared before the panel below,
+  // which reads it — a const used above its own declaration is a blank
+  // page, not a warning.
+  const today = todaySquare();
+
   // The panel always has a day: the one picked, or today, or the first of
   // the month being looked at. An empty panel beside a full month is a
   // question nobody asked.
@@ -98,9 +104,6 @@ const BookingsCalendar = () => {
   const panelBack = returnsOn(panelDay);
 
   const grid = buildGrid(cursor.getFullYear(), cursor.getMonth());
-  // Today's date where the business is, as a plain local Date so it can be
-  // compared against the squares the grid builds.
-  const today = todaySquare();
 
   // Changing month clears the chosen day. The panel described a date the
   // grid was no longer showing — click the 11th, page forward to January,
