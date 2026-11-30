@@ -1,5 +1,5 @@
 import { suite, group, check } from './harness.mjs';
-import { quoteBooking, depositOn, daysFor, DEPOSIT_PCT } from '../utils/bookingQuote.js';
+import { quoteBooking, daysFor, PAY_IN_FULL } from '../utils/bookingQuote.js';
 import { DEFAULTS } from '../utils/delivery.js';
 import { instantFrom } from '../utils/phTime.js';
 
@@ -45,8 +45,8 @@ export default function run() {
   check('nothing off', plain.discountAmount, 0);
   check('collected at the office, so no fee', plain.deliveryFee, 0);
   check('total', plain.totalPrice, 6000);
-  check('a fifth to book', plain.depositDue, 1200);
-  check('the rest at pickup', plain.balanceDue, 4800);
+  check('the whole rental is due now', plain.amountToPay, 6000);
+  check('and nothing at the counter', plain.balanceDue, 0);
   check('one line on the receipt', plain.lines.length, 1);
   check('and it shows the working', plain.lines[0].label, '3 days × $2,000');
 
@@ -59,7 +59,7 @@ export default function run() {
   check('total', promoed.totalPrice, 5100);
   check('named on the receipt', promoed.discountLabel, 'September Sale');
   check('as a negative line', promoed.lines[1].amount, -900);
-  check('deposit follows the discounted total', promoed.depositDue, 1020);
+  check('what is due follows the discounted total', promoed.amountToPay, 5100);
 
   group('a trip outside the window pays full price');
   const outside = quoteBooking({ car: promoCar, ...span(10, 13), settings: unset });
@@ -118,43 +118,32 @@ export default function run() {
   check('and no delivery line is offered', far.lines.length, 1);
 
   group('paying in full leaves nothing at the counter');
-  const full = quoteBooking({ car: plainCar, ...span(20, 23), settings: unset, paymentType: 'full' });
+  const full = quoteBooking({ car: plainCar, ...span(20, 23), settings: unset });
   check('pay the whole total now', full.amountToPay, 6000);
   check('nothing owed at pickup', full.balanceDue, 0);
-  check('the deposit figure is still there to show', full.depositDue, 1200);
 
-  group('paying the deposit leaves the balance');
-  const part = quoteBooking({ car: plainCar, ...span(20, 23), settings: unset, paymentType: 'downpayment' });
-  check('pay the deposit now', part.amountToPay, 1200);
-  check('the rest at pickup', part.balanceDue, 4800);
-  check('and they add back up to the total', part.depositDue + part.balanceDue, part.totalPrice);
+  // There is no longer a choice to make. A booking that asked to pay a
+  // fifth is a booking made under the old rule, and the quote has no way
+  // to produce one.
+  const asked = quoteBooking({ car: plainCar, ...span(20, 23), settings: unset, paymentType: 'downpayment' });
+  check('asking for a part payment changes nothing', asked.amountToPay, 6000);
+  check('nor does it leave a balance', asked.balanceDue, 0);
+  check('the rule says so out loud', PAY_IN_FULL, true);
 
-  group('the deposit rounds up, so the balance is never short');
-  // $2,001 for a day: a fifth is exactly $400.20, and a fifth of $2,001.01
-  // is $400.202, which rounds up to $400.21 so the balance is never a cent
-  // larger than the figure the client was shown.
-  //
-  // This used to round up to a whole unit — $401 — which was right when
-  // the currency was pesos and every amount in the system was an integer.
-  // In dollars it would overcharge the deposit by 80 cents.
-  const odd = quoteBooking({ car: { _id: 'c2', pricePerDay: 2001 }, ...span(20, 21), settings: unset });
-  check('deposit', odd.depositDue, 400.2);
-  check('balance', odd.balanceDue, 1600.8);
-
-  const fraction = quoteBooking({ car: { _id: 'c3', pricePerDay: 2001.01 }, ...span(20, 21), settings: unset });
-  check('a fraction of a cent rounds the deposit up', fraction.depositDue, 400.21);
-  check('and the balance absorbs it', fraction.balanceDue, 1600.8);
-  check('which still adds up', fraction.depositDue + fraction.balanceDue, fraction.totalPrice);
-  check('they still add up', odd.depositDue + odd.balanceDue, odd.totalPrice);
-  check('the share itself', DEPOSIT_PCT, 20);
-  check('nothing to pay on nothing', depositOn(0), 0);
+  group('the whole amount is what is charged, to the cent');
+  // $2,001.01 a day for one day. The card is charged the total, so there
+  // is no split to round and nothing to go missing between two figures.
+  const odd = quoteBooking({ car: { _id: 'c2', pricePerDay: 2001.01 }, ...span(20, 21), settings: unset });
+  check('charged in full', odd.amountToPay, odd.totalPrice);
+  check('to the cent', odd.amountToPay, 2001.01);
+  check('with nothing left at the counter', odd.balanceDue, 0);
 
   group('no dates chosen yet');
   const empty = quoteBooking({ car: plainCar, settings: unset });
   check('no days', empty.totalDays, 0);
   check('no subtotal', empty.subtotal, 0);
   check('no total', empty.totalPrice, 0);
-  check('no deposit', empty.depositDue, 0);
+  check('nothing to pay', empty.amountToPay, 0);
   check('and an empty receipt', empty.lines.length, 0);
 
   group('the form can ask before the vehicle has loaded');

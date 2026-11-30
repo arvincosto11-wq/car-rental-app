@@ -9,7 +9,7 @@ const FAQS = [
   },
   {
     q: 'What payment methods are accepted?',
-    a: 'GCash, paid securely online through PayMongo at the time of booking. You can pay a 20% downpayment now and the rest (cash or GCash) on pickup, or pay in full upfront.',
+    a: 'Any major credit or debit card, taken securely online through Stripe when you book. The rental is paid in full at that point, so there is nothing to settle at the counter. At pickup we place a temporary hold on the same card for fuel and damage, which is released when the vehicle comes back.',
   },
   {
     q: 'What is the cancellation and refund policy?',
@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: 'What do I need to bring at pickup?',
-    a: 'Two valid IDs and a proof of billing address in your name, plus your driver\'s licence if you booked self-drive. The names have to match the name on the booking. Your reservation deposit is the payment you already made online, so there is nothing extra to bring for that — only the remaining balance if you chose the 20% downpayment. We can\'t release the vehicle without these, and a cancellation on your pickup date is not refunded, so it is worth checking the night before.',
+    a: 'Two forms of ID and the card you paid with, plus your driver\'s license if you booked self-drive. The names have to match the name on the booking. The rental is already paid, so there is nothing to settle at the counter — but the card has to be present, because the hold for fuel and damage is placed on it. We can\'t release the vehicle without these, and a cancellation on your pickup date is not refunded, so it is worth checking the night before.',
   },
   {
     q: 'Why can\'t I book a car for certain dates?',

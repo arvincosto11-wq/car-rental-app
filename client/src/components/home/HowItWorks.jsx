@@ -18,8 +18,8 @@ const STEPS = [
   },
   {
     icon: 'wallet',
-    title: 'Pay a 20% downpayment',
-    text: 'That holds your booking. The balance is paid when you collect.',
+    title: 'Pay by card',
+    text: 'The rental in full, when you book. Nothing to settle at the counter.',
   },
   {
     icon: 'key',

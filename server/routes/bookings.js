@@ -211,7 +211,7 @@ async function findConflict(carId, start, end, statuses = ['confirmed'], exclude
 // Create booking
 router.post('/', protect, async (req, res) => {
     try {
-    const { carId, startDate, endDate, paymentType, bookingType, paymentMethod, pickupPlace, returnPlace } = req.body;
+    const { carId, startDate, endDate, bookingType, paymentMethod, pickupPlace, returnPlace } = req.body;
 
     const currentUser = await User.findById(req.user.id);
     if (currentUser?.isBlocked) {
@@ -350,7 +350,10 @@ router.post('/', protect, async (req, res) => {
     const settings = await Settings.current();
     const pickupPoint = isPoint(pickupPlace) ? { lat: pickupPlace.lat, lng: pickupPlace.lng } : null;
     const returnPoint = isPoint(returnPlace) ? { lat: returnPlace.lat, lng: returnPlace.lng } : null;
-    const validPaymentType = paymentType === 'full' ? 'full' : 'downpayment';
+    // Always in full. The choice is gone from the form and is not taken
+    // on trust from a request either: a booking that asked to pay a fifth
+    // would otherwise be confirmed having paid a fifth.
+    const validPaymentType = 'full';
 
     // One ladder, shared verbatim with the booking form, so the figure the
     // customer agreed to is the figure they are charged: the discount comes
@@ -361,7 +364,7 @@ router.post('/', protect, async (req, res) => {
       totalPrice: computedTotalPrice, amountToPay: computedAmountPaid,
     } = quoteBooking({
       car, start, end, days: totalDays, pickupPoint, returnPoint,
-      settings, longRentalRules, paymentType: validPaymentType,
+      settings, longRentalRules,
     });
     if (!quote.ok) {
       return res.status(400).json({ reason: 'range', message: deliveryRefusal(quote.reason, settings) });
@@ -419,7 +422,7 @@ router.post('/', protect, async (req, res) => {
       pickupPlace: place(pickupPlace, pickupPoint, quote.pickup),
       returnPlace: place(returnPlace, returnPoint, quote.return),
       deliveryFee: quote.fee,
-      payment: paymentMethod === 'card' ? 'awaiting_payment' : (validPaymentType === 'full' ? 'paid' : 'offline')
+      payment: paymentMethod === 'card' ? 'awaiting_payment' : 'offline'
     });
 
     // Admin isn't notified yet here — Manage Bookings only shows paid

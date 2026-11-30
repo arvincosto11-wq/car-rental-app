@@ -118,7 +118,6 @@ const CarDetail = () => {
     return () => clearInterval(id);
   }, []);
   usePageTitle(car ? `${car.brand} ${car.model}` : 'Vehicle');
-  const [paymentType, setPaymentType] = useState('downpayment');
   const [bookingType, setBookingType] = useState('with-driver');
   // Who they asked for, or null for "whoever you send". Null is a real
   // answer here rather than an unfinished form — see utils/drivers.js.
@@ -303,11 +302,10 @@ const CarDetail = () => {
     returnPoint: effectiveReturnPlace,
     settings: deliverySettings,
     longRentalRules,
-    paymentType,
   });
   const {
     totalDays, subtotal, discountAmount,
-    delivery, deliveryFee, totalPrice, depositDue: downPayment, amountToPay,
+    delivery, deliveryFee, totalPrice, amountToPay,
   } = quote;
   const deliveryBlocked = !delivery.ok;
   const usingLongRental = quote.discountKind === 'longRental';
@@ -511,14 +509,8 @@ const CarDetail = () => {
           <span>{money(delivery.return.fee)}</span>
         </div>
       )}
-      {paymentType === 'downpayment' && (
-        <div style={s.breakdownRow}>
-          <span>Remaining balance</span>
-          <span>{money((totalPrice - downPayment))}</span>
-        </div>
-      )}
       <div style={s.breakdownTotal}>
-        <span>{paymentType === 'downpayment' ? 'Due now (20%)' : 'Total due'}</span>
+        <span>Total due</span>
         <span>{money(amountToPay)}</span>
       </div>
     </>
@@ -559,11 +551,7 @@ const CarDetail = () => {
       place = `${out} \u00b7 ${back}`;
     }
 
-    const payment = maxStep > 4
-      ? (paymentType === 'downpayment'
-        ? `20% now \u00b7 \u20b1${downPayment.toLocaleString()}, rest at pickup`
-        : `In full \u00b7 \u20b1${totalPrice.toLocaleString()}`)
-      : '';
+    const payment = maxStep > 4 ? `In full \u00b7 ${money(totalPrice)}` : '';
 
     const review = agreedToTerms ? 'Terms agreed' : '';
 
@@ -668,7 +656,6 @@ const CarDetail = () => {
         startDate,
         endDate,
         pickupHour,
-        paymentType,
         amountPaid: amountToPay,
         totalPrice,
         bookingType,
@@ -1309,8 +1296,8 @@ const CarDetail = () => {
                 ? `${pickupPlace.label || 'A place on the map'}${returnSame ? '' : ', back elsewhere'}`
                 : 'Our office'}
               amountNow={amountToPay}
-              balance={totalPrice - downPayment}
-              payingInFull={paymentType === 'full'}
+              balance={0}
+              payingInFull
               busy={booking}
               error={error}
               errorReason={errorReason}
@@ -1776,28 +1763,13 @@ const CarDetail = () => {
 
                 {step === 4 && (
                   <motion.div key="step4" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.18 }}>
-                    <div style={s.sectionLabel} id="cd-payment-option-label">Payment option</div>
+                    <div style={s.sectionLabel} id="cd-payment-option-label">Payment</div>
                     <div role="group" aria-labelledby="cd-payment-option-label" style={s.choiceGrid}>
-                      <button
-                        type="button"
-                        aria-pressed={paymentType === 'downpayment'}
-                        style={s.choiceCard(paymentType === 'downpayment')}
-                        onClick={() => setPaymentType('downpayment')}
-                      >
-                        <span style={s.choiceSub}>20% Downpayment</span>
-                        <span style={s.choiceAmount(paymentType === 'downpayment')}>{money(downPayment)}</span>
-                        <span style={s.choiceSub}>Balance on pickup</span>
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={paymentType === 'full'}
-                        style={s.choiceCard(paymentType === 'full')}
-                        onClick={() => setPaymentType('full')}
-                      >
-                        <span style={s.choiceSub}>Full payment</span>
-                        <span style={s.choiceAmount(paymentType === 'full')}>{money(totalPrice)}</span>
+                      <div style={s.choiceCard(true)}>
+                        <span style={s.choiceSub}>Paid now, by card</span>
+                        <span style={s.choiceAmount(true)}>{money(totalPrice)}</span>
                         <span style={s.choiceSub}>Nothing due at pickup</span>
-                      </button>
+                      </div>
                     </div>
 
                     <div style={{ ...s.priceBreakdown, position: 'relative' }}>
@@ -1879,12 +1851,8 @@ const CarDetail = () => {
                         <span style={s.summaryValue}>
                           <span style={s.pillIcon}><CardIcon /></span>
                           <span style={{ minWidth: 0 }}>
-                            <span style={s.summaryMain}>{paymentType === 'downpayment' ? '20% Downpayment' : 'Full payment'}</span>
-                            <span style={s.summarySub}>
-                              {paymentType === 'downpayment'
-                                ? `${money(amountToPay)} now · ${money((totalPrice - downPayment))} on pickup`
-                                : 'Nothing due at pickup'}
-                            </span>
+                            <span style={s.summaryMain}>Paid in full, by card</span>
+                            <span style={s.summarySub}>Nothing due at pickup</span>
                           </span>
                         </span>
                       </div>
@@ -2006,7 +1974,7 @@ const CarDetail = () => {
                   <>
                     <button className="book-back-foot" style={s.backStepBtn} onClick={() => goToStep(3)}>Back</button>
                     <span className="book-foot-info">
-                      <span style={s.footKey}>{paymentType === 'downpayment' ? 'Due now (20%)' : 'Total due'}</span>
+                      <span style={s.footKey}>Total due</span>
                       <span style={{ ...s.footValue, color: goldInk(isDark) }}>{money(amountToPay)}</span>
                     </span>
                     <span style={s.footPush}>

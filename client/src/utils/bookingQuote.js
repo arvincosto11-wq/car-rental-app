@@ -18,14 +18,21 @@
 import { computeBookingPrice } from './promo.js';
 import { deliveryQuote } from './delivery.js';
 import { daysBetween } from './phTime.js';
-import { money, ceilMoney } from './money.js';
+import { money } from './money.js';
 import { formatDistance } from './distance.js';
 
-// A fifth of the total, taken to book. Rounded UP so the balance left to
-// settle is never a few centavos more than the stated remainder.
-export const DEPOSIT_PCT = 20;
-
-export const depositOn = (totalPrice) => ceilMoney(totalPrice * (DEPOSIT_PCT / 100));
+// A rental is paid for when it is booked.
+//
+// It used to be a fifth now and the rest in cash at the counter, which is
+// how it is done where this system started. American rental companies take
+// the whole rental up front and then authorise a hold on the card at
+// pickup for fuel and damage — see docs/US-MIGRATION.md, phase 5. The hold
+// is a separate thing from this: it is money reserved, never collected
+// unless something goes wrong.
+//
+// Older bookings still carry a part payment and a balance, and the Pickup
+// Desk still knows how to take one. Nothing new creates one.
+export const PAY_IN_FULL = true;
 
 // start and end are moments, not days: both are built from the one pickup
 // hour the client chooses, so the span is a whole number of days and this
@@ -49,7 +56,6 @@ export const quoteBooking = ({
   returnPoint = null,
   settings = null,
   longRentalRules = [],
-  paymentType = 'downpayment',
 } = {}) => {
   const totalDays = Number.isFinite(days) ? Math.max(0, days) : daysFor(start, end);
   const ratePerDay = car?.pricePerDay || 0;
@@ -69,9 +75,6 @@ export const quoteBooking = ({
   // Tabaco, and a percentage promo would quietly do exactly that.
   const delivery = deliveryQuote(pickupPoint, returnPoint, settings);
   const totalPrice = vehiclePrice + delivery.fee;
-
-  const depositDue = depositOn(totalPrice);
-  const payingInFull = paymentType === 'full';
 
   // The receipt, in the order it reads. The two drives are separate lines
   // because they are separate trips — delivering to Tabaco and collecting
@@ -108,10 +111,11 @@ export const quoteBooking = ({
     delivery,
     deliveryFee: delivery.fee,
     totalPrice,
-    depositDue,
-    // What is still owed at the counter. Nothing, when they paid in full.
-    balanceDue: payingInFull ? 0 : totalPrice - depositDue,
-    amountToPay: payingInFull ? totalPrice : depositDue,
+    // Nothing is owed at the counter any more: the rental is paid for when
+    // it is booked. Kept on the quote because the Pickup Desk reads it, and
+    // bookings made under the old rule still have one.
+    balanceDue: 0,
+    amountToPay: totalPrice,
     lines,
   };
 };

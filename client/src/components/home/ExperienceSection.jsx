@@ -23,7 +23,7 @@ const FEATURES = [
 const CHECKS = [
   'Self-drive or with a driver',
   'Delivered to your address, up to 45km',
-  '20% downpayment to book',
+  'Paid in full when you book',
 ];
 
 const ExperienceSection = () => {

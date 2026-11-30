@@ -695,7 +695,7 @@ export async function confirmTopUp(booking) {
     await booking.save();
     await notifyAdmins(
       option.car ? 'Top-up taken but the vehicle went' : 'Top-up taken but dates unavailable',
-      `A client paid \u20b1${topUp.amount.toLocaleString()} to move a booking and `
+      `A client paid ${money(topUp.amount)} to move a booking and `
         + `${option.car ? 'the vehicle was taken' : 'the dates went'} before it landed. `
         + 'Their offer is still open, and the amount comes back with any refund they take.',
       '/admin/manage-bookings'
