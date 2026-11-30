@@ -9,7 +9,7 @@ import { driverChoiceProblem, driverFreeFor, isWorking } from '../utils/drivers.
 import { driverBusy } from './drivers.js';
 import { protect, adminOnly, consignorOnly } from '../middleware/auth.js';
 import { notifyUser, notifyAdmins } from '../utils/notify.js';
-import { refundBookingPayment } from '../utils/stripe.js';
+import { refundBookingPayment, placeHold, captureHold, releaseHold } from '../utils/stripe.js';
 import Settings from '../models/Settings.js';
 import { deliveryRefusal, isPoint } from '../utils/delivery.js';
 import { quoteBooking } from '../utils/bookingQuote.js';
@@ -1242,6 +1242,137 @@ router.put('/:id/collect', protect, adminOnly, async (req, res) => {
 // flow. Reuses refundStatus/refundReason/refundAmount to record that
 // outcome rather than adding a dedicated field — a no-show is really just
 // a cancellation with $0 refund and a specific reason.
+// ── the hold at pickup ──────────────────────────────────────────────
+//
+// Three routes, one for each thing that can happen to a hold: it is placed
+// when the keys go over, and it is either taken from or let go when they
+// come back. What may come out of it is utils/securityHold.js, shared with
+// the desk so both sides quote the same figures.
+
+router.put('/:id/hold/place', protect, adminOnly, async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id).populate('user', 'name');
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
+
+    const settings = await Settings.current();
+    const problem = holdProblem(booking, settings);
+    if (problem) return res.status(400).json({ message: problem });
+
+    const amount = holdAmountFor(settings);
+    if (amount <= 0) return res.status(400).json({ message: 'The hold amount is set to nothing, so there is nothing to place.' });
+
+    let intent;
+    try {
+      intent = await placeHold({
+        amount,
+        customerId: booking.stripeCustomerId,
+        paymentMethodId: booking.stripePaymentMethodId,
+        description: `Security hold · booking ${booking._id}`,
+        metadata: { bookingId: booking._id.toString() },
+      });
+    } catch (err) {
+      // A declined card at the counter is not a server fault, and the
+      // desk needs to be told in words it can repeat to the customer.
+      booking.hold.status = 'failed';
+      booking.hold.failureReason = err.message.slice(0, 300);
+      await booking.save();
+      return res.status(402).json({ message: `The hold was declined: ${err.message}` });
+    }
+
+    booking.hold.intentId = intent.id;
+    booking.hold.amount = amount;
+    booking.hold.status = 'authorized';
+    booking.hold.authorizedAt = new Date();
+    booking.hold.failureReason = '';
+    await booking.save();
+
+    await notifyUser(
+      booking.user?._id || booking.user,
+      'Hold placed on your card',
+      `${money(amount)} is on hold for fuel and damage. It is not a charge, and it comes off when the vehicle is back.`,
+      '/my-bookings',
+    );
+
+    res.json({
+      hold: booking.hold,
+      // Said at the moment it can still be acted on, rather than on the
+      // day the vehicle comes back and the authorisation has lapsed.
+      outlivesTrip: holdOutlivesTrip(booking),
+    });
+  } catch (err) {
+    fail(res, err);
+  }
+});
+
+router.put('/:id/hold/capture', protect, adminOnly, async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id).populate('user', 'name');
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
+    if (holdState(booking) !== 'authorized') {
+      return res.status(400).json({ message: 'There is no live hold on this booking.' });
+    }
+
+    const plan = captureFor(booking);
+    if (plan.capture <= 0) {
+      return res.status(400).json({ message: 'Nothing is owed on this booking, so there is nothing to take. Release the hold instead.' });
+    }
+
+    const result = await captureHold(booking.hold.intentId, plan.capture);
+    booking.hold.status = 'captured';
+    booking.hold.capturedAt = new Date();
+    booking.hold.capturedAmount = result.captured || plan.capture;
+
+    // The charges this paid are settled by it. Without this they would sit
+    // outstanding and could be taken a second time by hand.
+    const now = new Date();
+    for (const line of plan.lines) {
+      if (line.key === 'late') booking.lateFee.collectedAt = now;
+      if (line.key === 'fuel') booking.fuel.collectedAt = now;
+      if (line.key === 'damage') booking.condition.damageCollectedAt = now;
+    }
+    await booking.save();
+
+    await notifyUser(
+      booking.user?._id || booking.user,
+      'Part of your hold was taken',
+      `${money(booking.hold.capturedAmount)} was taken from the hold on your card for ${plan.lines.map((l) => l.label.toLowerCase()).join(' and ')}.`
+        + (plan.releasing > 0 ? ` The remaining ${money(plan.releasing)} has been released.` : ''),
+      '/my-bookings',
+      { email: true },
+    );
+
+    res.json({ hold: booking.hold, plan });
+  } catch (err) {
+    fail(res, err);
+  }
+});
+
+router.put('/:id/hold/release', protect, adminOnly, async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id).populate('user', 'name');
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
+
+    const problem = releaseProblem(booking);
+    if (problem) return res.status(400).json({ message: problem });
+
+    await releaseHold(booking.hold.intentId);
+    booking.hold.status = 'released';
+    booking.hold.releasedAt = new Date();
+    await booking.save();
+
+    await notifyUser(
+      booking.user?._id || booking.user,
+      'Your hold has been released',
+      `The ${money(booking.hold.amount)} hold on your card has been released. It can take a day or two to clear with your bank.`,
+      '/my-bookings',
+    );
+
+    res.json({ hold: booking.hold });
+  } catch (err) {
+    fail(res, err);
+  }
+});
+
 router.put('/:id/no-show', protect, adminOnly, async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);

@@ -317,6 +317,34 @@ const bookingSchema = new mongoose.Schema({
   // approved in our own status) — see refundBookingPayment in
   // utils/stripe.js. Status is whatever Stripe returns immediately
   // (e.g. 'pending' or 'succeeded'); not tracked further via webhook yet.
+  // The customer and the card Stripe kept when they paid for the rental.
+  // Without both there is nothing to place a hold against at pickup: the
+  // counter is not a browser and the customer is not there to type a card
+  // in again.
+  stripeCustomerId: { type: String, default: '' },
+  stripePaymentMethodId: { type: String, default: '' },
+
+  // The hold placed at pickup for fuel and damage — see
+  // utils/securityHold.js for what may come out of it.
+  //
+  // Not a payment and not a deposit: the bank reserves the money, the
+  // customer sees it as pending, and nothing moves unless the trip runs up
+  // a charge the booking can prove. Capturing less than was authorised
+  // releases the difference on its own, which is why there is one amount
+  // here and not two.
+  hold: {
+    intentId: { type: String, default: '' },
+    amount: { type: Number, default: 0 },
+    status: { type: String, enum: ['none', 'authorized', 'captured', 'released', 'failed'], default: 'none' },
+    authorizedAt: { type: Date, default: null },
+    capturedAt: { type: Date, default: null },
+    capturedAmount: { type: Number, default: 0 },
+    releasedAt: { type: Date, default: null },
+    // Why it failed, in Stripe's words, for the one case where a card is
+    // declined at the counter and somebody has to say what happened.
+    failureReason: { type: String, default: '' },
+  },
+
   stripeRefundId: { type: String, default: '' },
   stripeRefundStatus: { type: String, default: '' },
   // When the automatic refund could not be sent and somebody paid the

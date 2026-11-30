@@ -47,6 +47,16 @@ const settingsSchema = new mongoose.Schema({
     roadFactor: { type: Number, default: 1.3 },
   },
 
+  // The hold placed on a card at pickup, for fuel and damage.
+  //
+  // A commercial decision, so it is a setting rather than a constant. Zero
+  // is a real answer — a business that would rather bill afterwards than
+  // reserve a customer's money can set it there, or switch holds off.
+  hold: {
+    enabled: { type: Boolean, default: true },
+    amount: { type: Number, default: 200, min: 0 },
+  },
+
   // How a rental is divided between the vehicle's owner and us.
   //
   // Only the default for agreements made from now on. Each booking records

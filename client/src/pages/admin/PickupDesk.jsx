@@ -12,6 +12,7 @@ import api from '../../api';
 import { handoverBlock, handoverBlockMessage } from '../../utils/handoverGuard';
 import { money } from '../../utils/money';
 import { formatDistance } from '../../utils/distance';
+import { HOLD_VALID_DAYS } from '../../utils/securityHold';
 
 // The counter, as its own job.
 //
@@ -149,8 +150,32 @@ const PickupDesk = () => {
         conditionPhotos: photos[booking._id] || [],
         conditionNote: notes[booking._id] || '',
       });
+
+      // The hold is placed after the handover is written down, and its
+      // failure does not undo it. A declined card is a conversation at the
+      // counter; it is not a reason to pretend the keys did not go over.
+      //
+      // Asked only when there is a card to ask against. Everything else —
+      // whether holds are on at all, how much, whether one is already
+      // placed — is the server's to refuse, and it does.
+      let holdNote = '';
+      if (booking.stripePaymentMethodId) {
+        try {
+          const { data } = await api.put(`/bookings/${booking._id}/hold/place`);
+          holdNote = ` ${money(data.hold.amount)} held on the card.`;
+          if (data.outlivesTrip) {
+            toast.info(
+              `This trip runs longer than a card hold lasts (${HOLD_VALID_DAYS} days). `
+              + 'Place a fresh hold before the old one lapses.',
+            );
+          }
+        } catch (err) {
+          toast.error(err.response?.data?.message || 'The keys went over, but the hold could not be placed.');
+        }
+      }
+
       await fetchAll();
-      toast.success('Keys handed over.');
+      toast.success(`Keys handed over.${holdNote}`);
     } catch (err) {
       console.error(err);
       toast.error(err.response?.data?.message || 'Something went wrong recording this pickup.');
@@ -181,7 +206,7 @@ const PickupDesk = () => {
 
   const collectBalance = async (booking, remaining) => {
     const ok = await confirm(
-      `Confirm you have received the remaining ${money(remaining)} from this client, in cash or by GCash.`,
+      `Confirm you have received the remaining ${money(remaining)} from this client.`,
       { confirmLabel: 'Received', cancelLabel: 'Not yet' }
     );
     if (!ok) return;

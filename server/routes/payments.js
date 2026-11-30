@@ -62,6 +62,23 @@ async function reconcileBookingPayment(bookingId) {
     // Stripe's PaymentIntent id — the reference to quote for this
     // transaction, and the thing a refund is taken against.
     booking.stripePaymentIntentId = session.paymentIntentId;
+    booking.stripeCustomerId = session.customerId;
+    // The card itself, kept so a hold can be placed at the counter. Read
+    // off the PaymentIntent rather than the session, which does not carry
+    // it.
+    if (session.paymentIntentId) {
+      try {
+        const intent = await stripeFetch(`/payment_intents/${session.paymentIntentId}`, { method: 'GET' });
+        booking.stripePaymentMethodId = typeof intent.payment_method === 'string'
+          ? intent.payment_method
+          : intent.payment_method?.id || '';
+      } catch (err) {
+        // Not fatal: the rental is paid for either way. It only means the
+        // hold has to be taken at the counter instead, which the Pickup
+        // Desk says in so many words.
+        console.error('Could not read the payment method for a booking:', err.message);
+      }
+    }
     await booking.save();
     // A receipt for money that has left their account.
     await notifyUser(booking.user._id, 'Payment Received', 'Your card payment was received. Your booking is still awaiting admin confirmation.', '/my-bookings', { email: true });

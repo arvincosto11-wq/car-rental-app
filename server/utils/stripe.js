@@ -84,10 +84,15 @@ export async function createCardCheckout({
       }],
       client_reference_id: reference,
       metadata,
+      // A customer, and their card kept for later. Without both, the hold
+      // at pickup has nothing to authorise against — the counter is not a
+      // browser and the customer is not there to re-enter a card.
+      customer_creation: 'always',
+      saved_payment_method_options: { payment_method_save: 'enabled' },
       // Repeated on the payment itself. Metadata set on the session alone
       // does not travel to the PaymentIntent, and the refund path reads it
       // from there.
-      payment_intent_data: { metadata, description },
+      payment_intent_data: { metadata, description, setup_future_usage: 'off_session' },
       success_url: successUrl,
       cancel_url: cancelUrl,
     },
@@ -106,8 +111,58 @@ export async function retrieveCheckoutSession(sessionId) {
     paymentIntentId: typeof session.payment_intent === 'string'
       ? session.payment_intent
       : session.payment_intent?.id || '',
+    customerId: typeof session.customer === 'string' ? session.customer : session.customer?.id || '',
     amount: (session.amount_total || 0) / 100,
   };
+}
+
+// Placing a hold, taking part of it, and letting the rest go.
+//
+// A hold is a PaymentIntent with manual capture: the bank reserves the
+// money and tells the customer it is pending, and nothing actually moves
+// until it is captured. Capturing less than was authorised releases the
+// difference automatically, which is why `releasing` is shown rather than
+// sent — see utils/securityHold.js.
+//
+// It is taken off-session, because the customer is at a counter and not at
+// a browser. That only works because the card was saved when they paid for
+// the rental, which is what setup_future_usage on the checkout does.
+export async function placeHold({ amount, customerId, paymentMethodId, description, metadata }) {
+  const intent = await stripeFetch('/payment_intents', {
+    body: {
+      amount: toMinorUnits(amount),
+      currency: 'usd',
+      customer: customerId,
+      payment_method: paymentMethodId,
+      // Reserve, do not take.
+      capture_method: 'manual',
+      confirm: true,
+      off_session: true,
+      description,
+      metadata,
+    },
+  });
+  return { id: intent.id, status: intent.status, amount: (intent.amount || 0) / 100 };
+}
+
+// Take some or all of it. Stripe releases whatever is left of the
+// authorisation on its own, so there is nothing to send back separately.
+export async function captureHold(intentId, amount) {
+  const intent = await stripeFetch(`/payment_intents/${intentId}/capture`, {
+    body: { amount_to_capture: toMinorUnits(amount) },
+  });
+  return { id: intent.id, status: intent.status, captured: (intent.amount_received || 0) / 100 };
+}
+
+// Let the whole thing go. Cancelling an uncaptured authorisation is what
+// takes the pending line off the customer's statement — waiting for it to
+// expire would leave their money reserved for up to a week after the
+// vehicle is back, which is the thing people complain about.
+export async function releaseHold(intentId) {
+  const intent = await stripeFetch(`/payment_intents/${intentId}/cancel`, {
+    body: { cancellation_reason: 'abandoned' },
+  });
+  return { id: intent.id, status: intent.status };
 }
 
 // Every card payment this booking has taken, largest source first. A refund
