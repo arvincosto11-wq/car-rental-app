@@ -8,7 +8,7 @@ import { BLOCK_REASONS, blockLabelFor, causeFor, vehicleUnavailableMessage } fro
 import { isPromoVisible } from '../utils/promo';
 import { GOLD, GOLD_DARK, ON_GOLD } from '../theme';
 import { offerMessage, offerDeadline } from '../utils/offerWindow';
-import { formatHour, formatMoment } from '../utils/phTime';
+import { formatHour, formatMoment, formatInZone, formatDateInZone } from '../utils/phTime';
 import ModalClose from './ModalClose';
 import { money } from '../utils/money';
 
@@ -291,7 +291,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
     },
   };
 
-  const fmt = (d) => new Date(d).toLocaleDateString();
+  const fmt = (d) => formatDateInZone(d);
 
   // How many of the ranges already on the calendar this selection touches.
   // Only to say so up front — the server still works out the real list, the
@@ -322,8 +322,8 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
   })();
   // Matches how the server writes the deadline into the real notification,
   // so the preview and the message a client gets read the same.
-  const deadlineFmt = (d) => new Date(d).toLocaleString('en-US', {
-    timeZone: 'Asia/Manila', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+  const deadlineFmt = (d) => formatInZone(d, {
+    weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
   });
 
   return (

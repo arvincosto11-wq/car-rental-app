@@ -8,19 +8,21 @@ import {
   rangeFor, inRange, moneyOverTime, weekKey, extraCharges, cancellations,
   vehicleStates, vehicleEarnings, idleReason, demand, clients, operations,
 } from '../utils/analytics.js';
+import { instantFrom } from '../utils/phTime.js';
 
 export default function run() {
   suite('Admin · analytics');
 
-  // Mid-October, Philippine time.
-  const now = new Date('2026-10-15T04:00:00Z');
+  // Midday on 15 October, where the business is. Written that way rather
+  // than as the UTC instant that happened to be midday in Manila.
+  const now = instantFrom('2026-10-15', 12);
   const all = rangeFor('all', now);
   const thisMonth = rangeFor('month', now);
   const lastMonth = rangeFor('last', now);
 
   const booking = (over = {}) => ({
-    _id: 'b', status: 'completed', createdAt: '2026-10-01T02:00:00Z',
-    startDate: '2026-10-05T23:00:00Z', endDate: '2026-10-06T23:00:00Z',
+    _id: 'b', status: 'completed', createdAt: instantFrom('2026-10-01', 10),
+    startDate: instantFrom('2026-10-06', 7), endDate: instantFrom('2026-10-07', 7),
     totalDays: 1, totalPrice: 2000, amountPaid: 2000,
     car: { _id: 'c1', brand: 'Toyota', model: 'Vios' },
     user: { _id: 'u1', name: 'John', ratingCount: 0, avgRating: 0 },
@@ -28,9 +30,9 @@ export default function run() {
   });
 
   group('the range every panel obeys');
-  check('this month starts on the 1st', rangeFor('month', now).start.toISOString(), '2026-09-30T16:00:00.000Z');
-  check('last month starts a month before that', lastMonth.start.toISOString(), '2026-08-31T16:00:00.000Z');
-  check('and ends where this month begins', lastMonth.end.toISOString(), '2026-09-30T16:00:00.000Z');
+  check('this month starts on the 1st', rangeFor('month', now).start.toISOString(), instantFrom('2026-10-01', 0).toISOString());
+  check('last month starts a month before that', lastMonth.start.toISOString(), instantFrom('2026-09-01', 0).toISOString());
+  check('and ends where this month begins', lastMonth.end.toISOString(), instantFrom('2026-10-01', 0).toISOString());
   check('all time has no floor', all.start, null);
   check('a day inside counts', inRange('2026-10-05T23:00:00Z', thisMonth), true);
   check('a day before does not', inRange('2026-09-20T23:00:00Z', thisMonth), false);
@@ -186,7 +188,7 @@ export default function run() {
   // Once a hidden vehicle carries the date it was hidden, those days come
   // out of "available" and the assumption no longer covers it.
   const hidden = vehicleEarnings(
-    [{ _id: 'c2', brand: 'Honda', model: 'Civic', isAvailable: false, unlistedSince: '2026-10-08T00:00:00Z' }],
+    [{ _id: 'c2', brand: 'Honda', model: 'Civic', isAvailable: false, unlistedSince: instantFrom('2026-10-08', 0) }],
     [], thisMonth, now,
   );
   check('hidden days are not available days', hidden.rows[0].daysAvailable, 7);
@@ -202,24 +204,24 @@ export default function run() {
 
   group('when people book, how early, for how long');
   const d = demand([
-    booking({ createdAt: '2026-10-05T02:00:00Z' }),
-    booking({ _id: 'd2', createdAt: '2026-09-20T02:00:00Z', totalDays: 8 }),
+    booking({ createdAt: instantFrom('2026-10-05', 10) }),
+    booking({ _id: 'd2', createdAt: instantFrom('2026-09-20', 10), totalDays: 8 }),
   ], thisMonth, 7);
-  // The fixture goes out at 7am Manila on Tuesday 6 October.
+  // Both fixtures go out at 7am on Tuesday 6 October, where the business is.
   check('both pickups on the same weekday', d.byDay[2], 2);
   check('one booked the day before', d.byLead[1], 1);
   check('one booked sixteen days ahead', d.byLead[4], 1);
-  // Booked and collected on the same Philippine day.
+  // Booked and collected on the same local day.
   check('booked on the day itself',
-    demand([booking({ createdAt: '2026-10-05T23:30:00Z' })], thisMonth).byLead[0], 1);
+    demand([booking({ createdAt: instantFrom('2026-10-06', 6) })], thisMonth).byLead[0], 1);
   check('a one-day trip', d.byTrip[0], 1);
   check('an eight-day trip', d.byTrip[3], 1);
   check('long enough for the discount', d.long, 1);
-  // The weekday is read in Philippine time. This pickup is 7am Manila on
-  // Monday the 5th, which is Sunday night in UTC.
-  // 7am Manila on Monday the 5th is Sunday night in UTC, and would land on
-  // the wrong bar if the date were read as the machine sees it.
-  check('the weekday is the local one', demand([booking({ startDate: '2026-10-04T23:00:00Z' })], thisMonth).byDay[1], 1);
+  // The weekday is read where the business is, not where the reader is.
+  // 7:00 AM on Monday the 5th in Phoenix is still Monday in UTC, but in
+  // Manila it was Sunday night — either way, reading the date off the
+  // machine's own clock lands it on the wrong bar.
+  check('the weekday is the local one', demand([booking({ startDate: instantFrom('2026-10-05', 7) })], thisMonth).byDay[1], 1);
 
   group('who comes back');
   const twice = { _id: 'u2', name: 'Repeat', ratingCount: 2, avgRating: 4.6 };

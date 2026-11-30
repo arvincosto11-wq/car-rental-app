@@ -120,7 +120,7 @@ export default function run() {
     totalDays: 5, totalPrice: 10265, deliveryFee: 265, hasPickupTime: true,
     startDate: instantFrom('2026-09-25', 7), endDate: instantFrom('2026-09-30', 7),
   };
-  const day3 = new Date('2026-09-27T12:00:00+08:00');
+  const day3 = instantFrom('2026-09-27', 12);
   // 2 x 2,000 + 3 x 1,500 + 265.
   check('days repriced, delivery kept', repriceForSwap(delivered, 1500, day3).newTotal, 8765);
   // The fee is in both totals, so it cancels: the client is owed exactly

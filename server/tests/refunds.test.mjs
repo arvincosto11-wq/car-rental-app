@@ -6,7 +6,7 @@ import { noticeBand, refundOutcome } from '../utils/refundPolicy.js';
 
 const hoursAgo = (n, now) => new Date(now.getTime() - n * 60 * 60 * 1000);
 const hoursAhead = (n, now) => new Date(now.getTime() + n * 60 * 60 * 1000);
-const now = new Date('2026-09-22T12:00:00+08:00');
+const now = instantFrom('2026-09-22', 12);
 
 // Ten days out by default, so a fixture that says nothing about its pickup
 // is comfortably inside the full-refund tier and the groups below are only
@@ -89,7 +89,7 @@ export default function run() {
   // Measured in Philippine time, not UTC. 7:00 AM here is 11:00 PM the
   // previous day in UTC, so a UTC comparison would call this "the day
   // before" and hand back half of a day that has already started.
-  check('at 7:00 AM on the pickup day', refundAmountFor(from('2026-09-22'), 'terms_not_met', new Date('2026-09-22T07:00:00+08:00')), 0);
+  check('at 7:00 AM on the pickup day', refundAmountFor(from('2026-09-22'), 'terms_not_met', instantFrom('2026-09-22', 7)), 0);
   check('rounds to the peso', refundAmountFor({ ...from('2026-10-15'), amountPaid: 1575 }, 'terms_not_met', now), 788);
 
   group('a client who drove away has met the terms');
@@ -98,7 +98,7 @@ export default function run() {
   // that cannot be true, since producing the documents is how they got the
   // keys. It keeps back half their money, so it is refused outright rather
   // than merely hidden in the dialog.
-  const out = { collectedAt: new Date('2026-09-22T08:15:00+08:00') };
+  const out = { collectedAt: new Date(instantFrom('2026-09-22', 8).getTime() + 15 * 60000) };
   check('refused once the vehicle is out', !!reasonUnavailable(out, 'terms_not_met'), true);
   check('allowed while it is still here', reasonUnavailable({ collectedAt: null }, 'terms_not_met'), null);
   check('our own fault stays available mid-trip', reasonUnavailable(out, 'vehicle_unavailable'), null);

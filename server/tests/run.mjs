@@ -9,6 +9,7 @@
 
 import { report } from './harness.mjs';
 import { setCurrency } from '../utils/money.js';
+import { setTimezone, setTimeLocale } from '../utils/phTime.js';
 import phTime from './phTime.test.mjs';
 import availability from './availability.test.mjs';
 import pricing from './pricing.test.mjs';
@@ -34,14 +35,17 @@ import bookingWindow from './bookingWindow.test.mjs';
 import revenueShare from './revenueShare.test.mjs';
 import payouts from './payouts.test.mjs';
 import moneySuite from './money.test.mjs';
+import calendarDay from './calendarDay.test.mjs';
 
 // These checks are written in US dollars. Said out loud rather than left
 // to the default in utils/money.js, because an expectation of "$2,000"
 // that silently depended on a module default would start failing the day
 // somebody changed it, with nothing to point at.
 setCurrency({ code: 'USD', locale: 'en-US' });
+setTimezone('America/Phoenix');
+setTimeLocale('en-US');
 
-const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite];
+const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite, calendarDay];
 
 for (const run of suites) run();
 

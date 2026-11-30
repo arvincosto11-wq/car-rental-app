@@ -29,7 +29,7 @@ export default function run() {
   // discount those extra days had earned them. Being late cost them money.
   check('an hour late is not collected', hasCollectedVehicle(pickupWasThisMorning), false);
   check('never turned up at all is not collected', hasCollectedVehicle({ ...pickupWasThisMorning, startDate: instantFrom('2026-09-20', 7) }), false);
-  check('once the keys are handed over', hasCollectedVehicle({ ...pickupWasThisMorning, collectedAt: new Date('2026-09-23T08:15:00+08:00') }), true);
+  check('once the keys are handed over', hasCollectedVehicle({ ...pickupWasThisMorning, collectedAt: new Date(instantFrom('2026-09-23', 8).getTime() + 15 * 60000) }), true);
 
   group('a booking that predates the record still reads correctly');
   // utils/backfillCollected.js stamps these with their own pickup time, so
@@ -50,7 +50,7 @@ export default function run() {
     status: 'confirmed', payment: 'paid', refundStatus: 'none',
     startDate: instantFrom('2026-09-22', 7), endDate: instantFrom('2026-09-30', 7), hasPickupTime: true,
   };
-  const at = new Date('2026-09-24T12:00:00+08:00');
+  const at = instantFrom('2026-09-24', 12);
   check('a running trip can still be extended', extendBlocker(live, at), null);
   check('one marked returned cannot', !!extendBlocker({ ...live, status: 'completed' }, at), true);
   check('a cancelled one cannot', !!extendBlocker({ ...live, status: 'cancelled' }, at), true);
@@ -67,7 +67,7 @@ export default function run() {
     startDate: instantFrom('2026-09-20', 7), endDate: instantFrom('2026-09-22', 7),
     collectedAt: instantFrom('2026-09-20', 7), returnedAt: null,
   };
-  const now = new Date('2026-09-24T12:00:00+08:00');
+  const now = instantFrom('2026-09-24', 12);
   check('collected and never returned', isOverdue(ended, now), true);
   check('once it is back', isOverdue({ ...ended, returnedAt: now }, now), false);
   // Without a recorded handover there is nothing to say the car ever left,
@@ -79,8 +79,8 @@ export default function run() {
   group('days late are counted from one');
   // An hour late and a day late are the same thing to whoever needs the car
   // tomorrow.
-  check('an hour past the hour', daysOverdue(ended, new Date('2026-09-22T08:00:00+08:00')), 1);
-  check('a full day and a bit', daysOverdue(ended, new Date('2026-09-23T08:00:00+08:00')), 2);
+  check('an hour past the hour', daysOverdue(ended, instantFrom('2026-09-22', 8)), 1);
+  check('a full day and a bit', daysOverdue(ended, instantFrom('2026-09-23', 8)), 2);
 
   group('the dates stay blocked until it is back');
   // The whole point: a second client must not be sold days on a vehicle
@@ -102,10 +102,10 @@ export default function run() {
   check('early costs nothing', lateFeeFor(back(instantFrom('2026-09-21', 7)), RATE).amount, 0);
   // Part of a day is a day: the vehicle could not be let to anybody else
   // that morning either.
-  check('an hour late is one day', lateFeeFor(back(new Date('2026-09-22T08:00:00+08:00')), RATE).days, 1);
-  check('and costs one day', lateFeeFor(back(new Date('2026-09-22T08:00:00+08:00')), RATE).amount, 2500);
+  check('an hour late is one day', lateFeeFor(back(instantFrom('2026-09-22', 8)), RATE).days, 1);
+  check('and costs one day', lateFeeFor(back(instantFrom('2026-09-22', 8)), RATE).amount, 2500);
   check('exactly 24 hours is still one day', lateFeeFor(back(instantFrom('2026-09-23', 7)), RATE).days, 1);
-  check('an hour past that is two', lateFeeFor(back(new Date('2026-09-23T08:00:00+08:00')), RATE).days, 2);
+  check('an hour past that is two', lateFeeFor(back(instantFrom('2026-09-23', 8)), RATE).days, 2);
   check('three days at the daily rate', lateFeeFor(back(instantFrom('2026-09-25', 7)), RATE).amount, 7500);
 
   group('a fee is never invented from missing numbers');
@@ -146,7 +146,7 @@ export default function run() {
   // The old check asked "is the licence valid now?", which let somebody book
   // a trip their licence expires halfway through and find out at the counter
   // — where nobody can renew anything.
-  const today = new Date('2026-09-25T10:00:00+08:00');
+  const today = instantFrom('2026-09-25', 10);
   const driver = (expiry) => ({ licenseExpiry: expiry });
   const trip = (endYmd) => ({ bookingType: 'self-drive', endDate: instantFrom(endYmd, 7) });
 
@@ -169,7 +169,7 @@ export default function run() {
   group('the list runs from what is late to what is far off');
   // Both lists were sorted by when the booking was made, which answers a
   // question nobody asks. What matters is what needs doing next.
-  const when = new Date('2026-09-25T12:00:00+08:00');
+  const when = instantFrom('2026-09-25', 12);
   const base = { status: 'confirmed', payment: 'paid', createdAt: new Date('2026-09-01T00:00:00Z') };
   const missing = { ...base, startDate: instantFrom('2026-09-20', 7), endDate: instantFrom('2026-09-23', 7), collectedAt: instantFrom('2026-09-20', 7), returnedAt: null };
   const waiting = { ...base, status: 'pending', startDate: instantFrom('2026-10-10', 7), endDate: instantFrom('2026-10-12', 7) };
@@ -211,7 +211,7 @@ export default function run() {
     startDate: instantFrom('2026-09-24', 17), endDate: instantFrom('2026-09-26', 17),
     collectedAt: instantFrom('2026-09-24', 17), returnedAt: null,
   };
-  const noon25 = new Date('2026-09-25T12:00:00+08:00');
+  const noon25 = instantFrom('2026-09-25', 12);
   check('due tomorrow morning, out now', isDueSoon({ ...running, endDate: instantFrom('2026-09-26', 7) }, noon25), true);
   // 5pm tomorrow is 29 hours away, which is outside the window on purpose.
   check('due tomorrow evening is not yet soon', isDueSoon(running, noon25), false);
@@ -228,7 +228,7 @@ export default function run() {
   // the renter who gets stopped, holding a CR that ran out while they had
   // the vehicle.
   const regTrip = { endDate: instantFrom('2026-09-30', 17) };
-  const regToday = new Date('2026-09-25T12:00:00+08:00');
+  const regToday = instantFrom('2026-09-25', 12);
 
   check('good well past the trip', registrationProblem({ registrationExpiry: instantFrom('2026-12-01', 0) }, regTrip, regToday), null);
   // Valid for the whole of its expiry day, so a trip ending that day is
@@ -279,7 +279,7 @@ export default function run() {
   // vehicle that is not there. This is the rule that decides whether that
   // is close enough to be worth ringing two people about.
   check('twelve hours is the window', COLLISION_HOURS, 12);
-  check('the deadline is twelve hours out', collisionDeadline(noon25).toISOString(), new Date('2026-09-26T00:00:00+08:00').toISOString());
+  check('the deadline is twelve hours out', collisionDeadline(noon25).toISOString(), instantFrom('2026-09-26', 0).toISOString());
 
   // Midnight tonight in Legazpi is exactly twelve hours from noon, and the
   // edge counts: the vehicle is already late, and nothing says it will be
@@ -350,7 +350,7 @@ export default function run() {
     totalDays: 5, totalPrice: 10000, hasPickupTime: true,
     startDate: instantFrom('2026-09-25', 7), endDate: instantFrom('2026-09-30', 7),
   };
-  const day3 = new Date('2026-09-27T12:00:00+08:00');
+  const day3 = instantFrom('2026-09-27', 12);
 
   check('two days had, three to come', splitDays(trip5, day3).used, 2);
   check('and three left', splitDays(trip5, day3).left, 3);
@@ -362,7 +362,7 @@ export default function run() {
   check('same rate changes nothing', repriceForSwap(trip5, 2000, day3).difference, 0);
 
   // Before it starts, nothing has been used and the whole trip reprices.
-  const beforeStart = new Date('2026-09-24T12:00:00+08:00');
+  const beforeStart = instantFrom('2026-09-24', 12);
   check('nothing used before pickup', splitDays(trip5, beforeStart).used, 0);
   check('so the new rate covers all of it', repriceForSwap(trip5, 1500, beforeStart).newTotal, 7500);
 

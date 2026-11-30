@@ -1,4 +1,4 @@
-import { phYmd } from './phTime';
+import { phYmd } from './phTime.js';
 
 // Whether a vehicle's registration lasts as long as the booking does.
 //

@@ -4,7 +4,7 @@ import Booking from '../models/Booking.js';
 import { protect, adminOnly } from '../middleware/auth.js';
 import { driverProblem, tidyName, tidyPhone, isWorking, publicDriver, driverFreeFor } from '../utils/drivers.js';
 import { bookingSpan } from '../utils/availability.js';
-import { instantFrom, addDays } from '../utils/phTime.js';
+import { instantFrom, addDays, formatDateInZone } from '../utils/phTime.js';
 import { fail } from '../utils/respond.js';
 
 const router = express.Router();
@@ -253,7 +253,7 @@ router.post('/:id/blocks', protect, adminOnly, async (req, res) => {
     if (hit) {
       return res.status(400).json({
         message: `${driver.name} is already driving ${hit.user?.name || 'a client'} on `
-          + `${new Date(hit.startDate).toLocaleDateString('en-PH', { month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })}. `
+          + `${formatDateInZone(hit.startDate, { month: 'long', day: 'numeric' })}. `
           + 'Move that booking to another driver first.',
       });
     }
@@ -270,7 +270,7 @@ router.post('/:id/blocks', protect, adminOnly, async (req, res) => {
       const span = bookingSpan(b);
       return span.start < end && span.end > start;
     };
-    const when = (b) => new Date(b.startDate).toLocaleDateString('en-PH', { month: 'long', day: 'numeric', timeZone: 'Asia/Manila' });
+    const when = (b) => formatDateInZone(b.startDate, { month: 'long', day: 'numeric' });
 
     const [asked, unassigned, allDrivers] = await Promise.all([
       // Somebody asked for this driver by name and is still waiting for an

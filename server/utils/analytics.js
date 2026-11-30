@@ -9,7 +9,7 @@
 // Nothing here reads the clock on its own. The caller passes `now`, so the
 // same figures can be reproduced in a test for any day.
 
-import { phYmd, phDayStart, addDays } from './phTime.js';
+import { phYmd, phDayStart, addDays, instantFrom } from './phTime.js';
 import { isOverdue } from './overdue.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -23,7 +23,9 @@ export const COUNTED = ['confirmed', 'completed'];
 // time of day inside it.
 const phMonthStart = (now, back = 0) => {
   const [y, m] = phYmd(now).split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1 - back, 1) - 8 * 60 * 60 * 1000);
+  const month = ((m - 1 - back) % 12 + 12) % 12;
+  const year = y + Math.floor((m - 1 - back) / 12);
+  return instantFrom(`${year}-${String(month + 1).padStart(2, '0')}-01`, 0);
 };
 
 export const RANGES = ['month', 'last', 'three', 'all'];

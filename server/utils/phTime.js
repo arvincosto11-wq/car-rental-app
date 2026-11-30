@@ -1,4 +1,4 @@
-// Philippine time — the one place that decides what "7:00 AM" means.
+// Business time — the one place that decides what "7:00 AM" means.
 //
 // This file has no imports so the client keeps an identical copy
 // (client/src/utils/phTime.js): the hour a client picks, the hour the server
@@ -6,19 +6,47 @@
 //
 // Why this has to be explicit: a Date is an instant, not a wall clock. The
 // server runs in UTC, the client's machine runs in whatever its owner set,
-// and the business runs in Legazpi. Left to the default every one of those
-// would read the same booking as a different hour — and 7:00 AM in Legazpi
-// is 11:00 PM the previous day in UTC, so it shifts the DATE, not just the
-// time. Everything here converts deliberately instead.
+// and the business runs where it runs. Left to the default every one of
+// those would read the same booking as a different hour — and 7:00 AM in
+// Phoenix is 2:00 PM the same day in UTC, while 7:00 AM in Legazpi was
+// 11:00 PM the day BEFORE, so it can shift the DATE and not just the time.
+// Everything here converts deliberately instead.
 //
-// The Philippines has no daylight saving (and has had none since 1978), so
-// the offset is a constant rather than something that has to be looked up.
+// THIS USED TO BE A CONSTANT. The Philippines has had no daylight saving
+// since 1978, so an offset of +8 could be added and subtracted and a day
+// really was 24 hours long. Neither is true in general: most of the United
+// States puts its clocks forward in March and back in November, which makes
+// one day 23 hours and another 25. The offset is now looked up at the
+// instant in question, through the IANA zone the deployment is configured
+// with.
+//
+// Arizona, where this one runs, does not observe daylight saving — but the
+// code must not assume that, because the next deployment will. Note also
+// that "Mountain Time" is the wrong way to say it: Arizona keeps Mountain
+// Standard Time all year, so it matches Pacific time in summer. Only the
+// zone id `America/Phoenix` is right in both halves of the year.
 
 const HOUR = 1000 * 60 * 60;
 const DAY = 24 * HOUR;
 
-export const PH_OFFSET_HOURS = 8;
-const OFFSET_MS = PH_OFFSET_HOURS * HOUR;
+// Set once at start-up from the deployment's configuration — see
+// setTimezone below. The defaults are a last resort, not a choice.
+let ZONE = 'America/Phoenix';
+let LOCALE_TAG = 'en-US';
+let partsOf = null;
+
+export const setTimezone = (zone) => {
+  if (!zone) return;
+  ZONE = String(zone);
+  partsOf = null;
+};
+
+export const setTimeLocale = (tag) => {
+  if (tag) LOCALE_TAG = String(tag);
+};
+
+export const timezone = () => ZONE;
+export const localeTag = () => LOCALE_TAG;
 
 // Earliest and latest hour a vehicle is handed over. The return is always
 // the same hour as the pickup, so this bounds both ends of every rental.
@@ -34,34 +62,103 @@ export const DEFAULT_TURNAROUND_HOURS = 2;
 // booking still needs admin confirmation either way).
 export const SHORT_NOTICE_HOURS = 2;
 
-// Shifting by the offset lets the plain UTC getters read PH wall-clock
-// parts. Deliberately not toLocaleString: that returns text to be parsed
-// back, and parsing formatted dates is how timezone bugs get in.
-const shifted = (d) => new Date(new Date(d).getTime() + OFFSET_MS);
-
-// The calendar day an instant falls on in Legazpi, as YYYY-MM-DD.
-export const phYmd = (d) => shifted(d).toISOString().slice(0, 10);
-
-// The wall-clock hour in Legazpi, 0–23.
-export const phHour = (d) => shifted(d).getUTCHours();
-
-// The instant at which it is `hour` o'clock on `ymd` in Legazpi.
-export const instantFrom = (ymd, hour = 0) => {
-  const [y, m, d] = String(ymd).slice(0, 10).split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d, hour, 0, 0, 0) - OFFSET_MS);
+// How far ahead of UTC the business's zone is, at a given instant.
+//
+// Asked of Intl rather than kept in a table, because the answer changes
+// twice a year in most of the world and the rules change by act of
+// legislature. `en-CA` with h23 gives a sortable, unambiguous rendering
+// with no 12/24-hour trap and no "24:00".
+const formatter = () => {
+  if (!partsOf) {
+    partsOf = new Intl.DateTimeFormat('en-CA', {
+      timeZone: ZONE,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+  }
+  return partsOf;
 };
 
-// Midnight in Legazpi on the day this instant falls on.
+const offsetAt = (instant) => {
+  const p = Object.fromEntries(
+    formatter().formatToParts(instant).filter((x) => x.type !== 'literal').map((x) => [x.type, Number(x.value)]),
+  );
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - instant.getTime();
+};
+
+// The same wall clock, expressed as if it were UTC.
+//
+// The old version added a constant. This adds whatever the zone is really
+// offset by at that moment, so the plain UTC getters still read the
+// business's wall-clock parts — including across a daylight saving change.
+// Deliberately not toLocaleString into a string to be parsed back: parsing
+// formatted dates is how timezone bugs get in.
+const shifted = (d) => {
+  const at = new Date(d);
+  return new Date(at.getTime() + offsetAt(at));
+};
+
+// The inverse: given a wall clock expressed as UTC, the real instant.
+//
+// Two passes, because the offset depends on the instant we are trying to
+// find. The first guess uses the offset at the wall-clock moment; if the
+// instant that produces sits on the other side of a clock change, the
+// second pass corrects it.
+//
+// A wall-clock time that a spring-forward skips entirely — 2:30 AM on the
+// morning the clocks jump from 2 to 3 — has no exact answer, and this
+// lands on the hour before it rather than the hour after. Nothing a client
+// can book falls there: pickups are 7 AM to 8 PM. A blocked range that
+// started in the missing hour comes out an hour wide rather than an hour
+// short, which is the safe direction for a vehicle being held back.
+const fromShifted = (wall) => {
+  const target = wall.getTime();
+  const first = new Date(target - offsetAt(new Date(target)));
+  const refined = target - offsetAt(first);
+  return new Date(refined);
+};
+
+// The calendar day an instant falls on where the business is, as YYYY-MM-DD.
+export const phYmd = (d) => shifted(d).toISOString().slice(0, 10);
+
+// The wall-clock hour where the business is, 0–23.
+export const phHour = (d) => shifted(d).getUTCHours();
+
+// The instant at which it is `hour` o'clock on `ymd` where the business is.
+export const instantFrom = (ymd, hour = 0) => {
+  const [y, m, d] = String(ymd).slice(0, 10).split('-').map(Number);
+  return fromShifted(new Date(Date.UTC(y, m - 1, d, hour, 0, 0, 0)));
+};
+
+// Midnight, on the day this instant falls on.
 export const phDayStart = (d) => instantFrom(phYmd(d), 0);
 
-// No daylight saving to step over, so days really are 24 hours apart.
-export const addDays = (d, n) => new Date(new Date(d).getTime() + n * DAY);
+// The same wall-clock time, n calendar days later.
+//
+// NOT n × 24 hours. On the day a clock goes forward, 24 hours after 7:00 AM
+// is 8:00 AM, which would quietly move every booking that crossed it.
+export const addDays = (d, n) => {
+  const wall = shifted(d);
+  wall.setUTCDate(wall.getUTCDate() + n);
+  return fromShifted(wall);
+};
 
+// Real elapsed hours, which is what a turnaround buffer means.
 export const addHours = (d, n) => new Date(new Date(d).getTime() + n * HOUR);
 
 // Whole days between two instants, which is what a rental is charged in.
+//
+// Measured on the wall clock, not on elapsed time. A rental over a
+// spring-forward lasts 23 hours and is still one day; over a fall-back it
+// lasts 25 and is still one day. Charging the elapsed hours would bill a
+// client an extra day once a year for a clock they did not change.
 export const daysBetween = (start, end) =>
-  Math.ceil((new Date(end).getTime() - new Date(start).getTime()) / DAY);
+  Math.ceil((shifted(end).getTime() - shifted(start).getTime()) / DAY);
 
 // Every hour a client may choose, earliest first.
 export const pickupHours = () => {
@@ -86,8 +183,20 @@ export const formatHour = (hour) => {
 
 const DATE_STYLE = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
 
-export const formatPhDate = (d, opts = DATE_STYLE) =>
-  new Date(d).toLocaleDateString('en-US', { ...opts, timeZone: 'Asia/Manila' });
+// Anything that needs a date or a time written out goes through these, so
+// that no screen anywhere names a timezone of its own. A component that
+// builds its own options and forgets the zone prints the reader's clock,
+// which is the one bug this whole file exists to prevent.
+export const formatInZone = (d, opts) =>
+  new Date(d).toLocaleString(LOCALE_TAG, { ...opts, timeZone: ZONE });
+
+export const formatDateInZone = (d, opts) =>
+  new Date(d).toLocaleDateString(LOCALE_TAG, { ...opts, timeZone: ZONE });
+
+export const formatTimeInZone = (d, opts) =>
+  new Date(d).toLocaleTimeString(LOCALE_TAG, { ...opts, timeZone: ZONE });
+
+export const formatPhDate = (d, opts = DATE_STYLE) => formatDateInZone(d, opts);
 
 export const formatPhDateTime = (d) => `${formatPhDate(d)} · ${formatHour(phHour(d))}`;
 
@@ -99,10 +208,9 @@ export const formatMoment = (d, hasTime, opts = DATE_STYLE) => (hasTime
   : formatPhDate(d, opts));
 
 // Bookings and blocked ranges saved before times existed sit at UTC
-// midnight, which is 8:00 AM in Legazpi — eight hours adrift from the
-// calendar day they were meant to mean. Snapping both ends back to the PH
-// day they fall on restores the intent without migrating any data, and is
-// harmless on ranges that are already aligned.
+// midnight, which is not midnight anywhere the business has ever been.
+// Snapping both ends back to the local day they fall on restores the intent
+// without migrating any data, and is harmless on ranges already aligned.
 export const dayAlignedSpan = (start, end) => ({
   start: phDayStart(start),
   end: phDayStart(end),

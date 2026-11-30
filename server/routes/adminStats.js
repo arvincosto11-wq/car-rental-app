@@ -11,13 +11,25 @@ import { expireAdjustOffers } from '../utils/adjustOffer.js';
 import { APPOINTMENT_OPEN } from '../utils/appointments.js';
 import { fail } from '../utils/respond.js';
 import { isOverdue } from '../utils/overdue.js';
-import { phYmd, phDayStart, addDays } from '../utils/phTime.js';
+import { phYmd, phDayStart, addDays, instantFrom, formatDateInZone } from '../utils/phTime.js';
 import {
   balanceDue, lateFeeSoFar, unsettledCharges, vehicleState, comparePeriods,
 } from '../utils/adminToday.js';
 import { riskFor } from '../utils/expiryRisk.js';
 
 const router = express.Router();
+
+// Midnight on the first of a month, where the business is.
+//
+// Both handlers below need it, and both used to build it by adding a
+// constant eight hours — which was the Philippines, written down twice in
+// one file. instantFrom asks the configured zone instead.
+const monthStartFrom = (now, back = 0) => {
+  const [y, m] = phYmd(now).split('-').map(Number);
+  const month = ((m - 1 - back) % 12 + 12) % 12;
+  const year = y + Math.floor((m - 1 - back) / 12);
+  return instantFrom(`${year}-${String(month + 1).padStart(2, '0')}-01`, 0);
+};
 
 // Live counts of unresolved items per admin section, used to badge the
 // sidebar. Deliberately NOT based on Notification read/unread state —
@@ -259,13 +271,7 @@ router.get('/today', protect, adminOnly, async (req, res) => {
 
     const weekStart = addDays(dayStart, -6);
     const prevWeekStart = addDays(weekStart, -7);
-    // The first of the month in Philippine time. Setting the date on
-    // dayStart would be setting it on an instant that already carries the
-    // +8 shift, which lands on the 2nd and made this say "Sep 2–Sep 15".
-    const phMonthStart = (back) => {
-      const [y, m] = phYmd(now).split('-').map(Number);
-      return new Date(Date.UTC(y, m - 1 - back, 1) - 8 * 60 * 60 * 1000);
-    };
+    const phMonthStart = (back) => monthStartFrom(now, back);
     const monthStart = phMonthStart(0);
     const prevMonthStart = phMonthStart(1);
     // The same number of days into last month as we are into this one, so
@@ -365,14 +371,7 @@ router.get('/expiring-documents', protect, adminOnly, async (req, res) => {
 router.get('/dashboard', protect, adminOnly, async (req, res) => {
   try {
     const now = new Date();
-    const phNow = new Date(now.getTime() + 8 * 60 * 60 * 1000);
-    // Month boundaries built from PH wall-clock parts, then shifted back to
-    // real instants to compare against stored dates.
-    const phMonthStart = (back) => new Date(Date.UTC(
-      phNow.getUTCFullYear(),
-      phNow.getUTCMonth() - back,
-      1,
-    ) - 8 * 60 * 60 * 1000);
+    const phMonthStart = (back) => monthStartFrom(now, back);
     const startOfMonth = phMonthStart(0);
     const startOfWeek = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
@@ -413,8 +412,7 @@ router.get('/dashboard', protect, adminOnly, async (req, res) => {
       const start = phMonthStart(5 - i);
       const end = phMonthStart(4 - i);
       return {
-        label: new Date(start.getTime() + 8 * 60 * 60 * 1000)
-          .toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
+        label: formatDateInZone(start, { month: 'short' }),
         value: earnedMoney
           .filter((b) => {
             const at = new Date(b.createdAt);

@@ -1,7 +1,8 @@
 import { suite, group, check } from './harness.mjs';
 import { trackDwell, dwellState, dwellLabel, formatDwell, BLIND_SPOT_MS } from '../utils/dwell.js';
+import { instantFrom } from '../utils/phTime.js';
 
-const now = new Date('2026-10-01T12:00:00+08:00');
+const now = instantFrom('2026-10-01', 12);
 const at = (mins) => new Date(now.getTime() + mins * 60 * 1000);
 const minsAgo = (n) => at(-n);
 

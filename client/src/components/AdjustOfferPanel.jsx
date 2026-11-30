@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../api';
 import AvailabilityCalendar from './AvailabilityCalendar';
 import { timeLeftLabel, offerReasonText, MIN_NOTICE_HOURS } from '../utils/offerWindow';
-import { formatMoment, phHour, phYmd, instantFrom, addDays, phDayStart, pickupHours, formatHour } from '../utils/phTime';
+import { formatMoment, phHour, phYmd, instantFrom, addDays, phDayStart, pickupHours, formatHour, formatInZone } from '../utils/phTime';
 import { GOLD, GOLD_DARK, GOLD_TINT, GOLD_TINT_DARK, ON_GOLD } from '../theme';
 import { useUIFeedback } from '../context/UIFeedbackContext';
 import { money } from '../utils/money';
@@ -14,8 +14,8 @@ import { money } from '../utils/money';
 // countdown is on the panel rather than buried in the notification that
 // brought them here.
 
-const deadlineFmt = (d) => new Date(d).toLocaleString('en-US', {
-  timeZone: 'Asia/Manila', weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+const deadlineFmt = (d) => formatInZone(d, {
+  weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
 });
 
 const ClockIcon = ({ color }) => (

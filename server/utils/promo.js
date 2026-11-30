@@ -8,6 +8,7 @@
 import { bestLongRentalRule, longRentalDiscountOn, longRentalLabel } from './longRental.js';
 import { money } from './money.js';
 import { roundMoney } from './money.js';
+import { phYmd } from './phTime.js';
 
 const MAX_PERCENT = 50;
 
@@ -37,7 +38,17 @@ export const hasPromo = (promo) => !!(promo && promo.startDate && promo.endDate 
 // 11:00 PM the day BEFORE in UTC, so comparing the raw instants would have
 // thrown a client off the first day of every promo they booked on.
 const promoDay = (d) => new Date(d).toISOString().slice(0, 10);
-const rentalDay = (d) => new Date(new Date(d).getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+// A calendar day already written as one is taken at its word.
+//
+// The booking form sends '2026-09-20', meaning that date and nothing about
+// a time. Putting it through a zone conversion reads it as midnight UTC and
+// hands back the day before anywhere west of Greenwich — which, now that
+// the business is in Arizona, is here. The old +8 hid this: shifting a UTC
+// midnight forward eight hours left it on the same day.
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+const rentalDay = (d) => (
+  typeof d === 'string' && DATE_ONLY.test(d.trim()) ? d.trim() : phYmd(d)
+);
 
 // Whether a rental qualifies. The WHOLE rental has to sit inside the window:
 // starting inside it but returning after it ends does not qualify, which is

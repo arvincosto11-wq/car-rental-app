@@ -9,9 +9,10 @@ import usePageTitle from '../../hooks/usePageTitle';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import { WEEKDAYS, outcomeTooEarly, isAppointmentOpen } from '../../utils/appointments';
 import api from '../../api';
+import { formatDateInZone, formatTimeInZone } from '../../utils/phTime';
 
-const WHEN = { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'Asia/Manila' };
-const TIME = { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila' };
+const WHEN = { weekday: 'short', month: 'short', day: 'numeric' };
+const TIME = { hour: 'numeric', minute: '2-digit' };
 
 // Who is bringing a vehicle in, and when you are open to receive them.
 //
@@ -186,7 +187,7 @@ const Appointments = () => {
     <div key={row._id} style={s.row}>
       <div style={{ minWidth: 0 }}>
         <div style={s.when}>
-          {new Date(row.at).toLocaleDateString('en-US', WHEN)} · {new Date(row.at).toLocaleTimeString('en-US', TIME)}
+          {formatDateInZone(row.at, WHEN)} · {formatTimeInZone(row.at, TIME)}
         </div>
         <div style={s.who}>
           {row.owner?.name || 'Owner'} — {row.vehicle?.brand} {row.vehicle?.model}

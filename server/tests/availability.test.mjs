@@ -35,7 +35,7 @@ export default function run() {
   check('11:00 AM is allowed', overlaps(wants('2026-09-27', 11, '2026-09-28', 11), van), false);
 
   group('a booking from before pickup times existed');
-  const legacy = { startDate: new Date('2026-09-22T00:00:00Z'), endDate: new Date('2026-09-24T00:00:00Z'), hasPickupTime: false };
+  const legacy = { startDate: instantFrom('2026-09-22', 0), endDate: instantFrom('2026-09-24', 0), hasPickupTime: false };
   const legacySpan = bookingSpan(legacy);
   check('occupies from', formatPhDateTime(legacySpan.start), 'Tue, Sep 22, 2026 · 12:00 AM');
   check('occupies until', formatPhDateTime(legacySpan.end), 'Thu, Sep 24, 2026 · 12:00 AM');
@@ -55,7 +55,7 @@ export default function run() {
   group('a blocked range saved before that keeps its own meaning');
   // Deliberately not migrated: two ranges live at the time would have grown
   // onto a day a confirmed booking already used.
-  const old = { startDate: new Date('2026-09-22T00:00:00Z'), endDate: new Date('2026-09-24T00:00:00Z'), hasTime: false };
+  const old = { startDate: instantFrom('2026-09-22', 0), endDate: instantFrom('2026-09-24', 0), hasTime: false };
   const o = blockedSpan(old);
   check('covers until', formatPhDateTime(o.end), 'Thu, Sep 24, 2026 · 12:00 AM');
   check('a pickup on the 23rd is refused', overlaps(wants('2026-09-23', 7, '2026-09-24', 7), o), true);
@@ -73,7 +73,7 @@ export default function run() {
   // knows how long the workshop will take, so guessing an end date either
   // frees the car too early or holds it longer than it needs holding.
   const roadworthy = { blockedDates: [] };
-  const broken = { blockedDates: [], offRoad: { since: new Date('2026-09-25T10:00:00+08:00') } };
+  const broken = { blockedDates: [], offRoad: { since: instantFrom('2026-09-25', 10) } };
 
   check('a working vehicle blocks nothing', blockRanges(roadworthy).length, 0);
   check('a broken one blocks a span', blockRanges(broken).length, 1);
@@ -85,6 +85,6 @@ export default function run() {
   // Cleared by hand, and then it is simply available again.
   check('cleared puts it back', blockRanges({ blockedDates: [], offRoad: { since: null } }).length, 0);
   // Existing blocked ranges still count alongside it.
-  const both = { blockedDates: [{ status: 'approved', startDate: instantFrom('2026-10-01', 0), endDate: instantFrom('2026-10-03', 0), endsInclusive: true }], offRoad: { since: new Date('2026-09-25T10:00:00+08:00') } };
+  const both = { blockedDates: [{ status: 'approved', startDate: instantFrom('2026-10-01', 0), endDate: instantFrom('2026-10-03', 0), endsInclusive: true }], offRoad: { since: instantFrom('2026-09-25', 10) } };
   check('a block and a breakdown both apply', blockRanges(both).length, 2);
 }

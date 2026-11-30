@@ -7,6 +7,8 @@ import { useTheme } from '../../context/ThemeContext';
 import usePageTitle from '../../hooks/usePageTitle';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk} from '../../theme';
 import api from '../../api';
+import { phHour } from '../../utils/phTime';
+import { fallsOn, sameSquare, todaySquare, monthSquare } from '../../utils/calendarDay';
 
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_LABELS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -16,13 +18,9 @@ const MONTH_LABELS = ['January', 'February', 'March', 'April', 'May', 'June', 'J
 // not. The edge colour is the 3px rule down the left of a chip.
 const STATUS_ORDER = ['pending', 'confirmed', 'completed', 'cancelled'];
 
-const normalize = (d) => {
-  const nd = new Date(d);
-  nd.setHours(0, 0, 0, 0);
-  return nd.getTime();
-};
-
-const sameDate = (a, b) => normalize(a) === normalize(b);
+// Which square a booking belongs on is a rule, not a detail of this
+// component, so it lives in utils/calendarDay.js where it can be tested.
+// See the note at the top of that file for what it got wrong.
 
 const buildGrid = (year, month) => {
   const firstOfMonth = new Date(year, month, 1);
@@ -54,7 +52,7 @@ const BookingsCalendar = () => {
   const navigate = useNavigate();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [cursor, setCursor] = useState(() => { const d = new Date(); d.setDate(1); return d; });
+  const [cursor, setCursor] = useState(() => monthSquare(new Date()));
   const [selectedDay, setSelectedDay] = useState(null);
 
   useEffect(() => {
@@ -77,16 +75,15 @@ const BookingsCalendar = () => {
   // vehicle is free on a date is still answered on its own calendar, in
   // Block Dates.
   const pickupsOn = (day) => bookings
-    .filter((b) => sameDate(b.startDate, day))
+    .filter((b) => fallsOn(b.startDate, day))
     .sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
   const returnsOn = (day) => bookings
-    .filter((b) => sameDate(b.endDate, day))
+    .filter((b) => fallsOn(b.endDate, day))
     .sort((a, b) => new Date(a.endDate) - new Date(b.endDate));
 
   const hourLabel = (b, which) => {
     if (!b.hasPickupTime) return 'all day';
-    const d = new Date(which === 'end' ? b.endDate : b.startDate);
-    const h = d.getHours();
+    const h = phHour(which === 'end' ? b.endDate : b.startDate);
     return `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
   };
 
@@ -94,22 +91,29 @@ const BookingsCalendar = () => {
   // the month being looked at. An empty panel beside a full month is a
   // question nobody asked.
   const panelDay = selectedDay
-    || (cursor.getMonth() === new Date().getMonth() && cursor.getFullYear() === new Date().getFullYear()
-      ? new Date()
+    || (cursor.getMonth() === today.getMonth() && cursor.getFullYear() === today.getFullYear()
+      ? today
       : new Date(cursor));
   const panelOut = pickupsOn(panelDay);
   const panelBack = returnsOn(panelDay);
 
   const grid = buildGrid(cursor.getFullYear(), cursor.getMonth());
-  const today = new Date();
+  // Today's date where the business is, as a plain local Date so it can be
+  // compared against the squares the grid builds.
+  const today = todaySquare();
 
+  // Changing month clears the chosen day. The panel described a date the
+  // grid was no longer showing — click the 11th, page forward to January,
+  // and the panel still read 11 November.
   const goToMonth = (offset) => {
+    setSelectedDay(null);
     setCursor((prev) => new Date(prev.getFullYear(), prev.getMonth() + offset, 1));
   };
+  // And "Today" means today, which it did not: it moved the grid and left
+  // the panel on whatever had been clicked.
   const goToToday = () => {
-    const d = new Date();
-    d.setDate(1);
-    setCursor(d);
+    setSelectedDay(null);
+    setCursor(monthSquare(new Date()));
   };
 
   const card = isDark ? '#242526' : '#ffffff';
@@ -271,8 +275,8 @@ const BookingsCalendar = () => {
             {grid.map(({ date, inMonth }, i) => {
               const out = pickupsOn(date);
               const back = returnsOn(date);
-              const isToday = sameDate(date, today);
-              const isSelected = selectedDay && sameDate(date, selectedDay);
+              const isToday = sameSquare(date, today);
+              const isSelected = selectedDay && sameSquare(date, selectedDay);
               return (
                 <button
                   key={i}
@@ -306,7 +310,7 @@ const BookingsCalendar = () => {
           <div style={s.panel} aria-live="polite">
             <h2 style={s.panelTitle}>
               {panelDay.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long' })}
-              {sameDate(panelDay, today) ? ' · Today' : ''}
+              {sameSquare(panelDay, today) ? ' · Today' : ''}
             </h2>
             <p style={s.panelSummary}>
               {panelOut.length} going out · {panelBack.length} coming back

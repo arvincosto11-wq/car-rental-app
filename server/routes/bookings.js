@@ -1066,8 +1066,8 @@ router.put('/:id/move-vehicle', protect, adminOnly, async (req, res) => {
         + (priced.difference === 0
           ? ', at no change to what you pay.'
           : priced.difference > 0
-            ? `. The difference of ${PESO}${priced.difference.toLocaleString()} is payable to us.`
-            : `. ${PESO}${Math.abs(priced.difference).toLocaleString()} is due back to you.`),
+            ? `. The difference of ${money(priced.difference)} is payable to us.`
+            : `. ${money(Math.abs(priced.difference))} is due back to you.`),
       '/my-bookings',
       { email: true }
     );

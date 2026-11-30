@@ -21,14 +21,17 @@ import backfillCollected from './utils/backfillCollected.js';
 import { BRAND, LOCALE, CLIENT_URL } from './config/brand.js';
 import { setOfficePhone } from './utils/documents.js';
 import { setCurrency } from './utils/money.js';
+import { setTimezone, setTimeLocale } from './utils/phTime.js';
 
 dotenv.config();
 
 // The shared rule files take their configuration through setters, so that
-// they can be copied to the client unchanged. Both are handed theirs here,
+// they can be copied to the client unchanged. They are handed theirs here,
 // once, before the first request.
 setOfficePhone(BRAND.phone);
 setCurrency(LOCALE);
+setTimezone(LOCALE.timezone);
+setTimeLocale(LOCALE.locale);
 
 const app = express();
 

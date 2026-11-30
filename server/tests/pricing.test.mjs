@@ -29,7 +29,7 @@ export default function run() {
   check('starting the day before does not qualify', promoCoversRange(promo, instantFrom('2026-09-19', 7), instantFrom('2026-09-22', 7)), false);
   check('returning on the last day qualifies', promoCoversRange(promo, instantFrom('2026-09-22', 7), instantFrom('2026-09-25', 7)), true);
   check('returning the day after does not', promoCoversRange(promo, instantFrom('2026-09-22', 7), instantFrom('2026-09-26', 7)), false);
-  check('a booking with no time still works', promoCoversRange(promo, new Date('2026-09-20T00:00:00Z'), new Date('2026-09-23T00:00:00Z')), true);
+  check('a booking with no time still works', promoCoversRange(promo, instantFrom('2026-09-20', 0), instantFrom('2026-09-23', 0)), true);
   check('and so do the plain date strings the site sends', promoCoversRange(promo, '2026-09-20', '2026-09-23'), true);
   // Asked before any dates are chosen. It used to throw here on the server
   // while the client's copy answered false — the shared core of the two

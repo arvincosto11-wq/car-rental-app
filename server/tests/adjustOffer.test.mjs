@@ -6,7 +6,7 @@ import { blockedSpan } from '../utils/availability.js';
 import { instantFrom, formatPhDateTime, phYmd } from '../utils/phTime.js';
 import Booking from '../models/Booking.js';
 
-const now = new Date('2026-09-21T10:00:00+08:00');
+const now = instantFrom('2026-09-21', 10);
 const inHours = (n) => new Date(now.getTime() + n * 3600000);
 const inDays = (n) => new Date(now.getTime() + n * 86400000);
 

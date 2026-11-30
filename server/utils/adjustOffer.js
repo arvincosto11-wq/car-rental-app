@@ -9,7 +9,7 @@ import { notifyUser, notifyAdmins } from './notify.js';
 import { formatTripDates } from './blockReasons.js';
 import { offerDeadline, hasEnoughNotice, offerMessage, MIN_NOTICE_HOURS } from './offerWindow.js';
 import { busySpans, bookingSpan, overlaps } from './availability.js';
-import { instantFrom, phHour, isTradingHour } from './phTime.js';
+import { instantFrom, phHour, isTradingHour, formatInZone } from './phTime.js';
 import { CLIENT_URL } from '../config/brand.js';
 import { money } from './money.js';
 
@@ -56,8 +56,8 @@ export const extraDueFor = (booking, newTotal) => {
   return Math.max(0, owedNow - (booking.amountPaid || 0));
 };
 
-const when = (d) => new Date(d).toLocaleString('en-US', {
-  timeZone: 'Asia/Manila', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+const when = (d) => formatInZone(d, {
+  weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
 });
 
 // The nearest free ranges of exactly the same length, closest to the
@@ -475,7 +475,7 @@ async function acceptVehicleOffer(booking, index) {
       console.error('Refund of a vehicle-swap difference failed:', err.message);
       await notifyAdmins(
         'Refund needed after a vehicle swap',
-        `A client moved to a cheaper vehicle and the automatic refund of ${PESO}${owed.toLocaleString()} failed. `
+        `A client moved to a cheaper vehicle and the automatic refund of ${money(owed)} failed. `
           + 'It needs returning through PayMongo by hand.',
         '/admin/manage-bookings'
       );
@@ -497,9 +497,9 @@ async function acceptVehicleOffer(booking, index) {
     `Your dates are unchanged. ${from ? `${from.brand} ${from.model}` : 'Your original vehicle'} has been `
       + `replaced with ${to ? `${to.brand} ${to.model}` : 'another vehicle'}`
       + (refunded > 0
-        ? `, and ${PESO}${refunded.toLocaleString()} has been refunded to you as it costs less.`
+        ? `, and ${money(refunded)} has been refunded to you as it costs less.`
         : choice.lowerBy > 0
-          ? `. It costs ${PESO}${choice.lowerBy.toLocaleString()} less, so that comes off what you owe at pickup.`
+          ? `. It costs ${money(choice.lowerBy)} less, so that comes off what you owe at pickup.`
           : '.'),
     '/my-bookings',
     { email: true }
@@ -635,7 +635,7 @@ async function applyVehicleTopUp(booking, option) {
     `Your dates are unchanged. ${from ? `${from.brand} ${from.model}` : 'Your original vehicle'} has been `
       + `replaced with ${to ? `${to.brand} ${to.model}` : 'another vehicle'}, and your payment has been received. `
       + (owedAtPickup > 0
-        ? `${PESO}${owedAtPickup.toLocaleString()} is due at pickup.`
+        ? `${money(owedAtPickup)} is due at pickup.`
         : 'Nothing further is due.'),
     '/my-bookings',
     { email: true }

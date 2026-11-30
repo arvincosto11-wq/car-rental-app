@@ -1,4 +1,5 @@
 import { money } from './money.js';
+import { formatDateInZone } from './phTime.js';
 // Why a vehicle is off the road for a range of dates.
 //
 // Two separate things, deliberately: the CODE decides what the customer is
@@ -34,8 +35,8 @@ export const blockLabelFor = (block) =>
 // the wrong day back to the client in a cancellation message. Bookings from
 // before pickup times existed sit at UTC midnight, which is still the same
 // day in Legazpi, so they read correctly either way.
-const fmt = (d) => new Date(d).toLocaleDateString('en-US', {
-  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Manila',
+const fmt = (d) => formatDateInZone(d, {
+  month: 'long', day: 'numeric', year: 'numeric',
 });
 
 export const formatTripDates = (startDate, endDate) => `${fmt(startDate)} to ${fmt(endDate)}`;

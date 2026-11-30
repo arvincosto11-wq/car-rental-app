@@ -10,6 +10,7 @@ import {
   APPOINTMENT_OPEN, isAppointmentOpen,
 } from '../utils/appointments.js';
 import { fail } from '../utils/respond.js';
+import { formatDateInZone } from '../utils/phTime.js';
 
 const router = express.Router();
 
@@ -23,7 +24,7 @@ const takenSlots = async (from = new Date()) => {
 };
 
 // How a date and time reads in a message to somebody who has to drive there.
-const whenLabel = (at) => `${at.toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })} at ${slotLabel(at)}`;
+const whenLabel = (at) => `${formatDateInZone(at, { weekday: 'long', month: 'long', day: 'numeric' })} at ${slotLabel(at)}`;
 
 // What somebody can pick. Public to a logged-in consignor; there is nothing
 // sensitive in a list of free times, but there is no reason to publish the

@@ -1,3 +1,4 @@
+import { phYmd, phHour, instantFrom } from './phTime.js';
 // When somebody can come in with a vehicle.
 //
 // A consigned vehicle is no longer judged from photographs. The owner books
@@ -25,7 +26,6 @@
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
-const PH_OFFSET_MS = 8 * HOUR_MS;
 
 export const WEEKDAYS = [
   { value: 0, label: 'Sunday', short: 'Sun' },
@@ -76,23 +76,22 @@ export function appointmentSettings(saved) {
   };
 }
 
-// The PH calendar day an instant falls on, as YYYY-MM-DD.
-export const phDay = (d) => new Date(new Date(d).getTime() + PH_OFFSET_MS).toISOString().slice(0, 10);
+// The calendar day an instant falls on where the business is.
+export const phDay = (d) => phYmd(d);
 
-// Which day of the week that is in Legazpi, 0–6.
-export const phWeekday = (d) => new Date(new Date(d).getTime() + PH_OFFSET_MS).getUTCDay();
+// Which day of the week that is, 0–6.
+export const phWeekday = (d) => new Date(`${phYmd(d)}T00:00:00Z`).getUTCDay();
 
-// A wall-clock time in Legazpi, as a real instant.
+// A wall-clock time where the business is, as a real instant.
 export function phInstant(ymd, hour, minute = 0) {
-  const [y, m, d] = String(ymd).split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d, hour, minute) - PH_OFFSET_MS);
+  const onTheHour = instantFrom(ymd, hour);
+  return minute ? new Date(onTheHour.getTime() + minute * 60 * 1000) : onTheHour;
 }
 
 // "9:00 AM" — the way it is written on a door, not a 24-hour clock.
 export function slotLabel(instant) {
-  const shifted = new Date(new Date(instant).getTime() + PH_OFFSET_MS);
-  const h24 = shifted.getUTCHours();
-  const minute = String(shifted.getUTCMinutes()).padStart(2, '0');
+  const h24 = phHour(instant);
+  const minute = String(new Date(instant).getUTCMinutes()).padStart(2, '0');
   const suffix = h24 < 12 ? 'AM' : 'PM';
   const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
   return `${h12}:${minute} ${suffix}`;

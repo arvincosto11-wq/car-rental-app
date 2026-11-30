@@ -10,9 +10,11 @@ import RevenueTrendChart from '../../components/RevenueTrendChart';
 import usePageTitle from '../../hooks/usePageTitle';
 import api from '../../api';
 import { money, currencySymbol, currencyCode } from '../../utils/money';
+import { formatDateInZone, formatTimeInZone, phHour } from '../../utils/phTime';
+import { BRAND } from '../../brand';
 
-const MONTH_DAY = { month: 'short', day: 'numeric', timeZone: 'Asia/Manila' };
-const MONTH_DAY_YEAR = { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Manila' };
+const MONTH_DAY = { month: 'short', day: 'numeric' };
+const MONTH_DAY_YEAR = { month: 'short', day: 'numeric', year: 'numeric' };
 
 // $38.2k rather than $38,200 over a bar, and $20k on the axis. One decimal
 // only when there is one to show, so a round $20,000 does not read $20.0k.
@@ -39,10 +41,10 @@ const WarnGlyph = () => <Stroke size={16}><path d="M12 3.5 2.8 19.5h18.4z" /><li
 
 // A booking made before pickup times existed sits at midnight and means a
 // whole day, so it is never drawn at 12am — it is said in words instead.
-const timeText = (d) => new Date(d).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+const timeText = (d) => formatTimeInZone(d, { hour: 'numeric', minute: '2-digit' });
 const whenText = (d, hasTime) => (hasTime === false
-  ? new Date(d).toLocaleDateString('en-US', MONTH_DAY)
-  : `${new Date(d).toLocaleDateString('en-US', MONTH_DAY)}, ${timeText(d)}`);
+  ? formatDateInZone(d, MONTH_DAY)
+  : `${formatDateInZone(d, MONTH_DAY)}, ${timeText(d)}`);
 
 const Dashboard = () => {
   usePageTitle('Admin Dashboard');
@@ -103,9 +105,9 @@ const Dashboard = () => {
       // Spelled out under the figure, so nobody has to guess whether "this
       // month" means the last 30 days or the calendar month.
       setPeriodDates({
-        weekStart: new Date(data.periods.weekStart).toLocaleDateString('en-US', MONTH_DAY),
-        today: new Date(data.periods.today).toLocaleDateString('en-US', MONTH_DAY_YEAR),
-        monthStart: new Date(data.periods.monthStart).toLocaleDateString('en-US', MONTH_DAY_YEAR),
+        weekStart: formatDateInZone(data.periods.weekStart, MONTH_DAY),
+        today: formatDateInZone(data.periods.today, MONTH_DAY_YEAR),
+        monthStart: formatDateInZone(data.periods.monthStart, MONTH_DAY_YEAR),
       });
     } catch (err) {
       console.error(err);
@@ -418,9 +420,9 @@ const Dashboard = () => {
 
   // Legazpi's hour, not the browser's: an admin abroad still runs a
   // business that opens at seven in Albay.
-  const phHourNow = Number(clock.toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: 'Asia/Manila' }));
-  const greeting = phHourNow < 12 ? 'Good morning' : phHourNow < 18 ? 'Good afternoon' : 'Good evening';
-  const stamp = `${clock.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })} · ${clock.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila' })} in Legazpi`;
+  const hourNow = phHour(clock);
+  const greeting = hourNow < 12 ? 'Good morning' : hourNow < 18 ? 'Good afternoon' : 'Good evening';
+  const stamp = `${formatDateInZone(clock, { weekday: 'long', month: 'long', day: 'numeric' })} · ${formatTimeInZone(clock, { hour: 'numeric', minute: '2-digit' })} in ${BRAND.city}`;
 
   // ── today, worked out for the timeline ──────────────────────────────
   const schedule = today?.schedule || { pickups: [], returns: [], deliveries: [], inspections: [] };
@@ -531,11 +533,11 @@ const Dashboard = () => {
         : { pct: c.week.pct, label: 'the 7 days before' };
     }
     if (c.month?.pct === null || c.month?.pct === undefined) return null;
-    const from = new Date(c.month.from).toLocaleDateString('en-US', MONTH_DAY);
+    const from = formatDateInZone(c.month.from, MONTH_DAY);
     // The server's `to` is the boundary the sum stops at, so the last day
     // actually counted is the one before it. Printing the boundary made a
     // comparison of 1–14 read as 1–15.
-    const to = new Date(new Date(c.month.to).getTime() - 86400000).toLocaleDateString('en-US', MONTH_DAY);
+    const to = formatDateInZone(new Date(c.month.to).getTime() - 86400000, MONTH_DAY);
     return { pct: c.month.pct, label: `${from}–${to} (${money((c.month.previous || 0))})` };
   })();
 
@@ -827,7 +829,7 @@ const Dashboard = () => {
                   <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
                     <span style={s.bookingName}>{b.car?.brand} {b.car?.model}</span>
                     <span style={s.bookingDate}>
-                      {new Date(b.createdAt).toLocaleDateString('en-US', MONTH_DAY_YEAR)}
+                      {formatDateInZone(b.createdAt, MONTH_DAY_YEAR)}
                     </span>
                   </div>
                   <span style={s.bookingPrice}>{money(b.totalPrice)}</span>

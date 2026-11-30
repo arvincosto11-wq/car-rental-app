@@ -3,7 +3,7 @@ import {
   busySpansFrom, freeHoursFor, rangeIsBlocked, dayState,
   nextFreeSlot, nextFreeLabel, blockedFromMessage,
 } from '../utils/bookingWindow.js';
-import { instantFrom, pickupHours, turnaroundHoursFor, addHours } from '../utils/phTime.js';
+import { instantFrom, pickupHours, turnaroundHoursFor, addHours, phHour } from '../utils/phTime.js';
 
 // A booking out on the 21st, back at noon on the 24th, on a vehicle that
 // needs the standard two hours. Shaped the way the server sends it: the
@@ -34,14 +34,14 @@ export default function run() {
   group('the server’s ranges arrive with the turnaround already in them');
   check('two spans', spans.length, 2);
   // Back at noon plus two hours: gone until 2 PM, not noon.
-  check('the first ends at 2 PM, not noon', new Date(spans[0].end).toISOString().slice(11, 16), '06:00');
-  check('and begins two hours before pickup', new Date(spans[0].start).toISOString().slice(11, 16), '22:00');
+  check('the first ends at 2 PM, not noon', phHour(spans[0].end), 14);
+  check('and begins two hours before pickup', phHour(spans[0].start), 6);
 
   group('a range with no busyStart is treated as whole days');
   // What the admin promo and blocked-date pickers send.
   const plain = busySpansFrom([{ startDate: '2026-10-21', endDate: '2026-10-24' }]);
   check('still produces a span', plain.length, 1);
-  check('and it starts at midnight in Legazpi', new Date(plain[0].start).toISOString().slice(11, 16), '16:00');
+  check('and it starts at midnight where the business is', phHour(plain[0].start), 0);
 
   group('what each day has left');
   check('the day before pickup is gone too', dayState(spans, '2026-10-21').state, 'busy');

@@ -18,7 +18,7 @@ import usePageTitle from '../../hooks/usePageTitle';
 import { useAdminPendingCounts } from '../../context/AdminPendingCountsContext';
 import api from '../../api';
 import { bookingAwaitingDecision, timeLeftLabel } from '../../utils/offerWindow';
-import { formatMoment, phYmd } from '../../utils/phTime';
+import { formatMoment, phYmd, formatInZone, formatDateInZone } from '../../utils/phTime';
 import { FUEL_STEPS, fuelLabel, fuelShortfallLabel } from '../../utils/fuel';
 import ConditionPhotos from '../../components/ConditionPhotos';
 import { licenceProblem } from '../../utils/documents';
@@ -64,7 +64,7 @@ const freshActivity = (b) => {
 // can still be done about it, which means before the trip is over.
 const docWarning = (b) => {
   if (!['pending', 'confirmed'].includes(b.status)) return '';
-  const on = (d) => new Date(d).toLocaleDateString();
+  const on = (d) => formatDateInZone(d);
   const lic = licenceProblem(b.user, { bookingType: b.bookingType, endDate: b.endDate });
   // 'missing' is deliberately not reported here. This list only receives the
   // fields the bookings query populates, so an absent expiry date is just as
@@ -413,7 +413,7 @@ const ManageBookings = () => {
     const isEarly = new Date() < new Date(booking.endDate);
     if (isEarly) {
       const ok = await confirm(
-        `The scheduled return date is ${new Date(booking.endDate).toLocaleDateString()}. Only confirm if the vehicle has actually been returned early.`,
+        `The scheduled return date is ${formatDateInZone(booking.endDate)}. Only confirm if the vehicle has actually been returned early.`,
         { confirmLabel: 'Yes, mark as returned', cancelLabel: 'Cancel' }
       );
       if (!ok) return;
@@ -1509,8 +1509,8 @@ const ManageBookings = () => {
   // "10:00 PM", so the row claimed one asked first and then showed two
   // identical times — the one thing this label exists to let somebody check.
   const askedAt = (booking) => (booking.createdAt
-    ? new Date(booking.createdAt).toLocaleString('en-US', {
-      timeZone: 'Asia/Manila', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+    ? formatInZone(booking.createdAt, {
+      month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
     })
     : '');
 

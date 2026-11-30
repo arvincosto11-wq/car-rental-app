@@ -11,6 +11,7 @@ import Autocomplete from '../../components/Autocomplete';
 import api from '../../api';
 import { CarGlyph, MotoGlyph } from '../../components/Glyphs';
 import { BRAND } from '../../brand';
+import { formatTimeInZone } from '../../utils/phTime';
 
 const DAY_LABEL = { weekday: 'short', month: 'short', day: 'numeric' };
 
@@ -241,7 +242,7 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
             <div style={s.visitWhen}>
               {new Date(h.at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
               {' · '}
-              {new Date(h.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila' })}
+              {formatTimeInZone(h.at, { hour: 'numeric', minute: '2-digit' })}
             </div>
             <div style={s.visitWhat}>
               {h.vehicle?.brand} {h.vehicle?.model}
@@ -290,7 +291,7 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
             <p style={s.when}>
               {at.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
               {' at '}
-              {at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila' })}
+              {formatTimeInZone(at, { hour: 'numeric', minute: '2-digit' })}
             </p>
             <p style={s.hint}>
               {booked.vehicle?.brand} {booked.vehicle?.model}

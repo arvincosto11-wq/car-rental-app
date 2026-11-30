@@ -1,33 +1,40 @@
 import { suite, group, check } from './harness.mjs';
 import {
-  instantFrom, phYmd, phHour, phDayStart, dayAlignedSpan, daysBetween,
+  instantFrom, phYmd, phHour, phDayStart, dayAlignedSpan, daysBetween, addDays,
   formatPhDateTime, formatMoment, formatHour, pickupHours, isTradingHour,
   isClockHour, turnaroundHoursFor, earliestPickupAfter,
+  setTimezone, timezone,
 } from '../utils/phTime.js';
 
 export default function run() {
-  suite('Philippine time');
+  suite('Business time');
 
-  group('a 7:00 AM pickup in Legazpi is the night before in UTC');
+  // run.mjs sets this for the whole suite; said again here so this file
+  // states which clock its expectations are written on.
+  setTimezone('America/Phoenix');
+
+  group('a 7:00 AM pickup in Phoenix is the same afternoon in UTC');
   const seven = instantFrom('2026-09-22', 7);
-  check('stored instant', seven.toISOString(), '2026-09-21T23:00:00.000Z');
+  check('stored instant', seven.toISOString(), '2026-09-22T14:00:00.000Z');
   check('reads back as the 22nd', phYmd(seven), '2026-09-22');
   check('reads back as 7 o\'clock', phHour(seven), 7);
   check('printed', formatPhDateTime(seven), 'Tue, Sep 22, 2026 · 7:00 AM');
 
   const eight = instantFrom('2026-09-22', 20);
-  check('an 8:00 PM pickup stores as', eight.toISOString(), '2026-09-22T12:00:00.000Z');
+  check('an 8:00 PM pickup stores as', eight.toISOString(), '2026-09-23T03:00:00.000Z');
   check('and reads back as', formatPhDateTime(eight), 'Tue, Sep 22, 2026 · 8:00 PM');
 
   group('bookings saved before pickup times existed');
+  // UTC midnight is 5:00 PM the previous day in Phoenix, so these land on
+  // the wrong calendar day until they are snapped.
   const legacy = new Date('2026-09-22T00:00:00.000Z');
-  check('UTC midnight is really 8:00 AM here', phHour(legacy), 8);
-  check('but its calendar day is still the 22nd', phYmd(legacy), '2026-09-22');
+  check('UTC midnight is really 5:00 PM the day before', phHour(legacy), 17);
+  check('and its calendar day is the 21st here', phYmd(legacy), '2026-09-21');
   const span = dayAlignedSpan(legacy, new Date('2026-09-24T00:00:00.000Z'));
-  check('snapped start', formatPhDateTime(span.start), 'Tue, Sep 22, 2026 · 12:00 AM');
-  check('snapped end', formatPhDateTime(span.end), 'Thu, Sep 24, 2026 · 12:00 AM');
+  check('snapped start', formatPhDateTime(span.start), 'Mon, Sep 21, 2026 · 12:00 AM');
+  check('snapped end', formatPhDateTime(span.end), 'Wed, Sep 23, 2026 · 12:00 AM');
   check('snapping twice changes nothing', phDayStart(span.start).toISOString(), span.start.toISOString());
-  check('and they are never shown a time', formatMoment(legacy, false), 'Tue, Sep 22, 2026');
+  check('and they are never shown a time', formatMoment(legacy, false), 'Mon, Sep 21, 2026');
   check('while a real one is', formatMoment(seven, true), 'Tue, Sep 22, 2026 · 7:00 AM');
 
   group('the turnaround between customers');
@@ -62,7 +69,7 @@ export default function run() {
   for (const h of pickupHours()) {
     for (const nights of [1, 3, 7, 30]) {
       const from = instantFrom('2026-09-22', h);
-      const to = instantFrom(phYmd(new Date(from.getTime() + nights * 24 * 60 * 60 * 1000)), h);
+      const to = instantFrom(phYmd(addDays(from, nights)), h);
       if (daysBetween(from, to) !== nights) lengthHeld = false;
     }
   }
@@ -88,4 +95,69 @@ export default function run() {
   // midnight and claim to have been given times.
   check('an empty box is not midnight', isClockHour(''), false);
   check('null is not midnight', isClockHour(null), false);
+
+  // ───────────────────────────────────────────────────────────────────
+  // Everything below is new, and is the reason this file was rewritten.
+  // The old version could not have asked any of it: the offset was a
+  // constant, so there was nothing to go wrong.
+  // ───────────────────────────────────────────────────────────────────
+
+  group('Arizona does not move its clocks');
+
+  check('the zone is the one that is right all year', timezone(), 'America/Phoenix');
+  // US clocks went forward on 8 March 2026 and back on 1 November 2026.
+  // Phoenix ignored both, so a 7:00 AM pickup is the same instant-offset
+  // in March as in July.
+  check('March keeps its offset', instantFrom('2026-03-09', 7).toISOString(), '2026-03-09T14:00:00.000Z');
+  check('and so does July', instantFrom('2026-07-09', 7).toISOString(), '2026-07-09T14:00:00.000Z');
+  check('and November', instantFrom('2026-11-09', 7).toISOString(), '2026-11-09T14:00:00.000Z');
+
+  group('but the next deployment will');
+
+  // Denver is the same clock as Phoenix for half the year and an hour
+  // apart for the other half. Nothing here is Arizona-specific, which is
+  // the whole point of looking the offset up.
+  setTimezone('America/Denver');
+
+  const springEve = instantFrom('2026-03-07', 7);
+  const springMorning = addDays(springEve, 1);
+  check('a day later is still 7:00 AM', phHour(springMorning), 7);
+  check('on the next calendar day', phYmd(springMorning), '2026-03-08');
+  check('even though only 23 hours passed', (springMorning - springEve) / 3600000, 23);
+  check('and it is charged as one day', daysBetween(springEve, springMorning), 1);
+
+  const fallEve = instantFrom('2026-10-31', 7);
+  const fallMorning = addDays(fallEve, 1);
+  check('the other way, still 7:00 AM', phHour(fallMorning), 7);
+  check('though 25 hours passed', (fallMorning - fallEve) / 3600000, 25);
+  // This is the one that would have overcharged. Twenty-five hours is
+  // more than a day of elapsed time, so the old arithmetic billed two.
+  check('and it is still charged as one day', daysBetween(fallEve, fallMorning), 1);
+
+  // The hour between 2 and 3 on the morning the clocks go forward does not
+  // exist. Nothing bookable falls there — pickups run 7 AM to 8 PM — but a
+  // blocked range could ask for it, and it must not throw or wander.
+  const missing = instantFrom('2026-03-08', 2);
+  check('a skipped hour resolves without throwing', Number.isFinite(missing.getTime()), true);
+  check('and lands on the hour before it', phHour(missing), 1);
+
+  group('a booking does not move when the reader does');
+
+  // The bug this whole module exists to prevent, and the one the bookings
+  // calendar still had: a pickup is an instant, and reading it against the
+  // machine's own clock puts it on the wrong square.
+  setTimezone('America/Phoenix');
+  const pickup = instantFrom('2026-11-12', 7);
+  const readings = ['America/Phoenix', 'America/New_York', 'Europe/London', 'UTC', 'Asia/Manila']
+    .map((zone) => {
+      setTimezone(zone);
+      return `${phYmd(pickup)}@${phHour(pickup)}`;
+    });
+  setTimezone('America/Phoenix');
+  check('the instant itself never changes', pickup.toISOString(), '2026-11-12T14:00:00.000Z');
+  // Each zone reads its own wall clock off that one instant, which is
+  // correct — what matters is that the instant is fixed and the business's
+  // own zone always reads 7:00 AM on the 12th.
+  check('five zones give five readings', new Set(readings).size > 1, true);
+  check('and the business zone still reads 7:00 AM on the 12th', `${phYmd(pickup)}@${phHour(pickup)}`, '2026-11-12@7');
 }
