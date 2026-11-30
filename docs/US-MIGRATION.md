@@ -207,6 +207,27 @@ against Stripe test keys, with no real money involved.
 **Risk:** high, and it is the largest single phase. It is also the one that makes
 every other phase testable.
 
+**Built 2026-12-01, and NOT YET EXERCISED.** The processor, the pay-in-full
+model and the hold at pickup are all written and unit-tested. Not one line of
+it has spoken to Stripe, because no keys exist: the business has no Stripe
+account. Until `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are set on the
+server, every payment path fails with "Stripe is not configured on this
+server." Everything else on the site works, because nothing else depends on
+them.
+
+Three things to do, in order, none of which need a developer:
+
+1. Open a Stripe account and take the **test** keys from the dashboard.
+2. Set `STRIPE_SECRET_KEY` on Render.
+3. Add a webhook endpoint pointing at `/api/payments/webhook`, subscribed to
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded`
+   and the `charge.refund.*` events, and set its signing secret as
+   `STRIPE_WEBHOOK_SECRET`.
+
+Stripe's test mode takes card number 4242 4242 4242 4242 with any future
+expiry. That is what finally makes a whole booking exercisable without real
+money — the thing this system has never been able to do.
+
 ---
 
 ## Phase 6 — US rental rules
