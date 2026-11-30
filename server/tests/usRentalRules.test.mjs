@@ -8,6 +8,7 @@ import { quoteBooking } from '../utils/bookingQuote.js';
 import { instantFrom } from '../utils/phTime.js';
 import { roundMoney } from '../utils/money.js';
 import { registrationProblem, registrationMessage, registrationLapsed } from '../utils/registration.js';
+import { US_STATES, isStateCode, stateName } from '../utils/usStates.js';
 
 export default function run() {
   suite('US rental rules');
@@ -179,4 +180,32 @@ export default function run() {
   check('nothing on file refuses nobody', papers({}), null);
   check('and a lapsed one is off the road today',
     registrationLapsed({ insuranceExpiry: '2026-11-01' }, NOW), true);
+
+  group('which state issued the licence');
+
+  // Fifty states and the District, and no territories: the list is what
+  // somebody picks from at the counter, and a name in it is a name that
+  // can be picked by accident.
+  check('fifty states plus DC', US_STATES.length, 51);
+  check('no duplicate codes', new Set(US_STATES.map(([c]) => c)).size, 51);
+  check('every code is two letters',
+    US_STATES.every(([c]) => /^[A-Z]{2}$/.test(c)), true);
+  check('the state we operate in is on it', isStateCode('AZ'), true);
+  // Typed in lower case at the counter, or pasted with the whitespace a
+  // copy brings with it, is still Arizona.
+  check('case does not matter', isStateCode('az'), true);
+  check('Arizona by name', stateName('az'), 'Arizona');
+
+  // The two refusals worth having. A country code is the mistake somebody
+  // makes with an international licence, and it must not be stored as if
+  // it were a state.
+  check('a country code is not a state', isStateCode('PH'), false);
+  check('and neither is a territory', isStateCode('GU'), false);
+  check('nor a plausible-looking pair', isStateCode('XX'), false);
+  // Blank is the honest record for a licence issued outside the US, so it
+  // must not read as a valid state either — the route lets blank through
+  // on purpose, after this check has said no.
+  check('blank is not a state', isStateCode(''), false);
+  check('and neither is nothing at all', isStateCode(undefined), false);
+  check('an unrecorded state has no name', stateName(''), '');
 }

@@ -8,6 +8,7 @@ import { latenessLabel, hoursLate } from '../../utils/lateness';
 import api from '../../api';
 import { useUIFeedback } from '../../context/UIFeedbackContext';
 import { money } from '../../utils/money';
+import { US_STATES, stateName } from '../../utils/usStates';
 
 // The two kinds of people on the other side of a booking: clients, who rent
 // vehicles, and owners, who put their own vehicles on the site.
@@ -239,7 +240,19 @@ const ManageClients = () => {
   const reasonReady = reason && (reason !== 'Other' || otherText.trim().length >= 3);
 
   const closeStep = () => { setStep(false); setReason(''); setOtherText(''); };
-  const [licenceDate, setLicenceDate] = useState('');
+  // Null until somebody types in the box, which is not the same as empty.
+  //
+  // It used to start as '' and the box fell back to showing the stored
+  // date, so a licence with a perfectly good expiry on file displayed that
+  // date, and pressing Record sent '' and wiped it. Anyone who opened a
+  // client to set the issuing state and pressed Record would have deleted
+  // the expiry without touching it. Empty now means somebody emptied the
+  // box on purpose, which is the only thing that should clear a date.
+  const [licenceDate, setLicenceDate] = useState(null);
+  // Held separately from the date, and null until somebody touches the
+  // dropdown, so a blank stored state reads as "nothing recorded" rather
+  // than as an edit waiting to be saved.
+  const [licenceState, setLicenceState] = useState(null);
   const [licenceSaved, setLicenceSaved] = useState(false);
 
   const applyBlock = async () => {
@@ -296,7 +309,9 @@ const ManageClients = () => {
     }
   };
 
-  const pickPerson = (id) => { setSelectedId(id); closeStep(); setLicenceDate(''); setLicenceSaved(false); };
+  const pickPerson = (id) => {
+    setSelectedId(id); closeStep(); setLicenceDate(null); setLicenceState(null); setLicenceSaved(false);
+  };
 
   // Recording a licence expiry off the card itself.
   //
@@ -307,21 +322,32 @@ const ManageClients = () => {
   // licence is a claim, and it is the one thing standing between them and
   // driving our vehicle.
   const saveLicence = async () => {
+    if (licenceDate === null && licenceState === null) {
+      toast.error('Nothing changed yet. Set the expiry or the issuing state first.');
+      return;
+    }
     setWorking(true);
     try {
-      const { data } = await api.put(`/users/${selected._id}/document-dates`, { licenseExpiry: licenceDate || '' });
+      const { data } = await api.put(`/users/${selected._id}/document-dates`, {
+        ...(licenceDate === null ? {} : { licenseExpiry: licenceDate }),
+        // Only sent when the dropdown was actually used. Posting the
+        // stored value back on every save would be harmless but it would
+        // also overwrite a state somebody else recorded in the meantime.
+        ...(licenceState === null ? {} : { licenseState: licenceState }),
+      });
       // Taken from the write's own answer rather than from the next full
       // refresh. fetchData reloads every client, every consignor, every
       // booking and every vehicle, and the line somebody is looking at
       // when they press Record sat on the old date until all four landed.
       setClients((prev) => prev.map((c) => (String(c._id) === String(selected._id)
-        ? { ...c, licenseExpiry: data.licenseExpiry }
+        ? { ...c, licenseExpiry: data.licenseExpiry, licenseState: data.licenseState }
         : c)));
       // Back to reading the stored value, so there is one source of truth
       // for what the field shows.
-      setLicenceDate('');
+      setLicenceDate(null);
+      setLicenceState(null);
       setLicenceSaved(true);
-      toast.success(licenceDate ? 'Licence expiry recorded.' : 'Licence expiry cleared.');
+      toast.success(licenceDate === '' ? 'Licence expiry cleared.' : 'Licence details recorded.');
       fetchData();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not record that date.');
@@ -922,20 +948,37 @@ const ManageClients = () => {
             <div style={s.licenceNow}>
               {person.licenseExpiry
                 ? `${new Date(person.licenseExpiry) < new Date() ? 'Expired' : 'Expires'} ${new Date(person.licenseExpiry).toLocaleDateString()}`
-                : 'Not on record'}
+                : 'No expiry on record'}
+              {/* The issuing state sits on the same line as the expiry
+                  because they are read off the same card in the same
+                  moment. Separating them would invite recording one and
+                  forgetting the other. */}
+              {person.licenseState ? ` · ${stateName(person.licenseState)} licence` : ' · state not recorded'}
             </div>
             <div style={s.licenceHint}>
-              Read this off the licence itself. The client cannot set it — self-drive turns on it, so a
-              date they typed about their own card would not be evidence of anything.
+              Read these off the licence itself. The client cannot set them — self-drive turns on the
+              expiry, so a date they typed about their own card would not be evidence of anything.
+              Leave the state blank for a licence issued outside the US.
             </div>
           </div>
           <input
             type="date"
             style={s.licenceInput}
             aria-label={`Licence expiry for ${person.name}`}
-            value={licenceDate || (person.licenseExpiry ? String(person.licenseExpiry).slice(0, 10) : '')}
+            value={licenceDate ?? (person.licenseExpiry ? String(person.licenseExpiry).slice(0, 10) : '')}
             onChange={(e) => { setLicenceDate(e.target.value); setLicenceSaved(false); }}
           />
+          <select
+            style={s.licenceInput}
+            aria-label={`Licence issuing state for ${person.name}`}
+            value={licenceState ?? (person.licenseState || '')}
+            onChange={(e) => { setLicenceState(e.target.value); setLicenceSaved(false); }}
+          >
+            <option value="">Issuing state</option>
+            {US_STATES.map(([code, label]) => (
+              <option key={code} value={code}>{code} — {label}</option>
+            ))}
+          </select>
           <button type="button" style={s.goldOutline} disabled={working} onClick={saveLicence}>
             {licenceSaved ? 'Saved' : 'Record'}
           </button>

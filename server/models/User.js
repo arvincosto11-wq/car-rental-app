@@ -38,6 +38,22 @@ const userSchema = new mongoose.Schema({
   // against, and because a renewal reminder is worth sending.
   licenseExpiry: { type: Date },
   licenseExpiryNotifiedAt: { type: Date },
+
+  // Which state issued it, as a two-letter code.
+  //
+  // A US licence is issued by a state, not a country, and the state is
+  // part of identifying the document: every state's card looks different,
+  // and a counter checking one needs to know which card it is holding. It
+  // also decides whether this is an out-of-state rental, which some
+  // insurers price differently.
+  //
+  // Set by whoever had the card in their hand — the same rule as the
+  // expiry, and for the same reason. A client typing it about their own
+  // licence is a claim, not a check.
+  //
+  // Blank means an international or unrecorded licence, which is not a
+  // refusal: it is read at the counter like any other.
+  licenseState: { type: String, default: '', uppercase: true, trim: true, maxlength: 2 },
   emergencyContactName: { type: String, default: '' },
   emergencyContactNumber: { type: String, default: '' },
   // When the password was last changed, so Account Settings can say so.

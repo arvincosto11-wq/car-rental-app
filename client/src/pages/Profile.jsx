@@ -10,6 +10,7 @@ import usePageTitle from '../hooks/usePageTitle';
 import useResendCooldown from '../hooks/useResendCooldown';
 import api from '../api';
 import { BRAND } from '../brand';
+import { stateName } from '../utils/usStates';
 import { MIN_ACCOUNT_AGE } from '../utils/renterAge';
 
 // My Profile, as a settings page: a sidebar saying who you are and what
@@ -630,6 +631,10 @@ const Profile = () => {
             {!profile?.licenseExpiry
               ? 'Not set'
               : `${licenceExpired ? 'Expired' : 'Expires'} ${new Date(profile.licenseExpiry).toLocaleDateString()}`}
+            {/* Shown so somebody can see we have the right card on file,
+                and tell us if we read it off the wrong one. Read-only here
+                for the same reason the expiry is. */}
+            {profile?.licenseState ? ` · ${stateName(profile.licenseState)}` : ''}
           </div>
           {profile?.licenseExpiry && licenceTone !== 'calm' && (
             <div style={s.statusNote(licenceTone)}>{countdown()}</div>

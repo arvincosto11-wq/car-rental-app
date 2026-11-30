@@ -4,6 +4,7 @@ import Car from '../models/Car.js';
 import { protect, adminOnly } from '../middleware/auth.js';
 import { notifyUser } from '../utils/notify.js';
 import { fail } from '../utils/respond.js';
+import { isStateCode } from '../utils/usStates.js';
 
 const router = express.Router();
 
@@ -114,8 +115,17 @@ router.put('/:id/document-dates', protect, adminOnly, async (req, res) => {
     const user = await User.findById(req.params.id);
     if (!user) return res.status(404).json({ message: 'User not found' });
     if (req.body.licenseExpiry !== undefined) user.licenseExpiry = req.body.licenseExpiry || null;
+    if (req.body.licenseState !== undefined) {
+      const code = String(req.body.licenseState || '').trim().toUpperCase();
+      // Blank clears it, which is the honest record for a licence issued
+      // somewhere that is not a US state.
+      if (code && !isStateCode(code)) {
+        return res.status(400).json({ message: 'That is not a US state code.' });
+      }
+      user.licenseState = code;
+    }
     await user.save();
-    res.json({ licenseExpiry: user.licenseExpiry });
+    res.json({ licenseExpiry: user.licenseExpiry, licenseState: user.licenseState });
   } catch (err) {
     fail(res, err);
   }

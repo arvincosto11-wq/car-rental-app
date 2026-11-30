@@ -13,6 +13,8 @@ import { handoverBlock, handoverBlockMessage } from '../../utils/handoverGuard';
 import { money } from '../../utils/money';
 import { formatDistance } from '../../utils/distance';
 import { HOLD_VALID_DAYS } from '../../utils/securityHold';
+import { stateName } from '../../utils/usStates';
+import { BRAND } from '../../brand';
 
 // The counter, as its own job.
 //
@@ -419,9 +421,17 @@ const PickupDesk = () => {
             {selfDrive && (
               <div style={s.field}>
                 <span style={s.fieldLabel}>Licence: </span>
+                {/* Which state issued it, because every state's card
+                    looks different and whoever is on the counter is about
+                    to hold one. "Out of state" is said plainly: it is the
+                    case where the card in their hand will not look like
+                    the ones seen all day. */}
+                {client?.licenseState
+                  ? `${stateName(client.licenseState)}${client.licenseState === BRAND.stateCode ? '' : ' (out of state)'}`
+                  : 'state not on file'}
                 {client?.licenseExpiry
-                  ? `expires ${new Date(client.licenseExpiry).toLocaleDateString()}`
-                  : 'no expiry on file'}
+                  ? `, expires ${new Date(client.licenseExpiry).toLocaleDateString()}`
+                  : ', no expiry on file'}
                 {' — check the card itself'}
               </div>
             )}
