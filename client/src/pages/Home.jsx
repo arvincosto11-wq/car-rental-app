@@ -13,6 +13,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk} from '../theme';
 import usePageTitle from '../hooks/usePageTitle';
 import useScrollMemory from '../hooks/useScrollMemory';
 import api from '../api';
+import { BRAND } from '../brand';
 
 const CATEGORIES = ['Sedan', 'SUV', 'Hatchback', 'Van', 'Truck', 'Coupe', 'Motorcycle'];
 
@@ -411,7 +412,7 @@ const Home = () => {
               )}
               <span style={styles.trustItem}>ID-Verified Renters</span>
               <span style={styles.trustItem}>No Hidden Fees</span>
-              <span style={styles.trustItem}>24/7 Support</span>
+              <span style={styles.trustItem}>Open {BRAND.hours}</span>
             </div>
           </div>
 
