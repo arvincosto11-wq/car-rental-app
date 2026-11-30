@@ -15,27 +15,19 @@ import useEmailAvailable from '../hooks/useEmailAvailable';
 import useResendCooldown from '../hooks/useResendCooldown';
 import OtpInput from '../components/OtpInput';
 import { US_PHONE, PHONE_ERROR as DRIVER_PHONE_ERROR } from '../utils/drivers';
+import { ageOn, MIN_ACCOUNT_AGE } from '../utils/renterAge';
 
 const PHONE_REGEX = US_PHONE;
 const PHONE_ERROR = DRIVER_PHONE_ERROR;
 const OTHER = '__other__';
-const MIN_AGE_YEARS = 18;
 const CONSIGN_STEPS = ['Your Information', 'Verify Email'];
 const TAKEN_MESSAGE = 'That email already has an account. Log in instead, or use a different address.';
 
 // Whole-years-old as of today — used both to validate on submit and to cap
 // the date picker so a too-recent birthdate can't even be selected.
-const ageInYears = (birthDate) => {
-  const today = new Date();
-  const dob = new Date(birthDate);
-  let age = today.getFullYear() - dob.getFullYear();
-  const hasHadBirthdayThisYear = today.getMonth() > dob.getMonth() || (today.getMonth() === dob.getMonth() && today.getDate() >= dob.getDate());
-  if (!hasHadBirthdayThisYear) age -= 1;
-  return age;
-};
 const maxBirthDate = () => {
   const d = new Date();
-  d.setFullYear(d.getFullYear() - MIN_AGE_YEARS);
+  d.setFullYear(d.getFullYear() - MIN_ACCOUNT_AGE);
   return d.toISOString().split('T')[0];
 };
 
@@ -85,7 +77,7 @@ const ConsignmentRegister = () => {
     const nameError = !form.name.trim() ? 'Full name is required.' : '';
     const birthDateError = !form.birthDate
       ? 'Birthdate is required.'
-      : (ageInYears(form.birthDate) < MIN_AGE_YEARS ? `You must be at least ${MIN_AGE_YEARS} years old to register.` : '');
+      : (ageOn(form.birthDate) < MIN_ACCOUNT_AGE ? `You must be at least ${MIN_ACCOUNT_AGE} years old to register.` : '');
     const emailError = !form.email.trim() ? 'Email is required.' : (emailTaken ? TAKEN_MESSAGE : '');
     const passwordError = !form.password ? 'Password is required.' : (form.password.length < 8 ? 'Password must be at least 8 characters.' : '');
     const confirmPasswordError = !confirmPassword ? 'Please confirm your password.' : (form.password !== confirmPassword ? 'Passwords do not match.' : '');

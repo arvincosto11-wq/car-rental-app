@@ -47,6 +47,26 @@ const settingsSchema = new mongoose.Schema({
     roadFactor: { type: Number, default: 1.3 },
   },
 
+  // What the government takes on top — see utils/tax.js, where the rates
+  // are also defaulted. THE DEFAULTS ARE PLACEHOLDERS: Arizona's
+  // transaction privilege tax varies by city and the rental surcharge by
+  // county, and nobody has looked the real ones up yet. They live here so
+  // that whoever does can correct them without a developer.
+  tax: {
+    enabled: { type: Boolean, default: true },
+    salesPercent: { type: Number, default: 5.6, min: 0 },
+    surchargePercent: { type: Number, default: 3.25, min: 0 },
+    // Charged only where the counter is at an airport.
+    airportPercent: { type: Number, default: 0, min: 0 },
+  },
+
+  // What a driver between 21 and 24 pays on top, per day. The insurance
+  // costs more for them, which is the cost this covers.
+  youngDriver: {
+    enabled: { type: Boolean, default: true },
+    perDay: { type: Number, default: 25, min: 0 },
+  },
+
   // The hold placed on a card at pickup, for fuel and damage.
   //
   // A commercial decision, so it is a setting rather than a constant. Zero

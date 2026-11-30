@@ -18,7 +18,9 @@
 import { computeBookingPrice } from './promo.js';
 import { deliveryQuote } from './delivery.js';
 import { daysBetween } from './phTime.js';
-import { money } from './money.js';
+import { money, roundMoney } from './money.js';
+import { youngDriverFee } from './renterAge.js';
+import { taxOn } from './tax.js';
 import { formatDistance } from './distance.js';
 
 // A rental is paid for when it is booked.
@@ -56,6 +58,10 @@ export const quoteBooking = ({
   returnPoint = null,
   settings = null,
   longRentalRules = [],
+  // Who is driving, and how. Only self-drive by somebody between 21 and 24
+  // carries a surcharge — see utils/renterAge.js.
+  bookingType = 'with-driver',
+  driverBirthDate = null,
 } = {}) => {
   const totalDays = Number.isFinite(days) ? Math.max(0, days) : daysFor(start, end);
   const ratePerDay = car?.pricePerDay || 0;
@@ -74,7 +80,25 @@ export const quoteBooking = ({
   // their own vehicle; it is not them paying for somebody's petrol to
   // Tabaco, and a percentage promo would quietly do exactly that.
   const delivery = deliveryQuote(pickupPoint, returnPoint, settings);
-  const totalPrice = vehiclePrice + delivery.fee;
+
+  // Charged per day, like every rental company in the country quotes it,
+  // and outside the discount: a promo is the owner discounting their own
+  // vehicle, not them covering somebody's insurance loading.
+  const youngDriver = youngDriverFee({
+    birthDate: driverBirthDate,
+    bookingType,
+    startDate: start,
+    totalDays,
+    settings,
+  });
+
+  // What the government takes, worked out on everything that was sold:
+  // the rental, the drive out, and the surcharge. A refundable hold is not
+  // a sale and is never in here.
+  const taxable = vehiclePrice + delivery.fee + youngDriver.amount;
+  const tax = taxOn(taxable, settings);
+
+  const totalPrice = roundMoney(taxable + tax.total);
 
   // The receipt, in the order it reads. The two drives are separate lines
   // because they are separate trips — delivering to Tabaco and collecting
@@ -98,6 +122,16 @@ export const quoteBooking = ({
   if (delivery.ok && delivery.return.fee > 0) {
     lines.push({ key: 'collection', label: `Collection · ${formatDistance(delivery.return.distance)}`, amount: delivery.return.fee });
   }
+  if (youngDriver.applies) {
+    lines.push({
+      key: 'youngDriver',
+      label: `Young driver · ${youngDriver.days} day${youngDriver.days === 1 ? '' : 's'} × ${money(youngDriver.perDay)}`,
+      amount: youngDriver.amount,
+    });
+  }
+  for (const line of tax.lines) {
+    lines.push({ key: `tax:${line.key}`, label: line.label, amount: line.amount });
+  }
 
   return {
     totalDays,
@@ -110,6 +144,13 @@ export const quoteBooking = ({
     vehiclePrice,
     delivery,
     deliveryFee: delivery.fee,
+    youngDriver,
+    youngDriverFee: youngDriver.amount,
+    tax,
+    taxTotal: tax.total,
+    // What tax was worked out on, kept so a receipt can be re-read later
+    // without re-deriving it from rates that may since have changed.
+    taxableAmount: taxable,
     totalPrice,
     // Nothing is owed at the counter any more: the rental is paid for when
     // it is booked. Kept on the quote because the Pickup Desk reads it, and

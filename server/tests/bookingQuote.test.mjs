@@ -3,7 +3,7 @@ import { quoteBooking, daysFor, PAY_IN_FULL } from '../utils/bookingQuote.js';
 import { DEFAULTS } from '../utils/delivery.js';
 import { instantFrom } from '../utils/phTime.js';
 
-// The office, Legazpi ($265 a leg) and Tabaco ($638 a leg) — the same three
+// The office, Scottsdale ($29.40 a leg) and Mesa ($49.20 a leg) — the same
 // places the delivery tests price, so a change there shows up here as a
 // changed total rather than a silently different quote.
 const OFFICE = null;
@@ -11,9 +11,15 @@ const SCOTTSDALE = { lat: 33.4942, lng: -111.9261 };   // 11.8 mi, $29
 const MESA = { lat: 33.4152, lng: -111.8315 };         // 18.4 mi, $49
 const MANILA = { lat: 14.5995, lng: 120.9842 };
 
-// Nothing saved: the defaults, which is what the system quotes on the day
-// it launches.
-const unset = null;
+// Nothing saved except the tax switch: the defaults, which is what the
+// system quotes on the day it launches.
+//
+// Tax is turned OFF for the checks below, deliberately. They are about
+// what the RENTAL costs — which discount wins, how delivery is added, how
+// a day is counted — and adding a percentage to every expected figure
+// would hide those answers behind arithmetic that has nothing to do with
+// them. Tax has its own group at the end, and its own suite.
+const unset = { tax: { enabled: false } };
 
 const promo = {
   label: 'September Sale',
@@ -168,7 +174,7 @@ export default function run() {
   // admin's; only the arithmetic is ours.
   const dearer = quoteBooking({
     car: plainCar, ...span(20, 23), pickupPoint: SCOTTSDALE,
-    settings: { delivery: { ...DEFAULTS, ratePerUnit: DEFAULTS.ratePerUnit * 2 } },
+    settings: { tax: { enabled: false }, delivery: { ...DEFAULTS, ratePerUnit: DEFAULTS.ratePerUnit * 2 } },
   });
   check('twice the rate, twice the fee', dearer.deliveryFee, 58.8);
   check('and the total follows', dearer.totalPrice, 6058.8);

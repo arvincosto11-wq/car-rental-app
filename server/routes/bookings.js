@@ -32,6 +32,7 @@ import { hideClientRatings } from '../utils/privacy.js';
 import { isAbandoned, NO_SHOW_REASON } from '../utils/noShow.js';
 import { handoverBlock, handoverBlockMessage } from '../utils/handoverGuard.js';
 import { money } from '../utils/money.js';
+import { selfDriveAgeProblem } from '../utils/renterAge.js';
 
 const router = express.Router();
 
@@ -324,6 +325,19 @@ router.post('/', protect, async (req, res) => {
       return res.status(400).json({ reason: 'licence', message: licenceMessage(licence) });
     }
 
+    // Twenty-one to drive one yourself, measured on the day of pickup
+    // rather than today — somebody who turns twenty-one before the trip
+    // starts is entitled to take it. With one of our drivers, the renter's
+    // age is not a driving question and is not asked.
+    const tooYoung = selfDriveAgeProblem({
+      birthDate: currentUser?.birthDate,
+      bookingType,
+      startDate: requestedStart,
+    });
+    if (tooYoung) {
+      return res.status(400).json({ reason: 'age', message: tooYoung });
+    }
+
     const start = requestedStart;
     const end = requestedEnd;
     // Unchanged by the hour: the return is always the same time as the
@@ -365,6 +379,10 @@ router.post('/', protect, async (req, res) => {
     } = quoteBooking({
       car, start, end, days: totalDays, pickupPoint, returnPoint,
       settings, longRentalRules,
+      // The surcharge and the refusal both turn on who is driving and how
+      // old they are on the day — never on who is logged in today.
+      bookingType: bookingType || 'with-driver',
+      driverBirthDate: currentUser?.birthDate || null,
     });
     if (!quote.ok) {
       return res.status(400).json({ reason: 'range', message: deliveryRefusal(quote.reason, settings) });

@@ -10,6 +10,7 @@ import usePageTitle from '../hooks/usePageTitle';
 import useResendCooldown from '../hooks/useResendCooldown';
 import api from '../api';
 import { BRAND } from '../brand';
+import { MIN_ACCOUNT_AGE } from '../utils/renterAge';
 
 // My Profile, as a settings page: a sidebar saying who you are and what
 // there is to change, and one panel at a time beside it. The three things
@@ -33,10 +34,9 @@ const LicenceCardIcon = ({ size = 22 }) => (
   </svg>
 );
 
-const MIN_AGE_YEARS = 18;
 const maxBirthDate = () => {
   const d = new Date();
-  d.setFullYear(d.getFullYear() - MIN_AGE_YEARS);
+  d.setFullYear(d.getFullYear() - MIN_ACCOUNT_AGE);
   return d.toISOString().split('T')[0];
 };
 

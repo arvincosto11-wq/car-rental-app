@@ -15,23 +15,12 @@ import { sameEmail } from '../middleware/email.js';
 import { registerLimiter } from '../middleware/rateLimit.js';
 import { notifyUser } from '../utils/notify.js';
 import { fail } from '../utils/respond.js';
+import { ageOn, MIN_ACCOUNT_AGE } from '../utils/renterAge.js';
 
 const router = express.Router();
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MIN_AGE_YEARS = 18;
 
-// Whole-years-old as of today, not just a calendar-year subtraction — so
-// someone born on, say, Sept 20 doesn't count as 18 on Sept 1 of the year
-// they turn 18.
-const ageInYears = (birthDate) => {
-  const today = new Date();
-  const dob = new Date(birthDate);
-  let age = today.getFullYear() - dob.getFullYear();
-  const hasHadBirthdayThisYear = today.getMonth() > dob.getMonth() || (today.getMonth() === dob.getMonth() && today.getDate() >= dob.getDate());
-  if (!hasHadBirthdayThisYear) age -= 1;
-  return age;
-};
 
 // Register as a vehicle owner (consignor) + submit their first vehicle in one step.
 // Public route — creates the User account (role: consignor) and logs them
@@ -58,8 +47,8 @@ router.post('/register', registerLimiter, async (req, res) => {
     if (!birthDate) {
       return res.status(400).json({ message: 'Please enter your birthdate.' });
     }
-    if (ageInYears(birthDate) < MIN_AGE_YEARS) {
-      return res.status(400).json({ message: `You must be at least ${MIN_AGE_YEARS} years old to register.` });
+    if (ageOn(birthDate) < MIN_ACCOUNT_AGE) {
+      return res.status(400).json({ message: `You must be at least ${MIN_ACCOUNT_AGE} years old to register.` });
     }
 
     const exists = await User.findOne(sameEmail(email));

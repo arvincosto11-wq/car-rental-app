@@ -1,0 +1,150 @@
+import { suite, group, check, checkRefused } from './harness.mjs';
+import {
+  ageOn, MIN_ACCOUNT_AGE, MIN_SELF_DRIVE_AGE, YOUNG_DRIVER_UNTIL,
+  selfDriveAgeProblem, isYoungDriver, youngDriverFee, youngDriverNote,
+} from '../utils/renterAge.js';
+import { taxOn, taxSettings, combinedPercent, DEFAULT_TAX } from '../utils/tax.js';
+import { quoteBooking } from '../utils/bookingQuote.js';
+import { instantFrom } from '../utils/phTime.js';
+import { roundMoney } from '../utils/money.js';
+
+export default function run() {
+  suite('US rental rules');
+
+  const TRIP = instantFrom('2026-12-10', 9);
+
+  group('whole years old, on the day it matters');
+
+  check('a birthday already had', ageOn('2005-09-20', '2026-12-01'), 21);
+  // The bug a calendar-year subtraction has: born in September, asked in
+  // August, and the answer is a year too high — which is how a system
+  // hands a car to a twenty-year-old.
+  check('a birthday still to come', ageOn('2005-09-20', '2026-08-01'), 20);
+  check('on the birthday itself', ageOn('2005-09-20', '2026-09-20'), 21);
+  check('the day before it', ageOn('2005-09-20', '2026-09-19'), 20);
+  check('nothing on record is not an age', ageOn(null), null);
+  check('and nor is nonsense', ageOn('whenever'), null);
+
+  group('two ages, not one');
+
+  // Opening an account is about being able to sign for something.
+  check('eighteen to hold an account', MIN_ACCOUNT_AGE, 18);
+  // Driving one yourself is a different question with a different answer.
+  check('twenty-one to drive one yourself', MIN_SELF_DRIVE_AGE, 21);
+
+  const self = (birthDate, startDate = TRIP) => selfDriveAgeProblem({ birthDate, bookingType: 'self-drive', startDate });
+
+  checkRefused('a nineteen-year-old cannot self-drive', self('2007-06-01'), 'must be 21');
+  // And is told what they CAN do, which is a real offer rather than a
+  // consolation: the trip is still available with one of our drivers.
+  check('but is pointed at the alternative', self('2007-06-01').includes('with one of our drivers'), true);
+  check('a twenty-one-year-old can', self('2005-06-01'), '');
+
+  // Measured at pickup, not today. Somebody who turns twenty-one before
+  // the trip starts is entitled to take it.
+  check('turning 21 before the trip is allowed', self('2005-12-05', instantFrom('2026-12-10', 9)), '');
+  checkRefused('but not before the birthday', self('2005-12-15', instantFrom('2026-12-10', 9)), 'must be 21');
+
+  // With one of our drivers the renter's age is not a driving question,
+  // and asking it would turn away business for no reason.
+  check('age is not asked of a with-driver trip',
+    selfDriveAgeProblem({ birthDate: '2010-01-01', bookingType: 'with-driver', startDate: TRIP }), '');
+  // Nothing on record is not a refusal: the licence is read at the counter,
+  // which is where an age is really established.
+  check('and a missing birthdate refuses nobody', self(null), '');
+
+  group('the young driver surcharge');
+
+  check('until twenty-five', YOUNG_DRIVER_UNTIL, 24);
+  const young = (birthDate) => isYoungDriver({ birthDate, bookingType: 'self-drive', startDate: TRIP });
+  check('twenty-one is young', young('2005-06-01'), true);
+  check('twenty-four is still young', young('2002-06-01'), true);
+  check('twenty-five is not', young('2001-06-01'), false);
+  check('twenty is not young, it is refused', young('2006-06-01'), false);
+  check('and a chauffeured trip never is',
+    isYoungDriver({ birthDate: '2005-06-01', bookingType: 'self-drive' }) !== isYoungDriver({ birthDate: '2005-06-01', bookingType: 'with-driver' }), true);
+
+  const fee = (over = {}) => youngDriverFee({
+    birthDate: '2003-01-01', bookingType: 'self-drive', startDate: TRIP, totalDays: 3, settings: {}, ...over,
+  });
+  check('twenty-five a day, three days', fee().amount, 75);
+  check('and it says so', fee().applies, true);
+  check('an older driver pays nothing', fee({ birthDate: '1990-01-01' }).amount, 0);
+  check('nor does a chauffeured trip', fee({ bookingType: 'with-driver' }).amount, 0);
+  check('switched off, nothing', fee({ settings: { youngDriver: { enabled: false } } }).amount, 0);
+  check('the office sets the rate', fee({ settings: { youngDriver: { perDay: 40 } } }).amount, 120);
+  check('a rate of nothing charges nothing', fee({ settings: { youngDriver: { perDay: 0 } } }).applies, false);
+  check('no days, no charge', fee({ totalDays: 0 }).amount, 0);
+  // Said before they are charged for it. A surcharge discovered on the
+  // receipt is a complaint.
+  check('and it is explained', youngDriverNote(fee()).includes('$25 a day'), true);
+  check('with nothing said when it does not apply', youngDriverNote(fee({ birthDate: '1990-01-01' })), '');
+
+  group('what the government takes');
+
+  check('the rates are the placeholders', taxSettings({}).salesPercent, DEFAULT_TAX.salesPercent);
+  check('and they add up', combinedPercent({}), 8.85);
+  check('switched off, nothing', taxOn(100, { tax: { enabled: false } }).total, 0);
+  check('nothing taxed on nothing', taxOn(0, {}).total, 0);
+  check('nor on a negative', taxOn(-50, {}).total, 0);
+
+  const t = taxOn(1000, {});
+  check('two lines by default', t.lines.length, 2);
+  check('sales tax', t.lines[0].amount, 56);
+  check('the rental surcharge', t.lines[1].amount, 32.5);
+  check('and they are what is charged', t.total, 88.5);
+  // The lines have to reach the total. Rounding the total instead would
+  // produce a receipt whose own lines do not add up to it.
+  check('the lines add up to the total', t.lines.reduce((s, l) => s + l.amount, 0), t.total);
+  check('each one names its rate', t.lines[0].label, 'Sales tax (5.6%)');
+
+  // A counter at an airport charges more, and it is a separate line
+  // because it goes somewhere else.
+  const air = taxOn(1000, { tax: { airportPercent: 11.1 } });
+  check('an airport adds a third line', air.lines.length, 3);
+  check('named for what it is', air.lines[2].label, 'Airport concession fee (11.1%)');
+  check('a rate of zero is not a line', taxOn(1000, { tax: { surchargePercent: 0 } }).lines.length, 1);
+
+  group('a whole American receipt');
+
+  // Three days at $55, self-driven by a twenty-three-year-old, delivered
+  // to Scottsdale. Every line a US renter would expect, in order.
+  const quote = quoteBooking({
+    car: { _id: 'c1', pricePerDay: 55 },
+    days: 3,
+    start: TRIP,
+    pickupPoint: { lat: 33.4942, lng: -111.9261 },
+    settings: null,
+    bookingType: 'self-drive',
+    driverBirthDate: '2003-01-01',
+  });
+  check('the rental', quote.subtotal, 165);
+  check('the drive out', quote.deliveryFee, 29.4);
+  check('the surcharge', quote.youngDriverFee, 75);
+  check('is taxed along with the rest', quote.taxableAmount, 269.4);
+  check('tax on all of it', quote.taxTotal, 23.85);
+  check('and the total is their sum', quote.totalPrice, 293.25);
+  check('which is what the card is charged', quote.amountToPay, quote.totalPrice);
+  // Nothing is left to find at the counter, and the lines a customer reads
+  // add up to the figure they pay.
+  check('nothing owed later', quote.balanceDue, 0);
+  // Rounded, and that is not a fudge. Adding decimal cents in binary
+  // floating point drifts — these five lines come to 293.24999999999994 —
+  // so anything that sums a receipt has to round the sum. The lines
+  // themselves are each exact to the cent.
+  check('the receipt adds up',
+    roundMoney(quote.lines.reduce((sum, l) => sum + l.amount, 0)), quote.totalPrice);
+
+  // A promo discounts the vehicle, not the government's share — but the
+  // tax follows the discounted figure, because that is what was sold.
+  const discounted = quoteBooking({
+    car: { _id: 'c1', pricePerDay: 55, promo: { label: 'Sale', type: 'percent', value: 10, startDate: instantFrom('2026-12-01', 0), endDate: instantFrom('2026-12-31', 0) } },
+    days: 3,
+    start: TRIP,
+    end: instantFrom('2026-12-13', 9),
+    settings: null,
+    bookingType: 'with-driver',
+  });
+  check('the discount comes off the rental', discounted.discountAmount, 16.5);
+  check('and tax is worked out on what is left', discounted.taxableAmount, 148.5);
+}

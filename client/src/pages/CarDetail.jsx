@@ -39,6 +39,7 @@ import { FuelGlyph } from '../components/Glyphs';
 import { BRAND } from '../brand';
 import { money } from '../utils/money';
 import { formatDistance } from '../utils/distance';
+import { selfDriveAgeProblem } from '../utils/renterAge';
 
 // Booking-modal icons — hand-drawn inline SVG, like the rest of the site.
 const ModalIcon = ({ children, size = 17 }) => (
@@ -289,6 +290,16 @@ const CarDetail = () => {
     ? licenceProblem(profile, { bookingType, endDate: new Date(endDate) })
     : null;
 
+  // Twenty-one to drive one yourself, read on the day of pickup rather
+  // than today. Said here so a nineteen-year-old is told on the form
+  // rather than after choosing dates and a vehicle — and told what they
+  // CAN do, which is book the same trip with one of our drivers.
+  const ageIssue = selfDriveAgeProblem({
+    birthDate: profile?.birthDate,
+    bookingType,
+    startDate: startDate ? new Date(startDate) : null,
+  });
+
   // What this trip costs. The ladder itself lives in utils/bookingQuote.js,
   // copied verbatim from the server, so the figure shown here is the figure
   // the server will charge. It used to be written out again in this file —
@@ -302,6 +313,11 @@ const CarDetail = () => {
     returnPoint: effectiveReturnPlace,
     settings: deliverySettings,
     longRentalRules,
+    // The surcharge is the renter's own, so the form has to know who is
+    // signed in. The server works it out again from the account rather
+    // than believing this.
+    bookingType,
+    driverBirthDate: user?.birthDate || null,
   });
   const {
     totalDays, subtotal, discountAmount,
@@ -597,6 +613,7 @@ const CarDetail = () => {
     // thing it CAN be booked for. What is unavailable is this client
     // driving, because of their licence. And the note it points at sits
     // below this bar, not above it.
+    if (ageIssue) return setError(ageIssue);
     if (licenceIssue || selfDriveBlocked) {
       return setError("You can't drive this one yourself yet — see the note below.");
     }
@@ -1709,6 +1726,11 @@ const CarDetail = () => {
                         No link either: it used to offer "Go to Profile", and
                         the Profile is exactly where this can no longer be
                         fixed. */}
+                    {ageIssue && (
+                      <div style={s.licenseBox}>
+                        <p style={s.licenseNote}>{ageIssue}</p>
+                      </div>
+                    )}
                     {licenceIssue && (
                       <div style={s.licenseBox}>
                         <p style={s.licenseNote}>{licenceMessage(licenceIssue)}</p>

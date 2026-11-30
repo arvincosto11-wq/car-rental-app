@@ -15,27 +15,19 @@ import useResendCooldown from '../hooks/useResendCooldown';
 import useEmailAvailable from '../hooks/useEmailAvailable';
 import { CarGlyph } from '../components/Glyphs';
 import { US_PHONE, PHONE_ERROR as DRIVER_PHONE_ERROR } from '../utils/drivers';
+import { ageOn, MIN_ACCOUNT_AGE } from '../utils/renterAge';
 
 const PHONE_REGEX = US_PHONE;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_ERROR = DRIVER_PHONE_ERROR;
-const MIN_AGE_YEARS = 18;
 
 const TAKEN_MESSAGE = 'That email already has an account. Log in instead, or use a different address.';
 
 // Whole-years-old as of today — used both to validate on submit and to cap
 // the date picker so a too-recent birthdate can't even be selected.
-const ageInYears = (birthDate) => {
-  const today = new Date();
-  const dob = new Date(birthDate);
-  let age = today.getFullYear() - dob.getFullYear();
-  const hasHadBirthdayThisYear = today.getMonth() > dob.getMonth() || (today.getMonth() === dob.getMonth() && today.getDate() >= dob.getDate());
-  if (!hasHadBirthdayThisYear) age -= 1;
-  return age;
-};
 const maxBirthDate = () => {
   const d = new Date();
-  d.setFullYear(d.getFullYear() - MIN_AGE_YEARS);
+  d.setFullYear(d.getFullYear() - MIN_ACCOUNT_AGE);
   return d.toISOString().split('T')[0];
 };
 
@@ -107,7 +99,7 @@ const Register = () => {
     const nameError = !form.name.trim() ? 'Full name is required.' : '';
     const birthDateError = !form.birthDate
       ? 'Birthdate is required.'
-      : (ageInYears(form.birthDate) < MIN_AGE_YEARS ? `You must be at least ${MIN_AGE_YEARS} years old to register.` : '');
+      : (ageOn(form.birthDate) < MIN_ACCOUNT_AGE ? `You must be at least ${MIN_ACCOUNT_AGE} years old to register.` : '');
     const emailError = !form.email.trim()
       ? 'Email is required.'
       : (validators.email(form.email) || (emailTaken ? TAKEN_MESSAGE : ''));
