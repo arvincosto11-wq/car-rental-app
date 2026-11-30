@@ -321,7 +321,7 @@ const CarDetail = () => {
   });
   const {
     totalDays, subtotal, discountAmount,
-    delivery, deliveryFee, totalPrice, amountToPay,
+    delivery, deliveryFee, totalPrice, amountToPay, youngDriver, tax,
   } = quote;
   const deliveryBlocked = !delivery.ok;
   const usingLongRental = quote.discountKind === 'longRental';
@@ -525,6 +525,21 @@ const CarDetail = () => {
           <span>{money(delivery.return.fee)}</span>
         </div>
       )}
+      {youngDriver.applies && (
+        <div style={s.breakdownRow}>
+          <span>Young driver ({youngDriver.days} {dayWord(youngDriver.days)} × {money(youngDriver.perDay)})</span>
+          <span>{money(youngDriver.amount)}</span>
+        </div>
+      )}
+      {/* Spelt out, not folded into the total. A figure that grows between
+          the rental and the total with nothing to explain it is the single
+          most complained-about thing in this industry. */}
+      {tax.lines.map((line) => (
+        <div key={line.key} style={s.breakdownRow}>
+          <span>{line.label}</span>
+          <span>{money(line.amount)}</span>
+        </div>
+      ))}
       <div style={s.breakdownTotal}>
         <span>Total due</span>
         <span>{money(amountToPay)}</span>
