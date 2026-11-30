@@ -860,12 +860,21 @@ router.post('/', protect, adminOnly, async (req, res) => {
       return res.status(400).json({ message: 'Please go through the whole inspection checklist before adding the vehicle.' });
     }
 
-    // The one date nobody could enter before. Booking checks depend on it,
-    // so it is read off the CR while the CR is in the room rather than left
-    // for whenever somebody remembers.
+    // The dates nobody could enter before. Booking checks depend on them,
+    // so they are read off the papers while the papers are in the room
+    // rather than left for whenever somebody remembers.
     const expiry = new Date(fields.registrationExpiry);
     if (Number.isNaN(expiry.getTime())) {
-      return res.status(400).json({ message: "Please enter the OR/CR expiry date from the vehicle's papers." });
+      return res.status(400).json({ message: "Please enter the registration expiry date from the vehicle's papers." });
+    }
+    // Insurance is asked for but not insisted on at the counter: a vehicle
+    // whose policy is with the owner's broker may genuinely not have the
+    // date to hand, and refusing the whole inspection over it would send
+    // somebody home with their car. It is chased on Expiring Documents
+    // instead, and a lapsed one does stop a booking.
+    const insurance = fields.insuranceExpiry ? new Date(fields.insuranceExpiry) : null;
+    if (insurance && Number.isNaN(insurance.getTime())) {
+      return res.status(400).json({ message: 'That insurance expiry date does not look right.' });
     }
 
     // Manage Consignments is where consigned vehicles are looked after, so
@@ -884,6 +893,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
       year: fields.year,
       plateNumber: fields.plateNumber,
       registrationExpiry: expiry,
+      insuranceExpiry: insurance,
       color: fields.color || '',
       mileage: fields.mileage || undefined,
       category: fields.category,
@@ -909,7 +919,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
     // the yes. The appointment still closes, because the visit happened.
     const car = decideLater
       ? null
-      : await Car.create({ ...fields, registrationExpiry: expiry, owner: appointment.owner });
+      : await Car.create({ ...fields, registrationExpiry: expiry, insuranceExpiry: insurance, owner: appointment.owner });
     if (car) consignment.linkedCar = car._id;
     await consignment.save();
 

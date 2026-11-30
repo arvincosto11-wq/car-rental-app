@@ -17,7 +17,7 @@ import { distanceLabel } from '../../utils/distance';
 //
 // The second case arrives here with ?appointment=<id> on the URL, from the
 // Appointments page. That is not a different form: it is this form with the
-// owner attached, the checklist on top, and the OR/CR expiry filled in from
+// owner attached, the checklist on top, and the paper expiries filled in from
 // the papers on the counter. Saving it IS approving the vehicle — there is
 // no approve button anywhere, because one existed and it could tell an owner
 // their listing was being set up when no listing existed.
@@ -53,6 +53,7 @@ const AddCar = () => {
     category: '', transmission: '', fuelType: '',
     seats: '', description: '', plateNumber: '', color: '', mileage: '',
     registrationExpiry: '',
+    insuranceExpiry: '',
   });
   const [bookingTypes, setBookingTypes] = useState({ 'self-drive': true, 'with-driver': true });
   const [photos, setPhotos] = useState([]);
@@ -188,7 +189,7 @@ const AddCar = () => {
         return;
       }
       if (!form.registrationExpiry) {
-        setError("Please enter the OR/CR expiry date from the vehicle's papers.");
+        setError("Please enter the registration expiry date from the vehicle's papers.");
         return;
       }
     }
@@ -220,7 +221,7 @@ const AddCar = () => {
         return;
       }
       setSuccess(status === 'draft' ? 'Saved as draft — not visible to customers yet. Find it under Manage Cars → Drafts.' : 'Vehicle published successfully!');
-      setForm({ brand: '', model: '', year: '', pricePerDay: '', category: vehicleType === 'motorcycle' ? 'Motorcycle' : '', transmission: '', fuelType: '', seats: '', description: '', plateNumber: '', color: '', mileage: '', registrationExpiry: '' });
+      setForm({ brand: '', model: '', year: '', pricePerDay: '', category: vehicleType === 'motorcycle' ? 'Motorcycle' : '', transmission: '', fuelType: '', seats: '', description: '', plateNumber: '', color: '', mileage: '', registrationExpiry: '', insuranceExpiry: '' });
       setBookingTypes(
         vehicleType === 'motorcycle'
           ? { 'self-drive': true, 'with-driver': false }
@@ -404,7 +405,7 @@ const AddCar = () => {
     { key: 'type', title: 'Vehicle type', desc: 'Motorcycles default to Self Drive only.', missing: '' },
     { key: 'basics', title: 'Basic information', desc: 'Brand, model, category and year.', missing: 'brand, model, category and year' },
     { key: 'look', title: 'Look', desc: 'Colour and a short description for the listing page.', missing: 'a colour' },
-    { key: 'tech', title: 'Technical specifications', desc: 'Shown on the vehicle page. Plate and OR/CR stay internal.', missing: 'transmission, fuel, seats and plate' },
+    { key: 'tech', title: 'Technical specifications', desc: 'Shown on the vehicle page. Plate and papers stay internal.', missing: 'transmission, fuel, seats and plate' },
     { key: 'photos', title: 'Photos', desc: 'The first photo becomes the cover.', missing: 'at least one photo' },
     { key: 'pricing', title: 'Pricing & booking', desc: 'What it costs a day, and how it can be booked.', missing: 'a daily price and a booking type' },
   ];
@@ -422,7 +423,8 @@ const AddCar = () => {
     { label: 'At least one booking type', ok: Object.values(bookingTypes).some(Boolean) },
     ...(appointmentId ? [
       { label: 'Inspection checklist', ok: checked.length >= INSPECTION_CHECKS.length },
-      { label: 'OR/CR expiry', ok: !!form.registrationExpiry },
+      { label: 'Registration expiry', ok: !!form.registrationExpiry },
+      { label: 'Insurance expiry', ok: !!form.insuranceExpiry },
     ] : []),
   ];
   const requiredDone = required.filter((r) => r.ok).length;
@@ -495,9 +497,14 @@ const AddCar = () => {
                   </label>
                 ))}
                 <div style={{ ...s.field, marginTop: '16px', marginBottom: 0, maxWidth: '240px' }}>
-                  <label style={s.label} htmlFor="ac-reg-expiry">OR/CR expiry</label>
+                  <label style={s.label} htmlFor="ac-reg-expiry">Registration expiry</label>
                   <input id="ac-reg-expiry" style={s.input} type="date" value={form.registrationExpiry}
                     onChange={(e) => setForm({ ...form, registrationExpiry: e.target.value })} />
+                </div>
+                <div style={s.field}>
+                  <label style={s.label} htmlFor="ac-ins-expiry">Insurance expiry</label>
+                  <input id="ac-ins-expiry" style={s.input} type="date" value={form.insuranceExpiry}
+                    onChange={(e) => setForm({ ...form, insuranceExpiry: e.target.value })} />
                   <p style={s.hint}>Read it off the CR while it is in front of you — bookings are checked against it.</p>
                 </div>
               </div>
@@ -611,11 +618,18 @@ const AddCar = () => {
                   or left for later, which is what Manage Cars has always
                   done. */}
               {!appointmentId && (
-                <div style={s.field}>
-                  <label style={s.label} htmlFor="ac-reg-expiry-own">OR/CR registration expiry</label>
-                  <input id="ac-reg-expiry-own" style={s.input} type="date" value={form.registrationExpiry}
-                    onChange={(e) => setForm({ ...form, registrationExpiry: e.target.value })} />
-                </div>
+                <>
+                  <div style={s.field}>
+                    <label style={s.label} htmlFor="ac-reg-expiry-own">Registration expiry</label>
+                    <input id="ac-reg-expiry-own" style={s.input} type="date" value={form.registrationExpiry}
+                      onChange={(e) => setForm({ ...form, registrationExpiry: e.target.value })} />
+                  </div>
+                  <div style={s.field}>
+                    <label style={s.label} htmlFor="ac-ins-expiry-own">Insurance expiry</label>
+                    <input id="ac-ins-expiry-own" style={s.input} type="date" value={form.insuranceExpiry}
+                      onChange={(e) => setForm({ ...form, insuranceExpiry: e.target.value })} />
+                  </div>
+                </>
               )}
             </div>
           ))}

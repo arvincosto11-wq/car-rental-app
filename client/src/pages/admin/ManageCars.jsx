@@ -177,11 +177,14 @@ const ManageCars = ({ view = 'active' }) => {
   // Focused once the drawer is actually on the screen, so the admin can
   // type the new date without hunting for the field.
   useEffect(() => {
-    if (!editingCarData || params.get('focus') !== 'registrationExpiry') return;
+    const focusField = params.get('focus');
+    if (!editingCarData || (focusField !== 'registrationExpiry' && focusField !== 'insuranceExpiry')) return;
     // After the drawer's own focus handling, which moves focus to the
     // dialog as it opens and would otherwise take it straight back.
     const t = setTimeout(() => {
-      const field = document.getElementById('mc-edit-reg-expiry');
+      const field = document.getElementById(
+        focusField === 'insuranceExpiry' ? 'mc-edit-ins-expiry' : 'mc-edit-reg-expiry',
+      );
       if (!field) return;
       field.focus();
       field.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -404,6 +407,7 @@ const ManageCars = ({ view = 'active' }) => {
       description: car.description,
       plateNumber: car.plateNumber || '',
       registrationExpiry: car.registrationExpiry ? car.registrationExpiry.split('T')[0] : '',
+      insuranceExpiry: car.insuranceExpiry ? car.insuranceExpiry.split('T')[0] : '',
       gpsDeviceId: car.gpsDeviceId || '',
       color: car.color || '',
       mileage: car.mileage ?? '',
@@ -1593,9 +1597,14 @@ const ManageCars = ({ view = 'active' }) => {
                       onChange={(e) => setEditForm({...editForm, plateNumber: formatPlateNumber(e.target.value)})} />
                   </div>
                   <div style={styles.field}>
-                    <label style={styles.label} htmlFor="mc-edit-reg-expiry">OR/CR Registration Expiry</label>
+                    <label style={styles.label} htmlFor="mc-edit-reg-expiry">Registration expiry</label>
                     <input id="mc-edit-reg-expiry" style={styles.input} type="date" value={editForm.registrationExpiry}
                       onChange={(e) => setEditForm({...editForm, registrationExpiry: e.target.value})} />
+                  </div>
+                  <div style={styles.field}>
+                    <label style={styles.label} htmlFor="mc-edit-ins-expiry">Insurance expiry</label>
+                    <input id="mc-edit-ins-expiry" style={styles.input} type="date" value={editForm.insuranceExpiry}
+                      onChange={(e) => setEditForm({...editForm, insuranceExpiry: e.target.value})} />
                   </div>
                   <div style={styles.field}>
                     <label style={styles.label} htmlFor="mc-edit-gps-device">GPS Tracker Device ID</label>

@@ -7,6 +7,7 @@ import { taxOn, taxSettings, combinedPercent, DEFAULT_TAX } from '../utils/tax.j
 import { quoteBooking } from '../utils/bookingQuote.js';
 import { instantFrom } from '../utils/phTime.js';
 import { roundMoney } from '../utils/money.js';
+import { registrationProblem, registrationMessage, registrationLapsed } from '../utils/registration.js';
 
 export default function run() {
   suite('US rental rules');
@@ -147,4 +148,35 @@ export default function run() {
   });
   check('the discount comes off the rental', discounted.discountAmount, 16.5);
   check('and tax is worked out on what is left', discounted.taxableAmount, 148.5);
+
+  group('two papers, not one');
+
+  // The Philippine OR/CR was a single document doing both jobs. An
+  // American vehicle carries a state registration AND proof of insurance,
+  // with separate dates and very different consequences.
+  const NOW = instantFrom('2026-12-01', 9);
+  const TRIP_END = instantFrom('2026-12-20', 9);
+  const papers = (over) => registrationProblem(over, { endDate: TRIP_END }, NOW);
+
+  check('both in date', papers({ registrationExpiry: '2027-06-01', insuranceExpiry: '2027-03-01' }), null);
+  check('a lapsed registration stops it',
+    papers({ registrationExpiry: '2026-11-01' }).doc, 'registration');
+  check('and so does lapsed insurance',
+    papers({ insuranceExpiry: '2026-11-01' }).doc, 'insurance');
+  // When both have gone, insurance is the one worth saying out loud:
+  // driving unregistered is a ticket, driving uninsured is a criminal
+  // matter in most states.
+  check('insurance is named first when both have gone',
+    papers({ registrationExpiry: '2026-11-01', insuranceExpiry: '2026-10-01' }).doc, 'insurance');
+  // A policy that runs out mid-trip is the case that mattered: fine today,
+  // useless on the day it matters, and it is the renter who gets stopped.
+  check('insurance that ends mid-trip stops it',
+    papers({ insuranceExpiry: '2026-12-10' }).kind, 'expires_during');
+  check('and the message names which paper',
+    registrationMessage(papers({ insuranceExpiry: '2026-12-10' })).includes('insurance'), true);
+  // Nothing on file is not a problem. Taking a vehicle off the road over
+  // missing paperwork rather than expired paperwork is a worse mistake.
+  check('nothing on file refuses nobody', papers({}), null);
+  check('and a lapsed one is off the road today',
+    registrationLapsed({ insuranceExpiry: '2026-11-01' }, NOW), true);
 }

@@ -4,7 +4,7 @@
 // empty and stopped there, the Edit drawer checked nothing, and the
 // database had no constraint — so the system happily held a Toyota Avanza
 // and a Nissan Almera both reading ABC 1237. A plate is how a vehicle is
-// identified at the counter, on its OR/CR and in a police stop; two
+// identified at the counter, on its registration and in a traffic stop; two
 // vehicles sharing one makes every record that mentions it ambiguous.
 
 // What two plates have to differ by to be different plates. Spacing,

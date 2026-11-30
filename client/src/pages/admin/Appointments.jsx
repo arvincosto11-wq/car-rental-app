@@ -257,7 +257,7 @@ const Appointments = () => {
         <h2 style={s.h2}>Coming up</h2>
         <p style={s.sub}>
           Accept the time first, so they know to come. Once the vehicle is here, Add the vehicle opens the
-          form with the checklist and the OR/CR expiry on it — saving it there is what approves the vehicle.
+          form with the checklist and the paper expiries on it — saving it there is what approves the vehicle.
         </p>
         {upcoming.length === 0 ? <p style={s.empty}>Nobody booked in.</p> : upcoming.map(line)}
       </div>

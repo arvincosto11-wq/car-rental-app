@@ -400,6 +400,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         description: consignment.description,
         plateNumber: consignment.plateNumber || '',
         registrationExpiry: consignment.registrationExpiry,
+        insuranceExpiry: consignment.insuranceExpiry,
         color: consignment.color || '',
         mileage: consignment.mileage,
         image: consignment.vehiclePhotos?.[0]?.url || '',

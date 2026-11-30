@@ -11,6 +11,7 @@ const consignmentSchema = new mongoose.Schema({
   year: { type: Number, required: true },
   plateNumber: { type: String, required: true },
   registrationExpiry: { type: Date },
+  insuranceExpiry: { type: Date },
   color: { type: String, default: '' },
   mileage: { type: Number },
   category: { type: String, enum: ['Sedan', 'SUV', 'Hatchback', 'Van', 'Truck', 'Coupe', 'Motorcycle'] },

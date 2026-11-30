@@ -93,7 +93,10 @@ router.get('/pending-counts', protect, adminOnly, async (req, res) => {
         { $match: { 'blockedDates.status': 'pending' } },
         { $count: 'count' },
       ]),
-      Car.countDocuments({ archived: { $ne: true }, registrationExpiry: { $ne: null, $lte: expiryCutoff } }),
+      Car.countDocuments({ archived: { $ne: true }, $or: [
+        { registrationExpiry: { $ne: null, $lte: expiryCutoff } },
+        { insuranceExpiry: { $ne: null, $lte: expiryCutoff } },
+      ] }),
     ]);
     res.json({
       '/admin/manage-bookings': pendingBookings + refundRequests + rescheduleRequests + needsDriver + unsentRefunds,
@@ -170,7 +173,10 @@ router.get('/today', protect, adminOnly, async (req, res) => {
             { $match: { 'blockedDates.status': 'pending' } },
             { $count: 'count' },
           ]),
-          Car.countDocuments({ archived: { $ne: true }, registrationExpiry: { $ne: null, $lte: expiryCutoff } }),
+          Car.countDocuments({ archived: { $ne: true }, $or: [
+        { registrationExpiry: { $ne: null, $lte: expiryCutoff } },
+        { insuranceExpiry: { $ne: null, $lte: expiryCutoff } },
+      ] }),
         ]);
         return {
           bookingsToReview, refunds, reschedules, needsDriver, consignments,
@@ -328,28 +334,38 @@ router.get('/expiring-documents', protect, adminOnly, async (req, res) => {
     // the client still gets their renewal reminder, and an expired one still
     // refuses a self-drive booking. A vehicle's registration is different:
     // it has to be chased, and an expired one stops the vehicle going out.
-    const [registrationCars] = await Promise.all([
+    // Two documents, listed separately. A vehicle can be perfectly
+    // registered and uninsured, and saying "papers" would hide which.
+    const [registrationCars, insuranceCars] = await Promise.all([
       Car.find({ archived: { $ne: true }, registrationExpiry: { $ne: null, $lte: cutoff } })
         .select('brand model plateNumber registrationExpiry owner')
         .populate('owner', 'name')
         .sort({ registrationExpiry: 1 }),
+      Car.find({ archived: { $ne: true }, insuranceExpiry: { $ne: null, $lte: cutoff } })
+        .select('brand model plateNumber insuranceExpiry owner')
+        .populate('owner', 'name')
+        .sort({ insuranceExpiry: 1 }),
     ]);
 
     // A date on its own is not a problem; a confirmed trip that outlives
     // it is. Fetched once for the whole list rather than per vehicle.
-    const confirmed = registrationCars.length
+    const atRisk = [...registrationCars, ...insuranceCars];
+    const confirmed = atRisk.length
       ? await Booking.find({
-        car: { $in: registrationCars.map((c) => c._id) },
+        car: { $in: atRisk.map((c) => c._id) },
         status: 'confirmed',
       }).select('car startDate endDate collectedAt status').lean()
       : [];
 
+    const row = (c, expiry) => ({
+      carId: c._id, brand: c.brand, model: c.model, plateNumber: c.plateNumber,
+      ownerName: c.owner?.name || null, expiry,
+      risk: riskFor({ ...c.toObject(), registrationExpiry: expiry }, confirmed),
+    });
+
     res.json({
-      registrations: registrationCars.map((c) => ({
-        carId: c._id, brand: c.brand, model: c.model, plateNumber: c.plateNumber,
-        ownerName: c.owner?.name || null, expiry: c.registrationExpiry,
-        risk: riskFor(c, confirmed),
-      })),
+      registrations: registrationCars.map((c) => row(c, c.registrationExpiry)),
+      insurance: insuranceCars.map((c) => row(c, c.insuranceExpiry)),
     });
   } catch (err) {
     fail(res, err);

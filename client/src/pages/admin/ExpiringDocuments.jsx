@@ -67,7 +67,14 @@ const ExpiringDocuments = () => {
     const fetchData = async () => {
       try {
         const res = await api.get('/admin/expiring-documents');
-        setRows(res.data.registrations || []);
+        // One list, each row saying which document it is. Two sections
+        // would have the same vehicle in both when both lapse, and the
+        // question the page answers is "what needs chasing", not "what
+        // kind of paper is it".
+        setRows([
+          ...(res.data.registrations || []).map((r) => ({ ...r, doc: 'Registration' })),
+          ...(res.data.insurance || []).map((r) => ({ ...r, doc: 'Insurance' })),
+        ].sort((a, b) => new Date(a.expiry) - new Date(b.expiry)));
       } catch (err) {
         console.error(err);
       } finally {
@@ -113,9 +120,14 @@ const ExpiringDocuments = () => {
       starts_after: `Confirmed booking ${fmtShort(risk.start)} – ${fmtShort(risk.end)} starts after the expiry`,
     }[risk.kind] || '';
     return {
-      id: r.carId,
+      id: `${r.carId}:${r.doc || 'Registration'}`,
+      carId: r.carId,
       name: `${r.brand} ${r.model}`,
       plate: r.plateNumber || 'No plate on file',
+      // Which paper it is. A vehicle can be registered and uninsured, and
+      // a row that only said "lapses in 4 days" would not say what to
+      // renew.
+      doc: r.doc || 'Registration',
       owner: r.ownerName ? `Consignor · ${r.ownerName}` : null,
       expiry,
       days: d,
@@ -179,7 +191,9 @@ const ExpiringDocuments = () => {
   // By id, never by plate: two vehicles here share a plate, and a third
   // has none at all.
   const openVehicle = (v) => navigate(
-    `/admin/manage-cars?edit=${v.id}&focus=registrationExpiry&return=/admin/expiring-documents`,
+    `/admin/manage-cars?edit=${v.carId}`
+    + `&focus=${v.doc === 'Insurance' ? 'insuranceExpiry' : 'registrationExpiry'}`
+    + '&return=/admin/expiring-documents',
   );
 
   // The row leans toward the pointer, like the sidebar. Written here
@@ -318,7 +332,7 @@ const ExpiringDocuments = () => {
       type="button"
       className="doc-row"
       style={s.row}
-      aria-label={`${v.name}, ${v.lapsed ? 'lapsed' : 'lapses'} ${v.dateLabel}. Edit registration expiry`}
+      aria-label={`${v.name}, ${v.doc.toLowerCase()} ${v.lapsed ? 'lapsed' : 'lapses'} ${v.dateLabel}. Edit it`}
       onClick={() => openVehicle(v)}
       onMouseMove={lean}
       onMouseLeave={unlean}
@@ -326,7 +340,7 @@ const ExpiringDocuments = () => {
       <span style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
         <span style={s.name}>{v.name}</span>
         <span style={s.plate}>
-          {v.plate}
+          {v.doc} · {v.plate}
           {v.owner && <span style={s.ownerChip}>{v.owner}</span>}
         </span>
       </span>
@@ -354,7 +368,7 @@ const ExpiringDocuments = () => {
         <div>
           <h1 style={s.title}>Expiring Documents</h1>
           <p style={s.sub}>
-            Vehicle registrations (OR/CR) that have lapsed or lapse within 30 days.
+            Vehicle registrations and insurance that have lapsed or lapse within 30 days.
             Open a vehicle to update its expiry date in Manage Cars.
           </p>
         </div>
@@ -414,7 +428,7 @@ const ExpiringDocuments = () => {
                         className="doc-dot"
                         style={s.dot(v)}
                         title={v.name}
-                        aria-label={`${v.name}, ${v.lapsed ? 'lapsed' : 'lapses'} ${v.dateLabel}. Edit registration expiry`}
+                        aria-label={`${v.name}, ${v.doc.toLowerCase()} ${v.lapsed ? 'lapsed' : 'lapses'} ${v.dateLabel}. Edit it`}
                         onClick={() => openVehicle(v)}
                       />
                     ))}

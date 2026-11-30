@@ -30,7 +30,12 @@ const carSchema = new mongoose.Schema({
   // CR (Certificate of Registration) renewal date — optional, since older
   // cars added before this field existed won't have one on file yet. See
   // GET /admin/expiring-documents.
+  // State vehicle registration. Driving on a lapsed one is a ticket.
   registrationExpiry: { type: Date },
+  // Proof of insurance. A separate document with a separate expiry and a
+  // far worse consequence: driving uninsured is a criminal matter in most
+  // states, and it leaves the business carrying a loss it cannot cover.
+  insuranceExpiry: { type: Date },
   color: { type: String, default: '' },
   mileage: { type: Number },
   image: { type: String, default: '' },
