@@ -5,6 +5,7 @@ import useModalA11y from '../hooks/useModalA11y';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../theme';
 import api from '../api';
 import { ImageIcon, InfoIcon, MailIcon, PhoneIcon, PinIcon, CloseIcon, TickIcon } from './adminConsignIcons';
+import { money, currencySymbol } from '../utils/money';
 
 // Deciding on one application.
 //
@@ -16,11 +17,10 @@ import { ImageIcon, InfoIcon, MailIcon, PhoneIcon, PinIcon, CloseIcon, TickIcon 
 //
 // The rate is the part that matters most. What the owner entered is a
 // SUGGESTION; approving used to copy it to the live price unread, which is
-// how a vehicle offered at ₱118 a day went on sale at ₱118. So the figure is
+// how a vehicle offered at $118 a day went on sale at $118. So the figure is
 // typed here, against a running line showing what the owner earns and what
 // we keep at that rate.
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 const firstNameOf = (name) => String(name || '').trim().split(/\s+/)[0] || 'The owner';
 
 const ConsignmentDrawer = ({ application: a, ownerPercent, onClose, onDecided }) => {
@@ -53,17 +53,17 @@ const ConsignmentDrawer = ({ application: a, ownerPercent, onClose, onDecided })
   const suggestionLine = !suggested
     ? `${first} did not suggest a rate.`
     : asked === suggested
-      ? `${first} suggested ${peso(suggested)}. It's only a suggestion.`
+      ? `${first} suggested ${money(suggested)}. It's only a suggestion.`
       : asked > suggested
-        ? `${peso(asked - suggested)} above ${first}'s suggestion of ${peso(suggested)}.`
-        : `${peso(suggested - asked)} below ${first}'s suggestion of ${peso(suggested)}.`;
+        ? `${money(asked - suggested)} above ${first}'s suggestion of ${money(suggested)}.`
+        : `${money(suggested - asked)} below ${first}'s suggestion of ${money(suggested)}.`;
 
   const approve = async () => {
     if (asked <= 0) return toast.error('Set the daily rate this vehicle will be listed at.');
     setWorking(true);
     try {
       await api.put(`/consignments/${a._id}`, { decision: 'approved', pricePerDay: asked });
-      onDecided(`Approved · listed at ${peso(asked)} a day.`);
+      onDecided(`Approved · listed at ${money(asked)} a day.`);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Something went wrong approving this application.');
     } finally {
@@ -93,7 +93,7 @@ const ConsignmentDrawer = ({ application: a, ownerPercent, onClose, onDecided })
     ['Transmission', a.transmission || '—'],
     ['Fuel type', a.fuelType || '—'],
     ['Seats', a.seats ?? '—'],
-    ['Suggested price', suggested ? `${peso(suggested)} a day` : '—'],
+    ['Suggested price', suggested ? `${money(suggested)} a day` : '—'],
     ['Booking types', (a.availableBookingTypes?.length ? a.availableBookingTypes : ['self-drive', 'with-driver'])
       .map((t) => (t === 'self-drive' ? 'Self Drive' : 'With Driver')).join(' + ')],
   ];
@@ -246,7 +246,7 @@ const ConsignmentDrawer = ({ application: a, ownerPercent, onClose, onDecided })
           <div style={s.decision}>
             <div style={s.decisionTitle}>List it at</div>
             <div style={s.rateRow}>
-              <span style={s.ratePeso}>₱</span>
+              <span style={s.ratePeso}>{currencySymbol()}</span>
               <input
                 type="text"
                 inputMode="numeric"
@@ -263,8 +263,8 @@ const ConsignmentDrawer = ({ application: a, ownerPercent, onClose, onDecided })
               <span style={s.rateSuggest}>{suggestionLine}</span>
               {asked > 0 && (
                 <span>
-                  At this rate {first} earns <b>{peso(ownerDay)}</b> a day and we keep{' '}
-                  <b style={s.rateStrongUs}>{peso(asked - ownerDay)}</b>{' '}
+                  At this rate {first} earns <b>{money(ownerDay)}</b> a day and we keep{' '}
+                  <b style={s.rateStrongUs}>{money(asked - ownerDay)}</b>{' '}
                   ({ownerPercent}/{100 - ownerPercent}, new agreements).
                 </span>
               )}
@@ -273,7 +273,7 @@ const ConsignmentDrawer = ({ application: a, ownerPercent, onClose, onDecided })
             {mode === 'decide' && (
               <div style={s.row}>
                 <button type="button" style={s.btnGold} disabled={working} onClick={approve}>
-                  {working ? 'Working…' : `Approve and list at ${peso(asked)}`}
+                  {working ? 'Working…' : `Approve and list at ${money(asked)}`}
                 </button>
                 <button type="button" style={s.btnLine} disabled={working} onClick={() => setMode('declining')}>
                   Decline

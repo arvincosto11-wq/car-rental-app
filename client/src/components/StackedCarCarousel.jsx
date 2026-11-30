@@ -5,6 +5,7 @@ import { GOLD, GOLD_DARK, ON_GOLD } from '../theme';
 import PromoBadge from './PromoBadge';
 import Skeleton from './Skeleton';
 import api from '../api';
+import { money } from '../utils/money';
 
 const STACK_SIZE = 3;
 const HOLD_MS = 4000;
@@ -232,7 +233,7 @@ const StackedCarCarousel = ({ isDark }) => {
                   <div style={s.headRow}>
                     <div style={s.name}>{car.brand} {car.model}</div>
                     <div style={s.price}>
-                      ₱{car.pricePerDay}<br /><span style={s.priceUnit}>per day</span>
+                      {money(car.pricePerDay)}<br /><span style={s.priceUnit}>per day</span>
                     </div>
                   </div>
                   <div style={s.sub}>{car.category}{car.seats ? ` • ${car.seats} Seats` : ''}</div>

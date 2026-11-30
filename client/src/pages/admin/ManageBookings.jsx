@@ -25,6 +25,7 @@ import { licenceProblem } from '../../utils/documents';
 import { needsDecision, refundOwed } from '../../utils/priority';
 import BackButton from '../../components/BackButton';
 import { StarGlyph } from '../../components/Glyphs';
+import { money } from '../../utils/money';
 
 const LOW_RATING_THRESHOLD = 3;
 // How long after the pickup time a no-show can still be recorded. Mirrors
@@ -35,7 +36,6 @@ const NO_SHOW_WINDOW_HOURS = 24;
 // up before their hour and the counter shouldn't have to wait for the clock.
 const EARLY_COLLECT_HOURS = 2;
 const DASH_JS = '—';
-const peso = (n) => `\u20b1${(n || 0).toLocaleString()}`;
 
 // How long a change is worth pointing out. After a day it is history, and a
 // list covered in badges says nothing at all.
@@ -282,7 +282,7 @@ const ManageBookings = () => {
       const rivals = booking ? competitorsFor(booking) : [];
       if (rivals.length) {
         const list = rivals
-          .map((b) => `• ${b.user?.name || 'A client'} — ${tripDates(b)} (₱${(b.amountPaid || 0).toLocaleString()} paid)`)
+          .map((b) => `• ${b.user?.name || 'A client'} — ${tripDates(b)} (${money((b.amountPaid || 0))} paid)`)
           .join('\n');
         const ok = await confirm(
           `${rivals.length} other paid request${rivals.length === 1 ? '' : 's'} cover these dates:\n\n${list}\n\n`
@@ -329,10 +329,10 @@ const ManageBookings = () => {
     if (cancelForm.reason === 'client_requested' && paid > 0 && refund < paid) {
       const ok = await confirm(
         refund > 0
-          ? `This client paid ${peso(paid)} and will get ${peso(refund)} back under the refund policy, `
+          ? `This client paid ${money(paid)} and will get ${money(refund)} back under the refund policy, `
             + `measured by how much notice they are giving before pickup. Cancelling can't be undone.`
           : `Pickup is less than 24 hours away, so under the refund policy this client gets nothing `
-            + `back of the ${peso(paid)} they paid. Cancelling can't be undone.`,
+            + `back of the ${money(paid)} they paid. Cancelling can't be undone.`,
         { confirmLabel: 'Yes, cancel the booking', cancelLabel: 'Go back' }
       );
       if (!ok) return;
@@ -340,10 +340,10 @@ const ManageBookings = () => {
     if (cancelForm.reason === 'terms_not_met' && paid > 0) {
       const ok = await confirm(
         refund > 0
-          ? `This client paid ₱${paid.toLocaleString()} and will get ₱${refund.toLocaleString()} back — half, `
+          ? `This client paid ${money(paid)} and will get ${money(refund)} back — half, `
             + `because the booking conditions were not met. Cancelling can't be undone.`
           : `This is the pickup date, so under our terms this client gets nothing back of the `
-            + `₱${paid.toLocaleString()} they paid. Cancelling can't be undone.`,
+            + `${money(paid)} they paid. Cancelling can't be undone.`,
         { confirmLabel: 'Yes, cancel the booking', cancelLabel: 'Go back' }
       );
       if (!ok) return;
@@ -366,7 +366,7 @@ const ManageBookings = () => {
 
   const handleCollectLateFee = async (booking) => {
     const ok = await confirm(
-      `Confirm you have received the ${peso(booking.lateFee.amount)} late fee from this client, in cash or by GCash. `
+      `Confirm you have received the ${money(booking.lateFee.amount)} late fee from this client, in cash or by GCash. `
       + `It covers ${booking.lateFee.days} day${booking.lateFee.days === 1 ? '' : 's'} at the vehicle's daily rate, `
       + 'as set out in the booking terms.',
       { confirmLabel: 'Received', cancelLabel: 'Not yet' }
@@ -385,7 +385,7 @@ const ManageBookings = () => {
   const handleCollectBalance = async (booking) => {
     const remaining = booking.totalPrice - booking.amountPaid;
     const ok = await confirm(
-      `Confirm you've received the remaining ₱${remaining.toLocaleString()} from this client (cash or GCash at pickup).`,
+      `Confirm you've received the remaining ${money(remaining)} from this client (cash or GCash at pickup).`,
       { confirmLabel: 'Yes, mark as received', cancelLabel: 'Cancel' }
     );
     if (!ok) return;
@@ -462,8 +462,8 @@ const ManageBookings = () => {
       + (option.difference === 0
         ? 'The price does not change.'
         : option.difference > 0
-          ? `The client would owe ${peso(option.difference)} more.`
-          : `${peso(Math.abs(option.difference))} would be due back to them.`)
+          ? `The client would owe ${money(option.difference)} more.`
+          : `${money(Math.abs(option.difference))} would be due back to them.`)
       + ' Settle the money with them directly.',
       { confirmLabel: 'Yes, move it', cancelLabel: 'Go back' }
     );
@@ -485,7 +485,7 @@ const ManageBookings = () => {
 
   const handleCollectDamageCharge = async (booking) => {
     const ok = await confirm(
-      `Confirm you have received the ${peso(booking.condition.damageCharge)} damage charge from this client, in cash or by GCash.`,
+      `Confirm you have received the ${money(booking.condition.damageCharge)} damage charge from this client, in cash or by GCash.`,
       { confirmLabel: 'Received', cancelLabel: 'Not yet' }
     );
     if (!ok) return;
@@ -501,7 +501,7 @@ const ManageBookings = () => {
 
   const handleCollectFuelCharge = async (booking) => {
     const ok = await confirm(
-      `Confirm you have received the ${peso(booking.fuel.charge)} refuelling charge from this client, in cash or by GCash.`,
+      `Confirm you have received the ${money(booking.fuel.charge)} refuelling charge from this client, in cash or by GCash.`,
       { confirmLabel: 'Received', cancelLabel: 'Not yet' }
     );
     if (!ok) return;
@@ -517,7 +517,7 @@ const ManageBookings = () => {
 
   const handleMarkNoShow = async (booking) => {
     const ok = await confirm(
-      `Mark this booking as a no-show? This cancels it and forfeits the ₱${booking.amountPaid.toLocaleString()} already paid — this can't be undone.`,
+      `Mark this booking as a no-show? This cancels it and forfeits the ${money(booking.amountPaid)} already paid — this can't be undone.`,
       { confirmLabel: 'Yes, mark as no-show', cancelLabel: 'Cancel' }
     );
     if (!ok) return;
@@ -549,7 +549,7 @@ const ManageBookings = () => {
   // business and nothing else in the system can check it.
   const markRefundSentByHand = async (booking) => {
     const ok = await confirm(
-      `Record that ₱${(booking.refundAmount || 0).toLocaleString()} has been sent to `
+      `Record that ${money((booking.refundAmount || 0))} has been sent to `
       + `${booking.user?.name || 'the client'} by hand? `
       + 'The automatic GCash refund did not go through, so only do this once you have actually sent it.',
       { confirmLabel: 'Yes, it has been sent', cancelLabel: 'Not yet' },
@@ -636,7 +636,7 @@ const ManageBookings = () => {
     if (paid >= (b.totalPrice || 0)) {
       return `paid in full${how}${b.payment === 'gcash_pending' ? ', GCash pending' : ''}`;
     }
-    return `₱${paid.toLocaleString()} deposit paid${how}`;
+    return `${money(paid)} deposit paid${how}`;
   };
 
   // What happened to this booking, from the times the system actually
@@ -1644,10 +1644,10 @@ const ManageBookings = () => {
               leaves a repair bill behind it. */}
           {booking.condition?.damageCharge > 0 && (
             booking.condition.damageCollectedAt ? (
-              <span style={s.feeSettled}>{peso(booking.condition.damageCharge)} damage settled</span>
+              <span style={s.feeSettled}>{money(booking.condition.damageCharge)} damage settled</span>
             ) : (
               <button style={s.feeBtn} onClick={() => handleCollectDamageCharge(booking)}>
-                Collect {peso(booking.condition.damageCharge)} damage
+                Collect {money(booking.condition.damageCharge)} damage
               </button>
             )
           )}
@@ -1662,20 +1662,20 @@ const ManageBookings = () => {
               habit of it — least of all the client. */}
           {booking.condition?.damageCharge > 0 && (
             booking.condition.damageCollectedAt ? (
-              <span style={s.feeSettled}>{peso(booking.condition.damageCharge)} damage settled</span>
+              <span style={s.feeSettled}>{money(booking.condition.damageCharge)} damage settled</span>
             ) : (
               <button
                 style={s.feeBtn}
                 onClick={() => handleCollectDamageCharge(booking)}
                 title={booking.condition.atReturn?.note || 'Damage recorded at return.'}
               >
-                Collect {peso(booking.condition.damageCharge)} damage
+                Collect {money(booking.condition.damageCharge)} damage
               </button>
             )
           )}
           {booking.fuel?.charge > 0 && (
             booking.fuel.collectedAt ? (
-              <span style={s.feeSettled}>{peso(booking.fuel.charge)} refuelling settled</span>
+              <span style={s.feeSettled}>{money(booking.fuel.charge)} refuelling settled</span>
             ) : (
               <button
                 style={s.feeBtn}
@@ -1684,7 +1684,7 @@ const ManageBookings = () => {
                   ? `Came back ${fuelShortfallLabel(booking)} short of the level it went out with.`
                   : 'Refuelling charge recorded at return.'}
               >
-                Collect {peso(booking.fuel.charge)} refuelling
+                Collect {money(booking.fuel.charge)} refuelling
               </button>
             )
           )}
@@ -1695,7 +1695,7 @@ const ManageBookings = () => {
               </span>
               {booking.lateFee.collectedAt ? (
                 <span style={s.feeSettled}>
-                  {peso(booking.lateFee.amount)} late fee settled
+                  {money(booking.lateFee.amount)} late fee settled
                 </span>
               ) : (
                 <button
@@ -1703,7 +1703,7 @@ const ManageBookings = () => {
                   onClick={() => handleCollectLateFee(booking)}
                   title="One day's rental rate per day of delay, per the booking terms."
                 >
-                  Collect {peso(booking.lateFee.amount)} late fee
+                  Collect {money(booking.lateFee.amount)} late fee
                 </button>
               )}
             </>
@@ -1935,7 +1935,7 @@ const ManageBookings = () => {
               <p style={s.emptyList}>No bookings match.</p>
             ) : pageBookings.map((b) => {
               const stage = stageOf(b);
-              const money = moneyFor(b);
+              const sums = moneyFor(b);
               const race = raceFor(b);
               const on = selected?._id === b._id;
               return (
@@ -1987,8 +1987,8 @@ const ManageBookings = () => {
                   </span>
 
                   <span style={s.rowMoney}>
-                    <span style={s.rowAmount(money.tone)}>₱{money.amount.toLocaleString()}</span>
-                    <span style={s.rowMoneyLabel}>{money.label}</span>
+                    <span style={s.rowAmount(sums.tone)}>{money(sums.amount)}</span>
+                    <span style={s.rowMoneyLabel}>{sums.label}</span>
                   </span>
                 </button>
               );
@@ -2077,7 +2077,7 @@ const ManageBookings = () => {
                   <div style={s.requestCard}>
                     <div style={s.requestLabel}>Refund request</div>
                     <div style={s.requestAsk}>
-                      ₱{(selected.refundAmount || 0).toLocaleString()} back to {selected.user?.name || 'the client'}
+                      {money((selected.refundAmount || 0))} back to {selected.user?.name || 'the client'}
                     </div>
                     {selected.refundReason && <p style={s.requestWords}>&ldquo;{selected.refundReason}&rdquo;</p>}
                     <div style={s.requestBtns}>
@@ -2095,7 +2095,7 @@ const ManageBookings = () => {
                   <div style={s.unsentRefundCard}>
                     <div style={s.unsentRefundLabel}>Refund not sent</div>
                     <div style={s.requestAsk}>
-                      ₱{(selected.refundAmount || 0).toLocaleString()} owed to {selected.user?.name || 'the client'}
+                      {money((selected.refundAmount || 0))} owed to {selected.user?.name || 'the client'}
                     </div>
                     <p style={s.requestWords}>
                       This refund was approved, but the automatic GCash payout did not go through.
@@ -2142,7 +2142,7 @@ const ManageBookings = () => {
                   {moneyStripFor(selected).map((f) => (
                     <div key={f.label} style={s.moneyCell(f.tone === 'gold' && f.amount > 0)}>
                       <div style={s.moneyCellLabel}>{f.label}</div>
-                      <div style={s.moneyCellNum(f.tone, f.amount)}>₱{f.amount.toLocaleString()}</div>
+                      <div style={s.moneyCellNum(f.tone, f.amount)}>{money(f.amount)}</div>
                     </div>
                   ))}
                 </div>
@@ -2154,7 +2154,7 @@ const ManageBookings = () => {
                         <span style={s.ledgerTitle}>{row.title}</span>
                         {row.sub && <span style={s.ledgerSub}>{row.sub}</span>}
                       </span>
-                      <span style={s.ledgerAmount}>₱{row.amount.toLocaleString()}</span>
+                      <span style={s.ledgerAmount}>{money(row.amount)}</span>
                       <span style={s.ledgerTag(row.state)}>{LEDGER_STATE[row.state]}</span>
                     </div>
                   ))}
@@ -2251,8 +2251,8 @@ const ManageBookings = () => {
                         {o.difference === 0
                           ? 'Same price'
                           : o.difference > 0
-                            ? `${peso(o.difference)} more`
-                            : `${peso(Math.abs(o.difference))} back to them`}
+                            ? `${money(o.difference)} more`
+                            : `${money(Math.abs(o.difference))} back to them`}
                       </div>
                     </div>
                   </div>
@@ -2508,11 +2508,11 @@ const ManageBookings = () => {
             <div style={s.cancelSummary}>
               Refund to client:{' '}
               <strong style={s.cancelAmount}>
-                ₱{previewRefund(cancelTarget, cancelForm.reason).toLocaleString()}
+                {money(previewRefund(cancelTarget, cancelForm.reason))}
               </strong>
               {cancelTarget?.amountPaid > 0 && (
                 <span style={s.cancelOfPaid}>
-                  {' '}of ₱{cancelTarget.amountPaid.toLocaleString()} paid
+                  {' '}of {money(cancelTarget.amountPaid)} paid
                 </span>
               )}
               {cancelTarget.payment !== 'paid' && <span style={s.cancelOptionHint}>This booking was never paid, so nothing is refunded.</span>}

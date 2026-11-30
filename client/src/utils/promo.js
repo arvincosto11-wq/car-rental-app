@@ -7,6 +7,8 @@
 // "Sept 25" would appear to end on the 24th.
 
 import { bestLongRentalRule, longRentalDiscountOn, longRentalLabel } from './longRental.js';
+import { money } from './money.js';
+import { roundMoney } from './money.js';
 
 const startOfDayUTC = (date) => {
   const d = new Date(date);
@@ -49,7 +51,7 @@ export const promoCoversRange = (promo, start, end) => {
 export const promoOffer = (promo) => {
   if (!hasPromo(promo)) return '';
   return promo.type === 'amount'
-    ? `₱${Number(promo.value).toLocaleString()} off`
+    ? `${money(Number(promo.value))} off`
     : `${promo.value}% off`;
 };
 
@@ -79,7 +81,7 @@ export const computeBookingPrice = (car, totalDays, start, end, longRentalRules 
   if (promoCoversRange(promo, start, end)) {
     const raw = promo.type === 'amount'
       ? promo.value
-      : Math.round(subtotal * (promo.value / 100));
+      : roundMoney(subtotal * (promo.value / 100));
     // Never below zero, however the promo was configured.
     candidates.push({ kind: 'promo', amount: Math.min(Math.max(raw, 0), subtotal), label: promo.label || '' });
   }

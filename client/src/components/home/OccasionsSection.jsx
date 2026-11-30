@@ -4,6 +4,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import HomeIcon from './HomeIcons';
 import useReveal from '../../hooks/useReveal';
 import { BRAND } from '../../brand';
+import { money } from '../../utils/money';
 
 // Weddings, airport runs, out-of-town trips and group outings.
 //
@@ -32,7 +33,7 @@ const OCCASIONS = [
     icon: 'wedding',
     title: 'Weddings',
     text: 'Hotel to church, church to reception — a decorated car and a driver for the day.',
-    price: 'From ₱4,500',
+    price: `From ${money(4500)}`,
     highlight: true,
     // A white sedan if we have one, which is what a wedding asks for.
     pick: (cars) => byName(cars, 'Mirage G4') || byColour(cars, 'Sedan', 'white') || byCategory(cars, 'Sedan'),

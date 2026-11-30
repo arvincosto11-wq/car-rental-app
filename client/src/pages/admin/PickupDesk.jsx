@@ -10,6 +10,7 @@ import ConditionPhotos from '../../components/ConditionPhotos';
 import { GOLD, GOLD_DARK, ON_GOLD, GOLD_TINT, GOLD_TINT_DARK, goldInk} from '../../theme';
 import api from '../../api';
 import { handoverBlock, handoverBlockMessage } from '../../utils/handoverGuard';
+import { money } from '../../utils/money';
 
 // The counter, as its own job.
 //
@@ -30,7 +31,6 @@ const NO_SHOW_WINDOW_HOURS = 24;
 
 const hoursFromNow = (date) => (new Date(date).getTime() - Date.now()) / (1000 * 60 * 60);
 const isExpired = (date) => !!date && new Date(date) < new Date();
-const peso = (n) => `₱${(n || 0).toLocaleString()}`;
 
 const PickupDesk = () => {
   usePageTitle('Pickup Desk');
@@ -160,7 +160,7 @@ const PickupDesk = () => {
 
   const markNoShow = async (booking) => {
     const ok = await confirm(
-      `Mark this as a no-show? It cancels the booking and forfeits the ${peso(booking.amountPaid)} `
+      `Mark this as a no-show? It cancels the booking and forfeits the ${money(booking.amountPaid)} `
       + 'already paid, and cannot be undone.',
       { confirmLabel: 'Yes, they never came', cancelLabel: 'Go back' }
     );
@@ -180,7 +180,7 @@ const PickupDesk = () => {
 
   const collectBalance = async (booking, remaining) => {
     const ok = await confirm(
-      `Confirm you have received the remaining ${peso(remaining)} from this client, in cash or by GCash.`,
+      `Confirm you have received the remaining ${money(remaining)} from this client, in cash or by GCash.`,
       { confirmLabel: 'Received', cancelLabel: 'Not yet' }
     );
     if (!ok) return;
@@ -379,7 +379,7 @@ const PickupDesk = () => {
                 {' · '}{booking.returnPlace.km} km
               </div>
             )}
-            {booking.deliveryFee > 0 && <div>Charged ₱{booking.deliveryFee.toLocaleString()} on this booking.</div>}
+            {booking.deliveryFee > 0 && <div>Charged {money(booking.deliveryFee)} on this booking.</div>}
           </div>
         )}
 
@@ -461,9 +461,9 @@ const PickupDesk = () => {
             />
             {remaining > 0 ? (
               <div style={s.balanceDue}>
-                <div><strong>{peso(remaining)}</strong> still to collect before the keys go over.</div>
+                <div><strong>{money(remaining)}</strong> still to collect before the keys go over.</div>
                 <button style={s.link} disabled={busy} onClick={() => collectBalance(booking, remaining)}>
-                  Record {peso(remaining)} received
+                  Record {money(remaining)} received
                 </button>
               </div>
             ) : (
@@ -503,7 +503,7 @@ const PickupDesk = () => {
           {!readyToRelease(booking) && !vehicleProblem(booking) && (
             <span style={s.hint}>
               {remaining > 0
-                ? `Take the ${peso(remaining)} and record it, then tick each document you have seen.`
+                ? `Take the ${money(remaining)} and record it, then tick each document you have seen.`
                 : fuel[booking._id] === undefined
                   ? 'Read the fuel gauge before the vehicle leaves — the return is measured against it.'
                   : 'Tick each document once you have seen it.'}

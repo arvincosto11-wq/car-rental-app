@@ -11,6 +11,7 @@ import { offerDeadline, hasEnoughNotice, offerMessage, MIN_NOTICE_HOURS } from '
 import { busySpans, bookingSpan, overlaps } from './availability.js';
 import { instantFrom, phHour, isTradingHour } from './phTime.js';
 import { CLIENT_URL } from '../config/brand.js';
+import { money } from './money.js';
 
 // When a booking can no longer happen on its dates — another reservation was
 // confirmed over it, or the vehicle was pulled off the road — cancelling and
@@ -307,7 +308,7 @@ async function applyOption(booking, option, { confirmPrice = false, paidUpfront 
         promoLabel: booking.promoLabel || '',
         startDate: option.startDate,
         endDate: option.endDate,
-        message: `These dates cost ₱${extra.toLocaleString()} more than your booking.`,
+        message: `These dates cost ${money(extra)} more than your booking.`,
       };
     }
   }
@@ -436,7 +437,7 @@ async function acceptVehicleOffer(booking, index) {
       ok: false,
       needsTopUp: true,
       extraDue: choice.extraDue,
-      message: `That vehicle costs more than your booking. Pay ₱${choice.extraDue.toLocaleString()} by GCash to take it.`,
+      message: `That vehicle costs more than your booking. Pay ${money(choice.extraDue)} by GCash to take it.`,
     };
   }
 

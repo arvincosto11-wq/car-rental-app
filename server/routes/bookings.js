@@ -31,6 +31,7 @@ import { fail } from '../utils/respond.js';
 import { hideClientRatings } from '../utils/privacy.js';
 import { isAbandoned, NO_SHOW_REASON } from '../utils/noShow.js';
 import { handoverBlock, handoverBlockMessage } from '../utils/handoverGuard.js';
+import { money } from '../utils/money.js';
 
 const router = express.Router();
 
@@ -745,7 +746,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
           await refundBookingPayment(booking);
         } catch (err) {
           console.error('Auto-refund failed for booking', booking._id.toString(), err.message);
-          await notifyAdmins('Manual Refund Needed', `Automatic GCash refund failed for a cancelled booking — please refund ₱${booking.amountPaid.toLocaleString()} manually.`, '/admin/manage-bookings');
+          await notifyAdmins('Manual Refund Needed', `Automatic GCash refund failed for a cancelled booking — please refund ${money(booking.amountPaid)} manually.`, '/admin/manage-bookings');
         }
         await booking.save();
 
@@ -794,7 +795,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
           await refundBookingPayment(pending);
         } catch (err) {
           console.error('Auto-refund failed for booking', pending._id.toString(), err.message);
-          await notifyAdmins('Manual Refund Needed', `Automatic GCash refund failed for a cancelled booking — please refund ₱${pending.amountPaid.toLocaleString()} manually.`, '/admin/manage-bookings');
+          await notifyAdmins('Manual Refund Needed', `Automatic GCash refund failed for a cancelled booking — please refund ${money(pending.amountPaid)} manually.`, '/admin/manage-bookings');
         }
         await pending.save();
       }
@@ -986,7 +987,7 @@ router.put('/:id/collect-balance', protect, adminOnly, async (req, res) => {
     booking.amountPaid = booking.totalPrice;
     await booking.save();
 
-    await notifyUser(booking.user, 'Balance Received', `We've recorded your remaining balance of ₱${collected.toLocaleString()} as paid. Thanks!`, '/my-bookings');
+    await notifyUser(booking.user, 'Balance Received', `We've recorded your remaining balance of ${money(collected)} as paid. Thanks!`, '/my-bookings');
 
     res.json(booking);
   } catch (err) {
@@ -1103,7 +1104,7 @@ router.put('/:id/refund-by-hand', protect, adminOnly, async (req, res) => {
     await notifyUser(
       booking.user,
       'Refund sent',
-      `Your ${'₱'}${(booking.refundAmount || 0).toLocaleString()} refund has been sent.`,
+      `Your ${money(booking.refundAmount || 0)} refund has been sent.`,
       '/my-bookings',
       { email: true },
     );
@@ -1428,7 +1429,7 @@ router.put('/:id/refund', protect, adminOnly, async (req, res) => {
     await booking.save();
 
     if (decision === 'approved') {
-      await notifyUser(booking.user, 'Refund Approved', `Your refund of ₱${booking.refundAmount.toLocaleString()} has been approved.`, '/my-bookings', { email: true });
+      await notifyUser(booking.user, 'Refund Approved', `Your refund of ${money(booking.refundAmount)} has been approved.`, '/my-bookings', { email: true });
     } else if (decision === 'declined') {
       await notifyUser(booking.user, 'Refund Declined', 'Your refund request has been declined.', '/my-bookings', { email: true });
     }

@@ -11,6 +11,7 @@ import {
   vehicleStates, vehicleEarnings, demand, clients, operations,
   DOW, TRIP_BUCKETS,
 } from '../../utils/analytics';
+import { money } from '../../utils/money';
 
 // The eight things somebody opens this page to find out. The rail asks
 // them in those words and answers each one before it is clicked, so the
@@ -47,7 +48,6 @@ const leadPhrase = (i) => [
   '8 to 14 days ahead', '2 to 4 weeks ahead', 'over a month ahead',
 ][i] || 'ahead';
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 const pct = (part, whole) => (whole > 0 ? `${Math.round((part / whole) * 100)}%` : '0%');
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -143,7 +143,7 @@ const Analytics = () => {
   // begin. No rules, no striped bars.
   const discountFrom = rules.length ? Math.min(...rules.map((x) => x.minDays)) : null;
 
-  const money = useMemo(() => moneyOverTime(bookings, r), [bookings, r]);
+  const takings = useMemo(() => moneyOverTime(bookings, r), [bookings, r]);
   const extras = useMemo(() => extraCharges(bookings, r), [bookings, r]);
   const fell = useMemo(() => cancellations(bookings, r), [bookings, r]);
   const states = useMemo(() => vehicleStates(cars, bookings, now), [cars, bookings, now]);
@@ -157,11 +157,11 @@ const Analytics = () => {
 
   // Every headline is a sentence, so the rail answers its own question.
   const headlines = {
-    money: money.revenue
-      ? `${peso(money.revenue)} in rental, ${peso(money.due)} still to come in`
+    money: takings.revenue
+      ? `${money(takings.revenue)} in rental, ${money(takings.due)} still to come in`
       : 'No rental revenue in this range',
     extras: extras.total
-      ? `${peso(extras.total)} in extra charges, ${peso(extras.unsettled)} not yet settled`
+      ? `${money(extras.total)} in extra charges, ${money(extras.unsettled)} not yet settled`
       : 'No extra charges in this range',
     cancel: fell.made
       ? `${fell.cancelled} of ${fell.made} bookings were cancelled (${pct(fell.cancelled, fell.made)})`
@@ -393,30 +393,30 @@ const Analytics = () => {
           <div style={s.figures}>
             <div style={s.figure}>
               <span style={s.figureLabel}>Rental revenue</span>
-              <span style={s.figureNum}>{peso(money.revenue)}</span>
+              <span style={s.figureNum}>{money(takings.revenue)}</span>
             </div>
             <div style={s.figure}>
               <span style={s.figureLabel}><span style={s.swatch(gold)} />Collected</span>
-              <span style={s.figureNum}>{peso(money.collected)}</span>
+              <span style={s.figureNum}>{money(takings.collected)}</span>
             </div>
             <div style={s.figure}>
               <span style={s.figureLabel}><span style={s.swatch(hatch, true)} />Still to come</span>
-              <span style={s.figureNum}>{peso(money.due)}</span>
+              <span style={s.figureNum}>{money(takings.due)}</span>
             </div>
           </div>
 
-          {money.columns.length === 0 ? (
+          {takings.columns.length === 0 ? (
             <Empty>No pickups in this range, so nothing was earned.</Empty>
           ) : (
             <>
               <div style={s.columns}>
-                {money.columns.map((c) => {
+                {takings.columns.map((c) => {
                   const max = Math.max(...money.columns.map((x) => x.revenue), 1);
                   const collected = Math.round(((c.revenue - c.due) / max) * 170);
                   const due = Math.round((c.due / max) * 170);
                   return (
                     <div key={c.key} style={s.column}>
-                      <span style={s.columnValue}>{peso(c.revenue)}</span>
+                      <span style={s.columnValue}>{money(c.revenue)}</span>
                       <div style={s.columnStack}>
                         {due > 0 && (
                           <div style={{ height: `${due}px`, background: hatch, border: `1px dashed ${gold}`, borderRadius: '4px 4px 0 0', boxSizing: 'border-box' }} />
@@ -428,7 +428,7 @@ const Analytics = () => {
                   );
                 })}
               </div>
-              <p style={s.note}>{money.byWeek ? 'By week of pickup' : 'By month of pickup'}</p>
+              <p style={s.note}>{takings.byWeek ? 'By week of pickup' : 'By month of pickup'}</p>
             </>
           )}
         </div>
@@ -442,11 +442,11 @@ const Analytics = () => {
           <div style={s.figures}>
             <div style={s.figure}>
               <span style={s.figureLabel}><span style={s.swatch(gold)} />Settled</span>
-              <span style={s.figureNum}>{peso(extras.settled)}</span>
+              <span style={s.figureNum}>{money(extras.settled)}</span>
             </div>
             <div style={s.figure}>
               <span style={s.figureLabel}><span style={s.swatch(hatch, true)} />Unsettled</span>
-              <span style={s.figureNum}>{peso(extras.unsettled)}</span>
+              <span style={s.figureNum}>{money(extras.unsettled)}</span>
             </div>
           </div>
 
@@ -457,7 +457,7 @@ const Analytics = () => {
                   <span style={s.splitName}>{row.label}</span>
                   <span style={{ ...s.splitDesc, display: 'block' }}>{chargeDesc(row.key)}</span>
                 </span>
-                <span style={s.splitTotal}>{peso(row.total)}</span>
+                <span style={s.splitTotal}>{money(row.total)}</span>
               </div>
               {row.total > 0 ? (
                 <>
@@ -466,7 +466,7 @@ const Analytics = () => {
                     { label: 'unsettled', value: row.unsettled, fill: hatch, dashed: true },
                   ]} />
                   <span style={s.splitDesc}>
-                    {peso(row.settled)} settled · {peso(row.unsettled)} still owed
+                    {money(row.settled)} settled · {money(row.unsettled)} still owed
                   </span>
                 </>
               ) : (
@@ -477,7 +477,7 @@ const Analytics = () => {
 
           <p style={s.note}>
             {extras.total
-              ? `Rental ${peso(money.revenue)} plus extras ${peso(extras.total)}: extras add ${pct(extras.total, money.revenue)} on top of the rental.`
+              ? `Rental ${money(takings.revenue)} plus extras ${money(extras.total)}: extras add ${pct(extras.total, takings.revenue)} on top of the rental.`
               : 'Nothing was charged on top of the rental in this range.'}
           </p>
         </div>
@@ -646,8 +646,8 @@ const Analytics = () => {
                     </span>
                   </span>
                 )}
-                <span style={{ ...s.right, fontWeight: '700' }}>{peso(v.earned)}</span>
-                <span style={{ ...s.right, color: text2 }}>{v.earned ? peso(v.perDay) : '—'}</span>
+                <span style={{ ...s.right, fontWeight: '700' }}>{money(v.earned)}</span>
+                <span style={{ ...s.right, color: text2 }}>{v.earned ? money(v.perDay) : '—'}</span>
               </div>
             ))}
           </div>
@@ -759,7 +759,7 @@ const Analytics = () => {
             <div style={s.tile}>
               <span style={s.tileLabel}>Late returns</span>
               <span style={s.tileNum()}>{ops.late}</span>
-              <span style={s.tileSub}>{ops.late ? `${peso(ops.lateFees)} in late fees` : 'None in this range'}</span>
+              <span style={s.tileSub}>{ops.late ? `${money(ops.lateFees)} in late fees` : 'None in this range'}</span>
             </div>
             <div style={s.tile}>
               <span style={s.tileLabel}>Extensions</span>

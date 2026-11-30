@@ -5,6 +5,7 @@ import { timeLeftLabel, offerReasonText, MIN_NOTICE_HOURS } from '../utils/offer
 import { formatMoment, phHour, phYmd, instantFrom, addDays, phDayStart, pickupHours, formatHour } from '../utils/phTime';
 import { GOLD, GOLD_DARK, GOLD_TINT, GOLD_TINT_DARK, ON_GOLD } from '../theme';
 import { useUIFeedback } from '../context/UIFeedbackContext';
+import { money } from '../utils/money';
 
 // Shown on a booking whose dates can no longer be honoured, in place of
 // simply telling the client it was cancelled. The choice is theirs: one of
@@ -114,10 +115,10 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     const upgrade = v.extraDue > 0;
     const ok = await confirm(
       upgrade
-        ? `Move this booking to the ${v.brand} ${v.model}? You'll be sent to GCash to pay ₱${v.extraDue.toLocaleString()} now, `
+        ? `Move this booking to the ${v.brand} ${v.model}? You'll be sent to GCash to pay ${money(v.extraDue)} now, `
           + 'and nothing changes until that payment goes through.'
         : `Move this booking to the ${v.brand} ${v.model}, keeping your dates? This closes the other choices on this offer.`,
-      { confirmLabel: upgrade ? `Pay ₱${v.extraDue.toLocaleString()}` : 'Take this vehicle', cancelLabel: 'Go back' }
+      { confirmLabel: upgrade ? `Pay ${money(v.extraDue)}` : 'Take this vehicle', cancelLabel: 'Go back' }
     );
     if (!ok) return;
     await decide(upgrade ? 'topup' : 'accept', { vehicleIndex: i });
@@ -252,20 +253,20 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     return (
       <div style={s.panel} role="region" aria-label="These dates cost more">
         <div style={s.checkBox}>
-          <div style={s.checkTitle}>These dates cost ₱{priceCheck.extra.toLocaleString()} more</div>
+          <div style={s.checkTitle}>These dates cost {money(priceCheck.extra)} more</div>
           <p style={s.checkBody}>
             {priceCheck.promoLabel
               ? `Your ${priceCheck.promoLabel} discount only covers the dates you originally booked, so it doesn't reach `
               : 'The discount on your booking doesn’t reach '}
             {formatMoment(priceCheck.startDate, booking.hasPickupTime)} → {formatMoment(priceCheck.endDate, booking.hasPickupTime)}.
-            {' '}Your total goes from <strong>₱{priceCheck.wasTotal.toLocaleString()}</strong> to{' '}
-            <strong>₱{priceCheck.newTotal.toLocaleString()}</strong>.
+            {' '}Your total goes from <strong>{money(priceCheck.wasTotal)}</strong> to{' '}
+            <strong>{money(priceCheck.newTotal)}</strong>.
             {priceCheck.payUpfront
               ? ` You have already paid this booking in full, so there is no balance at pickup for the
-                  ₱${priceCheck.extra.toLocaleString()} to join. Settle it now by GCash, or bring it with you when
+                  ${money(priceCheck.extra)} to join. Settle it now by GCash, or bring it with you when
                   you collect the vehicle — whichever suits you. Paying now only moves your dates once the money
                   lands, so backing out of GCash leaves everything exactly as it is.`
-              : ` The extra ₱${priceCheck.extra.toLocaleString()} is added to what you bring at pickup — nothing
+              : ` The extra ${money(priceCheck.extra)} is added to what you bring at pickup — nothing
                   more is taken from your GCash now.`}
             {' '}If you would rather not, take the full refund instead.
           </p>
@@ -278,7 +279,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
                   disabled={busy}
                   onClick={() => decide('topup', priceCheck.payload)}
                 >
-                  Pay ₱{priceCheck.extra.toLocaleString()} now with GCash
+                  Pay {money(priceCheck.extra)} now with GCash
                 </button>
                 <button
                   type="button"
@@ -300,7 +301,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
               </button>
             )}
             <button type="button" style={s.refundBtn} disabled={busy} onClick={() => decide('refund')}>
-              No — refund {refundable > 0 ? `₱${refundable.toLocaleString()}` : 'me'}
+              No — refund {refundable > 0 ? `${money(refundable)}` : 'me'}
             </button>
             <button type="button" style={s.backBtn} disabled={busy} onClick={() => setPriceCheck(null)}>
               Back to the dates
@@ -348,12 +349,12 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
                   <div style={s.optionDates}>{v.brand} {v.model}</div>
                   <div style={s.optionPrice}>
                     {v.extraDue > 0
-                      ? `₱${v.totalPrice.toLocaleString()} — ₱${v.extraDue.toLocaleString()} to pay now by GCash`
+                      ? `${money(v.totalPrice)} — ${money(v.extraDue)} to pay now by GCash`
                       : v.refundDifference > 0
-                        ? `₱${v.totalPrice.toLocaleString()} — ₱${v.refundDifference.toLocaleString()} refunded to you`
+                        ? `${money(v.totalPrice)} — ${money(v.refundDifference)} refunded to you`
                         : v.lowerBy > 0
-                          ? `₱${v.totalPrice.toLocaleString()} — ₱${v.lowerBy.toLocaleString()} less to pay at pickup`
-                          : `₱${v.totalPrice.toLocaleString()} — same price as your booking`}
+                          ? `${money(v.totalPrice)} — ${money(v.lowerBy)} less to pay at pickup`
+                          : `${money(v.totalPrice)} — same price as your booking`}
                   </div>
                   {v.extraDue > 0 && (
                     <div style={s.upgradeNote}>
@@ -371,7 +372,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
                 disabled={busy}
                 onClick={() => takeVehicle(v, i)}
               >
-                {v.extraDue > 0 ? `Pay ₱${v.extraDue.toLocaleString()}` : 'Take this vehicle'}
+                {v.extraDue > 0 ? `Pay ${money(v.extraDue)}` : 'Take this vehicle'}
               </button>
             </div>
           ))}
@@ -399,8 +400,8 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
                   </div>
                   <div style={costsMore ? s.optionPriceUp : s.optionPrice}>
                     {costsMore
-                      ? `₱${option.totalPrice.toLocaleString()} — ₱${(option.totalPrice - booking.totalPrice).toLocaleString()} more`
-                      : `₱${option.totalPrice.toLocaleString()} — same price as your booking`}
+                      ? `${money(option.totalPrice)} — ${money((option.totalPrice - booking.totalPrice))} more`
+                      : `${money(option.totalPrice)} — same price as your booking`}
                   </div>
                 </div>
                 <button
@@ -502,7 +503,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
             : 'Or cancel this booking. Nothing was charged, so there is nothing to refund.'}
         </span>
         <button type="button" style={s.refundBtn} disabled={busy} onClick={() => decide('refund')}>
-          {refundable > 0 ? `Refund ₱${refundable.toLocaleString()}` : 'Cancel my booking'}
+          {refundable > 0 ? `Refund ${money(refundable)}` : 'Cancel my booking'}
         </button>
       </div>
 

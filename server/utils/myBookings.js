@@ -12,8 +12,8 @@
 import { hoursLate, latenessLabel, overdueLabel } from './lateness.js';
 import { isOfferOpen } from './offerWindow.js';
 import { isOverdue, daysOverdue } from './overdue.js';
+import { money } from './money.js';
 
-const peso = (n) => `₱${Math.round(Math.abs(n || 0)).toLocaleString('en-US')}`;
 
 // ── what still has to be paid ────────────────────────────────────────
 //
@@ -52,7 +52,7 @@ export function moneyFor(b, now = new Date()) {
   const rate = days ? rentalTotal / days : 0;
   const lines = [];
 
-  if (rentalTotal) lines.push({ label: `${days} day${days === 1 ? '' : 's'} × ${peso(rate)}`, amount: rentalTotal });
+  if (rentalTotal) lines.push({ label: `${days} day${days === 1 ? '' : 's'} × ${money(rate)}`, amount: rentalTotal });
   if (b.deliveryFee) lines.push({ label: 'Delivery', amount: b.deliveryFee });
   // A discount is money the client never has to find, so it reads as a
   // subtraction rather than as a smaller total with no explanation.
@@ -105,11 +105,16 @@ const oweWhen = (b) => {
 };
 
 // The one line used where a booking is only a row.
-export function moneySummary(money) {
-  if (!money.paid && !money.owe) return 'Nothing was charged';
-  if (money.owe) return `${peso(money.cost)} · ${peso(money.owe)} to pay ${money.oweWhen}`;
-  if (money.back) return `${peso(money.paid)} paid · ${peso(money.back)} came back`;
-  return `${peso(money.cost)} · all paid`;
+//
+// The parameter is `sums`, not `money`: that name now belongs to the
+// shared formatter this file imports, and a parameter of the same name
+// would hide it — which is exactly what happened when the peso helper was
+// replaced everywhere at once, and what the test caught.
+export function moneySummary(sums) {
+  if (!sums.paid && !sums.owe) return 'Nothing was charged';
+  if (sums.owe) return `${money(sums.cost)} · ${money(sums.owe)} to pay ${sums.oweWhen}`;
+  if (sums.back) return `${money(sums.paid)} paid · ${money(sums.back)} came back`;
+  return `${money(sums.cost)} · all paid`;
 }
 
 // ── where it has got to ──────────────────────────────────────────────
@@ -161,13 +166,13 @@ const dayOf = (iso) => new Date(iso).toLocaleDateString('en-US', { weekday: 'sho
 const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
 
 export function sentenceFor(b, now = new Date()) {
-  const money = moneyFor(b, now);
+  const sums = moneyFor(b, now);
 
   if (b.status === 'cancelled') {
     if (b.refundStatus === 'requested') return 'You asked for a refund — the office is deciding';
     if (b.refundStatus === 'declined') return 'Cancelled — refund declined';
-    if (money.back) return `Cancelled — ${peso(money.back)} refunded`;
-    if (!money.paid) return 'Cancelled — nothing was charged';
+    if (sums.back) return `Cancelled — ${money(sums.back)} refunded`;
+    if (!sums.paid) return 'Cancelled — nothing was charged';
     return 'Cancelled — you haven’t asked for a refund';
   }
 
@@ -178,7 +183,7 @@ export function sentenceFor(b, now = new Date()) {
   if (b.status === 'completed') {
     const late = hoursLate(b.endDate, b.returnedAt);
     const how = late > 0 ? latenessLabel(late, b.lateFee?.days).replace('Returned ', 'Returned ') : 'Returned on time';
-    if (money.owe) return `${how} — ${peso(money.owe)} left to pay`;
+    if (sums.owe) return `${how} — ${money(sums.owe)} left to pay`;
     if (!b.carRating?.ratedAt) return `${how} · not rated yet`;
     // The three scores average into `overall`; that is the one number a
     // client recognises as what they gave it.
@@ -255,7 +260,7 @@ export function actionKeysFor(b, now = new Date()) {
 const feeWords = (lines) => {
   const fees = lines.filter((l) => l.kind === 'fee');
   // 'Late fee · 6 h late' is a receipt label; in a sentence it is a late fee.
-  const said = fees.map((l) => `${peso(l.amount)} ${l.label.split(' · ')[0].toLowerCase()}`);
+  const said = fees.map((l) => `${money(l.amount)} ${l.label.split(' · ')[0].toLowerCase()}`);
   if (said.length === 0) return '';
   if (said.length === 1) return said[0];
   return `${said.slice(0, -1).join(', ')}, plus ${said[said.length - 1]}`;
@@ -263,7 +268,7 @@ const feeWords = (lines) => {
 
 export function subFor(b, now = new Date()) {
   const rate = b.car?.pricePerDay || 0;
-  const money = moneyFor(b, now);
+  const sums = moneyFor(b, now);
   const out = !!b.collectedAt && !b.returnedAt;
 
   if (isOfferOpen(b.adjustOffer, now)) {
@@ -275,24 +280,24 @@ export function subFor(b, now = new Date()) {
 
   if (b.status === 'cancelled') {
     if (b.refundStatus === 'requested') return 'They’ll tell you how much comes back.';
-    if (b.refundStatus === 'declined') return money.paid ? `The ${peso(money.paid)} that was paid was kept.` : '';
-    if (!money.paid) return 'Nothing was charged.';
+    if (b.refundStatus === 'declined') return sums.paid ? `The ${money(sums.paid)} that was paid was kept.` : '';
+    if (!sums.paid) return 'Nothing was charged.';
     return '';
   }
 
   if (b.status === 'completed') {
-    const fees = feeWords(money.lines);
-    if (money.owe > 0 && fees) return `That is ${fees}.`;
+    const fees = feeWords(sums.lines);
+    if (sums.owe > 0 && fees) return `That is ${fees}.`;
     if (!b.carRating?.ratedAt) return 'A rating takes a moment, and it’s what the next client goes on.';
     return '';
   }
 
   if (out) {
     if (isOverdue(b, now)) {
-      return `The late fee is one day’s rental (${peso(rate)}) for every day it’s late.`
+      return `The late fee is one day’s rental (${money(rate)}) for every day it’s late.`
         + ' Bring it back, or ask to keep it longer.';
     }
-    return `Returning late adds one day’s rental (${peso(rate)}) for each day.`;
+    return `Returning late adds one day’s rental (${money(rate)}) for each day.`;
   }
 
   if (b.payment === 'gcash_pending') return 'Nothing has been charged yet.';
@@ -303,6 +308,6 @@ export function subFor(b, now = new Date()) {
   if (b.status === 'pending') return 'You’ll get a notification as soon as the office answers.';
 
   // Confirmed, and the pickup still ahead.
-  if (money.owe > 0) return `Bring your driver’s license and ${peso(money.owe)} for the balance.`;
+  if (sums.owe > 0) return `Bring your driver’s license and ${money(sums.owe)} for the balance.`;
   return 'Bring your driver’s license when you pick it up.';
 }

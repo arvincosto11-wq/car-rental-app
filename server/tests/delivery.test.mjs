@@ -27,7 +27,7 @@ export default function run() {
   check('a point against itself is zero', haversineKm(BASE, BASE), 0);
 
   group('what a leg costs');
-  // 13.6 km, first 3 free, 10.6 chargeable at ₱25.
+  // 13.6 km, first 3 free, 10.6 chargeable at $25.
   check('Legazpi', legQuote(LEGAZPI, unset).fee, 265);
   check('and shows its working', legQuote(LEGAZPI, unset).chargeableKm, 10.6);
   check('Tabaco, further out', legQuote(TABACO, unset).fee, 638);
@@ -112,7 +112,7 @@ export default function run() {
   check('and the old one is not', legQuote(BASE, moved).fee, 265);
 
   group('the fee survives the vehicle changing');
-  // 5 days at ₱2,000 plus ₱265 delivered to Legazpi. Swapping to a cheaper
+  // 5 days at $2,000 plus $265 delivered to Legazpi. Swapping to a cheaper
   // vehicle on day three must reprice the DAYS and leave the delivery
   // alone: that drive happened once, and it did not happen again because a
   // different car finished the trip.

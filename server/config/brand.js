@@ -38,6 +38,17 @@ export const BRAND = {
 // itself; the fallback is the live site.
 export const CLIENT_URL = process.env.CLIENT_URL || 'https://rent-a-ride-albay.vercel.app';
 
+// Where this deployment operates, and in what units. The twin of LOCALE in
+// client/src/brand.js — the server prints money into emails and refusal
+// messages, so it needs the same answer the browser gives.
+export const LOCALE = {
+  currency: 'USD',
+  currencySymbol: '$',
+  locale: 'en-US',
+  timezone: 'America/Phoenix',
+  distanceUnit: 'mi',
+};
+
 // The brand accent, for the one place the server draws anything: email.
 //
 // The same two values as the client's brand.js. Mail clients strip

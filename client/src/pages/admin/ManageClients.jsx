@@ -7,6 +7,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import { latenessLabel, hoursLate } from '../../utils/lateness';
 import api from '../../api';
 import { useUIFeedback } from '../../context/UIFeedbackContext';
+import { money } from '../../utils/money';
 
 // The two kinds of people on the other side of a booking: clients, who rent
 // vehicles, and owners, who put their own vehicles on the site.
@@ -37,7 +38,6 @@ const initialsOf = (name) => {
   return ((words[0][0] || '') + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
 };
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 // Our own month names rather than the browser's: en-GB says "Sept", and
 // every other date in the admin says "Sep".
@@ -603,7 +603,7 @@ const ManageClients = () => {
   };
 
   const refundOf = (b) => {
-    if (b.refundStatus === 'approved') return { text: `Refunded ${peso(b.refundAmount)}`, strong: true };
+    if (b.refundStatus === 'approved') return { text: `Refunded ${money(b.refundAmount)}`, strong: true };
     if (b.refundStatus === 'declined') return { text: 'Refund declined', strong: true };
     if (b.status === 'cancelled') return { text: 'No refund due', strong: false };
     if (b.status === 'completed') return { text: 'No refund due', strong: false };
@@ -788,7 +788,7 @@ const ManageClients = () => {
             <div style={s.monthList}>
               {m.items.map((b) => {
                 const state = statusOf(b);
-                const money = refundOf(b);
+                const refund = refundOf(b);
                 return (
                   <div key={b._id} style={s.histItem}>
                     <span style={{ minWidth: 0 }}>
@@ -797,7 +797,7 @@ const ManageClients = () => {
                     </span>
                     <span style={s.histDates}>{dateRange(b.startDate, b.endDate)}</span>
                     <span style={s.pill(state.kind)}>{state.label}</span>
-                    <span style={s.refund(money.strong)}>{money.text}</span>
+                    <span style={s.refund(refund.strong)}>{refund.text}</span>
                   </div>
                 );
               })}

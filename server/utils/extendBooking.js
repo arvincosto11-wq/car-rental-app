@@ -14,6 +14,7 @@ import { CLIENT_URL } from '../config/brand.js';
 import {
   instantFrom, phYmd, phHour, addDays, daysBetween, turnaroundHoursFor, formatMoment,
 } from './phTime.js';
+import { money } from './money.js';
 
 // Making a booking longer.
 //
@@ -365,7 +366,7 @@ export async function confirmExtension(booking) {
 
     await notifyAdmins(
       returned ? 'Extension paid after booking closed' : 'Extension payment needs refunding by hand',
-      `A client paid ₱${pending.amount.toLocaleString()} to extend a booking that was already `
+      `A client paid ${money(pending.amount)} to extend a booking that was already `
         + `${booking.status}. `
         + (returned
           ? 'It has been refunded automatically.'
@@ -375,7 +376,7 @@ export async function confirmExtension(booking) {
     await notifyUser(
       booking.user,
       'Extension could not be applied',
-      `That booking had already been closed, so it could not be extended. The ₱${pending.amount.toLocaleString()} you paid `
+      `That booking had already been closed, so it could not be extended. The ${money(pending.amount)} you paid `
         + (returned ? 'is being refunded to you.' : 'will be refunded to you — we are arranging it now.'),
       '/my-bookings',
       // Money moved. A line in a bell they may never open is not enough.
@@ -384,8 +385,8 @@ export async function confirmExtension(booking) {
     return {
       ok: false,
       message: returned
-        ? `This booking had already been closed, so it could not be extended. The ₱${pending.amount.toLocaleString()} you paid is being refunded.`
-        : `This booking had already been closed, so it could not be extended. We are arranging the refund of your ₱${pending.amount.toLocaleString()} now.`,
+        ? `This booking had already been closed, so it could not be extended. The ${money(pending.amount)} you paid is being refunded.`
+        : `This booking had already been closed, so it could not be extended. We are arranging the refund of your ${money(pending.amount)} now.`,
     };
   }
 
@@ -406,7 +407,7 @@ export async function confirmExtension(booking) {
     await booking.save();
     await notifyAdmins(
       'Extension paid but dates unavailable',
-      `A client paid ₱${pending.amount.toLocaleString()} to extend a booking and the days went before it landed. `
+      `A client paid ${money(pending.amount)} to extend a booking and the days went before it landed. `
         + 'The amount is on their booking and comes back with any refund they take.',
       '/admin/manage-bookings'
     );
@@ -449,7 +450,7 @@ export async function confirmExtension(booking) {
   );
   await notifyAdmins(
     'Booking Extended',
-    `A client extended a booking by ${pending.days} day${pending.days === 1 ? '' : 's'} and paid ₱${pending.amount.toLocaleString()}.`,
+    `A client extended a booking by ${pending.days} day${pending.days === 1 ? '' : 's'} and paid ${money(pending.amount)}.`,
     '/admin/manage-bookings'
   );
 

@@ -9,6 +9,7 @@ import useFavorites from '../hooks/useFavorites';
 import api from '../api';
 import PromoBadge from '../components/PromoBadge';
 import { unbookable, availabilityLabel } from '../utils/vehicleAvailability';
+import { money } from '../utils/money';
 
 const MyFavorites = () => {
   usePageTitle('My Favorites');
@@ -114,7 +115,7 @@ const MyFavorites = () => {
                   style={{ position: 'absolute', top: '10px', right: '10px' }}
                 />
                 <PromoBadge promo={car.promo} isDark={isDark} style={styles.promoBadge} />
-                <span style={styles.priceBadge}>₱{car.pricePerDay} / day</span>
+                <span style={styles.priceBadge}>{money(car.pricePerDay)} / day</span>
               </div>
               <div style={styles.cardBody}>
                 <h3 style={styles.carName}>{car.brand} {car.model}</h3>

@@ -28,12 +28,23 @@ export default function run() {
   group('The two sides always add back up');
 
   // The whole point of rounding one side and subtracting for the other.
-  // 1667 at 80% is 1333.6 — rounding both independently gives 1334 + 333,
-  // which is one peso more than came in.
+  // $1,667 at 80% is $1,333.60, and the business takes what is left.
+  //
+  // Rounded to the CENT, not to the dollar. Rounding a split to whole
+  // dollars loses up to 99 cents a time, and these two figures are paid to
+  // two different people out of one sum that really came in.
   const odd = splitFor(at80(1667));
   check('an awkward amount still reconciles', odd.owner + odd.operator, 1667);
-  check('the owner gets the rounded share', odd.owner, 1334);
-  check('the business takes what is left', odd.operator, 333);
+  check('the owner gets the rounded share', odd.owner, 1333.6);
+  check('the business takes what is left', odd.operator, 333.4);
+
+  // A third of a dollar is where rounding to the cent earns its keep.
+  const cents = splitFor({ subtotal: 100, ownerShare: { percent: 33 } });
+  check('a third of a hundred goes to the cent', cents.owner, 33);
+  check('and the remainder is exact', cents.operator, 67);
+  const awkward = splitFor({ subtotal: 10.01, ownerShare: { percent: 33 } });
+  check('cents in, cents out', awkward.owner, 3.3);
+  check('with no invented fraction', awkward.owner + awkward.operator, 10.01);
 
   const third = splitFor({ subtotal: 1000, ownerShare: { percent: 33 } });
   check('a third of a thousand reconciles too', third.owner + third.operator, 1000);

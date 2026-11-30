@@ -38,12 +38,12 @@ export default function run() {
 
   group('the money, in one shape');
   const plain = moneyFor(booking());
-  check('the rental is a line', plain.lines[0].label, '1 day × ₱2,000');
+  check('the rental is a line', plain.lines[0].label, '1 day × $2,000');
   check('what it costs', plain.cost, 2000);
   check('what has been paid', plain.paid, 400);
   check('what is left', plain.owe, 1600);
   check('and when it is wanted', plain.oweWhen, 'at pickup');
-  check('said in one line', moneySummary(plain), '₱2,000 · ₱1,600 to pay at pickup');
+  check('said in one line', moneySummary(plain), '$2,000 · $1,600 to pay at pickup');
 
   // A discount is money the client never has to find.
   const discounted = moneyFor(booking({ discountAmount: 300, promoLabel: 'Promo ALBAY300', totalPrice: 1700 }));
@@ -60,7 +60,7 @@ export default function run() {
     car: { brand: 'Toyota', model: 'Corolla', pricePerDay: 2000 },
   });
   const oldMoney = moneyFor(oldTrip, now);
-  check('the rate is the one that was charged', oldMoney.lines[0].label, '2 days × ₱130');
+  check('the rate is the one that was charged', oldMoney.lines[0].label, '2 days × $130');
   check('not the one on the vehicle today', oldMoney.lines[0].amount, 260);
   check('so the lines agree with the total', oldMoney.cost, 260);
   check('and what is left is what is left', oldMoney.owe, 208);
@@ -89,7 +89,7 @@ export default function run() {
   const refunded = moneyFor(booking({ status: 'cancelled', amountPaid: 400, refundStatus: 'approved', refundAmount: 400 }));
   check('nothing to collect', refunded.owe, 0);
   check('money came back', refunded.back, 400);
-  check('said in one line', moneySummary(refunded), '₱400 paid · ₱400 came back');
+  check('said in one line', moneySummary(refunded), '$400 paid · $400 came back');
   check('nothing paid, nothing charged', moneySummary(moneyFor(booking({ status: 'cancelled', amountPaid: 0 }))), 'Nothing was charged');
 
   group('how far along it is');
@@ -135,7 +135,7 @@ export default function run() {
   check('still out and late',
     sentenceFor(overdue, now).startsWith('Due back at'), true);
   check('cancelled with money back',
-    sentenceFor(booking({ status: 'cancelled', refundStatus: 'approved', refundAmount: 400 }), now), 'Cancelled — ₱400 refunded');
+    sentenceFor(booking({ status: 'cancelled', refundStatus: 'approved', refundAmount: 400 }), now), 'Cancelled — $400 refunded');
   check('cancelled, nothing charged',
     sentenceFor(booking({ status: 'cancelled', amountPaid: 0 }), now), 'Cancelled — nothing was charged');
   check('finished and rated',
@@ -144,7 +144,7 @@ export default function run() {
   check('finished, not rated',
     sentenceFor(booking({ status: 'completed', amountPaid: 2000 }), now), 'Returned on time · not rated yet');
   check('money still owed after a trip',
-    sentenceFor(charged, now).endsWith('₱2,350 left to pay'), true);
+    sentenceFor(charged, now).endsWith('$2,350 left to pay'), true);
 
   group('what the client may do');
   check('a trip ahead can be questioned or asked back',
@@ -226,15 +226,15 @@ export default function run() {
     overMoney.lines.find((l) => l.label.startsWith('Late fee so far')).amount, 6000);
 
   group('what the state means for the client');
-  check('a vehicle still out', subFor(still, now).startsWith('The late fee is one day’s rental (₱2,000)'), true);
+  check('a vehicle still out', subFor(still, now).startsWith('The late fee is one day’s rental ($2,000)'), true);
   check('one not yet due',
     subFor(booking({ collectedAt: '2026-10-12T23:00:00Z', endDate: '2026-10-18T23:00:00Z' }), now),
-    'Returning late adds one day’s rental (₱2,000) for each day.');
+    'Returning late adds one day’s rental ($2,000) for each day.');
   check('a trip ahead says what to bring',
-    subFor(booking(), now), 'Bring your driver’s license and ₱1,600 for the balance.');
+    subFor(booking(), now), 'Bring your driver’s license and $1,600 for the balance.');
   check('one already paid for',
     subFor(booking({ amountPaid: 2000 }), now), 'Bring your driver’s license when you pick it up.');
-  check('charges after a trip are named', subFor(charged, now), 'That is ₱2,000 late fee, plus ₱350 fuel.');
+  check('charges after a trip are named', subFor(charged, now), 'That is $2,000 late fee, plus $350 fuel.');
   check('a date change says what holds until then',
     subFor(booking({ rescheduleRequest: { status: 'pending' } }), now).startsWith('Until they answer, it stays on'), true);
   check('an offer names the dates',

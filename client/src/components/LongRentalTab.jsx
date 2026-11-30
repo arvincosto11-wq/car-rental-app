@@ -5,6 +5,7 @@ import { invalidateLongRentalRules } from '../hooks/useLongRentalRules';
 import { findInversions, validateLongRentalRule, findRuleConflicts, conflictMessage, existingClashNote } from '../utils/longRental';
 import { GOLD, GOLD_DARK, GOLD_TINT, GOLD_TINT_DARK, ON_GOLD } from '../theme';
 import { afterDiscount, DEFAULT_OWNER_PERCENT } from '../utils/revenueShare';
+import { money } from '../utils/money';
 
 // The "Long-Rental" tab of the Discounts panel: "book N days or more, get
 // P% off" rules. One rule can cover every vehicle (including ones added
@@ -359,8 +360,8 @@ const LongRentalTab = ({ cars, isDark, onRulesChanged }) => {
 
         {formValid && (
           <div style={s.preview}>
-            Example on a ₱{EXAMPLE_RATE.toLocaleString()}/day vehicle: {days} days drops from
-            ₱{before.toLocaleString()} to <strong style={{ color: gold }}>₱{after.toLocaleString()}</strong>.
+            Example on a {money(EXAMPLE_RATE)}/day vehicle: {days} days drops from
+            {money(before)} to <strong style={{ color: gold }}>{money(after)}</strong>.
           </div>
         )}
 
@@ -371,8 +372,8 @@ const LongRentalTab = ({ cars, isDark, onRulesChanged }) => {
             </div>
             {costly.map(({ car, perDay }) => (
               <div key={car._id} style={s.costRow}>
-                {car.brand} {car.model} (₱{car.pricePerDay.toLocaleString()} a day): you pay
-                {' '}₱{perDay.toLocaleString()} a day — ₱{(perDay * days).toLocaleString()} on a {days}-day
+                {car.brand} {car.model} ({money(car.pricePerDay)} a day): you pay
+                {' '}{money(perDay)} a day — {money((perDay * days))} on a {days}-day
                 booking, and more on a longer one.
               </div>
             ))}

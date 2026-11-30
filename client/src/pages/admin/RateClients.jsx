@@ -15,6 +15,7 @@ import StarRating from '../../components/StarRating';
 import StarPicker from '../../components/StarPicker';
 import ClientRatingModal from '../../components/ClientRatingModal';
 import { clientScoreLabel } from '../../utils/clientScore';
+import { money } from '../../utils/money';
 
 // What the stars mean, said in words beside them. A number out of five is
 // not an opinion anybody holds; "fine" and "good" are.
@@ -171,7 +172,7 @@ const RateClients = () => {
     if (charged > 0) {
       facts.push({
         label: 'Charges',
-        value: owed > 0 ? `₱${owed.toLocaleString()} not settled` : 'All settled',
+        value: owed > 0 ? `${money(owed)} not settled` : 'All settled',
         tone: owed > 0 ? 'bad' : 'good',
       });
     }

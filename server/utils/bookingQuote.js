@@ -18,12 +18,13 @@
 import { computeBookingPrice } from './promo.js';
 import { deliveryQuote } from './delivery.js';
 import { daysBetween } from './phTime.js';
+import { money, ceilMoney } from './money.js';
 
 // A fifth of the total, taken to book. Rounded UP so the balance left to
 // settle is never a few centavos more than the stated remainder.
 export const DEPOSIT_PCT = 20;
 
-export const depositOn = (totalPrice) => Math.ceil(totalPrice * (DEPOSIT_PCT / 100));
+export const depositOn = (totalPrice) => ceilMoney(totalPrice * (DEPOSIT_PCT / 100));
 
 // start and end are moments, not days: both are built from the one pickup
 // hour the client chooses, so the span is a whole number of days and this
@@ -76,11 +77,11 @@ export const quoteBooking = ({
   // from Legazpi is two drives, and one line would hide that.
   const lines = [];
   // On the subtotal, not the days: with the vehicle still loading the days
-  // are known and the rate is not, and "3 days × ₱0" is not a receipt line.
+  // are known and the rate is not, and "3 days × $0" is not a receipt line.
   if (subtotal > 0) {
     lines.push({
       key: 'rental',
-      label: `${totalDays} day${totalDays === 1 ? '' : 's'} × ₱${ratePerDay.toLocaleString()}`,
+      label: `${totalDays} day${totalDays === 1 ? '' : 's'} × ${money(ratePerDay)}`,
       amount: subtotal,
     });
   }

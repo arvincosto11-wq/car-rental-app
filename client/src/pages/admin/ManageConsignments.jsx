@@ -13,6 +13,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import { DEFAULT_OWNER_PERCENT } from '../../utils/revenueShare';
 import api from '../../api';
 import { VehicleIcon, TickIcon, ArrowIcon } from '../../components/adminConsignIcons';
+import { money } from '../../utils/money';
 
 // The register of vehicles owners have placed with us.
 //
@@ -39,7 +40,6 @@ import { VehicleIcon, TickIcon, ArrowIcon } from '../../components/adminConsignI
 // each fetched for itself they could be refreshed one without the other,
 // which showed an owner as owed and settled at the same moment.
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 
 // The period the earnings figures are read over. Owed and coming ignore
 // it — see PayoutSummary — so only this one read is scoped.
@@ -222,7 +222,7 @@ const ManageConsignments = () => {
             </div>
             <div style={s.bandTitle}>{a.brand} {a.model} · {a.year} from {a.owner?.name || 'Unknown'}</div>
             <div style={s.bandMeta}>
-              {a.suggestedPricePerDay ? `Owner suggests ${peso(a.suggestedPricePerDay)} a day` : 'No rate suggested'}
+              {a.suggestedPricePerDay ? `Owner suggests ${money(a.suggestedPricePerDay)} a day` : 'No rate suggested'}
               {' · applied '}
               {new Date(a.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
             </div>

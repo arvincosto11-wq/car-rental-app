@@ -18,6 +18,7 @@ import { formatMoment } from '../../utils/phTime';
 import { fuelLabel } from '../../utils/fuel';
 import { hoursLate, overdueLabel } from '../../utils/lateness';
 import { BRAND } from '../../brand';
+import { money } from '../../utils/money';
 
 
 
@@ -618,13 +619,13 @@ const ConsignorDashboard = () => {
       </div>
 
       <div style={s.histRight}>
-        <span style={s.histTotal}>₱{splitFor(b).owner.toLocaleString()}</span>
+        <span style={s.histTotal}>{money(splitFor(b).owner)}</span>
         <span style={s.histPay}>{formatPayment(b.payment)}</span>
         {adminCoveredFor(b) > 0 && (
-          <span style={s.histCovered}>{b.promoLabel || 'Promo'} · ₱{adminCoveredFor(b).toLocaleString()} covered by admin</span>
+          <span style={s.histCovered}>{b.promoLabel || 'Promo'} · {money(adminCoveredFor(b))} covered by admin</span>
         )}
-        {b.refundStatus === 'requested' && <span style={s.chip('blue')}>Refund requested · ₱{b.refundAmount?.toLocaleString() ?? 0}</span>}
-        {b.refundStatus === 'approved' && <span style={s.chip('blue')}>Refund approved · ₱{b.refundAmount?.toLocaleString() ?? 0}</span>}
+        {b.refundStatus === 'requested' && <span style={s.chip('blue')}>Refund requested · {money(b.refundAmount ?? 0)}</span>}
+        {b.refundStatus === 'approved' && <span style={s.chip('blue')}>Refund approved · {money(b.refundAmount ?? 0)}</span>}
         {b.refundStatus === 'declined' && <span style={s.chip('neutral')}>Refund declined</span>}
       </div>
     </div>
@@ -759,7 +760,7 @@ const ConsignorDashboard = () => {
                     ))}
                   </div>
                   <div style={s.earningsRow}>
-                    <span style={s.earningsNum}>₱{earnings[earningsPeriod].toLocaleString()}</span>
+                    <span style={s.earningsNum}>{money(earnings[earningsPeriod])}</span>
                     <span style={s.earningsNote}>
                       {perCarEarnings.reduce((n, e) => n + e.count, 0)} booking
                       {perCarEarnings.reduce((n, e) => n + e.count, 0) === 1 ? '' : 's'} · confirmed &amp; completed
@@ -773,17 +774,17 @@ const ConsignorDashboard = () => {
                     <div style={s.breakdown}>
                       <div style={s.breakdownRow}>
                         <span style={s.breakdownLabel}>Rental taken</span>
-                        <span style={s.breakdownValue}>₱{shown.base.toLocaleString()}</span>
+                        <span style={s.breakdownValue}>{money(shown.base)}</span>
                       </div>
                       {shown.operator > 0 && (
                         <div style={s.breakdownRow}>
                           <span style={s.breakdownLabel}>Management fee</span>
-                          <span style={s.breakdownValue}>−₱{shown.operator.toLocaleString()}</span>
+                          <span style={s.breakdownValue}>−{money(shown.operator)}</span>
                         </div>
                       )}
                       <div style={s.breakdownRow}>
                         <span style={s.breakdownLabel}>Your share</span>
-                        <span style={s.breakdownMine}>₱{shown.owner.toLocaleString()}</span>
+                        <span style={s.breakdownMine}>{money(shown.owner)}</span>
                       </div>
                       <p style={s.breakdownNote}>
                         Worked out on the rental only — delivery, late, fuel and damage charges are
@@ -803,7 +804,7 @@ const ConsignorDashboard = () => {
                               {car.brand} {car.model}
                               <span style={s.perCarCount}>{count} booking{count === 1 ? '' : 's'}</span>
                             </span>
-                            <span style={s.perCarAmount}>₱{total.toLocaleString()}</span>
+                            <span style={s.perCarAmount}>{money(total)}</span>
                           </div>
                           <div style={s.perCarBarTrack}>
                             <div style={s.perCarBarFill(maxCarEarning > 0 ? (total / maxCarEarning) * 100 : 0)} />
@@ -860,7 +861,7 @@ const ConsignorDashboard = () => {
                         </div>
                         <div style={s.vehicleTitle}>{c.brand} {c.model} {c.year}</div>
                         <div style={s.vehicleSpecs}>
-                          {c.plateNumber} · {c.category} · {c.transmission} · Suggested ₱{c.suggestedPricePerDay}/day
+                          {c.plateNumber} · {c.category} · {c.transmission} · Suggested {money(c.suggestedPricePerDay)}/day
                         </div>
 
                         {c.status === 'declined' && c.adminNotes && (
@@ -924,7 +925,7 @@ const ConsignorDashboard = () => {
                         <span style={s.recentDates}>
                           {new Date(b.startDate).toLocaleDateString()} → {new Date(b.endDate).toLocaleDateString()}
                         </span>
-                        <span style={s.recentTotal}>₱{splitFor(b).owner.toLocaleString()}</span>
+                        <span style={s.recentTotal}>{money(splitFor(b).owner)}</span>
                         <span style={statusPill(b.status)}>{b.status}</span>
                       </div>
                     ))}

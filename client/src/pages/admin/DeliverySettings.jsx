@@ -10,6 +10,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import { legQuote } from '../../utils/delivery';
 import { useUIFeedback } from '../../context/UIFeedbackContext';
 import api from '../../api';
+import { money } from '../../utils/money';
 
 const pin = (color) => L.divIcon({
   className: '',
@@ -203,7 +204,7 @@ const DeliverySettings = () => {
             {samples.map((x) => (
               <div key={x.name}>
                 {x.name} — {x.ok ? (
-                  <>{x.km} km · <span style={s.exampleFee}>{x.fee > 0 ? `₱${x.fee.toLocaleString()}` : 'free'}</span></>
+                  <>{x.km} km · <span style={s.exampleFee}>{x.fee > 0 ? `${money(x.fee)}` : 'free'}</span></>
                 ) : (
                   <span>{x.km} km · too far</span>
                 )}

@@ -3,7 +3,7 @@ import { quoteBooking, depositOn, daysFor, DEPOSIT_PCT } from '../utils/bookingQ
 import { DEFAULTS } from '../utils/delivery.js';
 import { instantFrom } from '../utils/phTime.js';
 
-// The office, Legazpi (₱265 a leg) and Tabaco (₱638 a leg) — the same three
+// The office, Legazpi ($265 a leg) and Tabaco ($638 a leg) — the same three
 // places the delivery tests price, so a change there shows up here as a
 // changed total rather than a silently different quote.
 const OFFICE = null;
@@ -48,10 +48,10 @@ export default function run() {
   check('a fifth to book', plain.depositDue, 1200);
   check('the rest at pickup', plain.balanceDue, 4800);
   check('one line on the receipt', plain.lines.length, 1);
-  check('and it shows the working', plain.lines[0].label, '3 days × ₱2,000');
+  check('and it shows the working', plain.lines[0].label, '3 days × $2,000');
 
   group('a single day reads as one day, not 1 days');
-  check('label', quoteBooking({ car: plainCar, ...span(20, 21), settings: unset }).lines[0].label, '1 day × ₱2,000');
+  check('label', quoteBooking({ car: plainCar, ...span(20, 21), settings: unset }).lines[0].label, '1 day × $2,000');
 
   group('a promo comes off the rental');
   const promoed = quoteBooking({ car: promoCar, ...span(20, 23), settings: unset });
@@ -130,11 +130,21 @@ export default function run() {
   check('and they add back up to the total', part.depositDue + part.balanceDue, part.totalPrice);
 
   group('the deposit rounds up, so the balance is never short');
-  // ₱2,001 for a day: a fifth is 400.20. Rounding down would leave a balance
-  // 20 centavos larger than the stated remainder.
+  // $2,001 for a day: a fifth is exactly $400.20, and a fifth of $2,001.01
+  // is $400.202, which rounds up to $400.21 so the balance is never a cent
+  // larger than the figure the client was shown.
+  //
+  // This used to round up to a whole unit — $401 — which was right when
+  // the currency was pesos and every amount in the system was an integer.
+  // In dollars it would overcharge the deposit by 80 cents.
   const odd = quoteBooking({ car: { _id: 'c2', pricePerDay: 2001 }, ...span(20, 21), settings: unset });
-  check('deposit', odd.depositDue, 401);
-  check('balance', odd.balanceDue, 1600);
+  check('deposit', odd.depositDue, 400.2);
+  check('balance', odd.balanceDue, 1600.8);
+
+  const fraction = quoteBooking({ car: { _id: 'c3', pricePerDay: 2001.01 }, ...span(20, 21), settings: unset });
+  check('a fraction of a cent rounds the deposit up', fraction.depositDue, 400.21);
+  check('and the balance absorbs it', fraction.balanceDue, 1600.8);
+  check('which still adds up', fraction.depositDue + fraction.balanceDue, fraction.totalPrice);
   check('they still add up', odd.depositDue + odd.balanceDue, odd.totalPrice);
   check('the share itself', DEPOSIT_PCT, 20);
   check('nothing to pay on nothing', depositOn(0), 0);
@@ -166,7 +176,7 @@ export default function run() {
 
   group('the quote works off the admin settings, not hard-coded rates');
   // Doubling the rate per km must double the fee. The design handoff assumed
-  // ₱20/km with a 40 km limit; the real figures are admin's.
+  // $20/km with a 40 km limit; the real figures are admin's.
   const dearer = quoteBooking({
     car: plainCar, ...span(20, 23), pickupPoint: LEGAZPI,
     settings: { delivery: { ...DEFAULTS, ratePerKm: DEFAULTS.ratePerKm * 2 } },

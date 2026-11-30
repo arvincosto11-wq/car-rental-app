@@ -6,6 +6,7 @@ import { bookingSpan } from './availability.js';
 import { phYmd } from './phTime.js';
 import { refundPercentage } from './refundPolicy.js';
 import { BRAND } from '../config/brand.js';
+import { money } from './money.js';
 
 // The policy itself lives in refundPolicy.js, which has no imports so the
 // client can hold an identical copy — the figure the client is shown before
@@ -17,7 +18,7 @@ export { refundPercentage, refundOutcome } from './refundPolicy.js';
 // What a cancellation can be, and nothing else. 'other' used to be here
 // with a free-typed amount, which made the dialog's own promise — that the
 // reason decides the refund — untrue. It also meant a client could be
-// cancelled and handed back ₱1 with no explanation, which is the shape of
+// cancelled and handed back $1 with no explanation, which is the shape of
 // a scam whatever anybody intended. Old records keep it; nothing new can.
 export const CANCEL_REASONS = [
   'vehicle_unavailable', 'client_requested', 'terms_not_met',
@@ -133,10 +134,10 @@ export const isUnderway = (booking, now = new Date()) => {
 
 // The full message the client receives, and the short line shown beside
 // the refund on their bookings page. Kept apart because a full apology
-// reads oddly after "Refund Confirmed: ₱2,000 — Reason:".
+// reads oddly after "Refund Confirmed: $2,000 — Reason:".
 function clientWording(booking, reason, amount, carName, cause, clientNote) {
   const trip = `${carName ? `the ${carName}` : 'your vehicle'} (${formatTripDates(booking.startDate, booking.endDate)})`;
-  const peso = `₱${amount.toLocaleString()}`;
+  const peso = `${money(amount)}`;
 
   if (reason === 'vehicle_unavailable') {
     return {
@@ -244,7 +245,7 @@ export async function cancelBookingWithRefund(booking, { reason, cause = 'unfore
       console.error('Refund failed for booking', booking._id.toString(), err.message);
       await notifyAdmins(
         'Manual Refund Needed',
-        `Automatic refund of ₱${amount.toLocaleString()} failed for a booking cancelled by our team — please refund it manually.`,
+        `Automatic refund of ${money(amount)} failed for a booking cancelled by our team — please refund it manually.`,
         '/admin/manage-bookings'
       );
     }

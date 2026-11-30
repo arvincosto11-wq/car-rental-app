@@ -10,6 +10,7 @@ import usePageTitle from '../../hooks/usePageTitle';
 import ColorPicker, { CAR_COLORS } from '../../components/ColorPicker';
 import { formatPlateNumber, sanitizeDigits, sanitizeDecimal } from '../../utils/inputMasks';
 import { INSPECTION_CHECKS } from '../../utils/appointments';
+import { money, currencySymbol } from '../../utils/money';
 
 // Adding a vehicle, either one of ours or one somebody has just brought in.
 //
@@ -644,7 +645,7 @@ const AddCar = () => {
           {section('pricing', 6, (
             <>
               <div style={s.field}>
-                <label style={s.label} htmlFor="ac-price">Daily price (₱)</label>
+                <label style={s.label} htmlFor="ac-price">Daily price ({currencySymbol()})</label>
                 <input id="ac-price" style={{ ...s.input, maxWidth: '220px' }} type="text" inputMode="decimal" placeholder="e.g. 150"
                   value={form.pricePerDay} onChange={(e) => setForm({...form, pricePerDay: sanitizeDecimal(e.target.value, 8)})} required />
               </div>
@@ -683,7 +684,7 @@ const AddCar = () => {
                   {form.year ? <span style={s.previewYear}> {form.year}</span> : null}
                 </span>
                 <span style={s.previewPrice}>
-                  {Number(form.pricePerDay) > 0 ? `₱${Number(form.pricePerDay).toLocaleString()}` : '₱—'}
+                  {Number(form.pricePerDay) > 0 ? money(Number(form.pricePerDay)) : `${currencySymbol()}—`}
                   <span style={s.previewPer}> /day</span>
                 </span>
               </div>

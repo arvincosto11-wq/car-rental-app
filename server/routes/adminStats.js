@@ -383,7 +383,7 @@ router.get('/dashboard', protect, adminOnly, async (req, res) => {
     // stopped counting the moment the vehicle came back — so the figure went
     // DOWN as business got done, and "all time" showed whatever happened to
     // be upcoming that day. With 78 finished trips on the books it read
-    // ₱2,000. Cancelled stays out: that money was never earned.
+    // $2,000. Cancelled stays out: that money was never earned.
     //
     // This is also what Analytics has always counted, so the two screens now
     // agree about the same money instead of giving different answers.

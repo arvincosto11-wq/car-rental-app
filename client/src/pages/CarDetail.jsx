@@ -37,6 +37,7 @@ import { licenceProblem, licenceMessage } from '../utils/documents';
 import ModalClose from '../components/ModalClose';
 import { FuelGlyph } from '../components/Glyphs';
 import { BRAND } from '../brand';
+import { money } from '../utils/money';
 
 // Booking-modal icons — hand-drawn inline SVG, like the rest of the site.
 const ModalIcon = ({ children, size = 17 }) => (
@@ -484,8 +485,8 @@ const CarDetail = () => {
   const renderPriceLines = () => (
     <>
       <div style={s.breakdownRow}>
-        <span>{totalDays} {dayWord(totalDays)} × ₱{car.pricePerDay.toLocaleString()}</span>
-        <span>₱{subtotal.toLocaleString()}</span>
+        <span>{totalDays} {dayWord(totalDays)} × {money(car.pricePerDay)}</span>
+        <span>{money(subtotal)}</span>
       </div>
       {discountAmount > 0 && (
         <div style={{ ...s.breakdownRow, color: goldInk(isDark), fontWeight: '700' }}>
@@ -494,30 +495,30 @@ const CarDetail = () => {
               ? `Long-rental discount (${longRentalRule.minDays}+ days, ${longRentalRule.percent}% off)`
               : `${car.promo.label} (${promoOffer(car.promo)})`}
           </span>
-          <span>−₱{discountAmount.toLocaleString()}</span>
+          <span>−{money(discountAmount)}</span>
         </div>
       )}
       {delivery.pickup.fee > 0 && (
         <div style={s.breakdownRow}>
           <span>Delivery to you ({delivery.pickup.km} km)</span>
-          <span>₱{delivery.pickup.fee.toLocaleString()}</span>
+          <span>{money(delivery.pickup.fee)}</span>
         </div>
       )}
       {delivery.return.fee > 0 && (
         <div style={s.breakdownRow}>
           <span>Collection from you ({delivery.return.km} km)</span>
-          <span>₱{delivery.return.fee.toLocaleString()}</span>
+          <span>{money(delivery.return.fee)}</span>
         </div>
       )}
       {paymentType === 'downpayment' && (
         <div style={s.breakdownRow}>
           <span>Remaining balance</span>
-          <span>₱{(totalPrice - downPayment).toLocaleString()}</span>
+          <span>{money((totalPrice - downPayment))}</span>
         </div>
       )}
       <div style={s.breakdownTotal}>
         <span>{paymentType === 'downpayment' ? 'Due now (20%)' : 'Total due'}</span>
-        <span>₱{amountToPay.toLocaleString()}</span>
+        <span>{money(amountToPay)}</span>
       </div>
     </>
   );
@@ -1521,7 +1522,7 @@ const CarDetail = () => {
                         <SparkIcon />
                         <span>
                           {longRentalRule.percent}% off for {longRentalRule.minDays}+ days — you save
-                          {' '}₱{discountAmount.toLocaleString()}.
+                          {' '}{money(discountAmount)}.
                         </span>
                       </p>
                     )}
@@ -1783,7 +1784,7 @@ const CarDetail = () => {
                         onClick={() => setPaymentType('downpayment')}
                       >
                         <span style={s.choiceSub}>20% Downpayment</span>
-                        <span style={s.choiceAmount(paymentType === 'downpayment')}>₱{downPayment.toLocaleString()}</span>
+                        <span style={s.choiceAmount(paymentType === 'downpayment')}>{money(downPayment)}</span>
                         <span style={s.choiceSub}>Balance on pickup</span>
                       </button>
                       <button
@@ -1793,7 +1794,7 @@ const CarDetail = () => {
                         onClick={() => setPaymentType('full')}
                       >
                         <span style={s.choiceSub}>Full payment</span>
-                        <span style={s.choiceAmount(paymentType === 'full')}>₱{totalPrice.toLocaleString()}</span>
+                        <span style={s.choiceAmount(paymentType === 'full')}>{money(totalPrice)}</span>
                         <span style={s.choiceSub}>Nothing due at pickup</span>
                       </button>
                     </div>
@@ -1820,7 +1821,7 @@ const CarDetail = () => {
                             <span style={s.pillValue}>
                               {pickupPlace?.label || 'Pinned on the map'}
                               {!returnSame && ` → ${effectiveReturnPlace?.label || 'pinned on the map'}`}
-                              {' · '}₱{deliveryFee.toLocaleString()}
+                              {' · '}{money(deliveryFee)}
                             </span>
                           </span>
                         </span>
@@ -1880,7 +1881,7 @@ const CarDetail = () => {
                             <span style={s.summaryMain}>{paymentType === 'downpayment' ? '20% Downpayment' : 'Full payment'}</span>
                             <span style={s.summarySub}>
                               {paymentType === 'downpayment'
-                                ? `₱${amountToPay.toLocaleString()} now · ₱${(totalPrice - downPayment).toLocaleString()} on pickup`
+                                ? `${money(amountToPay)} now · ${money((totalPrice - downPayment))} on pickup`
                                 : 'Nothing due at pickup'}
                             </span>
                           </span>
@@ -1892,7 +1893,7 @@ const CarDetail = () => {
                       <span style={s.gcashBadge}><span style={s.gcashDot} /> GCash via PayMongo</span>
                       <p style={s.payPanelText}>
                         You&apos;ll be redirected to PayMongo to pay{' '}
-                        <strong style={{ color: goldInk(isDark) }}>₱{amountToPay.toLocaleString()}</strong> with GCash.
+                        <strong style={{ color: goldInk(isDark) }}>{money(amountToPay)}</strong> with GCash.
                         Payment is handled by PayMongo — your GCash details never reach us.
                       </p>
                       <div style={s.termsRow}>
@@ -1927,7 +1928,7 @@ const CarDetail = () => {
                 <span className="book-money-mini" style={s.moneyMini}>
                   <span style={s.moneyMiniLine}>
                     {totalDays > 0
-                      ? `₱${totalPrice.toLocaleString()} total · ₱${amountToPay.toLocaleString()} now`
+                      ? `${money(totalPrice)} total · ${money(amountToPay)} now`
                       : 'Pick your dates to see the price.'}
                   </span>
                   {totalDays > 0 && (
@@ -1952,7 +1953,7 @@ const CarDetail = () => {
                     <span className="book-foot-info" style={{ marginLeft: '18px' }}>
                       <span style={s.footKey}>Estimated price</span>
                       <span style={{ ...s.footValue, color: goldInk(isDark) }}>
-                        {totalDays > 0 ? `₱${totalPrice.toLocaleString()}` : '—'}
+                        {totalDays > 0 ? `${money(totalPrice)}` : '—'}
                       </span>
                     </span>
                     <span style={s.footPush}>
@@ -1978,7 +1979,7 @@ const CarDetail = () => {
                     <span className="book-foot-info">
                       <span style={s.footKey}>Delivery</span>
                       <span style={s.footValue}>
-                        {deliveryBlocked ? 'Too far' : deliveryFee > 0 ? `₱${deliveryFee.toLocaleString()}` : 'None'}
+                        {deliveryBlocked ? 'Too far' : deliveryFee > 0 ? `${money(deliveryFee)}` : 'None'}
                       </span>
                     </span>
                     <span style={s.footPush}>
@@ -2005,7 +2006,7 @@ const CarDetail = () => {
                     <button className="book-back-foot" style={s.backStepBtn} onClick={() => goToStep(3)}>Back</button>
                     <span className="book-foot-info">
                       <span style={s.footKey}>{paymentType === 'downpayment' ? 'Due now (20%)' : 'Total due'}</span>
-                      <span style={{ ...s.footValue, color: goldInk(isDark) }}>₱{amountToPay.toLocaleString()}</span>
+                      <span style={{ ...s.footValue, color: goldInk(isDark) }}>{money(amountToPay)}</span>
                     </span>
                     <span style={s.footPush}>
                       <button style={s.nextBtn} onClick={goToReviewNext}>
@@ -2024,7 +2025,7 @@ const CarDetail = () => {
                         disabled={booking || !agreedToTerms || car.isAvailable === false}
                       >
                         <CardIcon />
-                        {booking ? 'Redirecting to GCash...' : `Continue to GCash — Pay ₱${amountToPay.toLocaleString()}`}
+                        {booking ? 'Redirecting to GCash...' : `Continue to GCash — Pay ${money(amountToPay)}`}
                       </button>
                     </span>
                   </>
@@ -2042,7 +2043,7 @@ const CarDetail = () => {
                 onStepClick={goToStep}
                 isDark={isDark}
                 vehicleName={`${car.brand} ${car.model}`}
-                vehicleMeta={`${car.year} · ${car.category} · ₱${car.pricePerDay.toLocaleString()} a day`}
+                vehicleMeta={`${car.year} · ${car.category} · ${money(car.pricePerDay)} a day`}
                 money={totalDays > 0 ? renderPriceLines() : null}
               />
             </aside>
@@ -2087,12 +2088,12 @@ const CarDetail = () => {
 
           <div className="vehicle-head-price" style={s.headPrice}>
             <div>
-              <span style={s.price}>₱{car.pricePerDay.toLocaleString()}</span>
+              <span style={s.price}>{money(car.pricePerDay)}</span>
               <span style={s.perDay}> a day</span>
             </div>
             {firstLongRentalRule && (
               <div style={s.longRentalNote}>
-                ₱{Math.round(car.pricePerDay * (1 - firstLongRentalRule.percent / 100)).toLocaleString()} a day
+                {money(Math.round(car.pricePerDay * (1 - firstLongRentalRule.percent / 100)))} a day
                 {' '}when you book {firstLongRentalRule.minDays}+
               </div>
             )}
@@ -2194,7 +2195,7 @@ const CarDetail = () => {
             <div style={s.noteHead}>Pickup or delivery</div>
             <p style={s.noteBody}>
               Collect at our {deliverySettings?.base?.label || 'Salugan'} office, or have it brought to
-              you{deliverySettings?.enabled ? ` for ₱${deliverySettings.ratePerKm || 25} a kilometre by road` : ''}.
+              you{deliverySettings?.enabled ? ` for ${money(deliverySettings.ratePerKm || 25)} a kilometre by road` : ''}.
             </p>
           </div>
           <div style={s.note}>
@@ -2211,12 +2212,12 @@ const CarDetail = () => {
           <div className="vehicle-pinned" style={s.pinnedBar}>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div>
-                <span style={s.pinnedPrice}>₱{car.pricePerDay.toLocaleString()}</span>
+                <span style={s.pinnedPrice}>{money(car.pricePerDay)}</span>
                 <span style={s.perDay}> a day</span>
               </div>
               {firstLongRentalRule && (
                 <div style={s.longRentalNote}>
-                  {firstLongRentalRule.minDays}+ days: ₱{Math.round(car.pricePerDay * (1 - firstLongRentalRule.percent / 100)).toLocaleString()} a day
+                  {firstLongRentalRule.minDays}+ days: {money(Math.round(car.pricePerDay * (1 - firstLongRentalRule.percent / 100)))} a day
                 </div>
               )}
             </div>

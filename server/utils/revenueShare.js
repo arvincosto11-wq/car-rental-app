@@ -1,3 +1,4 @@
+import { roundMoney } from './money.js';
 // What the vehicle's owner is paid for a booking, and what the business keeps.
 //
 // Until now there was no split at all: a consignor was credited the whole
@@ -86,12 +87,12 @@ export const agreedPercent = (booking) => (hasAgreedShare(booking) ? booking.own
 export const splitFor = (booking) => {
   const base = rentalCreditedFor(booking);
   const percent = agreedPercent(booking);
-  const owner = Math.round(base * (percent / 100));
+  const owner = roundMoney(base * (percent / 100));
   return {
     base,
     percent,
     owner,
-    operator: base - owner,
+    operator: roundMoney(base - owner),
     agreed: hasAgreedShare(booking),
   };
 };
@@ -111,21 +112,21 @@ export const splitFor = (booking) => {
 export const afterDiscount = ({ rental, discount = 0, percent = DEFAULT_OWNER_PERCENT }) => {
   const base = Math.max(0, Number(rental) || 0);
   const off = Math.min(base, Math.max(0, Number(discount) || 0));
-  const owner = Math.round(base * (clampPercent(percent) / 100));
+  const owner = roundMoney(base * (clampPercent(percent) / 100));
   const collected = base - off;
   return { base, discount: off, owner, collected, weKeep: collected - owner };
 };
 
 // The deepest a promo can cut, as money off one day's hire.
 //
-// The shortest rental is the worst case for a fixed amount: ₱500 off is a
-// third of a one-day hire at ₱1,500 and a ninth of a three-day one. A
+// The shortest rental is the worst case for a fixed amount: $500 off is a
+// third of a one-day hire at $1,500 and a ninth of a three-day one. A
 // percentage cuts the same fraction whatever the length, so one day stands
 // in for every length there.
 export const worstCaseDiscount = (promo, pricePerDay) => {
   const day = Math.max(0, Number(pricePerDay) || 0);
   const value = Math.max(0, Number(promo?.value) || 0);
-  if (promo?.type === 'percent') return Math.round((day * Math.min(100, value)) / 100);
+  if (promo?.type === 'percent') return roundMoney((day * Math.min(100, value)) / 100);
   return Math.min(day, value);
 };
 

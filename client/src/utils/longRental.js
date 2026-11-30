@@ -1,3 +1,4 @@
+import { roundMoney } from './money.js';
 // Long-rental discount rules — the pure logic, shared by server and client.
 //
 // This file has no imports so the client keeps an identical copy
@@ -25,7 +26,7 @@ export const bestLongRentalRule = (rules, carId, totalDays) =>
 export const longRentalLabel = (rule) => `Long-rental discount (${rule.minDays}+ days)`;
 
 export const longRentalDiscountOn = (rule, subtotal) =>
-  rule ? Math.min(Math.round(subtotal * (rule.percent / 100)), subtotal) : 0;
+  rule ? Math.min(roundMoney(subtotal * (rule.percent / 100)), subtotal) : 0;
 
 // Where a longer trip would cost LESS than one day shorter. Because the
 // discounts are percentages this doesn't depend on any car's price: at N

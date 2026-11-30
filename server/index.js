@@ -18,14 +18,17 @@ import appointmentRoutes from './routes/appointments.js';
 import payoutRoutes from './routes/payouts.js';
 import { normaliseEmail } from './middleware/email.js';
 import backfillCollected from './utils/backfillCollected.js';
-import { BRAND, CLIENT_URL } from './config/brand.js';
+import { BRAND, LOCALE, CLIENT_URL } from './config/brand.js';
 import { setOfficePhone } from './utils/documents.js';
+import { setCurrency } from './utils/money.js';
 
 dotenv.config();
 
-// The shared rule files import nothing, so the ones that print the office
-// number are handed it here, once, before the first request.
+// The shared rule files take their configuration through setters, so that
+// they can be copied to the client unchanged. Both are handed theirs here,
+// once, before the first request.
 setOfficePhone(BRAND.phone);
+setCurrency(LOCALE);
 
 const app = express();
 

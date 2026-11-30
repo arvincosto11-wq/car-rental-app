@@ -371,7 +371,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
       //
       // What the consignor entered is a SUGGESTION — the field is called
       // that — but approving used to copy it to the live price unread, so a
-      // Toyota Vios offered at ₱118 a day went on sale at ₱118 and had to be
+      // Toyota Vios offered at $118 a day went on sale at $118 and had to be
       // corrected by hand afterwards. The price is a term of the deal, like
       // the split, so it is agreed rather than declared.
       //

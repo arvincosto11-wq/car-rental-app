@@ -5,6 +5,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../theme';
 import { splitFor } from '../utils/revenueShare';
 import { owedSummary, methodLabel, daysWaiting } from '../utils/payouts';
 import api from '../api';
+import { money } from '../utils/money';
 
 // What the owner has been paid, and what is still coming to them.
 //
@@ -18,7 +19,6 @@ import api from '../api';
 // whether it arrived. The payments nobody confirms are the ones worth
 // asking about, on both sides.
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 
 const when = (value) => new Date(value).toLocaleDateString(undefined, {
   day: 'numeric', month: 'short', year: 'numeric',
@@ -153,7 +153,7 @@ const ConsignorPayments = ({ bookings }) => {
       <div style={s.tiles}>
         <div style={s.owedTile}>
           <div style={s.labelGold}>Owed to you</div>
-          <div style={s.valueGold}>{peso(due.owed)}</div>
+          <div style={s.valueGold}>{money(due.owed)}</div>
           <div style={s.noteGold}>
             {due.owed === 0
               ? 'Everything finished has been paid.'
@@ -163,13 +163,13 @@ const ConsignorPayments = ({ bookings }) => {
         </div>
         <div style={s.tile}>
           <div style={s.label}>Paid to you</div>
-          <div style={s.value}>{peso(received)}</div>
+          <div style={s.value}>{money(received)}</div>
           <div style={s.note}>across {payouts.filter((p) => p.status !== 'void').length} payment
             {payouts.filter((p) => p.status !== 'void').length === 1 ? '' : 's'}</div>
         </div>
         <div style={s.tile}>
           <div style={s.label}>Coming</div>
-          <div style={s.value}>{peso(due.coming)}</div>
+          <div style={s.value}>{money(due.coming)}</div>
           <div style={s.note}>
             {due.coming === 0 ? 'No trips booked ahead.' : 'Booked but not yet travelled.'}
           </div>
@@ -200,7 +200,7 @@ const ConsignorPayments = ({ bookings }) => {
           const trips = (p.bookings || []).length;
           return (
             <div key={p._id} style={{ ...s.row(dead), ...(i === 0 ? s.first : null) }}>
-              <span style={s.amount(dead)}>{peso(p.amount)}</span>
+              <span style={s.amount(dead)}>{money(p.amount)}</span>
               <span style={{ flex: 1, minWidth: '180px' }}>
                 <span style={s.strong}>
                   {methodLabel(p.method)}

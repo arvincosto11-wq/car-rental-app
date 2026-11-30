@@ -9,15 +9,21 @@ import Skeleton from '../../components/Skeleton';
 import RevenueTrendChart from '../../components/RevenueTrendChart';
 import usePageTitle from '../../hooks/usePageTitle';
 import api from '../../api';
+import { money, currencySymbol, currencyCode } from '../../utils/money';
 
 const MONTH_DAY = { month: 'short', day: 'numeric', timeZone: 'Asia/Manila' };
 const MONTH_DAY_YEAR = { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Manila' };
 
-// ₱38.2k rather than ₱38,200 over a bar, and ₱20k on the axis. One decimal
-// only when there is one to show, so a round ₱20,000 does not read ₱20.0k.
-const compactPeso = (n) => (n >= 1000
-  ? `₱${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)}k`
-  : `₱${Math.round(n)}`);
+// $38.2k rather than $38,200 over a bar, and $20k on the axis. One decimal
+// only when there is one to show, so a round $20,000 does not read $20.0k.
+//
+// The sign comes from the currency rather than being typed, but the rest is
+// deliberately not Intl: a compact notation that abbreviates thousands is a
+// chart convention, not a money convention, and Intl's own "compact" style
+// rounds differently from what a reader expects above a bar.
+const compactMoney = (n) => (n >= 1000
+  ? `${currencySymbol()}${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)}k`
+  : `${currencySymbol()}${Math.round(n)}`);
 
 const Stroke = ({ children, size = 15 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -474,25 +480,25 @@ const Dashboard = () => {
     .sort((a, b) => new Date(a.at) - new Date(b.at));
 
   // ── money ───────────────────────────────────────────────────────────
-  const money = today?.money || {
+  const takings = today?.money || {
     dueAtCollection: { rows: [], total: 0 }, charges: { rows: [], total: 0 }, gcash: { rows: [], total: 0 },
   };
   const moneyBlocks = [
     {
       label: 'Balance due at collection',
-      ...money.dueAtCollection,
+      ...takings.dueAtCollection,
       sub: (r) => `${r.vehicle} · ${whenText(r.at, r.hasTime)}`,
       note: 'Only deposit bookings appear. Anyone who paid in full owes nothing.',
     },
     {
       label: 'Charges not settled',
-      ...money.charges,
+      ...takings.charges,
       sub: (r) => `${r.client}${r.days ? ` · ${r.days} day${r.days === 1 ? '' : 's'} late` : ''}`,
       note: 'Late fees are one day\'s rental per day late.',
     },
     {
       label: 'GCash to confirm',
-      ...money.gcash,
+      ...takings.gcash,
       sub: (r) => `Deposit · ${r.vehicle}`,
       note: 'Paid through GCash and not yet confirmed at our end.',
     },
@@ -530,7 +536,7 @@ const Dashboard = () => {
     // actually counted is the one before it. Printing the boundary made a
     // comparison of 1–14 read as 1–15.
     const to = new Date(new Date(c.month.to).getTime() - 86400000).toLocaleDateString('en-US', MONTH_DAY);
-    return { pct: c.month.pct, label: `${from}–${to} (₱${(c.month.previous || 0).toLocaleString()})` };
+    return { pct: c.month.pct, label: `${from}–${to} (${money((c.month.previous || 0))})` };
   })();
 
   // ── waiting ─────────────────────────────────────────────────────────
@@ -612,7 +618,7 @@ const Dashboard = () => {
                   <span>
                     <strong>{o.client}</strong> · {o.vehicle} — due back {whenText(o.at, o.hasTime)}.{' '}
                     <strong>{dayCount(o.at)} late</strong>
-                    {o.lateFee > 0 && <> · late fee so far ₱{o.lateFee.toLocaleString()}</>}
+                    {o.lateFee > 0 && <> · late fee so far {money(o.lateFee)}</>}
                   </span>
                   <Link to="/admin/manage-bookings" style={s.overdueLink}>Open booking</Link>
                 </div>
@@ -684,7 +690,7 @@ const Dashboard = () => {
               {moneyBlocks.map((block) => (
                 <div key={block.label} style={s.moneyBlock}>
                   <div style={s.moneyLabel}>{block.label}</div>
-                  <div style={s.moneyNum}>₱{block.total.toLocaleString()}</div>
+                  <div style={s.moneyNum}>{money(block.total)}</div>
                   <div style={s.moneyCount}>
                     {block.rows.length === 0 ? 'Nothing outstanding' : `${block.rows.length} ${block.rows.length === 1 ? 'booking' : 'bookings'}`}
                   </div>
@@ -694,7 +700,7 @@ const Dashboard = () => {
                         <span style={s.moneyRowTop}>{r.kind ? `${r.kind} · ${r.vehicle}` : r.client}</span>
                         <span style={s.moneyRowSub}>{block.sub(r)}</span>
                       </span>
-                      <span style={s.moneyRowAmount}>₱{r.amount.toLocaleString()}</span>
+                      <span style={s.moneyRowAmount}>{money(r.amount)}</span>
                     </div>
                   ))}
                   {block.rows.length > 3 && (
@@ -766,7 +772,7 @@ const Dashboard = () => {
                 <button type="button" style={s.periodBtn(revenuePeriod === 'month')} aria-pressed={revenuePeriod === 'month'} onClick={() => setRevenuePeriod('month')}>This Month</button>
                 <button type="button" style={s.periodBtn(revenuePeriod === 'all')} aria-pressed={revenuePeriod === 'all'} onClick={() => setRevenuePeriod('all')}>All Time</button>
               </div>
-              <div style={s.revenueNum}>₱{revenue[revenuePeriod].toLocaleString()}</div>
+              <div style={s.revenueNum}>{money(revenue[revenuePeriod])}</div>
               {change && (
                 <div style={s.changeChip}>
                   <span aria-hidden="true">{change.pct >= 0 ? '↑' : '↓'}</span>
@@ -775,7 +781,7 @@ const Dashboard = () => {
               )}
               <div style={s.revenueCaption}>{periodCaption}</div>
               <div style={s.revenueFootnote}>
-                Pending and cancelled bookings are excluded. Amounts in ₱, dates in Philippine time.
+                Pending and cancelled bookings are excluded. Amounts in {currencyCode()}, dates in Philippine time.
               </div>
             </div>
             <div style={s.chartCol}>
@@ -785,7 +791,7 @@ const Dashboard = () => {
                   {trendHasValues && (
                     <span style={s.chartAvg}>
                       <span style={s.chartAvgDash} />
-                      6-month avg {compactPeso(trendAverage)}
+                      6-month avg {compactMoney(trendAverage)}
                     </span>
                   )}
                   Confirmed totals by booking date
@@ -797,7 +803,7 @@ const Dashboard = () => {
                 barColor={isDark ? GOLD_DARK : GOLD}
                 barColorHover={isDark ? GOLD : GOLD_DARK}
                 detailed
-                formatCompact={compactPeso}
+                formatCompact={compactMoney}
                 currentLabel="to date"
                 emptyMessage="No confirmed bookings in the last 6 months"
               />
@@ -824,7 +830,7 @@ const Dashboard = () => {
                       {new Date(b.createdAt).toLocaleDateString('en-US', MONTH_DAY_YEAR)}
                     </span>
                   </div>
-                  <span style={s.bookingPrice}>₱{b.totalPrice.toLocaleString()}</span>
+                  <span style={s.bookingPrice}>{money(b.totalPrice)}</span>
                   <span style={s.badge(b.status)}>{b.status}</span>
                 </div>
               ))}

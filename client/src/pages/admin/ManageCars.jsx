@@ -23,6 +23,7 @@ import { hoursLate, overdueLabel } from '../../utils/lateness';
 import { unbookable } from '../../utils/vehicleAvailability';
 import { isPromoVisible, promoOffer, promoDateRange } from '../../utils/promo';
 import ModalClose from '../../components/ModalClose';
+import { money, currencySymbol } from '../../utils/money';
 
 const DASH_CH = '—';
 
@@ -1247,7 +1248,7 @@ const ManageCars = ({ view = 'active' }) => {
                       <div style={styles.cardTopRow}>
                         <span style={styles.cardName}>{car.brand} {car.model}</span>
                         <span style={styles.cardPrice}>
-                          ₱{car.pricePerDay.toLocaleString()}<span style={styles.cardPriceUnit}> /day</span>
+                          {money(car.pricePerDay)}<span style={styles.cardPriceUnit}> /day</span>
                         </span>
                       </div>
 
@@ -1566,7 +1567,7 @@ const ManageCars = ({ view = 'active' }) => {
                   <div style={styles.sectionHead}>Pricing &amp; turnaround</div>
                   <div style={styles.editGrid}>
                   <div style={styles.field}>
-                    <label style={styles.label} htmlFor="mc-edit-price">Daily price (₱)</label>
+                    <label style={styles.label} htmlFor="mc-edit-price">Daily price ({currencySymbol()})</label>
                     <input id="mc-edit-price" style={styles.input} type="text" inputMode="decimal" placeholder="e.g. 150" value={editForm.pricePerDay}
                       onChange={(e) => setEditForm({...editForm, pricePerDay: sanitizeDecimal(e.target.value, 8)})} />
                   </div>
@@ -1717,8 +1718,8 @@ const ManageCars = ({ view = 'active' }) => {
                       <strong>{b.client}</strong> {DASH_CH} {new Date(b.startDate).toLocaleDateString()} to{' '}
                       {new Date(b.endDate).toLocaleDateString()} {DASH_CH}{' '}
                       {b.offerCount > 0
-                        ? `offered ${b.offerCount} other vehicle${b.offerCount === 1 ? '' : 's'}, or ₱${b.refund.toLocaleString()} back`
-                        : `cancelled and refunded ₱${b.refund.toLocaleString()}`}
+                        ? `offered ${b.offerCount} other vehicle${b.offerCount === 1 ? '' : 's'}, or ${money(b.refund)} back`
+                        : `cancelled and refunded ${money(b.refund)}`}
                     </li>
                   ))}
                 </ul>

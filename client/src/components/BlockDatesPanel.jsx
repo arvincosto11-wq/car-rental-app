@@ -10,6 +10,7 @@ import { GOLD, GOLD_DARK, ON_GOLD } from '../theme';
 import { offerMessage, offerDeadline } from '../utils/offerWindow';
 import { formatHour, formatMoment } from '../utils/phTime';
 import ModalClose from './ModalClose';
+import { money } from '../utils/money';
 
 // Everything to do with taking one vehicle off the road, in its own panel.
 // It used to live inside Edit Vehicle, which mixed two kinds of saving in one
@@ -368,7 +369,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
                           : 'cancelled and refunded'}
                       </span>
                     </span>
-                    <span style={s.conflictRefund}>₱{b.refund.toLocaleString()}</span>
+                    <span style={s.conflictRefund}>{money(b.refund)}</span>
                   </div>
                 ))}
               </div>

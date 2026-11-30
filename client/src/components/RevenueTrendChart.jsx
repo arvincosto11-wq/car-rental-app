@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { money } from '../utils/money';
 
 // Rounded-top, square-bottom bar path (never a plain <rect rx>, which rounds
 // every corner including the baseline).
@@ -51,7 +52,7 @@ const RevenueTrendChart = ({
   emptyMessage = '',
 }) => {
   const [active, setActive] = useState(null);
-  const format = formatValue || ((v) => `₱${v.toLocaleString()}`);
+  const format = formatValue || ((v) => `${money(v)}`);
   const compact = formatCompact || formatShort;
 
   // The chart used to be drawn at a fixed width and then squashed to fit,
@@ -125,7 +126,7 @@ const RevenueTrendChart = ({
           <g key={i}>
             <line x1={padLeft} x2={width - padRight} y1={y} y2={y} stroke={gridColor} strokeWidth={1} />
             {/* An empty detailed chart keeps its gridlines but drops the
-                numbers — a column of ₱0 ₱0 ₱0 said nothing and read as a
+                numbers — a column of $0 $0 $0 said nothing and read as a
                 fault. The pill below says it plainly instead. */}
             {!(detailed && isEmpty) && (
               <text x={padLeft - 8} y={y + 3} textAnchor="end" fontSize={detailed ? '10' : '9'} fill={axisTextColor}>

@@ -3,6 +3,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useUIFeedback } from '../context/UIFeedbackContext';
 import { methodLabel, voidProblem } from '../utils/payouts';
 import api from '../api';
+import { money } from '../utils/money';
 
 // Every payment recorded, including the ones that turned out to be wrong.
 //
@@ -15,7 +16,6 @@ import api from '../api';
 // other payments to the same owner on the same day are exactly what tells
 // you whether this one is the duplicate.
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 
 const when = (value) => new Date(value).toLocaleDateString(undefined, {
   day: 'numeric', month: 'short', year: 'numeric',
@@ -145,7 +145,7 @@ const PayoutHistory = ({ payouts, onChanged }) => {
                 {p.consignor?.name || 'Unknown owner'}
                 <span style={s.cellSub}>{p.consignor?.phone || ''}</span>
               </span>
-              <span style={s.amount(dead)}>{peso(p.amount)}</span>
+              <span style={s.amount(dead)}>{money(p.amount)}</span>
               <span>
                 {methodLabel(p.method)}
                 <span style={s.cellSub}>
@@ -179,7 +179,7 @@ const PayoutHistory = ({ payouts, onChanged }) => {
             {open && (
               <div style={s.confirm}>
                 <div style={s.confirmText}>
-                  <b>Void this {peso(p.amount)} payment?</b> It stays here, struck through, with your
+                  <b>Void this {money(p.amount)} payment?</b> It stays here, struck through, with your
                   reason. Its {trips} trip{trips === 1 ? '' : 's'} go back to owed
                   and {p.consignor?.name || 'the owner'} is told.
                 </div>

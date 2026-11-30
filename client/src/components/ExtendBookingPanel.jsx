@@ -3,6 +3,7 @@ import api from '../api';
 import AvailabilityCalendar from './AvailabilityCalendar';
 import { formatMoment, phYmd, instantFrom, phHour } from '../utils/phTime';
 import { GOLD, GOLD_DARK, goldInk } from '../theme';
+import { money } from '../utils/money';
 
 // Making a booking longer, and showing what that costs before a peso moves.
 //
@@ -19,9 +20,8 @@ const toYmd = (date) => {
   return `${y}-${m}-${d}`;
 };
 
-const peso = (n) => `₱${Number(n || 0).toLocaleString()}`;
 
-// The handoff draws this as a −/+ stepper and a single "+ ₱x". That
+// The handoff draws this as a −/+ stepper and a single "+ $x". That
 // would have dropped the calendar, the late-fee reduction and the choice
 // between a deposit and the full amount, so the stepper is here as the
 // quick way to add a day or two and everything else stays. It lives
@@ -254,7 +254,7 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
             </div>
             <div style={s.stepExtra}>
               {quote && quote.forDate === newEnd
-                ? `+ ${peso(Math.max(0, quote.now.totalPrice - quote.was.totalPrice))}`
+                ? `+ ${money(Math.max(0, quote.now.totalPrice - quote.was.totalPrice))}`
                 : 'Pick a day to see the price'}
             </div>
           </div>
@@ -312,22 +312,22 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
         {quote && quote.forDate === newEnd && (
           <div style={s.breakdown}>
             <div style={s.row}>
-              <span>{quote.newTotalDays} days × {peso(quote.pricePerDay)}</span>
-              <span>{peso(quote.now.subtotal)}</span>
+              <span>{quote.newTotalDays} days × {money(quote.pricePerDay)}</span>
+              <span>{money(quote.now.subtotal)}</span>
             </div>
             {quote.now.discountAmount > 0 && (
               <div style={s.row}>
                 <span style={s.discount}>{quote.now.promoLabel}</span>
-                <span style={s.discount}>−{peso(quote.now.discountAmount)}</span>
+                <span style={s.discount}>−{money(quote.now.discountAmount)}</span>
               </div>
             )}
             <div style={s.rowStrong}>
               <span>New total</span>
-              <span>{peso(quote.now.totalPrice)}</span>
+              <span>{money(quote.now.totalPrice)}</span>
             </div>
             <div style={s.row}>
               <span>Was</span>
-              <span>{peso(quote.was.totalPrice)}</span>
+              <span>{money(quote.was.totalPrice)}</span>
             </div>
 
             {/* Shown whole, then reduced, then charged. A fine that quietly
@@ -340,11 +340,11 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
                 </div>
                 <div style={s.row}>
                   <span>Late fee owed</span>
-                  <span style={s.lateStruck}>{peso(quote.lateFeeFull)}</span>
+                  <span style={s.lateStruck}>{money(quote.lateFeeFull)}</span>
                 </div>
                 <div style={s.row}>
                   <span>Reduced for extending</span>
-                  <span style={s.lateNow}>{peso(quote.lateFeeDue)}</span>
+                  <span style={s.lateNow}>{money(quote.lateFeeDue)}</span>
                 </div>
                 <div style={s.lateNote}>
                   Included below, so nothing is left outstanding once this is paid.
@@ -360,7 +360,7 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
                   onClick={() => setMode('deposit')}
                 >
                   Pay a deposit now
-                  <span style={s.modeAmount(chosen === 'deposit')}>{peso(quote.payment.deposit.dueNow)}</span>
+                  <span style={s.modeAmount(chosen === 'deposit')}>{money(quote.payment.deposit.dueNow)}</span>
                 </button>
                 <button
                   type="button"
@@ -369,19 +369,19 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
                   onClick={() => setMode('full')}
                 >
                   Pay the extra days in full
-                  <span style={s.modeAmount(chosen === 'full')}>{peso(quote.payment.full.dueNow)}</span>
+                  <span style={s.modeAmount(chosen === 'full')}>{money(quote.payment.full.dueNow)}</span>
                 </button>
               </div>
             )}
 
             <div style={s.rowDue}>
               <span>Pay now to extend</span>
-              <span>{peso(due?.dueNow)}</span>
+              <span>{money(due?.dueNow)}</span>
             </div>
             {!quote.collected && due?.balanceAtPickup > 0 && (
               <div style={{ ...s.row, marginTop: '9px', marginBottom: 0 }}>
                 <span>Bring at pickup</span>
-                <span>{peso(due.balanceAtPickup)}</span>
+                <span>{money(due.balanceAtPickup)}</span>
               </div>
             )}
 
@@ -412,7 +412,7 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
           onClick={pay}
           disabled={busy || !quote || quote.forDate !== newEnd}
         >
-          {busy ? 'Opening GCash…' : (quote && quote.forDate === newEnd) ? `Pay ${peso(due?.dueNow)} with GCash` : 'Pick a day'}
+          {busy ? 'Opening GCash…' : (quote && quote.forDate === newEnd) ? `Pay ${money(due?.dueNow)} with GCash` : 'Pick a day'}
         </button>
       </div>
     </div>

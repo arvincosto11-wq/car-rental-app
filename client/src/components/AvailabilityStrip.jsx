@@ -1,5 +1,6 @@
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../theme';
 import { busySpansFrom, dayState } from '../utils/bookingWindow';
+import { money } from '../utils/money';
 
 // The fortnight beside the photo on a vehicle page: what is free, and a
 // range you can pick without opening anything.
@@ -20,7 +21,6 @@ const DAYS_SHOWN = 14;
 
 const midnight = (d) => { const n = new Date(d); n.setHours(0, 0, 0, 0); return n; };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-const peso = (n) => `₱${Math.round(n).toLocaleString()}`;
 
 const AvailabilityStrip = ({
   bookedRanges, startDate, endDate, onSelectDay, onBook, isDark, message,
@@ -194,18 +194,18 @@ const AvailabilityStrip = ({
                 could actually collect it, which a fortnight of red does
                 not answer on a busy vehicle. */}
             {ready
-              ? `${days} × ${peso(pricePerDay)}`
-              : (nextFree ? `Next free: ${nextFree}` : `${peso(pricePerDay)} a day`)}
+              ? `${days} × ${money(pricePerDay)}`
+              : (nextFree ? `Next free: ${nextFree}` : `${money(pricePerDay)} a day`)}
           </span>
           {ready && saved > 0 && (
             <span style={s.savings}>
-              {longRentalRule ? `${longRentalRule.minDays}+ days: you save ` : 'You save '}{peso(saved)}
+              {longRentalRule ? `${longRentalRule.minDays}+ days: you save ` : 'You save '}{money(saved)}
             </span>
           )}
         </span>
-        {/* Nothing, not zero. A total of ₱0 reads like the answer to a
+        {/* Nothing, not zero. A total of $0 reads like the answer to a
             question nobody has asked yet. */}
-        {ready && <span style={s.total}>{peso(total)}</span>}
+        {ready && <span style={s.total}>{money(total)}</span>}
       </div>
 
       <button type="button" style={s.cta(ready)} disabled={!ready} onClick={onBook}>

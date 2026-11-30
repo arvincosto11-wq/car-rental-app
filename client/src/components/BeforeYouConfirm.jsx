@@ -2,6 +2,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../theme';
 import { noticeBand, FULL_REFUND_NOTICE_HOURS, HALF_REFUND_NOTICE_HOURS } from '../utils/refundPolicy';
 import RefundNoticeLine from './RefundNoticeLine';
 import ModalClose from './ModalClose';
+import { money } from '../utils/money';
 
 // The last screen before the money leaves, as a timeline rather than a list
 // of policies.
@@ -41,7 +42,6 @@ const FIXES = {
   range: 'Change pickup place',
 };
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 
 // Where "now" sits on the Everything / Half / Nothing bar.
 //
@@ -220,16 +220,16 @@ const BeforeYouConfirm = ({
   const steps = [
     {
       key: 'now', when: 'Now', state: 'now', icon: ICON.pay,
-      title: `Pay ${peso(amountNow)} by GCash`,
+      title: `Pay ${money(amountNow)} by GCash`,
       text: payingInFull
-        ? `You pay the whole ${peso(amountNow)} now. Nothing is due at pickup.`
-        : `That reserves it. The other ${peso(balance)} is paid at pickup.`,
+        ? `You pay the whole ${money(amountNow)} now. Nothing is due at pickup.`
+        : `That reserves it. The other ${money(balance)} is paid at pickup.`,
     },
     {
       key: 'check', when: 'After you pay', state: 'later', icon: ICON.person,
       title: 'Every booking is checked by a person.',
       text: `Our office confirms it after you pay — follow it in My Bookings. If the vehicle turns out `
-        + `to be unavailable, we cancel it and refund the full ${peso(amountNow)}, however close to pickup.`,
+        + `to be unavailable, we cancel it and refund the full ${money(amountNow)}, however close to pickup.`,
     },
     { key: 'refund', when: 'If you cancel', state: warn ? 'warn' : 'later', icon: warn ? ICON.warn : ICON.back, refund: true },
     {
@@ -252,7 +252,7 @@ const BeforeYouConfirm = ({
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={s.eyebrow}>Before you confirm</div>
             <h2 id="confirm-title" style={s.title}>
-              Pay {peso(amountNow)} for the {vehicle}
+              Pay {money(amountNow)} for the {vehicle}
             </h2>
           </div>
           {/* Dimmed rather than removed while redirecting: a control that
@@ -272,7 +272,7 @@ const BeforeYouConfirm = ({
             ['Handover', handover],
             [
               'Charged now',
-              payingInFull ? `${peso(amountNow)} · paid in full` : `${peso(amountNow)} · ${peso(balance)} at pickup`,
+              payingInFull ? `${money(amountNow)} · paid in full` : `${money(amountNow)} · ${money(balance)} at pickup`,
               true,
             ],
           ].map(([k, val, isMoney]) => (
@@ -346,8 +346,8 @@ const BeforeYouConfirm = ({
             : busy
               ? 'Opening PayMongo. Keep this page open.'
               : payingInFull
-                ? `You're paying ${peso(amountNow)} now.`
-                : `You're paying ${peso(amountNow)} now, ${peso(balance)} at pickup.`}
+                ? `You're paying ${money(amountNow)} now.`
+                : `You're paying ${money(amountNow)} now, ${money(balance)} at pickup.`}
         </span>
         <button type="button" style={back} onClick={onCancel} disabled={busy}>
           {failed ? 'Back to booking' : 'Back'}
@@ -357,7 +357,7 @@ const BeforeYouConfirm = ({
             ? 'Redirecting to GCash…'
             : failed
               ? (fix || 'Try again')
-              : `Continue to GCash — Pay ${peso(amountNow)}`}
+              : `Continue to GCash — Pay ${money(amountNow)}`}
         </button>
       </div>
     </div>

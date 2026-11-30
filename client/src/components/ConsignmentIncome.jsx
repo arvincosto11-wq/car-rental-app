@@ -6,6 +6,7 @@ import { useUIFeedback } from '../context/UIFeedbackContext';
 import { DEFAULT_OWNER_PERCENT, clampPercent } from '../utils/revenueShare';
 import { daysWaiting, WAITING_WARN_DAYS } from '../utils/payouts';
 import { VehicleIcon, ChevronIcon, ClockIcon } from './adminConsignIcons';
+import { money } from '../utils/money';
 
 // What the consigned vehicles earned over a period, and who earned it.
 //
@@ -22,7 +23,6 @@ import { VehicleIcon, ChevronIcon, ClockIcon } from './adminConsignIcons';
 // the arithmetic here as well would be two descriptions of one agreement,
 // and they would drift.
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 
 const RANGES = [
   ['month', 'This month'],
@@ -281,19 +281,19 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
           <div style={s.figures}>
             <div style={s.figure}>
               <div style={s.figureLabel}>RENTAL TAKEN</div>
-              <div style={s.figureValue}>{peso(totals.rental)}</div>
+              <div style={s.figureValue}>{money(totals.rental)}</div>
               <div style={s.figureNote}>
                 {totals.trips} trip{totals.trips === 1 ? '' : 's'} {PERIOD_WORD[range]}
               </div>
             </div>
             <div style={s.figure}>
               <div style={s.figureLabel}>OWNERS EARNED</div>
-              <div style={s.figureValue}>{peso(totals.ownerEarned)}</div>
+              <div style={s.figureValue}>{money(totals.ownerEarned)}</div>
               <div style={s.figureNote}>across {rows.length} consignor{rows.length === 1 ? '' : 's'}</div>
             </div>
             <div style={s.figureLast}>
               <div style={s.figureLabel}>WE KEPT</div>
-              <div style={s.figureMine}>{peso(totals.weKept)}</div>
+              <div style={s.figureMine}>{money(totals.weKept)}</div>
               <div style={s.figureNote}>for running the vehicles</div>
             </div>
           </div>
@@ -337,17 +337,17 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
                         </span>
                       </span>
                       <span>
-                        <span style={s.cell(r.ownerEarned ? '' : 'zero')}>{peso(r.ownerEarned)}</span>
+                        <span style={s.cell(r.ownerEarned ? '' : 'zero')}>{money(r.ownerEarned)}</span>
                         <span style={s.cellSub}>{PERIOD_WORD[range]}</span>
                       </span>
                       <span>
-                        <span style={s.cell(r.paidInPeriod ? '' : 'zero')}>{peso(r.paidInPeriod)}</span>
+                        <span style={s.cell(r.paidInPeriod ? '' : 'zero')}>{money(r.paidInPeriod)}</span>
                         <span style={s.cellSub}>{PERIOD_WORD[range]}</span>
                       </span>
                       <span>
-                        <span style={s.cell(r.owed ? 'owed' : 'zero')}>{peso(r.owed)}</span>
+                        <span style={s.cell(r.owed ? 'owed' : 'zero')}>{money(r.owed)}</span>
                         <span style={s.cellSub}>
-                          {r.coming ? `${peso(r.coming)} coming` : 'nothing coming'}
+                          {r.coming ? `${money(r.coming)} coming` : 'nothing coming'}
                         </span>
                       </span>
                       <span>
@@ -372,17 +372,17 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
                               <div style={{ minWidth: 0 }}>
                                 <div style={s.vName}>{v.name}</div>
                                 <div style={s.vMeta}>
-                                  {v.plateNumber || 'No plate'} · {peso(v.pricePerDay)} a day
+                                  {v.plateNumber || 'No plate'} · {money(v.pricePerDay)} a day
                                 </div>
                                 <span style={s.chip(v.onPlatform)}>
                                   {v.onPlatform ? 'Listed' : 'Off platform'}
                                 </span>
                               </div>
                               <div style={s.vFig}>
-                                {v.trips > 0 ? peso(v.rental) : 'No trips'}
+                                {v.trips > 0 ? money(v.rental) : 'No trips'}
                                 <span style={s.vFigSub}>
                                   {v.trips > 0
-                                    ? `${peso(v.ownerEarned)} theirs · ${v.trips} trip${v.trips === 1 ? '' : 's'}`
+                                    ? `${money(v.ownerEarned)} theirs · ${v.trips} trip${v.trips === 1 ? '' : 's'}`
                                     : PERIOD_WORD[range]}
                                 </span>
                               </div>
@@ -399,8 +399,8 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
                                 <span style={s.dueCar}>
                                   {trip.vehicle}{trip.plateNumber ? ` · ${trip.plateNumber}` : ''}
                                 </span>
-                                <span style={{ color: text3 }}>{peso(trip.rental)} taken</span>
-                                <span style={s.dueAmt}>{peso(trip.amount)}</span>
+                                <span style={{ color: text3 }}>{money(trip.rental)} taken</span>
+                                <span style={s.dueAmt}>{money(trip.amount)}</span>
                               </div>
                             ))}
                           </>

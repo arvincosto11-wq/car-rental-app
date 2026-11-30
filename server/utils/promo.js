@@ -6,6 +6,8 @@
 // without a second timezone convention to keep straight.
 
 import { bestLongRentalRule, longRentalDiscountOn, longRentalLabel } from './longRental.js';
+import { money } from './money.js';
+import { roundMoney } from './money.js';
 
 const MAX_PERCENT = 50;
 
@@ -68,7 +70,7 @@ export const computeBookingPrice = (car, totalDays, start, end, longRentalRules 
   if (promoCoversRange(promo, start, end)) {
     const raw = promo.type === 'amount'
       ? promo.value
-      : Math.round(subtotal * (promo.value / 100));
+      : roundMoney(subtotal * (promo.value / 100));
     // Never below zero, however the promo was configured. validatePromo keeps
     // a fixed amount under one day's rate so this can't normally bite, but a
     // price cut after the promo was set could still get here.
@@ -109,7 +111,7 @@ export const validatePromo = ({ label, type, value, startDate, endDate }, car) =
   // One day is the shortest possible rental, so keeping a fixed amount below
   // the daily rate guarantees no booking can ever reach zero or go negative.
   if (type === 'amount' && amount >= car.pricePerDay) {
-    return `A fixed discount has to be less than one day's rate (₱${car.pricePerDay.toLocaleString()}).`;
+    return `A fixed discount has to be less than one day's rate (${money(car.pricePerDay)}).`;
   }
 
   const start = new Date(startDate);

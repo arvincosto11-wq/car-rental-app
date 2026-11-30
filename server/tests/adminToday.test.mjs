@@ -31,7 +31,7 @@ export default function run() {
   // rule the counter charges on return.
   // Due back 7am on the 12th, asked at noon on the 14th: two days and five
   // hours, which is three days at a day's rent each.
-  check('three days at ₱2,000 a day', lateFeeSoFar(out(), 2000, noon14), 6000);
+  check('three days at $2,000 a day', lateFeeSoFar(out(), 2000, noon14), 6000);
   // Part of a day is a day: an hour late and a day late are the same thing
   // to whoever needed the car this morning.
   check('an hour over is a whole day', lateFeeSoFar(out({ endDate: phInstant('2026-10-14', 11) }), 2000, noon14), 2000);

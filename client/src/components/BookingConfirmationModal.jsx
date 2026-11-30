@@ -3,6 +3,7 @@ import { GOLD, GOLD_DARK, GOLD_TINT, GOLD_TINT_DARK, ON_GOLD } from '../theme';
 import LAYERS from '../layers';
 import { phHour, formatHour } from '../utils/phTime';
 import ModalClose from './ModalClose';
+import { money } from '../utils/money';
 
 // Shown when a customer comes back from GCash. It replaced a toast, which
 // vanished after a few seconds — right when someone has just sent real money
@@ -29,7 +30,6 @@ const AlertIcon = () => (
   </svg>
 );
 
-const peso = (n) => `₱${Number(n || 0).toLocaleString()}`;
 const dayWord = (n) => (n === 1 ? 'day' : 'days');
 const longDate = (d) => new Date(d).toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
 // Bookings made before pickup times existed carry no hour, and must not be
@@ -51,7 +51,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
   const copy = {
     paid: {
       headline: 'Your booking is on its way for approval!',
-      blurb: `We've received your ${peso(booking.amountPaid)} payment. Our team is reviewing your booking now, `
+      blurb: `We've received your ${money(booking.amountPaid)} payment. Our team is reviewing your booking now, `
         + "and you'll get a notification the moment it's confirmed.",
       primary: 'Got it',
       secondary: null,
@@ -67,7 +67,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
       headline: 'Payment was not completed',
       blurb: 'You left GCash before paying, so nothing was charged. Your booking is still saved and holds these '
         + 'dates for now.',
-      primary: `Pay ${peso(dueNow)} with GCash`,
+      primary: `Pay ${money(dueNow)} with GCash`,
       secondary: 'Not now',
     },
   }[status] || {};
@@ -198,24 +198,24 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
           <div style={s.rule} />
 
           <div style={s.line}>
-            <span>{booking.totalDays} {dayWord(booking.totalDays)} × {peso(booking.car?.pricePerDay)}</span>
-            <span style={s.num}>{peso(booking.subtotal || booking.totalPrice)}</span>
+            <span>{booking.totalDays} {dayWord(booking.totalDays)} × {money(booking.car?.pricePerDay)}</span>
+            <span style={s.num}>{money(booking.subtotal || booking.totalPrice)}</span>
           </div>
           {booking.discountAmount > 0 && (
             // Gold, not red: red is for money lost (refunds, cancellations),
             // and a discount is money saved.
             <div style={{ ...s.line, color: gold, fontWeight: '700' }}>
               <span>{booking.promoLabel || 'Discount'}</span>
-              <span style={{ ...s.num, color: gold }}>−{peso(booking.discountAmount)}</span>
+              <span style={{ ...s.num, color: gold }}>−{money(booking.discountAmount)}</span>
             </div>
           )}
           <div style={{ ...s.line, color: isDark ? '#e4e6eb' : '#1a1a1a', fontWeight: '800' }}>
-            <span>Total</span><span style={s.num}>{peso(booking.totalPrice)}</span>
+            <span>Total</span><span style={s.num}>{money(booking.totalPrice)}</span>
           </div>
           {paid && booking.amountPaid > 0 && (
             <div style={{ ...s.line, color: ok, fontWeight: '700' }}>
               <span>Paid with GCash</span>
-              <span style={{ ...s.num, color: ok }}>{peso(booking.amountPaid)}</span>
+              <span style={{ ...s.num, color: ok }}>{money(booking.amountPaid)}</span>
             </div>
           )}
 
@@ -225,7 +225,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
             <span style={s.grandKey}>
               {!paid ? 'Due now' : balance > 0 ? 'Bring at pickup' : 'Paid in full'}
             </span>
-            <span style={s.grandVal}>{peso(!paid ? dueNow : balance > 0 ? balance : booking.totalPrice)}</span>
+            <span style={s.grandVal}>{money(!paid ? dueNow : balance > 0 ? balance : booking.totalPrice)}</span>
           </div>
 
           <div style={s.ref}>

@@ -16,6 +16,7 @@ import useFavorites from '../hooks/useFavorites';
 import { GOLD, GOLD_DARK, goldInk} from '../theme';
 import { isPromoVisible } from '../utils/promo';
 import { CalendarGlyph } from '../components/Glyphs';
+import { money, currencySymbol } from '../utils/money';
 
 // Small feature-row icons — same hand-drawn inline-SVG approach used
 // elsewhere on the site.
@@ -596,7 +597,7 @@ const Cars = () => {
                 className="no-spinner"
                 style={styles.priceRangeInput}
                 type="number"
-                placeholder="Min ₱"
+                placeholder={`Min ${currencySymbol()}`}
                 aria-label="Minimum price"
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
@@ -607,7 +608,7 @@ const Cars = () => {
                 className="no-spinner"
                 style={styles.priceRangeInput}
                 type="number"
-                placeholder="Max ₱"
+                placeholder={`Max ${currencySymbol()}`}
                 aria-label="Maximum price"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
@@ -736,7 +737,7 @@ const Cars = () => {
                   onToggle={toggleFavorite}
                   style={{ position: 'absolute', top: '10px', right: '10px' }}
                 />
-                <span style={styles.priceBadge}>₱{car.pricePerDay}<span style={styles.priceBadgeUnit}> / day</span></span>
+                <span style={styles.priceBadge}>{money(car.pricePerDay)}<span style={styles.priceBadgeUnit}> / day</span></span>
               </div>
               <div style={styles.cardBody}>
                 <div style={styles.nameRow}>

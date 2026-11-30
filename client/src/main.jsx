@@ -2,12 +2,15 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import { BRAND } from './brand'
+import { BRAND, LOCALE } from './brand'
 import { setOfficePhone } from './utils/documents'
+import { setCurrency } from './utils/money'
 
-// The shared rule files import nothing, so the ones that print the office
-// number are handed it here, once, before anything renders.
+// The shared rule files take their configuration through setters, so that
+// they can be copied to the server unchanged. Both are handed theirs here,
+// once, before anything renders.
 setOfficePhone(BRAND.phone)
+setCurrency(LOCALE)
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

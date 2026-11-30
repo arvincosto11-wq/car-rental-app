@@ -11,8 +11,8 @@
 //   rough correction and it is deliberately generous: quoting less than the
 //   trip really costs is the expensive mistake.
 //
-//   The first few kilometres are free. A business that charges ₱25 to cross
-//   its own barangay loses the booking over ₱25, and the driver was going
+//   The first few kilometres are free. A business that charges $25 to cross
+//   its own barangay loses the booking over $25, and the driver was going
 //   to be there anyway.
 //
 //   Past some distance it is not a delivery, it is a different business.
@@ -76,7 +76,7 @@ export function deliverySettings(saved) {
   // or the already-flattened form the API serves and the browser holds.
   // Without this, passing a flattened object back through would find no
   // .delivery and quietly answer with the defaults — the browser would show
-  // ₱25/km while the server charged whatever was really set, and both would
+  // $25/km while the server charged whatever was really set, and both would
   // look correct in isolation.
   const d = saved?.delivery || saved || {};
   const base = saved?.base || {};

@@ -2,6 +2,7 @@ import useModalA11y from '../hooks/useModalA11y';
 import DriverAssign from './DriverAssign';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk} from '../theme';
 import ModalClose from './ModalClose';
+import { money } from '../utils/money';
 
 // Everything about a booking that's reference material rather than
 // something admin needs to scan or act on every time — payment/refund
@@ -82,17 +83,17 @@ const BookingDetailsModal = ({ booking, isDark, onClose, onCollectBalance, onAss
               to keep saying what was agreed. */}
           {booking.discountAmount > 0 && (
             <>
-              <Row s={s} label="Subtotal" value={`₱${booking.subtotal.toLocaleString()}`} />
+              <Row s={s} label="Subtotal" value={`${money(booking.subtotal)}`} />
               <Row
                 s={s}
                 label={booking.promoLabel || 'Promo'}
-                value={<span style={s.discount}>−₱{booking.discountAmount.toLocaleString()}</span>}
+                value={<span style={s.discount}>−{money(booking.discountAmount)}</span>}
               />
             </>
           )}
-          <Row s={s} label="Total price" value={`₱${booking.totalPrice.toLocaleString()}`} />
-          <Row s={s} label="Paid so far" value={`₱${booking.amountPaid.toLocaleString()}`} />
-          {remaining > 0 && <Row s={s} label="Remaining balance" value={`₱${remaining.toLocaleString()}`} />}
+          <Row s={s} label="Total price" value={`${money(booking.totalPrice)}`} />
+          <Row s={s} label="Paid so far" value={`${money(booking.amountPaid)}`} />
+          {remaining > 0 && <Row s={s} label="Remaining balance" value={`${money(remaining)}`} />}
           {/* How a booking came to be the length it is. Without this a
               7-day booking that began as 5 looks identical to one booked
               as 7, and the money it took does not obviously add up. */}
@@ -101,7 +102,7 @@ const BookingDetailsModal = ({ booking, isDark, onClose, onCollectBalance, onAss
               s={s}
               key={ext.addedAt || i}
               label={`Extended +${ext.days} day${ext.days === 1 ? '' : 's'}`}
-              value={`from ${new Date(ext.previousEndDate).toLocaleDateString()} · ₱${Number(ext.amount || 0).toLocaleString()}`}
+              value={`from ${new Date(ext.previousEndDate).toLocaleDateString()} · ${money(Number(ext.amount || 0))}`}
             />
           ))}
           {booking.paymongoPaymentId && <Row s={s} label="Payment reference" value={booking.paymongoPaymentId} mono />}
@@ -116,7 +117,7 @@ const BookingDetailsModal = ({ booking, isDark, onClose, onCollectBalance, onAss
           <div style={s.section}>
             <div style={s.sectionTitle}>Refund</div>
             <Row s={s} label="Status" value={booking.refundStatus} />
-            <Row s={s} label="Amount" value={`₱${(booking.refundAmount ?? 0).toLocaleString()}`} />
+            <Row s={s} label="Amount" value={`${money((booking.refundAmount ?? 0))}`} />
             {booking.refundReason && <Row s={s} label="Reason" value={booking.refundReason} />}
             {booking.paymongoRefundId && <Row s={s} label="Refund reference" value={booking.paymongoRefundId} mono />}
           </div>

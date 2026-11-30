@@ -1,6 +1,7 @@
 import { useTheme } from '../context/ThemeContext';
 import { GOLD, GOLD_DARK, goldInk } from '../theme';
 import { daysWaiting } from '../utils/payouts';
+import { money } from '../utils/money';
 
 // Where the money stands right now: handed over, owed, and on its way.
 //
@@ -15,7 +16,6 @@ import { daysWaiting } from '../utils/payouts';
 // refunded. A flat tile would have put it on the same footing as the other
 // two.
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 
 const PayoutSummary = ({ rows }) => {
   const { isDark } = useTheme();
@@ -77,7 +77,7 @@ const PayoutSummary = ({ rows }) => {
         <span style={s.dot(green)} aria-hidden="true" />
         <div>
           <div style={s.label}>PAID OUT</div>
-          <div style={s.value()}>{peso(totals.paid)}</div>
+          <div style={s.value()}>{money(totals.paid)}</div>
           <div style={s.sub}>handed over all time</div>
         </div>
       </div>
@@ -86,7 +86,7 @@ const PayoutSummary = ({ rows }) => {
         <span style={s.dot(gold)} aria-hidden="true" />
         <div>
           <div style={s.label}>OWED RIGHT NOW</div>
-          <div style={s.value('gold')}>{peso(totals.owed)}</div>
+          <div style={s.value('gold')}>{money(totals.owed)}</div>
           <div style={s.sub}>
             {totals.owed === 0
               ? 'nobody waiting'
@@ -101,7 +101,7 @@ const PayoutSummary = ({ rows }) => {
         <span style={{ ...s.dot(line), background: stripes }} aria-hidden="true" />
         <div>
           <div style={s.label}>COMING</div>
-          <div style={s.value('quiet')}>{peso(totals.coming)}</div>
+          <div style={s.value('quiet')}>{money(totals.coming)}</div>
           <div style={s.sub}>booked, not yet travelled</div>
         </div>
       </div>

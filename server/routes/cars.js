@@ -19,6 +19,7 @@ import { INSPECTION_CHECKS, isInspectionCheck } from '../utils/appointments.js';
 import { fail } from '../utils/respond.js';
 import { plateClash, plateClashMessage } from '../utils/plates.js';
 import { isOverdue } from '../utils/overdue.js';
+import { money } from '../utils/money.js';
 
 const router = express.Router();
 
@@ -1090,7 +1091,7 @@ router.put('/:id/promo', protect, adminOnly, async (req, res) => {
 
     if (!sameOffer) {
       // Favourites are an array of car ids on the user, so this is one lookup.
-      const offer = type === 'percent' ? `${value}% off` : `₱${Number(value).toLocaleString()} off`;
+      const offer = type === 'percent' ? `${value}% off` : `${money(Number(value))} off`;
       const fans = await User.find({ favorites: car._id }).select('_id');
       for (const fan of fans) {
         await notifyUser(

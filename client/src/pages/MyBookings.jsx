@@ -23,6 +23,7 @@ import LAYERS from '../layers';
 import ModalClose from '../components/ModalClose';
 import { DoneGlyph, WarnGlyph } from '../components/Glyphs';
 import { BRAND } from '../brand';
+import { money } from '../utils/money';
 
 // How long a change is worth pointing out. After a day it is history, and a
 // list covered in badges says nothing at all.
@@ -62,7 +63,6 @@ const OFFICE_PHONE = BRAND.phone;
 // twenty-four characters the database knows it by.
 const refOf = (b) => String(b._id || '').slice(-6).toUpperCase();
 
-const peso = (n) => `₱${Math.round(Math.abs(n || 0)).toLocaleString('en-US')}`;
 
 // Out, and due back within the day. Amber rather than red: nothing has gone
 // wrong yet, and the point of saying it now is that it still hasn't.
@@ -233,7 +233,7 @@ const MyBookings = () => {
   const withdrawRequest = async (booking, kind) => {
     if (kind === 'refund') {
       const ok = await confirm(
-        `You'll keep this booking and the ₱${(booking.refundAmount || 0).toLocaleString()} refund request is cancelled. `
+        `You'll keep this booking and the ${money((booking.refundAmount || 0))} refund request is cancelled. `
         + 'If you ask for a refund again later, the amount is worked out from scratch and may be lower.',
         { confirmLabel: 'Yes, keep my booking', cancelLabel: 'Leave the request' }
       );
@@ -638,7 +638,7 @@ const MyBookings = () => {
           {outcome.basis === 'full' && ' Your pickup is more than 3 days away, so this qualifies for a full refund.'}
           {outcome.basis === 'half' && ' Your pickup is less than 3 days away, so this qualifies for half back.'}
           {outcome.basis === 'none' && ' Your pickup is less than 24 hours away, so nothing is due back.'}
-          {booking.amountPaid > 0 && outcome.percent > 0 && ` You paid ${peso(booking.amountPaid)}, so about ${peso(back)} would come back.`}
+          {booking.amountPaid > 0 && outcome.percent > 0 && ` You paid ${money(booking.amountPaid)}, so about ${money(back)} would come back.`}
         </p>
 
         <div style={mb.chipRow}>
@@ -1875,19 +1875,19 @@ const MyBookings = () => {
                         <span style={mb.leader} />
                         <span style={mb.receiptAmount(line.kind)}>
                           {line.amount < 0 ? '− ' : line.kind === 'fee' ? '+ ' : ''}
-                          {peso(line.amount)}
+                          {money(line.amount)}
                         </span>
                       </div>
                     ))}
                     <div style={{ ...mb.receiptRow, ...mb.paidRow }}>
                       <span style={mb.receiptLabel}>You&apos;ve paid</span>
                       <span style={mb.leader} />
-                      <span style={{ ...mb.receiptAmount(), fontWeight: '700' }}>{peso(ticket.money.paid)}</span>
+                      <span style={{ ...mb.receiptAmount(), fontWeight: '700' }}>{money(ticket.money.paid)}</span>
                     </div>
                     {ticket.money.owe > 0 && (
                       <div style={mb.owedRow}>
                         <span style={mb.owedLabel}>Still to pay {ticket.money.oweWhen}</span>
-                        <span style={mb.owedAmount}>{peso(ticket.money.owe)}</span>
+                        <span style={mb.owedAmount}>{money(ticket.money.owe)}</span>
                       </div>
                     )}
                     {ticket.money.back > 0 && (
@@ -1895,7 +1895,7 @@ const MyBookings = () => {
                         <span style={{ color: mb.c.green, fontWeight: '650' }}>Came back</span>
                         <span style={mb.spacer} />
                         <span style={{ ...mb.receiptAmount(), fontWeight: '700', color: mb.c.green }}>
-                          {peso(ticket.money.back)}
+                          {money(ticket.money.back)}
                         </span>
                       </div>
                     )}
@@ -2007,11 +2007,11 @@ const MyBookings = () => {
                       <span style={mb.year}>{group.year}</span>
                       <span style={{ flex: 1, minWidth: 0 }}>
                         <span style={mb.yearSpend}>
-                          {peso(group.spent)} <span style={mb.yearCount}>on {group.trips} trip{group.trips === 1 ? '' : 's'}</span>
+                          {money(group.spent)} <span style={mb.yearCount}>on {group.trips} trip{group.trips === 1 ? '' : 's'}</span>
                         </span>
                         <span style={mb.yearNote}>
                           {group.cancelled > 0 && <span>{group.cancelled} cancelled</span>}
-                          {group.back > 0 && <span style={{ color: mb.c.green }}>{peso(group.back)} came back</span>}
+                          {group.back > 0 && <span style={{ color: mb.c.green }}>{money(group.back)} came back</span>}
                         </span>
                       </span>
                       <Chevron color={mb.c.faint} down turn={open ? 180 : 0} />
@@ -2039,7 +2039,7 @@ const MyBookings = () => {
                               </span>
                             </span>
                             <span style={mb.histAmount(amountKind(b))}>
-                              {b.money.back > 0 ? `+${peso(b.money.back)}` : peso(b.money.paid || b.money.cost)}
+                              {b.money.back > 0 ? `+${money(b.money.back)}` : money(b.money.paid || b.money.cost)}
                             </span>
                           </button>
 
@@ -2053,21 +2053,21 @@ const MyBookings = () => {
                                   <span style={mb.leader} />
                                   <span style={mb.receiptAmount(line.kind)}>
                                     {line.amount < 0 ? '− ' : line.kind === 'fee' ? '+ ' : ''}
-                                    {peso(line.amount)}
+                                    {money(line.amount)}
                                   </span>
                                 </div>
                               ))}
                               <div style={mb.receiptRow}>
                                 <span style={mb.receiptLabel}>You paid</span>
                                 <span style={mb.leader} />
-                                <span style={{ ...mb.receiptAmount(), fontWeight: '700' }}>{peso(b.money.paid)}</span>
+                                <span style={{ ...mb.receiptAmount(), fontWeight: '700' }}>{money(b.money.paid)}</span>
                               </div>
                               {b.money.back > 0 && (
                                 <div style={mb.receiptRow}>
                                   <span style={{ color: mb.c.green, fontWeight: '650' }}>Came back</span>
                                   <span style={mb.spacer} />
                                   <span style={{ ...mb.receiptAmount(), fontWeight: '700', color: mb.c.green }}>
-                                    {peso(b.money.back)}
+                                    {money(b.money.back)}
                                   </span>
                                 </div>
                               )}

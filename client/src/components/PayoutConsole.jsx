@@ -5,6 +5,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../theme';
 import { PAYOUT_METHODS, methodLabel, referenceRequired, payoutProblem } from '../utils/payouts';
 import { TickIcon } from './adminConsignIcons';
 import api from '../api';
+import { money } from '../utils/money';
 
 // Paying an owner, laid out in the order the job actually happens.
 //
@@ -21,7 +22,6 @@ import api from '../api';
 // real one, and the amount you are about to send is the biggest thing on
 // the screen because that is the moment money goes to the wrong person.
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString()}`;
 
 const dayMonth = (value) => new Date(value).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 
@@ -168,7 +168,7 @@ const PayoutConsole = ({ rows, onPaid }) => {
       setNote('');
       setReceipt(null);
       setUnticked(new Set());
-      onPaid(`${peso(total)} recorded for ${row.consignor.name}.`);
+      onPaid(`${money(total)} recorded for ${row.consignor.name}.`);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not record that payment.');
     } finally {
@@ -351,7 +351,7 @@ const PayoutConsole = ({ rows, onPaid }) => {
         <div style={s.banner} role="status">
           <TickIcon size={22} stroke={2.2} />
           <div style={{ flex: 1, minWidth: '200px' }}>
-            <b>{peso(done.amount)} recorded</b>
+            <b>{money(done.amount)} recorded</b>
             {' · '}
             {done.trips} trip{done.trips === 1 ? '' : 's'} settled by {methodLabel(done.method)}
             {done.reference ? ` · Ref ${done.reference}` : ''}. {done.name} sees it now.
@@ -379,7 +379,7 @@ const PayoutConsole = ({ rows, onPaid }) => {
                 <span style={s.chipName}>{r.consignor.name}</span>
                 <span style={s.chipSub}>
                   {r.owed > 0
-                    ? `${r.payable.length} trip${r.payable.length === 1 ? '' : 's'} · ${peso(r.owed)}`
+                    ? `${r.payable.length} trip${r.payable.length === 1 ? '' : 's'} · ${money(r.owed)}`
                     : 'nothing owed'}
                 </span>
               </button>
@@ -390,7 +390,7 @@ const PayoutConsole = ({ rows, onPaid }) => {
             <div style={s.empty}>
               {row.consignor.name} is paid for every finished trip.
               {row.coming > 0
-                ? ` ${peso(row.coming)} is booked but not travelled — each trip becomes payable when it ends.`
+                ? ` ${money(row.coming)} is booked but not travelled — each trip becomes payable when it ends.`
                 : ' Nothing is booked ahead.'}
             </div>
           ) : (
@@ -417,7 +417,7 @@ const PayoutConsole = ({ rows, onPaid }) => {
                       {tripSpan(trip)}
                       <span style={s.tripVeh}>{trip.vehicle}{trip.plateNumber ? ` · ${trip.plateNumber}` : ''}</span>
                     </span>
-                    <span style={s.tripAmt}>{peso(trip.amount)}</span>
+                    <span style={s.tripAmt}>{money(trip.amount)}</span>
                   </button>
                 );
               })}
@@ -449,7 +449,7 @@ const PayoutConsole = ({ rows, onPaid }) => {
           <div style={s.sendBox}>
             <div>
               <div style={s.sendVerb}>{sendVerb}</div>
-              <div style={s.sendAmount}>{peso(total)}</div>
+              <div style={s.sendAmount}>{money(total)}</div>
             </div>
             <div style={s.sendTo}>
               <div style={s.sendVerb}>{method === 'cash' ? 'To' : 'Send to'}</div>
@@ -567,7 +567,7 @@ const PayoutConsole = ({ rows, onPaid }) => {
               disabled={!!problem || saving}
               onClick={record}
             >
-              {saving ? 'Recording…' : `Record ${peso(total)}`}
+              {saving ? 'Recording…' : `Record ${money(total)}`}
             </button>
             <span style={s.hint}>{hint}</span>
           </div>

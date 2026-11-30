@@ -6,6 +6,7 @@ import { GOLD, GOLD_DARK, goldInk } from '../theme';
 import { legQuote, deliveryRefusal } from '../utils/delivery';
 import { lookupPlaces, MIN_QUERY } from '../utils/geocode';
 import { BRAND } from '../brand';
+import { money } from '../utils/money';
 
 // Same divIcon approach as the GPS map: Leaflet's default marker images
 // don't resolve under Vite.
@@ -213,7 +214,7 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) 
           </div>
           <p style={s.hint}>
             Search above, or tap the map where you want the vehicle. The shaded ring is free;
-            past it we charge ₱{settings.ratePerKm} per kilometre.
+            past it we charge {money(settings.ratePerKm)} per kilometre.
           </p>
 
           {value && (
@@ -233,7 +234,7 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) 
                     {quote.km} km from {base.label}
                     {quote.chargeableKm < quote.km && ` · first ${settings.freeKm} km free`}
                   </span>
-                  <span style={s.fee}>{quote.fee > 0 ? `₱${quote.fee.toLocaleString()}` : 'Free'}</span>
+                  <span style={s.fee}>{quote.fee > 0 ? `${money(quote.fee)}` : 'Free'}</span>
                 </div>
               ) : (
                 <div style={s.refusal} id={describedBy}>{deliveryRefusal(quote.reason, settings)}</div>

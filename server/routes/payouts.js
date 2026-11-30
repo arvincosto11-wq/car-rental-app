@@ -10,10 +10,10 @@ import {
 import { protect, adminOnly, consignorOnly } from '../middleware/auth.js';
 import { notifyUser } from '../utils/notify.js';
 import { fail } from '../utils/respond.js';
+import { money } from '../utils/money.js';
 
 const router = express.Router();
 
-const peso = (n) => `₱${Math.round(n || 0).toLocaleString('en-PH')}`;
 
 // Every booking id already covered by a payout that still stands.
 //
@@ -136,7 +136,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
     await notifyUser(
       consignor._id,
       'Payment recorded',
-      `${peso(amount)} has been sent to you by ${methodLabel(method)} for ${bookings.length} trip${bookings.length === 1 ? '' : 's'}.`
+      `${money(amount)} has been sent to you by ${methodLabel(method)} for ${bookings.length} trip${bookings.length === 1 ? '' : 's'}.`
         + ' Open your dashboard to check it arrived.',
       '/consignor',
       { email: true },
@@ -170,7 +170,7 @@ router.put('/:id/void', protect, adminOnly, async (req, res) => {
     await notifyUser(
       payout.consignor,
       'A payment was voided',
-      `The ${peso(payout.amount)} payment recorded for you has been voided. Reason: ${payout.voidReason}.`
+      `The ${money(payout.amount)} payment recorded for you has been voided. Reason: ${payout.voidReason}.`
         + ' Those trips are owed to you again.',
       '/consignor',
       { email: true },

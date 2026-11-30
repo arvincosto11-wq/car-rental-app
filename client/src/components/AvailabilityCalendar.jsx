@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GOLD, GOLD_DARK, goldInk } from '../theme';
 import { busySpansFrom, dayState } from '../utils/bookingWindow';
+import { money } from '../utils/money';
 
 // Drawn rather than typed, so they sit where they are put at the size they
 // are given, instead of wherever the font's ‹ › happen to fall.
@@ -102,7 +103,7 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
   // and is flagged with the bar instead. See the day style below.
   const promoActive = !!(promo && promo.startDate && promo.endDate && promo.value > 0);
   const promoSummary = promoActive
-    ? `${promo.label} · ${promo.type === 'amount' ? `₱${Number(promo.value).toLocaleString()} off` : `${promo.value}% off`}`
+    ? `${promo.label} · ${promo.type === 'amount' ? `${money(Number(promo.value))} off` : `${promo.value}% off`}`
     : '';
   const isPromoDay = (date) => {
     if (!promoActive) return false;

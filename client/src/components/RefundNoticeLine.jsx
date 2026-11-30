@@ -24,10 +24,10 @@ import {
 import {
   addDays, addHours, phYmd, phHour, formatHour, formatPhDate,
 } from '../utils/phTime';
+import { money } from '../utils/money';
 
 const SHORT_DATE = { weekday: 'short', month: 'short', day: 'numeric' };
 
-const peso = (n) => `₱${Math.round(n).toLocaleString()}`;
 
 // "today" and "tomorrow" beat a date for anything this close, and the whole
 // point of the near bands is that the client feels how close it is.
@@ -43,8 +43,8 @@ const dayLabel = (d, now) => {
 // its own title, icon and colour, and was putting them next to these.
 const RefundNoticeLine = ({ pickupAt, amount, now = new Date() }) => {
   const { band } = noticeBand(pickupAt, now);
-  const full = peso(amount);
-  const half = peso(amount / 2);
+  const full = money(amount);
+  const half = money(amount / 2);
 
   // No dates picked yet, or no workable hour: fall back to the rule itself
   // rather than inventing a deadline.

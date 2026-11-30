@@ -5,6 +5,7 @@ import AvailabilityCalendar from './AvailabilityCalendar';
 import { hasPromo, isPromoVisible, promoOffer, promoDateRange } from '../utils/promo';
 import { afterDiscount, worstCaseDiscount, DEFAULT_OWNER_PERCENT } from '../utils/revenueShare';
 import { GOLD, GOLD_DARK, GOLD_TINT, GOLD_TINT_DARK, ON_GOLD } from '../theme';
+import { money } from '../utils/money';
 
 // The "Date Promos" tab of the Discounts panel: every running or upcoming
 // promo in one list, and one form that can put the same promo on several
@@ -359,7 +360,7 @@ const PromoTab = ({ cars, isDark, onCarUpdated }) => {
         {form.type === 'percent'
           ? 'Up to 50%.'
           : cheapest !== null
-            ? `Must be under ₱${cheapest.toLocaleString()}, the daily price of the cheapest ticked vehicle, so no booking can reach zero.`
+            ? `Must be under ${money(cheapest)}, the daily price of the cheapest ticked vehicle, so no booking can reach zero.`
             : 'Must be under each ticked vehicle\'s daily price, so no booking can reach zero.'}
       </div>
 
@@ -374,7 +375,7 @@ const PromoTab = ({ cars, isDark, onCarUpdated }) => {
               <span style={s.carMeta}>
                 {car.status === 'draft' ? 'DRAFT · ' : ''}
                 {isPromoVisible(car.promo) && String(car._id) !== editingCarId ? 'ON PROMO · ' : ''}
-                ₱{car.pricePerDay.toLocaleString()}/day
+                {money(car.pricePerDay)}/day
               </span>
             </label>
           );
@@ -388,8 +389,8 @@ const PromoTab = ({ cars, isDark, onCarUpdated }) => {
           </div>
           {costly.map(({ car, collected, owner, weKeep }) => (
             <div key={car._id} style={s.costRow}>
-              {car.brand} {car.model}: a one-day hire brings in ₱{collected.toLocaleString()},
-              the owner is still owed ₱{owner.toLocaleString()} — you pay ₱{Math.abs(weKeep).toLocaleString()}.
+              {car.brand} {car.model}: a one-day hire brings in {money(collected)},
+              the owner is still owed {money(owner)} — you pay {money(Math.abs(weKeep))}.
             </div>
           ))}
           <div style={s.costNote}>

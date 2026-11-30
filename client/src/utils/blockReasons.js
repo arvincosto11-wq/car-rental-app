@@ -1,3 +1,4 @@
+import { money } from './money.js';
 // Why a vehicle is off the road for a range of dates.
 //
 // Two separate things, deliberately: the CODE decides what the customer is
@@ -47,7 +48,7 @@ export const vehicleUnavailableMessage = ({ carName, startDate, endDate, cause, 
   const trip = carName ? `the ${carName} you booked` : 'the vehicle you booked';
   const when = startDate && endDate ? ` for ${formatTripDates(startDate, endDate)}` : '';
   const refund = amount > 0
-    ? ` Your booking has been cancelled, and the full amount paid of ₱${Number(amount).toLocaleString()} will be refunded.`
+    ? ` Your booking has been cancelled, and the full amount paid of ${money(Number(amount))} will be refunded.`
     : ' Your booking has been cancelled.';
   return `We regret to inform you that ${trip}${when} is unavailable due to ${cause}.${refund}` +
     ' We sincerely apologize for the inconvenience.';
