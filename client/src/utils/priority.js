@@ -83,18 +83,18 @@ export const needsDecision = (booking) => booking?.status === 'pending'
   || refundOwed(booking);
 
 // Whether any real money ever reached us for this booking. Mirrors
-// paymentSources in utils/paymongo.js, which is the authority — that file
+// paymentSources in utils/stripe.js, which is the authority — that file
 // holds PayMongo credentials so it cannot be shared with the client, and
 // a test asserts the two agree on every shape below.
 const moneyWasTaken = (booking) => (
-  (!!booking?.paymongoPaymentId && (booking?.amountPaid || 0) > 0)
-  || (booking?.extraPayments || []).some((p) => p.paymongoPaymentId && p.amount > 0)
+  (!!booking?.stripePaymentIntentId && (booking?.amountPaid || 0) > 0)
+  || (booking?.extraPayments || []).some((p) => p.stripePaymentIntentId && p.amount > 0)
 );
 
 // A refund the office said yes to and the client never received.
 //
 // Approving a refund tries to send it back through GCash straight away,
-// and a success writes paymongoRefundId onto the booking. A failure wrote
+// and a success writes stripeRefundId onto the booking. A failure wrote
 // nothing at all: one notification went out and the booking carried on
 // saying "approved", indistinguishable from the ones that worked. Miss
 // the notification and the money was owed by a system that had no idea.
@@ -105,7 +105,7 @@ const moneyWasTaken = (booking) => (
 export const refundOwed = (booking) => booking?.refundStatus === 'approved'
   && (booking?.refundAmount || 0) > 0
   && moneyWasTaken(booking)
-  && !booking?.paymongoRefundId
+  && !booking?.stripeRefundId
   && !booking?.refundSettledByHand?.at;
 
 export function bookingPriority(booking, { role = 'admin', now = new Date() } = {}) {

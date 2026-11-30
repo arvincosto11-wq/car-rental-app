@@ -33,7 +33,7 @@ export const BRAND = {
 
 // Where the browser half of this system is served.
 //
-// Every link in an email and every PayMongo return URL is built from it.
+// Every link in an email and every Stripe return URL is built from it.
 // The environment variable wins, so a preview or a local run points at
 // itself; the fallback is the live site.
 export const CLIENT_URL = process.env.CLIENT_URL || 'https://rent-a-ride-albay.vercel.app';

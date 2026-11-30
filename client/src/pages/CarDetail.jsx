@@ -682,7 +682,7 @@ const CarDetail = () => {
         paymentMethod: 'gcash',
       });
 
-      const { data } = await api.post('/payments/gcash/checkout-session', { bookingId: res.data._id });
+      const { data } = await api.post('/payments/card/checkout-session', { bookingId: res.data._id });
       // assign(), not an href assignment — the same redirect, written the way
       // MyBookings does it, which the compiler can see is a call and not a
       // write to something outside the component.
@@ -1113,16 +1113,16 @@ const CarDetail = () => {
       textDecoration: 'none', fontSize: '13px', fontWeight: '700',
       background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD,
     },
-    gcashBadge: {
+    cardBadge: {
       display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', borderRadius: '999px',
       background: isDark ? '#18191a' : '#f3f4f6',
       border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
       fontSize: '11px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase',
       color: isDark ? '#b0b3b8' : '#4b5563',
     },
-    // GCash's own blue, as a dot rather than their logo — we don't have the
+    // Stripe's own indigo, as a dot rather than their logo — we don't have the
     // brand asset and it isn't ours to use.
-    gcashDot: { width: '7px', height: '7px', borderRadius: '50%', background: '#0075f6', flexShrink: 0 },
+    cardDot: { width: '7px', height: '7px', borderRadius: '50%', background: '#635bff', flexShrink: 0 },
     summaryGrid: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px' },
     summaryBox: {
       padding: '14px', borderRadius: '14px',
@@ -1806,7 +1806,7 @@ const CarDetail = () => {
                     </div>
 
                     <p style={s.noteRow}>
-                      <span style={s.gcashBadge}><span style={s.gcashDot} /> GCash via PayMongo</span>
+                      <span style={s.cardBadge}><span style={s.cardDot} /> Card via Stripe</span>
                       <span>You&apos;ll be redirected to complete the payment after confirming.</span>
                     </p>
                   </motion.div>
@@ -1891,11 +1891,11 @@ const CarDetail = () => {
                     </div>
 
                     <div style={s.payPanel}>
-                      <span style={s.gcashBadge}><span style={s.gcashDot} /> GCash via PayMongo</span>
+                      <span style={s.cardBadge}><span style={s.cardDot} /> Card via Stripe</span>
                       <p style={s.payPanelText}>
                         You&apos;ll be redirected to PayMongo to pay{' '}
-                        <strong style={{ color: goldInk(isDark) }}>{money(amountToPay)}</strong> with GCash.
-                        Payment is handled by PayMongo — your GCash details never reach us.
+                        <strong style={{ color: goldInk(isDark) }}>{money(amountToPay)}</strong> by card.
+                        Payment is handled by Stripe — your card details never reach us.
                       </p>
                       <div style={s.termsRow}>
                         <input
@@ -2200,7 +2200,7 @@ const CarDetail = () => {
             </p>
           </div>
           <div style={s.note}>
-            <div style={s.noteHead}>Pay by GCash</div>
+            <div style={s.noteHead}>Pay by card</div>
             <p style={s.noteBody}>
               20% to reserve, or pay in full. Our office confirms every booking.
             </p>

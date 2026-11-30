@@ -4,7 +4,7 @@
 
 import { suite, group, check } from './harness.mjs';
 import { needsDecision, refundOwed, bookingPriority, TIER } from '../utils/priority.js';
-import { paymentSources } from '../utils/paymongo.js';
+import { paymentSources } from '../utils/stripe.js';
 
 export default function run() {
   suite('Admin · what needs deciding');
@@ -64,28 +64,28 @@ export default function run() {
     refundStatus: 'approved',
     refundAmount: 2000,
     amountPaid: 2000,
-    paymongoPaymentId: 'pay_abc',
+    stripePaymentIntentId: 'pay_abc',
     ...over,
   });
   check('approved, money taken, nothing sent', refundOwed(paid()), true);
   check('so it is waiting on the office', needsDecision(paid()), true);
   check('a payout that went through is settled',
-    refundOwed(paid({ paymongoRefundId: 're_abc' })), false);
+    refundOwed(paid({ stripeRefundId: 're_abc' })), false);
   check('and so is one paid back by hand',
     refundOwed(paid({ refundSettledByHand: { at: '2026-10-18T12:00:00Z' } })), false);
 
   // The half that stops this flagging every abandoned checkout: a refund
   // approved against a payment nobody ever captured owes nothing.
   check('a checkout nobody finished owes nothing',
-    refundOwed(paid({ paymongoPaymentId: '', amountPaid: 0, payment: 'gcash_pending' })), false);
+    refundOwed(paid({ stripePaymentIntentId: '', amountPaid: 0, payment: 'awaiting_payment' })), false);
   check('nor does a refund of nothing', refundOwed(paid({ refundAmount: 0 })), false);
   check('nor one still being decided', refundOwed(paid({ refundStatus: 'requested' })), false);
   check('nor one turned down', refundOwed(paid({ refundStatus: 'declined' })), false);
   // A later payment can be the only one that held money.
   check('a top-up counts as money taken',
     refundOwed(paid({
-      paymongoPaymentId: '', amountPaid: 0,
-      extraPayments: [{ paymongoPaymentId: 'pay_top', amount: 500 }],
+      stripePaymentIntentId: '', amountPaid: 0,
+      extraPayments: [{ stripePaymentIntentId: 'pay_top', amount: 500 }],
     })), true);
 
   // priority.js cannot import paymongo.js — that file carries the API
@@ -94,10 +94,10 @@ export default function run() {
   group('and it agrees with the file that actually sends the money');
   for (const [what, b] of [
     ['a normal payment', paid()],
-    ['nothing captured', paid({ paymongoPaymentId: '', amountPaid: 0 })],
+    ['nothing captured', paid({ stripePaymentIntentId: '', amountPaid: 0 })],
     ['a top-up only', paid({
-      paymongoPaymentId: '', amountPaid: 500,
-      extraPayments: [{ paymongoPaymentId: 'pay_top', amount: 500 }],
+      stripePaymentIntentId: '', amountPaid: 500,
+      extraPayments: [{ stripePaymentIntentId: 'pay_top', amount: 500 }],
     })],
     ['an id but no money', paid({ amountPaid: 0 })],
   ]) {

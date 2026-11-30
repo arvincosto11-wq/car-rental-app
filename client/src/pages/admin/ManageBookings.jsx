@@ -632,9 +632,9 @@ const ManageBookings = () => {
   // to name — anything else was settled at the counter.
   const paidLine = (b) => {
     const paid = b.amountPaid || 0;
-    const how = b.paymongoPaymentId ? ' by GCash' : '';
+    const how = b.stripePaymentIntentId ? ' by GCash' : '';
     if (paid >= (b.totalPrice || 0)) {
-      return `paid in full${how}${b.payment === 'gcash_pending' ? ', GCash pending' : ''}`;
+      return `paid in full${how}${b.payment === 'awaiting_payment' ? ', GCash pending' : ''}`;
     }
     return `${money(paid)} deposit paid${how}`;
   };
@@ -763,13 +763,13 @@ const ManageBookings = () => {
   //
   // It used to test `payment !== 'paid'`, which is a different question.
   // The model keeps THREE values — 'paid' is a verified online payment,
-  // 'gcash_pending' is a checkout in flight, and 'offline' means paid in
+  // 'awaiting_payment' is a checkout in flight, and 'offline' means paid in
   // person, cash or GCash, which is an ordinary way to pay. Reading them
   // as paid-or-not hid 54 finished bookings, every one of them with money
   // against it: 38 completed trips and 16 cancellations, all invisible
   // here while the calendar listed them. Clicking one there led to a page
   // that behaved as though it did not exist.
-  const walkedAway = (b) => b.payment === 'gcash_pending';
+  const walkedAway = (b) => b.payment === 'awaiting_payment';
   // Counts are scoped the same way as the list, or "All" would promise
   // rows the tabs below cannot show.
   const shownBookings = bookings.filter((b) => !walkedAway(b));
@@ -816,7 +816,7 @@ const ManageBookings = () => {
       || `${b.car?.brand} ${b.car?.model}`.toLowerCase().includes(q)
       // The payment reference is what a client quotes when they ring up
       // about a charge, and it is printed on their own booking.
-      || b.paymongoPaymentId?.toLowerCase().includes(q);
+      || b.stripePaymentIntentId?.toLowerCase().includes(q);
     return matchStatus && matchSearch;
   });
   // Two clients racing for the same vehicle are one decision, so they are
@@ -2029,8 +2029,8 @@ const ManageBookings = () => {
                   </div>
                   <div style={s.panelMeta}>
                     <span style={s.pill(stageOf(selected))}>{STAGE_LABEL[stageOf(selected)]}</span>
-                    {selected.paymongoPaymentId && (
-                      <span style={s.panelRef}>{selected.paymongoPaymentId}</span>
+                    {selected.stripePaymentIntentId && (
+                      <span style={s.panelRef}>{selected.stripePaymentIntentId}</span>
                     )}
                   </div>
                 </div>

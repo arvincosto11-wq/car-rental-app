@@ -67,13 +67,13 @@ router.get('/pending-counts', protect, adminOnly, async (req, res) => {
         driver: null,
         collectedAt: null,
       }),
-      // A refund the office approved and PayMongo never sent. Read through
+      // A refund the office approved and Stripe never sent. Read through
       // refundOwed rather than rebuilt as a query, because a second
       // description of the same rule is a second thing to keep in step —
       // and this one decides whether somebody is quietly owed money. The
       // candidate set is every approved refund, which is tiny.
       Booking.find({ refundStatus: 'approved', refundAmount: { $gt: 0 } })
-        .select('refundStatus refundAmount paymongoRefundId refundSettledByHand paymongoPaymentId amountPaid extraPayments')
+        .select('refundStatus refundAmount stripeRefundId refundSettledByHand stripePaymentIntentId amountPaid extraPayments')
         .lean()
         .then((rows) => rows.filter(refundOwed).length),
       // Manage Clients no longer carries a badge: there is no ID photo to
@@ -245,7 +245,7 @@ router.get('/today', protect, adminOnly, async (req, res) => {
       amount: c.amount,
     })));
 
-    const gcash = await Booking.find({ payment: 'gcash_pending' })
+    const awaitingPayment = await Booking.find({ payment: 'awaiting_payment' })
       .populate('car', 'brand model')
       .populate('user', 'name')
       .select('amountPaid createdAt car user')
@@ -291,15 +291,15 @@ router.get('/today', protect, adminOnly, async (req, res) => {
       money: {
         dueAtCollection: { rows: dueAtCollection, total: sum(dueAtCollection) },
         charges: { rows: charges, total: sum(charges) },
-        gcash: {
-          rows: gcash.map((b) => ({
+        awaitingPayment: {
+          rows: awaitingPayment.map((b) => ({
             id: b._id,
             client: b.user?.name || 'Unknown',
             vehicle: b.car ? `${b.car.brand} ${b.car.model}` : 'Vehicle removed',
             at: b.createdAt,
             amount: b.amountPaid || 0,
           })),
-          total: gcash.reduce((n, b) => n + (b.amountPaid || 0), 0),
+          total: awaitingPayment.reduce((n, b) => n + (b.amountPaid || 0), 0),
         },
       },
       vehicles,

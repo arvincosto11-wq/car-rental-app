@@ -1,5 +1,5 @@
 import Car from '../models/Car.js';
-import { refundBookingPayment } from './paymongo.js';
+import { refundBookingPayment } from './stripe.js';
 import { notifyUser, notifyAdmins } from './notify.js';
 import { vehicleUnavailableMessage, formatTripDates } from './blockReasons.js';
 import { bookingSpan } from './availability.js';
@@ -233,7 +233,7 @@ export async function cancelBookingWithRefund(booking, { reason, cause = 'unfore
   booking.cancelNote = clientNote;
   // Never actually paid — nothing to refund, and it shouldn't keep showing
   // as "GCash Pending" once the booking is dead.
-  if (booking.payment === 'gcash_pending') booking.payment = 'offline';
+  if (booking.payment === 'awaiting_payment') booking.payment = 'offline';
 
   if (amount > 0) {
     booking.refundStatus = 'approved';

@@ -236,14 +236,14 @@ const bookingSchema = new mongoose.Schema({
       lowerBy: { type: Number, default: 0 },
       refundDifference: { type: Number, default: 0 },
       // A dearer replacement is allowed, but only once the difference is
-      // paid: what they must send by GCash before the swap goes through.
+      // paid: what they must pay before the swap goes through.
       // Zero on anything the same price or cheaper, which is most of them.
       extraDue: { type: Number, default: 0 },
     }],
     deadline: { type: Date },
     offeredAt: { type: Date },
     resolvedAt: { type: Date },
-    // A GCash payment in flight for the difference, when the client had
+    // A card payment in flight for the difference, when the client had
     // already settled this booking in full and the dates they chose cost
     // more. The dates don't move until it lands — see startTopUp and
     // confirmTopUp in utils/adjustOffer.js.
@@ -264,17 +264,17 @@ const bookingSchema = new mongoose.Schema({
       },
     },
   },
-  // 'offline' = pay in person (cash/GCash, unverified), 'paid' = settled
+  // 'offline' = pay in person (cash or card at the counter, unverified), 'paid' = settled
   // (either the existing "paid in full" assumption, or a verified online
-  // GCash payment), 'gcash_pending' = checkout session created, awaiting
-  // the client to actually complete it on PayMongo's page.
+  // card payment), 'awaiting_payment' = checkout session created, awaiting
+  // the client to actually complete it on Stripe's page.
   payment: { type: String, default: 'offline' },
-  paymongoCheckoutSessionId: { type: String, default: '' },
-  // PayMongo's own payment id (e.g. pay_xxx) once the GCash payment succeeds
+  stripeSessionId: { type: String, default: '' },
+  // Stripe's own PaymentIntent id (e.g. pi_xxx) once the card payment succeeds
   // — this is the reference to quote when looking a transaction up in the
-  // PayMongo dashboard or contacting their support, since GCash's own
+  // Stripe dashboard or contacting their support, since the card network's own
   // internal reference isn't exposed to merchants.
-  paymongoPaymentId: { type: String, default: '' },
+  stripePaymentIntentId: { type: String, default: '' },
   // Each time this booking was made longer. Kept so the breakdown still
   // reads afterwards — a 7-day booking that began as 5 is not the same
   // thing as one booked as 7, and the difference shows in what was paid
@@ -285,7 +285,7 @@ const bookingSchema = new mongoose.Schema({
     previousEndDate: { type: Date },
     addedAt: { type: Date },
   }],
-  // A GCash payment in flight for an extension. The dates do not move
+  // A card payment in flight for an extension. The dates do not move
   // until it lands, so backing out of the payment changes nothing — see
   // utils/extendBooking.js.
   pendingExtension: {
@@ -304,26 +304,26 @@ const bookingSchema = new mongoose.Schema({
     lateDays: { type: Number, default: 0 },
     lateAmount: { type: Number, default: 0 },
   },
-  // Further GCash payments taken on this booking after the first — at the
+  // Further card payments taken on this booking after the first — at the
   // moment only the difference when a client moves to dates a promo
   // doesn't reach. A refund can't be taken from a payment that never held
   // the money, so refundBookingPayment works through these in turn.
   extraPayments: [{
-    paymongoPaymentId: { type: String, default: '' },
+    stripePaymentIntentId: { type: String, default: '' },
     amount: { type: Number, default: 0 },
     paidAt: { type: Date },
   }],
-  // Set once a refund is actually issued through PayMongo (not just marked
+  // Set once a refund is actually issued through Stripe (not just marked
   // approved in our own status) — see refundBookingPayment in
-  // utils/paymongo.js. Status is whatever PayMongo returns immediately
+  // utils/stripe.js. Status is whatever Stripe returns immediately
   // (e.g. 'pending' or 'succeeded'); not tracked further via webhook yet.
-  paymongoRefundId: { type: String, default: '' },
-  paymongoRefundStatus: { type: String, default: '' },
+  stripeRefundId: { type: String, default: '' },
+  stripeRefundStatus: { type: String, default: '' },
   // When the automatic refund could not be sent and somebody paid the
   // client back by hand instead. Without this there would be no way to
   // answer "has this one been dealt with?" — the booking would sit in the
   // admin's Pending tab for ever, because the thing that clears it
-  // (paymongoRefundId) is written only by a PayMongo payout that already
+  // (stripeRefundId) is written only by a PayMongo payout that already
   // failed. See refundOwed in utils/priority.js.
   refundSettledByHand: {
     at: { type: Date },

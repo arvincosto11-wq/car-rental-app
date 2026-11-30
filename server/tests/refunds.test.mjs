@@ -1,6 +1,6 @@
 import { suite, group, check } from './harness.mjs';
 import { refundPercentage, refundAmountFor, isUnderway, reasonUnavailable, CANCEL_REASONS, unusedDayRefund } from '../utils/cancelBooking.js';
-import { paymentSources } from '../utils/paymongo.js';
+import { paymentSources } from '../utils/stripe.js';
 import { instantFrom } from '../utils/phTime.js';
 import { noticeBand, refundOutcome } from '../utils/refundPolicy.js';
 
@@ -126,7 +126,7 @@ export default function run() {
 
   group('nothing comes back from a booking that never paid');
   check('never paid', refundAmountFor(paid({ payment: 'offline' }), 'vehicle_unavailable', now), 0);
-  check('abandoned at GCash', refundAmountFor(paid({ payment: 'gcash_pending' }), 'vehicle_unavailable', now), 0);
+  check('abandoned at GCash', refundAmountFor(paid({ payment: 'awaiting_payment' }), 'vehicle_unavailable', now), 0);
   check('paid nothing', refundAmountFor(paid({ amountPaid: 0 }), 'vehicle_unavailable', now), 0);
 
   group('a booking already underway is left alone');
@@ -144,14 +144,14 @@ export default function run() {
   // PayMongo takes a refund from a specific payment and will not let it
   // exceed that payment, so a booking topped up to move dates has to be
   // unwound across both.
-  const simple = paymentSources({ amountPaid: 1800, paymongoPaymentId: 'pay_first', extraPayments: [] });
+  const simple = paymentSources({ amountPaid: 1800, stripePaymentIntentId: 'pay_first', extraPayments: [] });
   check('one payment, one source', simple.length, 1);
   check('worth what was collected', simple[0].amount, 1800);
 
   const topped = paymentSources({
     amountPaid: 2000,
-    paymongoPaymentId: 'pay_first',
-    extraPayments: [{ paymongoPaymentId: 'pay_topup', amount: 200 }],
+    stripePaymentIntentId: 'pay_first',
+    extraPayments: [{ stripePaymentIntentId: 'pay_topup', amount: 200 }],
   });
   check('a topped-up booking has two', topped.length, 2);
   // The first payment's size is not stored anywhere — it is whatever the
@@ -160,7 +160,7 @@ export default function run() {
   check('and the top-up is itself', topped[1].amount, 200);
   check('together they are everything paid', topped[0].amount + topped[1].amount, 2000);
 
-  check('a booking that never paid has no sources', paymentSources({ amountPaid: 0, paymongoPaymentId: '', extraPayments: [] }).length, 0);
+  check('a booking that never paid has no sources', paymentSources({ amountPaid: 0, stripePaymentIntentId: '', extraPayments: [] }).length, 0);
 
   group('a breakdown refunds the days they paid for and did not get');
   // One refund rule whoever broke it: we do not keep money for days nobody

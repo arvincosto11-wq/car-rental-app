@@ -5,15 +5,15 @@ import { phHour, formatHour } from '../utils/phTime';
 import ModalClose from './ModalClose';
 import { money } from '../utils/money';
 
-// Shown when a customer comes back from GCash. It replaced a toast, which
+// Shown when a customer comes back from the payment page. It replaced a toast, which
 // vanished after a few seconds — right when someone has just sent real money
 // and most wants proof of what happened.
 //
-// Three states, because returning from GCash doesn't always mean paid:
+// Three states, because returning from the payment page doesn't always mean paid:
 //   paid      the payment came through
-//   checking  GCash hasn't reported back yet (the callback can lag), so the
+//   checking  The card network hasn't reported back yet (the callback can lag), so the
 //             screen says so instead of claiming success early
-//   cancelled they left GCash without paying; the booking is still saved
+//   cancelled they left the payment page without paying; the booking is still saved
 //
 // The wording never says "confirmed": paying doesn't confirm a booking here,
 // admin still has to. Claiming otherwise would be a lie the customer finds
@@ -58,14 +58,14 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
     },
     checking: {
       headline: "We're confirming your payment…",
-      blurb: "GCash hasn't reported back yet — this usually takes a few seconds. Your booking is saved either way, "
+      blurb: "The card network hasn't reported back yet — this usually takes a few seconds. Your booking is saved either way, "
         + 'so nothing is lost.',
       primary: 'Check again',
       secondary: "I'll check later",
     },
     cancelled: {
       headline: 'Payment was not completed',
-      blurb: 'You left GCash before paying, so nothing was charged. Your booking is still saved and holds these '
+      blurb: 'You left the payment page before paying, so nothing was charged. Your booking is still saved and holds these '
         + 'dates for now.',
       primary: `Pay ${money(dueNow)} with GCash`,
       secondary: 'Not now',
@@ -214,7 +214,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
           </div>
           {paid && booking.amountPaid > 0 && (
             <div style={{ ...s.line, color: ok, fontWeight: '700' }}>
-              <span>Paid with GCash</span>
+              <span>Paid by card</span>
               <span style={{ ...s.num, color: ok }}>{money(booking.amountPaid)}</span>
             </div>
           )}
@@ -229,10 +229,10 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
           </div>
 
           <div style={s.ref}>
-            {booking.paymongoPaymentId
-              ? `Reference: ${booking.paymongoPaymentId}`
+            {booking.stripePaymentIntentId
+              ? `Reference: ${booking.stripePaymentIntentId}`
               : checking
-                ? 'Awaiting confirmation from GCash'
+                ? 'Awaiting confirmation from the card network'
                 : 'No payment received yet'}
           </div>
         </div>

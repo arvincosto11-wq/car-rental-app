@@ -2,7 +2,7 @@ import Car from '../models/Car.js';
 import Booking from '../models/Booking.js';
 import LongRentalDiscount from '../models/LongRentalDiscount.js';
 import { computeBookingPrice } from './promo.js';
-import { createGcashCheckout, paymongoFetch, refundOnePayment } from './paymongo.js';
+import { createCardCheckout, stripeFetch, refundOnePayment } from './stripe.js';
 import { notifyUser, notifyAdmins } from './notify.js';
 import { busySpans, bookingSpan, padded, overlaps } from './availability.js';
 import { recordActivity } from './priority.js';
@@ -273,7 +273,7 @@ export async function startExtension(booking, newEndYmd, mode = 'full') {
   if (amount <= 0) return { ok: false, message: 'There is nothing to pay for that change.' };
 
   const car = await Car.findById(booking.car).select('brand model');
-  const { id, checkoutUrl } = await createGcashCheckout({
+  const { id, checkoutUrl } = await createCardCheckout({
     amount,
     name: `${car ? `${car.brand} ${car.model}` : 'Vehicle'} — ${quote.extraDays} more day${quote.extraDays === 1 ? '' : 's'}`,
     description: `Booking ${booking._id} extension`,
@@ -316,7 +316,7 @@ export async function confirmExtension(booking) {
   const pending = booking.pendingExtension;
   if (!pending?.checkoutSessionId) return { ok: false, message: 'There is no extension waiting on this booking.' };
 
-  const session = await paymongoFetch(`/checkout_sessions/${pending.checkoutSessionId}`);
+  const session = await stripeFetch(`/checkout_sessions/${pending.checkoutSessionId}`);
   const paid = (session.data.attributes.payments || []).find((p) => p.attributes?.status === 'paid');
 
   if (!paid) {
@@ -332,7 +332,7 @@ export async function confirmExtension(booking) {
   }
 
   // Already recorded — they came back to the page a second time.
-  if ((booking.extraPayments || []).some((p) => p.paymongoPaymentId === paid.id)) {
+  if ((booking.extraPayments || []).some((p) => p.stripePaymentIntentId === paid.id)) {
     return { ok: true, booking };
   }
 
@@ -358,7 +358,7 @@ export async function confirmExtension(booking) {
       // that isn't ours. Recorded on the booking so it is visible, and put
       // in front of admin rather than left in a log.
       console.error('Refund of a late extension payment failed:', err.message);
-      booking.extraPayments.push({ paymongoPaymentId: paid.id, amount: pending.amount, paidAt: new Date() });
+      booking.extraPayments.push({ stripePaymentIntentId: paid.id, amount: pending.amount, paidAt: new Date() });
       booking.amountPaid += pending.amount;
     }
     clearPending(booking);
@@ -396,7 +396,7 @@ export async function confirmExtension(booking) {
   const wanted = padded({ start: bookingSpan(booking).start, end: new Date(pending.endDate) }, turnaroundHours);
   const clash = spans.some((s) => overlaps(wanted, s));
 
-  booking.extraPayments.push({ paymongoPaymentId: paid.id, amount: pending.amount, paidAt: new Date() });
+  booking.extraPayments.push({ stripePaymentIntentId: paid.id, amount: pending.amount, paidAt: new Date() });
   booking.amountPaid += pending.amount;
 
   if (clash) {

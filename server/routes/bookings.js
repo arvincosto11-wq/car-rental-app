@@ -9,7 +9,7 @@ import { driverChoiceProblem, driverFreeFor, isWorking } from '../utils/drivers.
 import { driverBusy } from './drivers.js';
 import { protect, adminOnly, consignorOnly } from '../middleware/auth.js';
 import { notifyUser, notifyAdmins } from '../utils/notify.js';
-import { refundBookingPayment } from '../utils/paymongo.js';
+import { refundBookingPayment } from '../utils/stripe.js';
 import Settings from '../models/Settings.js';
 import { deliveryRefusal, isPoint } from '../utils/delivery.js';
 import { quoteBooking } from '../utils/bookingQuote.js';
@@ -333,7 +333,7 @@ router.post('/', protect, async (req, res) => {
     // Price and amount due are computed server-side from the car's real
     // price, never trusted from the client — otherwise a tampered request
     // could set amountPaid to whatever it wants and still get a "paid"
-    // booking through GCash for a fraction of the real cost.
+    // booking by card for a fraction of the real cost.
     // Any discount is applied here too, so a tampered request can't claim
     // one it doesn't qualify for. What comes back is copied onto the
     // booking rather than read back off the car later — the car's promo
@@ -419,7 +419,7 @@ router.post('/', protect, async (req, res) => {
       pickupPlace: place(pickupPlace, pickupPoint, quote.pickup),
       returnPlace: place(returnPlace, returnPoint, quote.return),
       deliveryFee: quote.fee,
-      payment: paymentMethod === 'gcash' ? 'gcash_pending' : (validPaymentType === 'full' ? 'paid' : 'offline')
+      payment: paymentMethod === 'card' ? 'awaiting_payment' : (validPaymentType === 'full' ? 'paid' : 'offline')
     });
 
     // Admin isn't notified yet here — Manage Bookings only shows paid
@@ -675,7 +675,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
 
     if (status === 'confirmed' && previousStatus !== 'confirmed') {
       if (booking.payment !== 'paid') {
-        return res.status(400).json({ message: 'This booking cannot be confirmed until the GCash payment is completed.' });
+        return res.status(400).json({ message: 'This booking cannot be confirmed until the card payment is completed.' });
       }
       // The client is mid-decision between new dates and a refund, so these
       // dates aren't theirs to be confirmed on any more.
@@ -733,7 +733,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         // fault, not the client's choice to cancel, so it's always a full
         // refund regardless of pickup timing. The vehicle genuinely isn't
         // available either way, so this cancels regardless of whether the
-        // real GCash refund below succeeds — a failure there just gets
+        // real card refund below succeeds — a failure there just gets
         // flagged for admin to handle manually.
         booking.status = 'cancelled';
         booking.refundStatus = 'approved';
@@ -741,12 +741,12 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
           ? 'Automatically refunded: this vehicle is blocked for these dates.'
           : 'Automatically refunded: this vehicle was already booked for overlapping dates by another confirmed reservation.';
         booking.refundAmount = booking.amountPaid;
-        if (booking.payment === 'gcash_pending') booking.payment = 'offline';
+        if (booking.payment === 'awaiting_payment') booking.payment = 'offline';
         try {
           await refundBookingPayment(booking);
         } catch (err) {
           console.error('Auto-refund failed for booking', booking._id.toString(), err.message);
-          await notifyAdmins('Manual Refund Needed', `Automatic GCash refund failed for a cancelled booking — please refund ${money(booking.amountPaid)} manually.`, '/admin/manage-bookings');
+          await notifyAdmins('Manual Refund Needed', `Automatic card refund failed for a cancelled booking — please refund ${money(booking.amountPaid)} manually.`, '/admin/manage-bookings');
         }
         await booking.save();
 
@@ -772,7 +772,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
       // has lost the race — auto-cancel and refund it in full (platform's
       // fault, not the client's). Pending requests for non-overlapping dates
       // are untouched. Looped (not a bulk updateMany) so each one's real
-      // GCash charge can actually be reversed through PayMongo.
+      // card charge can actually be reversed through Stripe.
       const overlappingPending = await Booking.find({
         car: booking.car, _id: { $ne: booking._id }, status: 'pending',
         startDate: { $lt: booking.endDate }, endDate: { $gt: booking.startDate },
@@ -790,12 +790,12 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         pending.refundStatus = 'approved';
         pending.refundReason = 'Automatically refunded: another booking for overlapping dates was confirmed first.';
         pending.refundAmount = pending.amountPaid;
-        if (pending.payment === 'gcash_pending') pending.payment = 'offline';
+        if (pending.payment === 'awaiting_payment') pending.payment = 'offline';
         try {
           await refundBookingPayment(pending);
         } catch (err) {
           console.error('Auto-refund failed for booking', pending._id.toString(), err.message);
-          await notifyAdmins('Manual Refund Needed', `Automatic GCash refund failed for a cancelled booking — please refund ${money(pending.amountPaid)} manually.`, '/admin/manage-bookings');
+          await notifyAdmins('Manual Refund Needed', `Automatic card refund failed for a cancelled booking — please refund ${money(pending.amountPaid)} manually.`, '/admin/manage-bookings');
         }
         await pending.save();
       }
@@ -963,7 +963,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
 });
 
 // Admin records the remaining balance as collected in person at pickup
-// (cash or GCash) — the only thing left owed on a downpayment booking. No
+// (cash or card at the counter) — the only thing left owed on a downpayment booking. No
 // new field needed: once amountPaid reaches totalPrice, there's nothing
 // left to collect, so that alone is the "settled" signal everywhere else
 // (Manage Bookings, My Bookings) already reads from.
@@ -1017,7 +1017,7 @@ router.get('/:id/vehicle-options', protect, adminOnly, async (req, res) => {
 // The money is left as a balance or an overpayment rather than moved
 // automatically. A swap like this is agreed on the phone with somebody at a
 // roadside, and what they settle is theirs to record — not something this
-// route should guess and put through PayMongo.
+// route should guess and put through Stripe.
 router.put('/:id/move-vehicle', protect, adminOnly, async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);
@@ -1152,7 +1152,7 @@ router.put('/:id/fuel-charge/collected', protect, adminOnly, async (req, res) =>
   }
 });
 
-// Admin records the late fee as settled. Cash or GCash at the counter, the
+// Admin records the late fee as settled. Cash or card at the counter, the
 // same way the remaining balance is taken — this only writes down that it
 // happened, so the debt stops showing against the booking.
 router.put('/:id/late-fee/collected', protect, adminOnly, async (req, res) => {
@@ -1406,8 +1406,8 @@ router.put('/:id/refund', protect, adminOnly, async (req, res) => {
     }
 
     if (decision === 'approved') {
-      // Actually reverse the GCash charge through PayMongo — approving here
-      // used to just flip a status flag, but now that GCash is a real
+      // Actually reverse the card charge through Stripe — approving here
+      // used to just flip a status flag, but now that the card charge is a real
       // payment, this needs to move real money back. If it fails, don't
       // cancel the booking or mark it refunded — surface the error so
       // admin can retry rather than silently promising a refund that
@@ -1415,10 +1415,10 @@ router.put('/:id/refund', protect, adminOnly, async (req, res) => {
       try {
         await refundBookingPayment(booking);
       } catch (err) {
-        return res.status(502).json({ message: `Could not process the GCash refund automatically: ${err.message}. Nothing was changed — please retry.` });
+        return res.status(502).json({ message: `Could not process the card refund automatically: ${err.message}. Nothing was changed — please retry.` });
       }
       booking.status = 'cancelled';
-      if (booking.payment === 'gcash_pending') {
+      if (booking.payment === 'awaiting_payment') {
         // Never actually paid — refundBookingPayment no-op'd (nothing to
         // reverse), and it shouldn't keep showing "GCash Pending" now dead.
         booking.payment = 'offline';

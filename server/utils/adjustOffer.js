@@ -4,7 +4,7 @@ import LongRentalDiscount from '../models/LongRentalDiscount.js';
 import { computeBookingPrice } from './promo.js';
 import { registrationProblem } from './registration.js';
 import { cancelBookingWithRefund } from './cancelBooking.js';
-import { createGcashCheckout, paymongoFetch, paymentSources, refundOnePayment } from './paymongo.js';
+import { createCardCheckout, stripeFetch, paymentSources, refundOnePayment } from './stripe.js';
 import { notifyUser, notifyAdmins } from './notify.js';
 import { formatTripDates } from './blockReasons.js';
 import { offerDeadline, hasEnoughNotice, offerMessage, MIN_NOTICE_HOURS } from './offerWindow.js';
@@ -461,7 +461,7 @@ async function acceptVehicleOffer(booking, index) {
         if (left <= 0) break;
         const take = Math.min(left, source.amount);
         await refundOnePayment({
-          paymentId: source.paymongoPaymentId,
+          paymentId: source.stripePaymentIntentId,
           amount: take,
           notes: 'Difference after moving to a cheaper vehicle.',
         });
@@ -539,7 +539,7 @@ export async function startTopUp(booking, choice) {
   if (extra <= 0) return { ok: false, message: 'There is nothing extra to pay on those dates.' };
 
   const car = await Car.findById(booking.car).select('brand model');
-  const { id, checkoutUrl } = await createGcashCheckout({
+  const { id, checkoutUrl } = await createCardCheckout({
     amount: extra,
     name: `${car ? `${car.brand} ${car.model}` : 'Vehicle'} \u2014 new dates`,
     description: `Booking ${booking._id} date change`,
@@ -576,7 +576,7 @@ async function startVehicleTopUp(booking, index) {
     return { ok: false, message: 'That vehicle is no longer available for these dates. Please choose another, or the refund.' };
   }
 
-  const { id, checkoutUrl } = await createGcashCheckout({
+  const { id, checkoutUrl } = await createCardCheckout({
     amount: choice.extraDue,
     name: `${chosenCar.brand} ${chosenCar.model} — upgrade`,
     description: `Booking ${booking._id} vehicle change`,
@@ -656,7 +656,7 @@ export async function confirmTopUp(booking) {
   const topUp = booking.adjustOffer?.topUp;
   if (!topUp?.checkoutSessionId) return { ok: false, message: 'There is no payment waiting on this booking.' };
 
-  const session = await paymongoFetch(`/checkout_sessions/${topUp.checkoutSessionId}`);
+  const session = await stripeFetch(`/checkout_sessions/${topUp.checkoutSessionId}`);
   const paid = (session.data.attributes.payments || []).find((p) => p.attributes?.status === 'paid');
 
   if (!paid) {
@@ -668,7 +668,7 @@ export async function confirmTopUp(booking) {
   }
 
   // Already recorded — they came back to the page a second time.
-  if ((booking.extraPayments || []).some((p) => p.paymongoPaymentId === paid.id)) {
+  if ((booking.extraPayments || []).some((p) => p.stripePaymentIntentId === paid.id)) {
     return { ok: true, booking };
   }
 
@@ -680,7 +680,7 @@ export async function confirmTopUp(booking) {
     ? topUp.option.toObject()
     : { ...topUp.option };
 
-  booking.extraPayments.push({ paymongoPaymentId: paid.id, amount: topUp.amount, paidAt: new Date() });
+  booking.extraPayments.push({ stripePaymentIntentId: paid.id, amount: topUp.amount, paidAt: new Date() });
   booking.amountPaid += topUp.amount;
   clearTopUp(booking);
 

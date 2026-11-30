@@ -196,7 +196,7 @@ export default function run() {
   // Not "what must I action" but "what is happening to me". An offer they
   // have to answer beats a trip they have only to turn up for.
   const offer = { ...base, startDate: instantFrom('2026-12-01', 7), endDate: instantFrom('2026-12-03', 7), adjustOffer: { status: 'open', deadline: new Date('2026-09-26T00:00:00Z') } };
-  const unpaid = { ...base, payment: 'gcash_pending', startDate: instantFrom('2026-10-01', 7), endDate: instantFrom('2026-10-02', 7) };
+  const unpaid = { ...base, payment: 'awaiting_payment', startDate: instantFrom('2026-10-01', 7), endDate: instantFrom('2026-10-02', 7) };
   check('an offer with a deadline needs them', bookingPriority(offer, { role: 'client', now: when }).tier, TIER.DECIDE);
   check('so does an abandoned checkout', bookingPriority(unpaid, { role: 'client', now: when }).tier, TIER.DECIDE);
   check('a paid upcoming trip does not', bookingPriority(soon, { role: 'client', now: when }).tier, TIER.SCHEDULED);

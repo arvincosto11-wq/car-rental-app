@@ -105,7 +105,7 @@ const BookingDetailsModal = ({ booking, isDark, onClose, onCollectBalance, onAss
               value={`from ${new Date(ext.previousEndDate).toLocaleDateString()} · ${money(Number(ext.amount || 0))}`}
             />
           ))}
-          {booking.paymongoPaymentId && <Row s={s} label="Payment reference" value={booking.paymongoPaymentId} mono />}
+          {booking.stripePaymentIntentId && <Row s={s} label="Payment reference" value={booking.stripePaymentIntentId} mono />}
           {remaining > 0 && booking.status !== 'cancelled' && (
             <button type="button" style={s.collectBtn} onClick={() => onCollectBalance(booking)}>
               Mark Balance Received
@@ -119,7 +119,7 @@ const BookingDetailsModal = ({ booking, isDark, onClose, onCollectBalance, onAss
             <Row s={s} label="Status" value={booking.refundStatus} />
             <Row s={s} label="Amount" value={`${money((booking.refundAmount ?? 0))}`} />
             {booking.refundReason && <Row s={s} label="Reason" value={booking.refundReason} />}
-            {booking.paymongoRefundId && <Row s={s} label="Refund reference" value={booking.paymongoRefundId} mono />}
+            {booking.stripeRefundId && <Row s={s} label="Refund reference" value={booking.stripeRefundId} mono />}
           </div>
         )}
 

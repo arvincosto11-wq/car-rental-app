@@ -37,6 +37,7 @@ import revenueShare from './revenueShare.test.mjs';
 import payouts from './payouts.test.mjs';
 import moneySuite from './money.test.mjs';
 import calendarDay from './calendarDay.test.mjs';
+import stripeSuite from './stripe.test.mjs';
 
 // These checks are written in US dollars. Said out loud rather than left
 // to the default in utils/money.js, because an expectation of "$2,000"
@@ -47,7 +48,7 @@ setTimezone('America/Phoenix');
 setTimeLocale('en-US');
 setDistanceUnit('mi');
 
-const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite, calendarDay];
+const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite, calendarDay, stripeSuite];
 
 for (const run of suites) run();
 

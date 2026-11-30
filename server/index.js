@@ -9,7 +9,7 @@ import imagekitRoutes from './routes/imagekit.js';
 import userRoutes from './routes/users.js';
 import consignmentRoutes from './routes/consignments.js';
 import notificationRoutes from './routes/notifications.js';
-import paymentsRoutes, { handlePaymongoWebhook } from './routes/payments.js';
+import paymentsRoutes, { handleStripeWebhook } from './routes/payments.js';
 import adminStatsRoutes from './routes/adminStats.js';
 import longRentalRoutes from './routes/longRental.js';
 import driverRoutes from './routes/drivers.js';
@@ -52,10 +52,10 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
-// Must come before express.json() below — PayMongo signs the exact raw
+// Must come before express.json() below — Stripe signs the exact raw
 // bytes of the request body, and re-serializing through JSON.parse/stringify
 // would break signature verification.
-app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), handlePaymongoWebhook);
+app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), handleStripeWebhook);
 
 app.use(express.json());
 

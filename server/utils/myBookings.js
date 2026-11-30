@@ -135,7 +135,7 @@ export function toneOf(b, now = new Date()) {
   if (b.status === 'cancelled' && b.refundStatus === 'declined') return 'red';
 
   if (isOfferOpen(b.adjustOffer, now)) return 'amber';
-  if (b.payment === 'gcash_pending') return 'amber';
+  if (b.payment === 'awaiting_payment') return 'amber';
   if (b.status === 'completed' && unsettled(b) > 0) return 'amber';
   if (b.status === 'completed' && !b.carRating?.ratedAt) return 'amber';
 
@@ -199,7 +199,7 @@ export function sentenceFor(b, now = new Date()) {
     return `Out with you — due back ${sameDay(b.endDate, now) ? `today at ${timeOf(b.endDate)}` : dayOf(b.endDate)}`;
   }
 
-  if (b.payment === 'gcash_pending') return 'Your GCash payment didn’t finish';
+  if (b.payment === 'awaiting_payment') return 'Your GCash payment didn’t finish';
   if (b.rescheduleRequest?.status === 'pending') return 'You asked for new dates — waiting for the office';
   if (b.refundStatus === 'requested') return 'You asked for a refund — the office is deciding';
   if (b.status === 'pending') return 'Waiting for the office to confirm';
@@ -217,7 +217,7 @@ export function actionKeysFor(b, now = new Date()) {
   const out = !!b.collectedAt && !b.returnedAt;
 
   if (isOfferOpen(b.adjustOffer, now)) return ['offer'];
-  if (b.payment === 'gcash_pending') return ['pay'];
+  if (b.payment === 'awaiting_payment') return ['pay'];
 
   if (out) {
     keys.push('longer');
@@ -228,7 +228,7 @@ export function actionKeysFor(b, now = new Date()) {
   if (b.status === 'completed') {
     // No 'pay' here, however much is outstanding. The only online payment
     // this system has is finishing an abandoned GCash checkout — handled
-    // by the gcash_pending branch above — and that endpoint refuses a
+    // by the awaiting_payment branch above — and that endpoint refuses a
     // booking already marked paid, which every finished trip is. Offering
     // "Finish payment" on a trip that is over put a button on the page
     // whose single outcome was the error "This booking is already paid."
@@ -300,7 +300,7 @@ export function subFor(b, now = new Date()) {
     return `Returning late adds one day’s rental (${money(rate)}) for each day.`;
   }
 
-  if (b.payment === 'gcash_pending') return 'Nothing has been charged yet.';
+  if (b.payment === 'awaiting_payment') return 'Nothing has been charged yet.';
   if (b.rescheduleRequest?.status === 'pending') {
     return `Until they answer, it stays on ${dayOf(b.startDate)} → ${dayOf(b.endDate)}.`;
   }

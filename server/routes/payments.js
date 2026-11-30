@@ -1,18 +1,18 @@
 import express from 'express';
-import crypto from 'crypto';
 import Booking from '../models/Booking.js';
 import { protect } from '../middleware/auth.js';
 import { notifyUser, notifyAdmins } from '../utils/notify.js';
-import { paymongoFetch } from '../utils/paymongo.js';
+import { stripeFetch, createCardCheckout, retrieveCheckoutSession, constructStripeEvent } from '../utils/stripe.js';
 import { fail } from '../utils/respond.js';
 import { CLIENT_URL } from '../config/brand.js';
 
 const router = express.Router();
 
-// Client starts an online GCash payment for a booking they already created
-// (status 'pending', payment 'gcash_pending'). Returns a PayMongo-hosted
-// checkout URL — no card/GCash details ever touch our own server.
-router.post('/gcash/checkout-session', protect, async (req, res) => {
+// Client starts an online card payment for a booking they already created
+// (status 'pending', payment 'awaiting_payment'). Returns a Stripe-hosted
+// checkout URL — no card details ever touch our own server, which is what
+// keeps this system out of PCI scope.
+router.post('/card/checkout-session', protect, async (req, res) => {
   try {
     const { bookingId } = req.body;
     const booking = await Booking.findById(bookingId).populate('car', 'brand model');
@@ -24,98 +24,84 @@ router.post('/gcash/checkout-session', protect, async (req, res) => {
       return res.status(400).json({ message: 'This booking is already paid.' });
     }
 
-    const amountCentavos = Math.round(booking.amountPaid * 100);
-    const session = await paymongoFetch('/checkout_sessions', {
-      method: 'POST',
-      body: JSON.stringify({
-        data: {
-          attributes: {
-            line_items: [{
-              amount: amountCentavos,
-              currency: 'PHP',
-              name: `${booking.car?.brand || ''} ${booking.car?.model || ''} booking`.trim() || 'Vehicle booking',
-              quantity: 1,
-            }],
-            payment_method_types: ['gcash'],
-            description: `Booking ${booking._id}`,
-            reference_number: booking._id.toString(),
-            metadata: { bookingId: booking._id.toString() },
-            success_url: `${CLIENT_URL}/my-bookings?gcash=success&bookingId=${booking._id}`,
-            cancel_url: `${CLIENT_URL}/my-bookings?gcash=cancelled&bookingId=${booking._id}`,
-          },
-        },
-      }),
+    const { id, checkoutUrl } = await createCardCheckout({
+      amount: booking.amountPaid,
+      name: `${booking.car?.brand || ''} ${booking.car?.model || ''} rental`.trim() || 'Vehicle rental',
+      description: `Booking ${booking._id}`,
+      reference: booking._id.toString(),
+      metadata: { bookingId: booking._id.toString() },
+      successUrl: `${CLIENT_URL}/my-bookings?payment=success&bookingId=${booking._id}`,
+      cancelUrl: `${CLIENT_URL}/my-bookings?payment=cancelled&bookingId=${booking._id}`,
     });
 
-    booking.paymongoCheckoutSessionId = session.data.id;
-    booking.payment = 'gcash_pending';
+    booking.stripeSessionId = id;
+    booking.payment = 'awaiting_payment';
     await booking.save();
 
-    res.json({ checkoutUrl: session.data.attributes.checkout_url });
+    res.json({ checkoutUrl });
   } catch (err) {
     fail(res, err);
   }
 });
 
-// Re-checks the real payment status directly against PayMongo, rather than
+// Re-checks the real payment status directly against Stripe, rather than
 // trusting any single webhook payload's shape — this is the authoritative
 // path. The webhook (below) is just a best-effort trigger for the same
 // check, for the case where a client pays and closes the tab without
 // coming back to the site.
 async function reconcileBookingPayment(bookingId) {
   const booking = await Booking.findById(bookingId).populate('user', 'name').populate('car', 'brand model');
-  if (!booking || !booking.paymongoCheckoutSessionId) return null;
+  if (!booking || !booking.stripeSessionId) return null;
 
-  const session = await paymongoFetch(`/checkout_sessions/${booking.paymongoCheckoutSessionId}`);
-  const payments = session.data.attributes.payments || [];
-  const paidPayment = payments.find((p) => p.attributes?.status === 'paid');
+  // A Checkout Session is an intention to collect, not a payment.
+  // payment_status is the only honest answer to "did the money arrive".
+  const session = await retrieveCheckoutSession(booking.stripeSessionId);
 
-  if (paidPayment && booking.payment !== 'paid') {
+  if (session.paid && booking.payment !== 'paid') {
     booking.payment = 'paid';
-    // PayMongo's own payment id — the reference to quote for this
-    // transaction, since GCash's own internal reference isn't exposed to
-    // merchants through the API.
-    booking.paymongoPaymentId = paidPayment.id;
+    // Stripe's PaymentIntent id — the reference to quote for this
+    // transaction, and the thing a refund is taken against.
+    booking.stripePaymentIntentId = session.paymentIntentId;
     await booking.save();
     // A receipt for money that has left their account.
-    await notifyUser(booking.user._id, 'Payment Received', 'Your GCash payment was received. Your booking is still awaiting admin confirmation.', '/my-bookings', { email: true });
+    await notifyUser(booking.user._id, 'Payment Received', 'Your card payment was received. Your booking is still awaiting admin confirmation.', '/my-bookings', { email: true });
     // Only notify admin once there's actually a paid booking to act on —
     // Manage Bookings doesn't show unpaid ones, so pinging admin any
     // earlier would point them at something they can't find.
     await notifyAdmins('New Booking Request', `${booking.user?.name || 'A client'} paid for a booking on ${booking.car?.brand || ''} ${booking.car?.model || ''}.`.replace(/\s+/g, ' '), '/admin/manage-bookings');
-  } else if (!paidPayment && booking.payment === 'gcash_pending') {
-    // They backed out of the GCash page or it expired.
+  } else if (!session.paid && booking.payment === 'awaiting_payment') {
+    // They backed out of the payment page or it expired.
     booking.payment = 'offline';
     await booking.save();
   }
   return booking;
 }
 
-// A refund we created starts out 'pending' (PayMongo's synchronous creation
+// A refund we created starts out 'pending' (Stripe's synchronous creation
 // response) and can later resolve to 'succeeded' or 'failed' asynchronously —
 // this re-checks the real status directly, the same authoritative pattern as
-// reconcileBookingPayment above. Looked up by paymongoRefundId since refunds
+// reconcileBookingPayment above. Looked up by stripeRefundId since refunds
 // don't carry booking metadata the way checkout sessions do.
 async function reconcileBookingRefund(refundId) {
-  const booking = await Booking.findOne({ paymongoRefundId: refundId }).populate('user', 'name');
+  const booking = await Booking.findOne({ stripeRefundId: refundId }).populate('user', 'name');
   if (!booking) return null;
 
-  const refund = await paymongoFetch(`/refunds/${refundId}`);
-  const status = refund.data.attributes.status;
-  if (status !== booking.paymongoRefundStatus) {
-    booking.paymongoRefundStatus = status;
+  const refund = await stripeFetch(`/refunds/${refundId}`, { method: 'GET' });
+  const status = refund.status;
+  if (status !== booking.stripeRefundStatus) {
+    booking.stripeRefundStatus = status;
     await booking.save();
     if (status === 'failed') {
-      await notifyAdmins('Manual Refund Needed', `A GCash refund for ${booking.user?.name || 'a client'}'s booking failed after being created and needs manual follow-up (refund ${refundId}).`, '/admin/manage-bookings');
+      await notifyAdmins('Manual Refund Needed', `A card refund for ${booking.user?.name || 'a client'}'s booking failed after being created and needs manual follow-up (refund ${refundId}).`, '/admin/manage-bookings');
     }
   }
   return booking;
 }
 
-// Client lands back on My Bookings after the PayMongo redirect (success or
+// Client lands back on My Bookings after the Stripe redirect (success or
 // cancel) — check the real status immediately instead of waiting on the
 // webhook, which can lag by a few seconds.
-router.get('/gcash/status/:bookingId', protect, async (req, res) => {
+router.get('/card/status/:bookingId', protect, async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.bookingId);
     if (!booking) return res.status(404).json({ message: 'Booking not found' });
@@ -129,62 +115,48 @@ router.get('/gcash/status/:bookingId', protect, async (req, res) => {
   }
 });
 
-// Verifies a PayMongo webhook signature exactly the way PayMongo's own
-// paymongo-node SDK does it (Paymongo-Signature: "t=...,te=...,li=...",
-// HMAC-SHA256 of "{timestamp}.{rawBody}", hex digest).
-export function constructPaymongoEvent(rawBody, signatureHeader, secret) {
-  const bodyStr = Buffer.isBuffer(rawBody) ? rawBody.toString('utf8') : rawBody;
-  const parts = signatureHeader.split(',').reduce((acc, part) => {
-    const [k, v] = part.split('=');
-    acc[k] = v;
-    return acc;
-  }, {});
-  const { t: timestamp, te: testSig, li: liveSig } = parts;
-  const comparisonSignature = liveSig || testSig;
-  if (!timestamp || !comparisonSignature) {
-    throw new Error('Malformed PayMongo signature header');
-  }
-
-  const expected = crypto.createHmac('sha256', secret).update(`${timestamp}.${bodyStr}`).digest('hex');
-  const expectedBuf = Buffer.from(expected);
-  const actualBuf = Buffer.from(comparisonSignature);
-  if (expectedBuf.length !== actualBuf.length || !crypto.timingSafeEqual(expectedBuf, actualBuf)) {
-    throw new Error('Invalid PayMongo webhook signature');
-  }
-  return JSON.parse(bodyStr);
-}
-
 // Mounted separately in index.js with express.raw() so we get the exact
-// raw bytes PayMongo signed — express.json() would re-serialize the body
-// and break signature verification.
-export async function handlePaymongoWebhook(req, res) {
+// raw bytes Stripe signed — express.json() would re-serialize the body and
+// break signature verification.
+//
+// The handler does almost nothing itself. A webhook is a nudge saying
+// "something happened"; what actually happened is then asked of Stripe
+// directly, so a forged or replayed payload cannot decide that a booking
+// is paid.
+export async function handleStripeWebhook(req, res) {
   try {
-    const signatureHeader = req.headers['paymongo-signature'];
+    const signatureHeader = req.headers['stripe-signature'];
     if (!signatureHeader) return res.status(400).json({ message: 'Missing signature' });
 
-    const event = constructPaymongoEvent(req.body, signatureHeader, process.env.PAYMONGO_WEBHOOK_SECRET);
-    const eventType = event?.data?.attributes?.type || '';
-    const resource = event?.data?.attributes?.data;
+    const event = constructStripeEvent(req.body, signatureHeader, process.env.STRIPE_WEBHOOK_SECRET);
+    const type = event?.type || '';
+    const object = event?.data?.object || {};
 
-    if (eventType.includes('refund')) {
-      const refundId = resource?.id;
+    if (type.startsWith('charge.refund') || type.startsWith('refund.')) {
+      const refundId = object.id;
       if (refundId) {
-        await reconcileBookingRefund(refundId).catch((err) => console.error('PayMongo webhook refund reconcile failed:', err.message));
+        await reconcileBookingRefund(refundId).catch((err) => console.error('Stripe webhook refund reconcile failed:', err.message));
       } else {
-        console.error('PayMongo webhook: could not find a refund id in event type', eventType, JSON.stringify(event).slice(0, 800));
+        console.error('Stripe webhook: no refund id on event', type);
       }
-    } else if (eventType.includes('paid')) {
-      const bookingId = resource?.attributes?.metadata?.bookingId || resource?.attributes?.reference_number;
+    } else if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
+      const bookingId = object.metadata?.bookingId || object.client_reference_id;
       if (bookingId) {
-        await reconcileBookingPayment(bookingId).catch((err) => console.error('PayMongo webhook reconcile failed:', err.message));
+        await reconcileBookingPayment(bookingId).catch((err) => console.error('Stripe webhook reconcile failed:', err.message));
       } else {
-        console.error('PayMongo webhook: could not find a bookingId in event type', eventType, JSON.stringify(event).slice(0, 800));
+        console.error('Stripe webhook: no bookingId on event', type);
       }
     }
 
+    // Answered 200 whatever we made of it. A non-2xx tells Stripe to retry,
+    // and retrying will not help when the problem is that we did not
+    // recognise the event.
     res.status(200).json({ received: true });
   } catch (err) {
-    console.error('PayMongo webhook error:', err.message);
+    // A signature that does not verify is the one case worth a 400: it is
+    // either misconfiguration or somebody trying it on, and both want to
+    // be visible rather than silently accepted.
+    console.error('Stripe webhook error:', err.message);
     res.status(400).json({ message: err.message });
   }
 }

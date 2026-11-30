@@ -102,7 +102,7 @@ export default function run() {
   const overdue = booking({ collectedAt: '2026-10-12T23:00:00Z', endDate: '2026-10-15T23:00:00Z' });
   check('a vehicle not brought back is red', toneOf(overdue, now), 'red');
   check('a refund turned down is red', toneOf(booking({ status: 'cancelled', refundStatus: 'declined' }), now), 'red');
-  check('an unfinished payment wants doing', toneOf(booking({ payment: 'gcash_pending' }), now), 'amber');
+  check('an unfinished payment wants doing', toneOf(booking({ payment: 'awaiting_payment' }), now), 'amber');
   check('an offer waiting on the client wants doing', toneOf(booking({ adjustOffer: { status: 'open', deadline: '2026-10-20T04:00:00Z', options: [{ startDate: '2026-11-09T23:00:00Z', endDate: '2026-11-10T23:00:00Z' }] } }), now), 'amber');
   check('a trip with money still owed wants doing', toneOf(charged, now), 'amber');
   check('a finished trip nobody rated wants doing', toneOf(booking({ status: 'completed', amountPaid: 2000 }), now), 'amber');
@@ -157,7 +157,7 @@ export default function run() {
   check('an offer leaves one thing to do',
     actionKeysFor(booking({ adjustOffer: { status: 'open', deadline: '2026-10-20T04:00:00Z', options: [{ startDate: '2026-11-09T23:00:00Z', endDate: '2026-11-10T23:00:00Z' }] } }), now), ['offer']);
   check('an unfinished payment leaves one thing to do',
-    actionKeysFor(booking({ payment: 'gcash_pending' }), now), ['pay']);
+    actionKeysFor(booking({ payment: 'awaiting_payment' }), now), ['pay']);
   check('a vehicle still out can be kept longer',
     actionKeysFor(overdue, now), ['longer', 'call']);
   // Never 'pay'. The only online payment in the system finishes an
@@ -167,7 +167,7 @@ export default function run() {
   check('a finished trip with money owed cannot pay online',
     actionKeysFor(charged, now), ['rate', 'call']);
   check('but an unfinished checkout still can',
-    actionKeysFor(booking({ payment: 'gcash_pending' }), now), ['pay']);
+    actionKeysFor(booking({ payment: 'awaiting_payment' }), now), ['pay']);
   check('a cancelled booking nobody asked about',
     actionKeysFor(booking({ status: 'cancelled' }), now), ['refund']);
   check('and one already asked about',

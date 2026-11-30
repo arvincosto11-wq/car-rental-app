@@ -199,11 +199,11 @@ const MyBookings = () => {
   // payment status right away instead of waiting on the webhook, then drop
   // the query params so a page refresh doesn't re-trigger this.
   // Asks the server what actually happened, rather than trusting the
-  // redirect: someone can land on ?gcash=success having abandoned the
+  // redirect: someone can land on ?payment=success having abandoned the
   // payment, and the callback can also lag a few seconds behind them.
   const checkGcashStatus = async (bookingId, redirectSaidCancelled) => {
     try {
-      const res = await api.get(`/payments/gcash/status/${bookingId}`);
+      const res = await api.get(`/payments/card/status/${bookingId}`);
       const status = res.data.payment === 'paid'
         ? 'paid'
         : redirectSaidCancelled ? 'cancelled' : 'checking';
@@ -217,7 +217,7 @@ const MyBookings = () => {
 
   useEffect(() => {
     if (!user) return;
-    const gcashResult = searchParams.get('gcash');
+    const gcashResult = searchParams.get('payment');
     const bookingId = searchParams.get('bookingId');
     if (!gcashResult || !bookingId) return;
     // Cleared straight away so a refresh doesn't re-run this.
@@ -393,7 +393,7 @@ const MyBookings = () => {
   const handleRetryPayment = async (bookingId) => {
     setRetryingPaymentId(bookingId);
     try {
-      const { data } = await api.post('/payments/gcash/checkout-session', { bookingId });
+      const { data } = await api.post('/payments/card/checkout-session', { bookingId });
       window.location.assign(data.checkoutUrl);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not start the GCash payment. Please try again.');
