@@ -9,7 +9,9 @@ import Skeleton from './Skeleton';
 import api from '../api';
 import { formatSpeed } from '../utils/distance';
 
-const LEGAZPI_CENTER = [13.1391, 123.7438];
+// Where the map opens before any vehicle has reported a position.
+// Downtown Phoenix, to match the delivery base in Settings.
+const MAP_CENTER = [33.4484, -112.0740];
 
 // How often we ask the server for fresh positions, and how often the
 // on-screen durations tick over between those asks. Refreshing the whole
@@ -278,7 +280,7 @@ const GpsTrackingView = () => {
       )}
       <div className="gps-layout" style={s.layout}>
         <div style={s.mapWrap}>
-          <MapContainer ref={mapRef} center={LEGAZPI_CENTER} zoom={13} style={{ height: '100%', width: '100%' }}>
+          <MapContainer ref={mapRef} center={MAP_CENTER} zoom={13} style={{ height: '100%', width: '100%' }}>
             <TileLayer
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

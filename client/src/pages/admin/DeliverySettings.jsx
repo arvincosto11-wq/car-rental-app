@@ -113,8 +113,9 @@ const DeliverySettings = () => {
   // effect of a rate change is visible before it is saved rather than
   // discovered by a customer.
   const samples = [
-    { name: 'Legazpi City', ...legQuote({ lat: 13.1391, lng: 123.7438 }, flat) },
-    { name: 'Tabaco City', ...legQuote({ lat: 13.3587, lng: 123.7330 }, flat) },
+    { name: 'Sky Harbor Airport', ...legQuote({ lat: 33.4352, lng: -112.0101 }, flat) },
+    { name: 'Scottsdale', ...legQuote({ lat: 33.4942, lng: -111.9261 }, flat) },
+    { name: 'Mesa', ...legQuote({ lat: 33.4152, lng: -111.8315 }, flat) },
   ];
 
   const numberField = (key, label, hint, suffix) => (
