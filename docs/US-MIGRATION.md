@@ -1,0 +1,337 @@
+# RentDrive — migration plan
+
+Turning this system from Rent-A-Ride Albay into **RentDrive**, a US car rental
+platform operating in Arizona.
+
+Written 2026-11-30. Nothing in here has been built. This document is the thing
+to argue with before any code changes.
+
+---
+
+## Decisions already made
+
+| | |
+|---|---|
+| Name | **RentDrive** (placeholder — the system is intended for resale, so the name must be changeable without a developer) |
+| Country | United States |
+| State | **Arizona** |
+| Locations | **Phoenix** (headquarters), **Tucson**, **Flagstaff** |
+| Timezone | `America/Phoenix` — UTC−7 all year, no daylight saving |
+| Currency | USD |
+| Distance | Miles |
+| Minimum age | 21, with a young-driver surcharge for 21–24 |
+| Consignors | Kept, reframed as **hosts**. Insurance is a business question to settle before any real launch, not a blocker on the build |
+
+**Why Arizona.** It is one of only two states that do not observe daylight
+saving, and it has a single timezone. Every rule in this system that touches
+money or availability runs through one time module, and DST is where that kind
+of module breaks — a day stops being 24 hours long twice a year. Arizona removes
+that from day-to-day operation while the code still handles zones properly for a
+buyer elsewhere. Phoenix is also a genuine rental market, and the three cities
+are 115–145 miles apart, far enough that locations mean something rather than
+being three names inside one delivery radius.
+
+**Two caveats to write into the code, not just here.** The Navajo Nation in
+north-eastern Arizona *does* observe daylight saving, so "Arizona has no DST" is
+not true as a blanket statement. And because the rest of the country shifts and
+Arizona does not, Arizona matches Pacific time in summer and Mountain time in
+winter — which is correct only if the IANA zone `America/Phoenix` is stored.
+Storing a label like "Mountain Time" would be wrong for half the year.
+
+---
+
+## Three principles
+
+**1. This should be the last rename anyone does by hand.** The system is meant
+to be sold. Today the brand is spread across 19 files, the peso across 56, and
+the timezone is a constant inside a shared module. If the rename is a
+find-and-replace, the next owner inherits the same job. Instead, the things a
+buyer would change move into one place first, and the rename becomes a
+configuration change.
+
+**2. The tests are the specification, not an obstacle.** `server/tests/` holds
+1,164 checks across 24 suites. Many of them encode Philippine rules and will look
+wrong — ₱ amounts, a 7am-to-8pm Legazpi day, kilometre-based delivery. Resist
+deleting them. Each one is a sentence about how the business works, and rewriting
+it deliberately is how we find out what is actually changing. A phase is not done
+until its suite passes again.
+
+**3. Every phase ships.** No long-lived branch where the app is half-American for
+a month. Each phase below leaves the system working, deployable and honest about
+itself.
+
+---
+
+## Phase 0 — The configuration layer
+
+**Goal:** make the brand and the locale into data before changing either.
+
+Nothing user-visible changes in this phase. It exists so every phase after it is
+a settings change rather than a sweep.
+
+- Extend the `Settings` singleton (`server/models/Settings.js`), which already
+  holds the base location, delivery pricing, the revenue split and inspection
+  hours, with: business name, tagline, support phone, support email, mailing
+  address, operating hours, "in business since" year, currency code, IANA
+  timezone, distance unit.
+- Add a single branding module on the client to replace the hardcoded values in
+  `theme.js` and the 19 files carrying the name.
+- Move the accent colour into that module. Gold is currently hardcoded because it
+  came from the Rent-A-Ride logo; with that brand gone, the colour needs a reason
+  of its own or a replacement.
+
+**Done when:** the business name, phone, hours and accent can all be changed
+without touching a component.
+
+**Risk:** low. No behaviour changes.
+
+---
+
+## Phase 1 — Identity
+
+**Goal:** the system calls itself RentDrive.
+
+- 19 files carrying `Rent-A-Ride` / `Rent a Ride` / `rentaride`, plus
+  `client/index.html` and `usePageTitle.js`.
+- Assets in `client/public/`: `logo.png`, `favicon.svg`, `og-banner.jpg`, and
+  **`hero-mayon-road.jpg`** — that is Mayon Volcano, an Albay landmark, and it
+  cannot stay.
+- Email sender identity in `server/utils/email.js` (Brevo).
+- Deployment project names and URLs on Vercel and Render.
+- **Remove the previous client's real details**: phone `0950-651-0479` (currently
+  hardcoded in `client/src/utils/documents.js` among others), their address,
+  their operating-hours claims, and the "24/7 support" line that appears in the
+  footer, the home page and the help page.
+
+**Done when:** nothing in the repo or the database names the old business.
+
+**Risk:** low, but this is the phase where the live site stops serving the former
+client, so it needs to be deliberate rather than incidental.
+
+---
+
+## Phase 2 — Money
+
+**Goal:** dollars, as a setting rather than a symbol.
+
+- 193 `₱` across 56 files — heaviest in `client/src/components` (20 files),
+  `client/src/pages/admin` (10) and `server/utils` (9).
+- Every one of them is a local `peso()` helper. Replace with a single shared
+  `money()` that reads the currency code and formats through
+  `Intl.NumberFormat`, so `$1,234.56` and `₱1,235` both come out correctly.
+- **Decimals are the hidden work.** Pesos are whole numbers throughout this
+  system — amounts are rounded with `Math.round` and stored as integers. Dollars
+  have cents. Every rounding rule needs re-reading, especially the revenue split
+  in `server/utils/revenueShare.js`, which deliberately rounds the owner's side
+  and gives the remainder to the business so the two always reconcile.
+
+**Done when:** the pricing, refund, long-rental and revenue-share suites pass
+with dollar amounts and cents.
+
+**Risk:** medium. Rounding bugs in money are quiet and expensive. This phase has
+the best test coverage of any, which is why it comes early.
+
+---
+
+## Phase 3 — Time
+
+**Goal:** `phTime.js` becomes a real timezone module.
+
+- `PH_OFFSET_HOURS = 8` and the constant-offset arithmetic become a configured
+  IANA zone with proper conversion.
+- The file's own comments say what has to change: *"The Philippines has no
+  daylight saving, so the offset is a constant rather than something that has to
+  be looked up"* and *"No daylight saving to step over, so days really are 24
+  hours apart."* Both stop being true for a buyer outside Arizona.
+- 39 files read this module. Everything downstream depends on it: trading hours,
+  turnaround between bookings, availability, late fees, refund windows, the
+  booking calendar.
+- **`BookingsCalendar.jsx` has a known bug that this phase fixes** — it is the
+  only screen that never imported `phTime` and reads the browser's clock instead.
+  On a machine outside Philippine time, early-morning pickups land on the
+  previous day's square. Audited 2026-11-10; see the notes below.
+
+**Done when:** the `phTime`, availability, booking-window and handover suites pass
+against `America/Phoenix`, and a test proves a booking does not move when the
+viewing machine's timezone changes.
+
+**Risk:** **highest of any phase.** Rewrite the tests alongside the module, never
+before it. A timezone bug does not throw — it quietly puts a booking on the wrong
+day.
+
+---
+
+## Phase 4 — Units, addresses and phone numbers
+
+**Goal:** the rest of the locale.
+
+- **Distance.** `server/utils/delivery.js` prices delivery per kilometre with a
+  3 km free radius, a 60 km maximum and a 1.3 road factor. All of it becomes
+  miles. The radius also needs rethinking for Arizona distances — 60 km is 37
+  miles, which is reasonable inside the Phoenix metro and useless between cities.
+- **Addresses.** `client/src/utils/phAddress.js` and **5 MB of Philippine region,
+  province, city and barangay JSON** in `client/public/ph-address/` are replaced
+  by state and ZIP. This is a deletion, which makes it the cheapest item here.
+- **Phone numbers.** `09XX XXX XXXX` becomes `(555) 555-5555`, stored as E.164.
+- **Dates.** `MM/DD/YYYY` throughout.
+
+**Done when:** the delivery suite passes in miles and no Philippine geography
+remains in the repo.
+
+**Risk:** low to medium. Mostly mechanical, and the delivery rules are tested.
+
+---
+
+## Phase 5 — Payments
+
+**Goal:** replace PayMongo.
+
+- PayMongo is a Philippine processor and will not serve a US business. 33 files
+  reference it or GCash.
+- Replace with Stripe. This also changes refunds, which currently travel back
+  down the original PayMongo payment — see `server/utils/paymongo.js` and the
+  refund path in `server/routes/bookings.js`.
+- **The real work is not the processor, it is the model.** US rental companies
+  place a *pre-authorisation hold* on a card and capture at the end. This system
+  takes a 20% deposit and a balance. The deposit idea is woven through the
+  quote, the refund bands, the cancellation rules and the Pickup Desk. Deciding
+  whether to adopt holds or keep deposits is a business decision that should be
+  made before this phase starts, not during it.
+- Stripe has a proper test mode, which also closes a long-standing gap: today
+  there is no way to exercise a booking end to end without real money, because
+  only live PayMongo keys exist.
+
+**Done when:** a booking can be made, paid, cancelled and refunded end to end
+against Stripe test keys, with no real money involved.
+
+**Risk:** high, and it is the largest single phase. It is also the one that makes
+every other phase testable.
+
+---
+
+## Phase 6 — US rental rules
+
+**Goal:** the system behaves like an American rental company.
+
+- **Minimum age 21**, replacing 18, which appears in `Register.jsx`,
+  `Profile.jsx` and `ConsignmentRegister.jsx`. Add a young-driver surcharge for
+  21–24, which is a new money rule and needs tests.
+- **Driver's licence.** The system keeps only an expiry date today. US rentals
+  need the issuing state as well, and out-of-state and international licences are
+  handled differently.
+- **Vehicle documents.** OR/CR — the Philippine Official Receipt and Certificate
+  of Registration — appears in 8 files. It becomes title, registration and proof
+  of insurance.
+- **Tax.** There is no tax anywhere in the system today. Arizona charges state
+  transaction privilege tax plus county and city rental surcharges that vary by
+  location. The system needs a tax line on every quote and a per-location rate;
+  the real figures are a research job and can be filled in later.
+- **Insurance and waivers.** A US booking normally offers a damage waiver and
+  liability options. New, and it affects the quote.
+
+**Done when:** a quote shows base rate, surcharges, waivers and tax as separate
+lines, and the age rules are covered by tests.
+
+**Risk:** medium. Mostly additive, but the tax line touches every price shown.
+
+---
+
+## Phase 7 — Locations
+
+**Goal:** three cities instead of one base.
+
+Previously deferred; the move to multiple cities makes it core.
+
+- A vehicle belongs to a location. Availability becomes per location — a car in
+  Tucson is genuinely not available for a Phoenix pickup.
+- Delivery is measured from the **nearest** location rather than from the single
+  `base` pin in Settings.
+- Customers filter by city.
+- Tax rates attach to the location, not the business.
+- Inter-branch transfers are **out of scope** for now. A vehicle stays where it
+  lives.
+
+**Done when:** a Phoenix search never offers a Flagstaff vehicle, and delivery
+from Tucson is priced from Tucson.
+
+**Risk:** medium to high. It changes the `Car` and `Booking` shapes, so it needs
+designing early even though it is built late.
+
+---
+
+## Phase 8 — Hosts
+
+**Goal:** the consignor side, in American terms.
+
+The machinery built in November — the revenue split, the payout ledger, the
+three-step payout console, the owner's own payments page — is model-agnostic and
+survives intact. What changes is vocabulary and paperwork.
+
+- Consignor → **host**. Consignment → **listing**. The 80/20 becomes a host
+  payout share.
+- Documents swap as in Phase 6.
+- GCash payouts become ACH or card payouts. The ledger does not change: the
+  system records payments rather than sending them, for the same reason as before
+  — disbursing to a third party needs a licensed facility.
+- **Insurance remains an open business question**, deliberately. Peer-to-peer car
+  sharing is regulated state by state and a personal auto policy normally excludes
+  commercial use. This must be answered before any real launch. It does not block
+  the build.
+
+**Done when:** no screen says "consignor", and the payout suite still passes.
+
+**Risk:** low. Mostly renaming, over code that is already tested.
+
+---
+
+## Phase 9 — Ready to sell
+
+**Goal:** somebody else can run this.
+
+- Seed and demo data, so a buyer sees a working system on day one rather than an
+  empty database.
+- A setup document: environment variables, API keys, what to configure first.
+- Every trace of previous real data removed from the production database.
+- Confirm the whole brand and locale can be changed from the admin screens
+  without a developer — the promise Phase 0 made.
+
+---
+
+## Known defects to fix along the way
+
+Both found in the calendar audit of 2026-11-10, neither fixed yet:
+
+1. **`BookingsCalendar.jsx` reads the browser clock.** The only screen that never
+   imports `phTime`. Verified: on a machine set to UTC or US Eastern, a 7:00 AM
+   pickup lands on the previous day's square and the chip shows the wrong hour.
+   Fixed by Phase 3.
+2. **"Today" does not go to today.** Once any day is clicked, the side panel is
+   pinned to it permanently — nothing ever clears the selection. Verified live:
+   click 11 November, page forward to January, press Today, and the grid returns
+   to November while the panel still reads 11 November. Independent of this
+   migration and worth fixing whenever.
+
+---
+
+## Deliberately not in scope
+
+- Walk-in bookings taken at the counter. Out of scope for this project
+  throughout.
+- Inter-branch vehicle transfers.
+- Nationwide operation. One state, three cities.
+- Automatic payouts to hosts. Recorded, not sent.
+- Real tax figures. The system gets a tax line; the numbers come later.
+
+---
+
+## Open questions
+
+1. **Deposit or card hold?** Decide before Phase 5 starts. It changes the quote,
+   the refund bands and the Pickup Desk.
+2. **Forfeited cancellation money** — is any of it the host's? Still unanswered
+   from the payout work, and it becomes more pressing with a tax line.
+3. **The capstone.** This is an STI College Legazpi capstone with a named local
+   client. Dropping both the client and the locale may change what has to be
+   shown. Worth confirming with the adviser before Phase 1 removes the old
+   identity.
+4. **Insurance for hosts.** Not a blocker on the build; a blocker on launch.
