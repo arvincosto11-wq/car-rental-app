@@ -1,0 +1,77 @@
+[
+  {
+    "id": "69e7015c547af2e5ea186df1",
+    "name": "BMW X5",
+    "was": 3000
+  },
+  {
+    "id": "69e701c2547af2e5ea186df5",
+    "name": "Toyota Corolla",
+    "was": 2000
+  },
+  {
+    "id": "69e701f7547af2e5ea186df8",
+    "name": "Honda Civic",
+    "was": 2000
+  },
+  {
+    "id": "6a8bb1c771431a18fa95f341",
+    "name": "Toyota Vios",
+    "was": 2000
+  },
+  {
+    "id": "6a8ffc0b1e5eb1bbb520bb83",
+    "name": "Honda Click 125i",
+    "was": 1500
+  },
+  {
+    "id": "6aae79167fc3035eaf78fec0",
+    "name": "Toyota Vios",
+    "was": 1499
+  },
+  {
+    "id": "6aae79167fc3035eaf78fec2",
+    "name": "Mitsubishi Mirage G4",
+    "was": 1500
+  },
+  {
+    "id": "6aae79177fc3035eaf78fec4",
+    "name": "Toyota Avanza",
+    "was": 2499
+  },
+  {
+    "id": "6aae79177fc3035eaf78fec6",
+    "name": "Toyota Wigo",
+    "was": 1299
+  },
+  {
+    "id": "6aae79177fc3035eaf78fec8",
+    "name": "Kia Sonet",
+    "was": 2299
+  },
+  {
+    "id": "6aae79187fc3035eaf78feca",
+    "name": "Chery Tiggo 7 Pro",
+    "was": 2799
+  },
+  {
+    "id": "6aae79187fc3035eaf78fecc",
+    "name": "Honda PCX 160",
+    "was": 799
+  },
+  {
+    "id": "6aae79187fc3035eaf78fece",
+    "name": "Honda Click 125i",
+    "was": 599
+  },
+  {
+    "id": "6acb3903732623d497addb8a",
+    "name": "Nissan Almera",
+    "was": 3500
+  },
+  {
+    "id": "6ae5a39421228ae983e4487e",
+    "name": "Honda City",
+    "was": 1500
+  }
+]
