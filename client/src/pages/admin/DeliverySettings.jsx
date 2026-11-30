@@ -10,8 +10,8 @@ import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import { legQuote } from '../../utils/delivery';
 import { useUIFeedback } from '../../context/UIFeedbackContext';
 import api from '../../api';
-import { money } from '../../utils/money';
-import { formatDistance } from '../../utils/distance';
+import { money, currencySymbol } from '../../utils/money';
+import { formatDistance, distanceWord, distanceLabel } from '../../utils/distance';
 
 const pin = (color) => L.divIcon({
   className: '',
@@ -197,9 +197,9 @@ const DeliverySettings = () => {
             <span>Offer delivery. Off means handover at your base only.</span>
           </label>
 
-          {numberField('freeDistance', 'Free distance', 'Kilometres nobody is charged for. The shaded ring on the map.', '')}
-          {numberField('ratePerUnit', 'Rate per kilometre', 'Pesos charged for each kilometre past the free distance.', '')}
-          {numberField('maxDistance', 'Furthest you go', 'Past this, booking is refused with a note to call you. The dashed ring.', '')}
+          {numberField('freeDistance', 'Free distance', `${distanceWord(2)} nobody is charged for. The shaded ring on the map.`, distanceLabel())}
+          {numberField('ratePerUnit', `Rate per ${distanceWord(1)}`, `Charged for each ${distanceWord(1)} past the free distance.`, currencySymbol())}
+          {numberField('maxDistance', 'Furthest you go', 'Past this, booking is refused with a note to call you. The dashed ring.', distanceLabel())}
           {numberField('roadFactor', 'Road allowance', 'Roads are longer than straight lines. 1.3 adds 30% to every measured distance. Never below 1.', '')}
 
           <div style={s.example}>
