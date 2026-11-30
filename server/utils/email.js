@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import nodemailer from 'nodemailer';
+import { BRAND, ACCENT, CLIENT_URL } from '../config/brand.js';
 
 // Getting mail out of this system.
 //
@@ -25,13 +26,13 @@ import nodemailer from 'nodemailer';
 // from bookings@their-domain. That is a settings change; nothing here needs
 // rewriting for it.
 
-const RESEND_FROM = 'Rent-a-Ride Albay <onboarding@resend.dev>';
+const RESEND_FROM = `${BRAND.name} <onboarding@resend.dev>`;
 const BREVO_ENDPOINT = 'https://api.brevo.com/v3/smtp/email';
 
 // The address Brevo sends as. It has to be one verified in that account, or
 // Brevo refuses the send.
-const senderEmail = () => process.env.BREVO_SENDER_EMAIL || 'testrentaridealbay@gmail.com';
-const senderName = () => process.env.BREVO_SENDER_NAME || 'Rent-a-Ride Albay';
+const senderEmail = () => process.env.BREVO_SENDER_EMAIL || BRAND.senderEmail;
+const senderName = () => process.env.BREVO_SENDER_NAME || BRAND.name;
 
 const brevoConfigured = () => !!process.env.BREVO_API_KEY;
 // An app password, not the account's real one: issued for a single
@@ -137,29 +138,29 @@ const shell = (inner) => `
   <div style="font-family: sans-serif; max-width: 460px; margin: 0 auto; color: #1a1a1a;">
     ${inner}
     <p style="color: #9ca3af; font-size: 11px; border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: 26px;">
-      Rent-a-Ride Albay · Legazpi City
+      ${BRAND.name} · ${BRAND.city}
     </p>
   </div>
 `;
 
 const PURPOSE_COPY = {
-  register: { heading: 'Verify your email', body: 'Enter this code to finish creating your Rent-a-Ride Albay account:' },
+  register: { heading: 'Verify your email', body: `Enter this code to finish creating your ${BRAND.name} account:` },
   'change-password': { heading: 'Confirm your password change', body: 'Enter this code to confirm changing your password:' },
-  'reset-password': { heading: 'Reset your password', body: 'Enter this code to reset your Rent-a-Ride Albay password:' },
+  'reset-password': { heading: 'Reset your password', body: `Enter this code to reset your ${BRAND.name} password:` },
   // Sent to the NEW address, never the old one — the point of the code is
   // to prove whoever asked can actually receive mail there.
-  'change-email': { heading: 'Confirm your new email address', body: 'Enter this code to start using this address for your Rent-a-Ride Albay account:' },
+  'change-email': { heading: 'Confirm your new email address', body: `Enter this code to start using this address for your ${BRAND.name} account:` },
 };
 
 export async function sendVerificationCodeEmail(email, code, purpose = 'register') {
   const copy = PURPOSE_COPY[purpose] || PURPOSE_COPY.register;
   await sendEmail({
     to: email,
-    subject: `${code} is your Rent-a-Ride Albay code`,
+    subject: `${code} is your ${BRAND.name} code`,
     html: shell(`
       <h2 style="color: #1a1a1a;">${copy.heading}</h2>
       <p style="color: #4b5563; font-size: 14px;">${copy.body}</p>
-      <div style="font-size: 32px; font-weight: 700; letter-spacing: 6px; color: #b8790a; margin: 20px 0;">${code}</div>
+      <div style="font-size: 32px; font-weight: 700; letter-spacing: 6px; color: ${ACCENT.base}; margin: 20px 0;">${code}</div>
       <p style="color: #9ca3af; font-size: 12px;">This code expires in 10 minutes. If you didn't request this, you can ignore this email.</p>
     `),
   });
@@ -170,18 +171,18 @@ export async function sendVerificationCodeEmail(email, code, purpose = 'register
 // notification bell — two versions of one event, worded differently, is how
 // somebody ends up unsure which is true.
 export async function sendNotificationEmail({ to, title, message, link }) {
-  const url = `${process.env.CLIENT_URL || 'https://rent-a-ride-albay.vercel.app'}${link || '/my-bookings'}`;
+  const url = `${CLIENT_URL}${link || '/my-bookings'}`;
   await sendEmail({
     to,
     subject: title,
     html: shell(`
       <h2 style="color: #1a1a1a; font-size: 19px;">${title}</h2>
       <p style="color: #4b5563; font-size: 14px; line-height: 1.6;">${message}</p>
-      <a href="${url}" style="display: inline-block; margin-top: 18px; padding: 11px 22px; background: #b8790a; color: #17130e; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 14px;">
+      <a href="${url}" style="display: inline-block; margin-top: 18px; padding: 11px 22px; background: ${ACCENT.base}; color: ${ACCENT.on}; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 14px;">
         View my bookings
       </a>
       <p style="color: #9ca3af; font-size: 12px; margin-top: 20px;">
-        You're receiving this because you have a booking with Rent-a-Ride Albay.
+        You're receiving this because you have a booking with ${BRAND.name}.
       </p>
     `),
   });

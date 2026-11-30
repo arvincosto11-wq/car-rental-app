@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
+import { BRAND } from '../brand';
 
 const s = {
   video: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 },
@@ -29,8 +30,8 @@ const AuthBrandPanel = ({ tagline }) => (
       transition={{ duration: 0.5 }}
       style={s.content}
     >
-      <img src="/logo.png" alt="Rent-a-Ride Albay" style={s.logo} />
-      <h2 className="display-heading" style={s.title}>Rent-a-Ride Albay</h2>
+      <img src={BRAND.logo} alt="" style={s.logo} />
+      <h2 className="display-heading" style={s.title}>{BRAND.name}</h2>
       <AnimatePresence mode="wait">
         <motion.p
           key={tagline}

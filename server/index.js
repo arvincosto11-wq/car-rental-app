@@ -18,8 +18,14 @@ import appointmentRoutes from './routes/appointments.js';
 import payoutRoutes from './routes/payouts.js';
 import { normaliseEmail } from './middleware/email.js';
 import backfillCollected from './utils/backfillCollected.js';
+import { BRAND, CLIENT_URL } from './config/brand.js';
+import { setOfficePhone } from './utils/documents.js';
 
 dotenv.config();
+
+// The shared rule files import nothing, so the ones that print the office
+// number are handed it here, once, before the first request.
+setOfficePhone(BRAND.phone);
 
 const app = express();
 
@@ -31,7 +37,7 @@ app.use(cors({
   origin: [
     'http://localhost:5173',
     'http://127.0.0.1:5173',
-    'https://rent-a-ride-albay.vercel.app'
+    CLIENT_URL,
   ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],

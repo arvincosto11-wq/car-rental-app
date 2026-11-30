@@ -5,10 +5,9 @@ import { protect } from '../middleware/auth.js';
 import { notifyUser, notifyAdmins } from '../utils/notify.js';
 import { paymongoFetch } from '../utils/paymongo.js';
 import { fail } from '../utils/respond.js';
+import { CLIENT_URL } from '../config/brand.js';
 
 const router = express.Router();
-
-const CLIENT_URL = process.env.CLIENT_URL || 'https://rent-a-ride-albay.vercel.app';
 
 // Client starts an online GCash payment for a booking they already created
 // (status 'pending', payment 'gcash_pending'). Returns a PayMongo-hosted

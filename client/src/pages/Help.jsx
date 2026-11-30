@@ -1,5 +1,6 @@
 import { useTheme } from '../context/ThemeContext';
 import usePageTitle from '../hooks/usePageTitle';
+import { BRAND } from '../brand';
 
 const FAQS = [
   {
@@ -15,7 +16,7 @@ const FAQS = [
     a: 'You can request a refund on any pending or confirmed booking from My Bookings, up until the vehicle is picked up. What you get back depends on how much notice you give. Cancel 3 or more days before pickup and you get everything back; 1 to 3 days before, half; under 24 hours before, nothing. If you booked the wrong date or the wrong vehicle, cancelling within an hour of booking returns everything, as long as pickup is still more than 2 hours away. An admin needs to approve the request before it\'s finalized.',
   },
   {
-    q: 'Can Rent-A-Ride Albay cancel my booking?',
+    q: `Can ${BRAND.name} cancel my booking?`,
     a: 'Only for a reason set out in the Terms and Conditions. If the vehicle becomes unavailable on our side, you get everything you paid back in full. If the booking conditions are not met — missing or expired documents, an ID that isn\'t yours, or you are not in a fit state to drive — we may cancel: half of what you paid is refunded if we cancel in advance, and nothing is refunded if you are turned away on the pickup date itself, because the vehicle can no longer be rented to anyone else that day. Either way you are told the reason.',
   },
   {
@@ -40,7 +41,7 @@ const FAQS = [
   },
   {
     q: 'How do I reach support?',
-    a: 'Call 0950-651-0479, message us on Facebook (Rent-A-Ride Albay), or visit us in Salugan, Camalig, Albay. We\'re available 24/7.',
+    a: `Call ${BRAND.phone}, message us on Facebook (${BRAND.social.facebookName}), or visit us in ${BRAND.address}. We're available ${BRAND.hours}.`,
   },
 ];
 

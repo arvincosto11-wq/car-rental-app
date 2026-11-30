@@ -10,6 +10,7 @@ import { vehicleNoteProblem, OLDEST_VEHICLE_YEAR, isAppointmentOpen } from '../.
 import Autocomplete from '../../components/Autocomplete';
 import api from '../../api';
 import { CarGlyph, MotoGlyph } from '../../components/Glyphs';
+import { BRAND } from '../../brand';
 
 const DAY_LABEL = { weekday: 'short', month: 'short', day: 'numeric' };
 
@@ -324,7 +325,7 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
               made will go ahead as normal. Nothing has been deleted.
             </p>
             <p style={s.holdNote}>
-              To sort this out, please call us on <strong style={s.holdStrong}>0950-651-0479</strong> or
+              To sort this out, please call us on <strong style={s.holdStrong}>{BRAND.phone}</strong> or
               reply to the email we sent you.
             </p>
           </div>
@@ -446,7 +447,7 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
           <h2 style={s.h2}>Pick a time</h2>
           {!settings?.enabled || days.length === 0 ? (
             <p style={s.empty}>
-              We aren&apos;t taking appointments at the moment. Please call us on 0950-651-0479 to arrange a visit.
+              We aren&apos;t taking appointments at the moment. Please call us on {BRAND.phone} to arrange a visit.
             </p>
           ) : (
             <>

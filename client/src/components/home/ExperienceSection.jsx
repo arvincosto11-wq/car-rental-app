@@ -3,6 +3,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { GOLD, GOLD_DARK, goldInk } from '../../theme';
 import HomeIcon from './HomeIcons';
 import useReveal from '../../hooks/useReveal';
+import { BRAND } from '../../brand';
 
 // Who we are, under the hero.
 //
@@ -16,7 +17,7 @@ const FEATURES = [
   { icon: 'car', title: 'Well-Maintained Vehicles', text: 'Clean, air-conditioned and looked after between every trip.' },
   { icon: 'tag', title: 'Affordable Rates', text: 'Clear daily rates, and 10% off when you rent for 7 days or more.' },
   { icon: 'cal', title: 'Flexible Bookings', text: 'Self-drive or with a driver. Collect it in Camalig or have it delivered.' },
-  { icon: 'headset', title: 'Excellent Customer Service', text: 'On time, and a real person on the phone at 0950-651-0479.' },
+  { icon: 'headset', title: 'Excellent Customer Service', text: `On time, and a real person on the phone at ${BRAND.phone}.` },
 ];
 
 const CHECKS = [

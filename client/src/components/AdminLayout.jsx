@@ -7,6 +7,7 @@ import NotificationBell from './NotificationBell';
 import { MenuCloseIcon } from './AnimatedStateIcons';
 import useAdminPendingCounts from '../hooks/useAdminPendingCounts';
 import { SunGlyph, MoonGlyph } from './Glyphs';
+import { BRAND } from '../brand';
 
 // Small line icons for the sidebar nav — hand-drawn inline SVGs (same
 // approach as FlowButton's arrow) rather than pulling in an icon library
@@ -132,8 +133,8 @@ const AdminLayout = ({ children, activePage }) => {
             <MenuCloseIcon active={sidebarOpen} size={16} />
           </button>
           <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '16px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' }}>
-            <img src="/logo.png" alt="Rent-a-Ride" style={{ width: '28px', height: '28px', borderRadius: '50%' }} />
-            Rent-a-Ride Admin
+            <img src={BRAND.logo} alt="" style={{ width: '28px', height: '28px', borderRadius: '50%' }} />
+            {BRAND.adminTitle}
           </span>
         </div>
         <div style={s.topRight}>

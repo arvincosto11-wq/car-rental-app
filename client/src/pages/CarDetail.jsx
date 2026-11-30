@@ -36,6 +36,7 @@ import api from '../api';
 import { licenceProblem, licenceMessage } from '../utils/documents';
 import ModalClose from '../components/ModalClose';
 import { FuelGlyph } from '../components/Glyphs';
+import { BRAND } from '../brand';
 
 // Booking-modal icons — hand-drawn inline SVG, like the rest of the site.
 const ModalIcon = ({ children, size = 17 }) => (
@@ -1232,7 +1233,7 @@ const CarDetail = () => {
               <p>The vehicle must be returned with the same fuel level it had at pickup. If it is returned with less fuel, the difference will be charged to the renter.</p>
               <br/>
               <p><strong>6. Damage Policy</strong></p>
-              <p>The renter is liable for any damage to the vehicle during the rental period. Rent-A-Ride Albay reserves the right to charge for repairs.</p>
+              <p>The renter is liable for any damage to the vehicle during the rental period. {BRAND.name} reserves the right to charge for repairs.</p>
               <br/>
               <p><strong>7. Payment</strong></p>
               <p>Your downpayment or full payment is collected online via GCash (through PayMongo) at the time of booking. If you chose the 20% downpayment option, the remaining balance must be settled in cash or GCash upon vehicle pickup.</p>

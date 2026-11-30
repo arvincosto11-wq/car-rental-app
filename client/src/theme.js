@@ -1,28 +1,31 @@
-// Brand accent (gold, pulled from the Rent-A-Ride Philippines logo ring).
-// Used for primary buttons, links, active nav/tab states, and selected toggles.
-// Red stays reserved for destructive/error actions (delete, decline, cancel) —
-// unchanged from before, so it never collides with the new accent.
-export const GOLD = '#b8790a';
-export const GOLD_DARK = '#e8a100';
-export const GOLD_TINT = '#faedc7';
-export const GOLD_TINT_DARK = 'rgba(232,161,0,0.15)';
-export const GOLD_TINT_BORDER = '#edd693';
-export const GOLD_TINT_BORDER_DARK = '#5a4415';
-export const ON_GOLD = '#17130e';
+import { ACCENT } from './brand';
 
-// Gold as TEXT, which is a different colour from gold as a fill.
+// How the accent is used, as opposed to what it is.
 //
-// #b8790a is a fine button or border, but as small text on a white card it
-// measures about 3.5:1 — under the 4.5:1 small text needs to stay legible.
-// It looked merely soft on a big screen and turned to haze on a phone in
-// daylight. The darker ink reads at about 7:1 and still looks like the same
-// gold. Dark mode never had the problem: #e8a100 on #242526 is already 7:1.
+// The colour itself moved to brand.js, because it belongs to whoever owns
+// the brand — a buyer changes it there, along with the name and the phone
+// number, and everything below follows. This file stays because the NAMES
+// are the useful part: they say what each shade is for, and roughly a
+// hundred files import them.
 //
-// Use this for any gold lettering or line icon. Keep GOLD for what it is
-// good at — filled buttons, borders, backgrounds — where 3:1 is the bar and
-// the brighter tone is the point.
-export const GOLD_INK = '#7c4a03';
-export const GOLD_INK_DARK = GOLD_DARK;
+// Used for primary buttons, links, active nav and tab states, and selected
+// toggles. Red stays reserved for destructive and error actions — delete,
+// decline, cancel — so it never collides with the accent.
+
+export const GOLD = ACCENT.base;
+export const GOLD_DARK = ACCENT.dark;
+export const GOLD_TINT = ACCENT.tint;
+export const GOLD_TINT_DARK = ACCENT.tintDark;
+export const GOLD_TINT_BORDER = ACCENT.tintBorder;
+export const GOLD_TINT_BORDER_DARK = ACCENT.tintBorderDark;
+export const ON_GOLD = ACCENT.on;
+
+// Gold as lettering or a line icon. See the note in brand.js for why this
+// is a different colour from the fill — it is a contrast floor, not taste.
+// Keep GOLD for what it is good at: filled buttons, borders, backgrounds,
+// where 3:1 is the bar and the brighter tone is the point.
+export const GOLD_INK = ACCENT.ink;
+export const GOLD_INK_DARK = ACCENT.inkDark;
 
 export const accent = (isDark) => (isDark ? GOLD_DARK : GOLD);
 export const goldInk = (isDark) => (isDark ? GOLD_INK_DARK : GOLD_INK);

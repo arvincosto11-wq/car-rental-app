@@ -7,6 +7,7 @@ import { useNotifications } from '../context/NotificationContext';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk} from '../theme';
 import NotificationBell from './NotificationBell';
 import { MenuCloseIcon } from './AnimatedStateIcons';
+import { BRAND } from '../brand';
 
 const ThemeIcon = ({ dark, size = 16 }) => (
   dark ? (
@@ -159,8 +160,8 @@ const Navbar = () => {
             textDecoration: 'none',
             whiteSpace: 'nowrap',
           }}>
-            <span style={{ color: textColor }}>Rent-A-Ride</span>{' '}
-            <span style={{ color: isDark ? GOLD_DARK : GOLD }}>Albay</span>
+            <span style={{ color: textColor }}>{BRAND.short}</span>{' '}
+            <span style={{ color: isDark ? GOLD_DARK : GOLD }}>{BRAND.region}</span>
           </Link>
 
           <div className="navbar-nav-links" style={{ gap: '52px', alignItems: 'center' }}>
@@ -275,7 +276,7 @@ const Navbar = () => {
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
               <span className="navbar-phone" style={{ fontSize: '13.5px', color: mutedColor, whiteSpace: 'nowrap' }}>
-                0950-651-0479
+                {BRAND.phone}
               </span>
               {/* Reserve Now leads to browsing, not registration — anyone
                   not logged in gets sent to /login the moment they actually

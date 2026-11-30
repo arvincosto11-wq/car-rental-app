@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { BRAND } from '../brand';
 
 // Sets the browser tab title for the page that calls it, restoring the
 // previous title on unmount (so a page navigated away from doesn't leave
@@ -6,7 +7,7 @@ import { useEffect } from 'react';
 const usePageTitle = (title) => {
   useEffect(() => {
     const previous = document.title;
-    document.title = title ? `${title} · Rent-a-Ride Albay` : 'Rent-a-Ride Albay';
+    document.title = title ? `${title} · ${BRAND.name}` : BRAND.name;
     return () => { document.title = previous; };
   }, [title]);
 };

@@ -22,6 +22,7 @@ import { GOLD, GOLD_DARK, ON_GOLD, GOLD_TINT, GOLD_TINT_DARK, goldInk } from '..
 import LAYERS from '../layers';
 import ModalClose from '../components/ModalClose';
 import { DoneGlyph, WarnGlyph } from '../components/Glyphs';
+import { BRAND } from '../brand';
 
 // How long a change is worth pointing out. After a day it is history, and a
 // list covered in badges says nothing at all.
@@ -56,7 +57,7 @@ const amountKind = (b) => {
   if (b.money.back > 0) return 'back';
   return b.status === 'cancelled' && !b.money.paid ? 'none' : 'spent';
 };
-const OFFICE_PHONE = '0950-651-0479';
+const OFFICE_PHONE = BRAND.phone;
 // Something short a client can quote on the phone, rather than the
 // twenty-four characters the database knows it by.
 const refOf = (b) => String(b._id || '').slice(-6).toUpperCase();

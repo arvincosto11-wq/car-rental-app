@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api';
 import { GOLD_DARK, ON_GOLD } from '../../theme';
+import { BRAND } from '../../brand';
 
 const AdminLogin = () => {
   const [form, setForm] = useState({ email: '', password: '' });
@@ -38,8 +39,8 @@ const AdminLogin = () => {
     <div style={styles.page}>
       <div style={styles.card}>
         <div style={styles.logoWrap}>
-          <img src="/logo.png" alt="Rent-a-Ride" style={{ width: '36px', height: '36px', borderRadius: '50%' }} />
-          <h1 style={styles.logoText}>Rent-a-Ride</h1>
+          <img src={BRAND.logo} alt="" style={{ width: '36px', height: '36px', borderRadius: '50%' }} />
+          <h1 style={styles.logoText}>{BRAND.short}</h1>
         </div>
         <h2 style={styles.title}>Admin Portal</h2>
         <p style={styles.subtitle}>Sign in to access the admin dashboard</p>

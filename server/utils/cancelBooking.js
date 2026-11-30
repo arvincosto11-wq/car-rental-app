@@ -5,6 +5,7 @@ import { vehicleUnavailableMessage, formatTripDates } from './blockReasons.js';
 import { bookingSpan } from './availability.js';
 import { phYmd } from './phTime.js';
 import { refundPercentage } from './refundPolicy.js';
+import { BRAND } from '../config/brand.js';
 
 // The policy itself lives in refundPolicy.js, which has no imports so the
 // client can hold an identical copy — the figure the client is shown before
@@ -152,7 +153,7 @@ function clientWording(booking, reason, amount, carName, cause, clientNote) {
         (amount > 0
           ? ` A refund of ${peso} will be processed in line with our refund policy.`
           : ' Under our refund policy, this booking is no longer eligible for a refund.') +
-        ' Thank you for choosing Rent-A-Ride Albay.',
+        ` Thank you for choosing ${BRAND.name}.`,
       short: 'Cancelled at your request.',
     };
   }

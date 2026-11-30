@@ -17,6 +17,7 @@ import api from '../../api';
 import { formatMoment } from '../../utils/phTime';
 import { fuelLabel } from '../../utils/fuel';
 import { hoursLate, overdueLabel } from '../../utils/lateness';
+import { BRAND } from '../../brand';
 
 
 
@@ -727,7 +728,7 @@ const ConsignorDashboard = () => {
                 made will go ahead as normal, and you can see them below. Nothing has been deleted.
               </p>
               <p style={s.holdNote}>
-                To sort this out, please call us on <strong style={s.holdStrong}>0950-651-0479</strong> or
+                To sort this out, please call us on <strong style={s.holdStrong}>{BRAND.phone}</strong> or
                 reply to the email we sent you.
               </p>
             </div>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HomeIcon from './home/HomeIcons';
+import { BRAND, ACCENT } from '../brand';
 
 // One footer, at the bottom of every page that shows one.
 //
@@ -11,11 +12,11 @@ import HomeIcon from './home/HomeIcons';
 //
 // Always dark, in both themes, as it already was. It is the end of the
 // page rather than part of its surface, so it does not follow the theme.
-const PHONE = '0950-651-0479';
-const TEL = 'tel:09506510479';
-const FACEBOOK = 'https://www.facebook.com/rentaridealbaybranch';
+const PHONE = BRAND.phone;
+const TEL = `tel:${BRAND.phone.replace(/\D/g, '')}`;
+const FACEBOOK = BRAND.social.facebookUrl;
 
-const GOLD = '#e8a100';
+const GOLD = ACCENT.dark;
 const INK = '#e4e6eb';
 const SOFT = '#b0b3b8';
 const MUTED = '#8a8d91';
@@ -82,7 +83,7 @@ const Footer = () => {
           <div style={s.brandCol}>
             <div style={s.brandRow}>
               <img src="/logo.png" alt="" style={s.logo} />
-              <span style={s.brandName}>Rent-a-Ride</span>
+              <span style={s.brandName}>{BRAND.short}</span>
             </div>
             <div style={s.tagline}>#DRIVEBEYONDLIMITS</div>
             <h2 id="footer-title" style={s.h2}>Get In Touch</h2>
@@ -117,7 +118,7 @@ const Footer = () => {
               className="footer-link"
               style={s.link}
             >
-              Facebook: Rent-A-Ride Albay
+              Facebook: {BRAND.social.facebookName}
             </a>
             <a
               href={FACEBOOK}
@@ -126,7 +127,7 @@ const Footer = () => {
               className="footer-link"
               style={s.link}
             >
-              @rentaridealbay
+              {BRAND.social.facebookHandle}
             </a>
           </div>
 
@@ -150,9 +151,9 @@ const Footer = () => {
         </div>
 
         <div style={s.bottom}>
-          <span>© {year} Rent-A-Ride Albay. All rights reserved.</span>
-          <span>Well-maintained rides across Albay, with a team that treats every trip like it&apos;s our own.</span>
-          <span style={s.commitment}>Your Journey. Our Commitment.</span>
+          <span>© {year} {BRAND.name}. All rights reserved.</span>
+          <span>{BRAND.strapline}</span>
+          <span style={s.commitment}>{BRAND.tagline}</span>
         </div>
       </div>
     </footer>

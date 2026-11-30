@@ -5,6 +5,7 @@ import { deliverySettings, DEFAULTS } from '../utils/delivery.js';
 import { appointmentSettings } from '../utils/appointments.js';
 import { clampPercent } from '../utils/revenueShare.js';
 import { fail } from '../utils/respond.js';
+import { USER_AGENT } from '../config/brand.js';
 
 const router = express.Router();
 
@@ -159,7 +160,6 @@ router.get('/defaults', protect, adminOnly, (req, res) => res.json(DEFAULTS));
 // it is the version with our own rate limiting and cache.
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 // Who to blame, as their policy asks.
-const USER_AGENT = 'RentARideAlbay/1.0 (car rental booking, Legazpi PH)';
 const MIN_GAP_MS = 1100;
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const CACHE_MAX = 300;

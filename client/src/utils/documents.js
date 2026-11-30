@@ -43,18 +43,31 @@ export function licenceProblem(user, { bookingType, endDate }, now = new Date())
 // that asks somebody to ring the office prints it — the footer, the navbar,
 // the help page, the hold notices — and a message telling a client to call
 // while withholding the number asks them to go and find it.
-export const OFFICE_PHONE = '0950-651-0479';
+//
+// The number itself is not this file's to know. It belongs to whoever owns
+// the deployment, and lives in configuration — client/src/brand.js and
+// server/config/brand.js. This file is copied verbatim between the two and
+// imports nothing, so it is handed the number once at start-up instead.
+// Until it is, the messages say "call our office" rather than printing an
+// empty space after "call us on".
+let officeNumber = '';
+
+export const setOfficePhone = (value) => {
+  officeNumber = value ? String(value).trim() : '';
+};
+
+const callUs = () => (officeNumber ? `call us on ${officeNumber}` : 'give us a call');
 
 export function licenceMessage(problem) {
   if (!problem) return '';
   if (problem.kind === 'missing') {
-    return "Self-drive needs your driver's licence on record. Bring it to our office, or call us on "
-      + `${OFFICE_PHONE}, and we'll add it. You can book with one of our drivers in the meantime.`;
+    return "Self-drive needs your driver's licence on record. Bring it to our office, or "
+      + `${callUs()}, and we'll add it. You can book with one of our drivers in the meantime.`;
   }
   if (problem.kind === 'expired') {
-    return "Your driver's licence has expired on our records. Bring the current one to our office, or call "
-      + `us on ${OFFICE_PHONE} to update it — or book with one of our drivers instead.`;
+    return "Your driver's licence has expired on our records. Bring the current one to our office, or "
+      + `${callUs()} to update it — or book with one of our drivers instead.`;
   }
   return `Your driver's licence expires on ${new Date(problem.expiry).toLocaleDateString()}, before this trip ends, so you would be driving on an expired licence. `
-    + `Bring the renewed one to our office, or call us on ${OFFICE_PHONE} to update it — or book with one of our drivers instead.`;
+    + `Bring the renewed one to our office, or ${callUs()} to update it — or book with one of our drivers instead.`;
 }

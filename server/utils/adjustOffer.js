@@ -10,6 +10,7 @@ import { formatTripDates } from './blockReasons.js';
 import { offerDeadline, hasEnoughNotice, offerMessage, MIN_NOTICE_HOURS } from './offerWindow.js';
 import { busySpans, bookingSpan, overlaps } from './availability.js';
 import { instantFrom, phHour, isTradingHour } from './phTime.js';
+import { CLIENT_URL } from '../config/brand.js';
 
 // When a booking can no longer happen on its dates — another reservation was
 // confirmed over it, or the vehicle was pulled off the road — cancelling and
@@ -39,8 +40,6 @@ const MAX_OPTIONS = 3;
 // to finish paying on GCash, short enough that an abandoned one still
 // refunds itself rather than sitting on a client's money indefinitely.
 const TOP_UP_GRACE_MINUTES = 30;
-
-const CLIENT_URL = process.env.CLIENT_URL || 'https://rent-a-ride-albay.vercel.app';
 
 // Nothing is owed at pickup on this booking, so a price rise has no balance
 // to join and has to be collected before the dates move.

@@ -3,6 +3,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import HomeIcon from './HomeIcons';
 import useReveal from '../../hooks/useReveal';
+import { BRAND } from '../../brand';
 
 // Weddings, airport runs, out-of-town trips and group outings.
 //
@@ -18,12 +19,12 @@ import useReveal from '../../hooks/useReveal';
 // tel: link there only gets somebody the operating system's own
 // "pick an app" dialog; reading the number off the card instead is the
 // whole point. A tap on a phone still dials, as it always did.
-const PHONE = '0950-651-0479';
+const PHONE = BRAND.phone;
 const TEL = 'tel:09506510479';
 // The same page the footer links to. m.me opens the Messenger app on a
 // phone and the web version on a laptop, which is the half of this the
 // phone number cannot do.
-const MESSENGER = 'https://m.me/rentaridealbaybranch';
+const MESSENGER = BRAND.social.messengerUrl;
 
 const OCCASIONS = [
   {

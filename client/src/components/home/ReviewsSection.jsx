@@ -3,6 +3,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { goldInk } from '../../theme';
 import StarRating from '../StarRating';
 import useReveal from '../../hooks/useReveal';
+import { BRAND } from '../../brand';
 
 // What people who have actually rented say.
 //
@@ -77,7 +78,7 @@ const ReviewsSection = ({ testimonials }) => {
                     : null}
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <div style={s.vehicle}>{t.car ? `${t.car.brand} ${t.car.model}` : 'Rent-A-Ride Albay'}</div>
+                  <div style={s.vehicle}>{t.car ? `${t.car.brand} ${t.car.model}` : BRAND.name}</div>
                   <div style={s.who}>{t.reviewerName}</div>
                 </div>
               </div>

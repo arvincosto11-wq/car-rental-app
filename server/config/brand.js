@@ -1,0 +1,53 @@
+// Who this deployment belongs to, as the server needs to know it.
+//
+// The twin of client/src/brand.js. The server does not draw a page, so it
+// holds less: the name that signs an email, the city under it, the number
+// a client is told to ring, and the address the browser lives at.
+//
+// Kept as a separate file rather than imported across the boundary because
+// the two halves deploy independently — Vercel and Render — and the server
+// must not depend on the client's build. The values that appear on both
+// sides are the same values; when one changes, the other changes with it.
+//
+// Anything an admin should be able to change without a developer belongs in
+// models/Settings.js instead, not here. This is the deployment's identity:
+// what it is called and where it lives.
+
+export const BRAND = {
+  // One spelling. The app used to carry both "Rent-a-Ride Albay" and
+  // "Rent-A-Ride Albay"; the capital A is gone.
+  name: 'Rent-a-Ride Albay',
+  short: 'Rent-a-Ride',
+  city: 'Legazpi City',
+  phone: '0950-651-0479',
+
+  // The address mail is sent from when nothing is configured.
+  //
+  // Brevo will only send as an address verified in its account, so this is
+  // a fallback rather than a choice — BREVO_SENDER_EMAIL wins, and should
+  // be set. When the business buys a domain this becomes
+  // bookings@their-domain and nothing else changes.
+  senderEmail: 'testrentaridealbay@gmail.com',
+};
+
+// Where the browser half of this system is served.
+//
+// Every link in an email and every PayMongo return URL is built from it.
+// The environment variable wins, so a preview or a local run points at
+// itself; the fallback is the live site.
+export const CLIENT_URL = process.env.CLIENT_URL || 'https://rent-a-ride-albay.vercel.app';
+
+// The brand accent, for the one place the server draws anything: email.
+//
+// The same two values as the client's brand.js. Mail clients strip
+// stylesheets and ignore CSS variables, so an email paints with literal
+// hex and these have to be spelt out rather than inherited.
+export const ACCENT = {
+  base: '#b8790a',
+  on: '#17130e',
+};
+
+// How this system identifies itself to other people's APIs — the geocoder
+// asks for it by name, and a request without one is rude and sometimes
+// refused.
+export const USER_AGENT = `${BRAND.name.replace(/[^A-Za-z]/g, '')}/1.0 (car rental booking, ${BRAND.city})`;

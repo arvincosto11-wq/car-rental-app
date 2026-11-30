@@ -10,6 +10,7 @@ import User from '../models/User.js';
 import { licenceProblem, licenceMessage } from './documents.js';
 import { registrationProblem } from './registration.js';
 import { daysLate, carriedLateFee } from './overdueReturns.js';
+import { CLIENT_URL } from '../config/brand.js';
 import {
   instantFrom, phYmd, phHour, addDays, daysBetween, turnaroundHoursFor, formatMoment,
 } from './phTime.js';
@@ -42,8 +43,6 @@ const PAYMENT_GRACE_MINUTES = 30;
 // Nothing stops a client extending indefinitely — the user's call — but the
 // calendar has to stop somewhere.
 const MAX_LOOKAHEAD_DAYS = 120;
-
-const CLIENT_URL = process.env.CLIENT_URL || 'https://rent-a-ride-albay.vercel.app';
 
 // Why this booking can't be made longer, or null when it can. Lives here
 // rather than in the route because confirmExtension has to ask the same
