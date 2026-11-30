@@ -3,6 +3,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import HomeIcon from './HomeIcons';
 import useReveal from '../../hooks/useReveal';
+import { BRAND } from '../../brand';
 
 // The three steps between wanting a car and having one.
 //
@@ -23,7 +24,7 @@ const STEPS = [
   {
     icon: 'key',
     title: 'Collect it, or have it delivered',
-    text: 'Pick it up in Salugan, Camalig, or we bring it to you — priced by distance, up to 45km.',
+    text: `Pick it up at any of our ${BRAND.locations.length} locations, or we bring it to you — priced by distance.`,
   },
 ];
 

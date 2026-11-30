@@ -16,7 +16,7 @@ import { BRAND } from '../../brand';
 const FEATURES = [
   { icon: 'car', title: 'Well-Maintained Vehicles', text: 'Clean, air-conditioned and looked after between every trip.' },
   { icon: 'tag', title: 'Affordable Rates', text: 'Clear daily rates, and 10% off when you rent for 7 days or more.' },
-  { icon: 'cal', title: 'Flexible Bookings', text: 'Self-drive or with a driver. Collect it in Camalig or have it delivered.' },
+  { icon: 'cal', title: 'Flexible Bookings', text: `Self-drive or with a driver. Collect it in ${BRAND.city} or have it delivered.` },
   { icon: 'headset', title: 'Excellent Customer Service', text: `On time, and a real person on the phone at ${BRAND.phone}.` },
 ];
 
@@ -96,18 +96,27 @@ const ExperienceSection = () => {
             style={s.photo}
           />
           <div style={s.badge}>
-            <div style={s.badgeNum}>2018</div>
-            <div style={s.badgeLabel}>Renting in Albay since</div>
+            {BRAND.since ? (
+              <>
+                <div style={s.badgeNum}>{BRAND.since}</div>
+                <div style={s.badgeLabel}>Renting in {BRAND.state} since</div>
+              </>
+            ) : (
+              <>
+                <div style={s.badgeNum}>{BRAND.locations.length}</div>
+                <div style={s.badgeLabel}>Locations across {BRAND.state}</div>
+              </>
+            )}
           </div>
         </div>
 
         <div style={{ minWidth: 0 }}>
           <div data-reveal>
             <div style={s.label}>About us</div>
-            <h2 id="home-about-title" style={s.h2}>The complete Albay rental experience</h2>
+            <h2 id="home-about-title" style={s.h2}>The complete {BRAND.state} rental experience</h2>
             <p style={s.story}>
-              We&apos;ve been renting cars from Salugan, Camalig since 2018 — to locals and visitors
-              across the greater Albay area — with a team that treats every trip like it&apos;s our own.
+              We rent cars and trucks from {BRAND.locations.join(', ')} — to residents and visitors
+              across {BRAND.state} — with a team that treats every trip like it&apos;s our own.
             </p>
           </div>
 

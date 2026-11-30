@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css';
 import { GOLD, GOLD_DARK, goldInk } from '../theme';
 import { legQuote, deliveryRefusal } from '../utils/delivery';
 import { lookupPlaces, MIN_QUERY } from '../utils/geocode';
+import { BRAND } from '../brand';
 
 // Same divIcon approach as the GPS map: Leaflet's default marker images
 // don't resolve under Vite.
@@ -157,7 +158,7 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) 
             <input
               type="search"
               style={s.input}
-              placeholder="Search a place — e.g. Legazpi City, Tabaco public market"
+              placeholder={`Search a place — e.g. ${BRAND.city}, or a hotel or airport`}
               aria-label={`${label} — search for a place`}
               value={query}
               onChange={(e) => setQuery(e.target.value)}

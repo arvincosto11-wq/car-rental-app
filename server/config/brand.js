@@ -14,12 +14,13 @@
 // what it is called and where it lives.
 
 export const BRAND = {
-  // One spelling. The app used to carry both "Rent-a-Ride Albay" and
-  // "Rent-A-Ride Albay"; the capital A is gone.
-  name: 'Rent-a-Ride Albay',
-  short: 'Rent-a-Ride',
-  city: 'Legazpi City',
-  phone: '0950-651-0479',
+  name: 'RentDrive',
+  short: 'RentDrive',
+  city: 'Phoenix, Arizona',
+
+  // PLACEHOLDER. 602 is Phoenix, and 555-01xx is the range reserved for
+  // fiction, so this cannot ring a real person by accident.
+  phone: '(602) 555-0142',
 
   // The address mail is sent from when nothing is configured.
   //

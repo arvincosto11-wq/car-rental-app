@@ -41,7 +41,7 @@ const OCCASIONS = [
     key: 'airport',
     icon: 'airport',
     title: 'Airport transfers',
-    text: 'To or from Legazpi airport, on time, on a fixed arrangement agreed when you call.',
+    text: `To or from ${BRAND.city} airport, on time, on a fixed arrangement agreed when you call.`,
     price: 'Quoted per trip',
     pick: (cars) => byName(cars, 'Civic') || byCategory(cars, 'Sedan'),
   },

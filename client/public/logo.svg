@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="RentDrive">
+  <!-- A gold tile with a dark glyph, rather than a line drawing on a
+       transparent ground. The mark sits on a white navbar, a near-black
+       admin sidebar and a photograph, and a single-colour outline cannot
+       hold all three. -->
+  <rect width="48" height="48" rx="12" fill="#b8790a"/>
+  <!-- A road running to a vanishing point: the shortest way to draw
+       "drive" without drawing a car. -->
+  <g fill="none" stroke="#17130e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 37 L21 13"/>
+    <path d="M35 37 L27 13"/>
+    <path d="M24 34 L24 30" stroke-width="2.8"/>
+    <path d="M24 25.5 L24 22" stroke-width="2.4"/>
+    <path d="M24 18.5 L24 16" stroke-width="2"/>
+  </g>
+</svg>

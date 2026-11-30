@@ -379,7 +379,7 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
           <h2 style={s.h2}>How it works</h2>
           <ol style={s.steps}>
             <li>Book a time below and tell us roughly what you are bringing.</li>
-            <li>Come to our place in Salugan, Camalig with the vehicle and its papers.</li>
+            <li>Come to our {BRAND.city} office with the vehicle and its papers.</li>
             <li>We check it over, agree a daily rate with you, and photograph it.</li>
             <li>If all is well we create the listing and your dashboard opens up.</li>
           </ol>

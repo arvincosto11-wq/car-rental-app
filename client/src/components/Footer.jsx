@@ -82,14 +82,14 @@ const Footer = () => {
         <div style={s.row}>
           <div style={s.brandCol}>
             <div style={s.brandRow}>
-              <img src="/logo.png" alt="" style={s.logo} />
+              <img src={BRAND.logo} alt="" style={s.logo} />
               <span style={s.brandName}>{BRAND.short}</span>
             </div>
-            <div style={s.tagline}>#DRIVEBEYONDLIMITS</div>
+            <div style={s.tagline}>{BRAND.tagline}</div>
             <h2 id="footer-title" style={s.h2}>Get In Touch</h2>
             <p style={s.blurb}>
-              Have a question about a booking or want to reserve over the phone?
-              Reach out — we&apos;re here to help.
+              Have a question about a booking, or want to reserve over the phone?
+              Call us — a real person picks up during opening hours.
             </p>
           </div>
 
@@ -99,37 +99,45 @@ const Footer = () => {
               <span style={s.iconGold}><HomeIcon name="phone" size={15} /></span>
               {PHONE}
             </a>
+            <a href={`mailto:${BRAND.email}`} className="footer-link" style={s.contactLink}>
+              <span style={s.iconGold}><HomeIcon name="mail" size={15} /></span>
+              {BRAND.email}
+            </a>
             <div style={s.contactRow}>
               <span style={s.iconGold}><HomeIcon name="pin" size={15} /></span>
-              Salugan, Camalig, Albay
+              {BRAND.locations.join(' · ')}
             </div>
             <div style={s.contactRow}>
               <span style={s.iconGold}><HomeIcon name="clock" size={15} /></span>
-              24/7 Customer Support
+              {BRAND.hours}
             </div>
           </div>
 
-          <div style={s.colWide}>
-            <div style={s.colHead}>Follow us</div>
-            <a
-              href={FACEBOOK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-              style={s.link}
-            >
-              Facebook: {BRAND.social.facebookName}
-            </a>
-            <a
-              href={FACEBOOK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-              style={s.link}
-            >
-              {BRAND.social.facebookHandle}
-            </a>
-          </div>
+          {FACEBOOK && (
+            <div style={s.colWide}>
+              <div style={s.colHead}>Follow us</div>
+              <a
+                href={FACEBOOK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+                style={s.link}
+              >
+                Facebook: {BRAND.social.facebookName}
+              </a>
+              {BRAND.social.facebookHandle && (
+                <a
+                  href={FACEBOOK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link"
+                  style={s.link}
+                >
+                  {BRAND.social.facebookHandle}
+                </a>
+              )}
+            </div>
+          )}
 
           <nav style={s.colNarrow} aria-label="Footer navigation">
             <div style={s.colHead}>Navigation</div>

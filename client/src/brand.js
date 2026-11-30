@@ -27,56 +27,81 @@
 
 export const BRAND = {
   // The full name, as it appears in titles, emails and legal text.
-  //
-  // The app used to carry two spellings — "Rent-a-Ride Albay" in page
-  // titles and "Rent-A-Ride Albay" in the footer and the damage clause.
-  // One name, one spelling; the capital A is gone.
-  name: 'Rent-a-Ride Albay',
+  name: 'RentDrive',
 
-  // The wordmark. Shorter, for the navbar and the sign-in panels where the
-  // place name would crowd the logo.
-  short: 'Rent-a-Ride',
+  // The same name, where something needs it short. Kept separate because a
+  // business whose full name is "Beacon Car Rental of Arizona" wants
+  // "Beacon" on a narrow navbar.
+  short: 'RentDrive',
+
+  // The wordmark, in two parts: the navbar and the sign-in panels paint the
+  // first in the text colour and the second in the accent. A brand whose
+  // halves are separate words sets `gap` so they are not run together.
+  wordmark: {
+    lead: 'Rent',
+    accent: 'Drive',
+    gap: false,
+  },
 
   // What the admin side calls itself in its own header.
-  adminTitle: 'Rent-a-Ride Admin',
+  adminTitle: 'RentDrive Admin',
 
-  // The year the business started trading. Shown as "since {year}".
+  // The year the business started trading, shown as "renting since {year}".
   //
-  // UNVERIFIED. It has never been confirmed with the owner and should be
-  // before it appears in anything a customer reads.
-  since: 2018,
+  // Null, and that is the honest answer: this is a new company with no
+  // history to claim. The badge that showed it hides itself when there is
+  // nothing to show, which is also what a buyer needs on their first day.
+  since: null,
 
-  phone: '0950-651-0479',
+  // PLACEHOLDER. 602 is Phoenix, and 555-01xx is the range reserved for
+  // fiction, so this number cannot ring a real person by accident. Replace
+  // it before anybody is invited to call it.
+  phone: '(602) 555-0142',
+
+  // PLACEHOLDER, and the domain is not registered. See the trademark note
+  // in docs/US-MIGRATION.md before this is printed anywhere real.
+  email: 'support@rentdrive.com',
 
   // Where the vehicles are kept and handed over, in words. The coordinates
-  // that price a delivery are a separate thing and live in Settings, because
-  // an admin moves the pin without a developer.
-  address: 'Salugan, Camalig, Albay',
-  city: 'Legazpi City',
+  // that price a delivery are a separate thing and live in Settings,
+  // because an admin moves the pin without a developer.
+  //
+  // Deliberately a city rather than a street: inventing a specific address
+  // risks landing on a real business.
+  address: 'Phoenix, Arizona',
+  city: 'Phoenix',
+  state: 'Arizona',
+  stateCode: 'AZ',
+
+  // Every city the business operates from, headquarters first. Phase 7
+  // turns these into real locations a vehicle belongs to; until then they
+  // are the places the copy is allowed to name.
+  locations: ['Phoenix', 'Tucson', 'Flagstaff'],
 
   // When somebody can actually reach a person.
   //
-  // UNVERIFIED, and the most likely of these to be wrong. "24/7" is printed
-  // in the footer, on the home page and in the help page, and no small
-  // rental business answers the phone at four in the morning. It is a
-  // promise a customer can hold the business to.
-  hours: '24/7',
+  // These are the hours the system already enforces — OPEN_HOUR 7 and
+  // CLOSE_HOUR 20 in utils/phTime.js — rather than a claim made separately
+  // from them. The site used to promise 24/7 support in three places, which
+  // no small rental business keeps and a customer can hold you to.
+  hours: '7am to 8pm, seven days a week',
 
-  // The part of the name the wordmark sets in the accent colour: the
-  // navbar paints "Rent-a-Ride" in the text colour and "Albay" in gold.
-  region: 'Albay',
+  logo: '/logo.svg',
 
   // What the footer says beneath the copyright line.
-  tagline: 'Your Journey. Our Commitment.',
-  strapline: "Well-maintained rides across Albay, with a team that treats every trip like it's our own.",
+  tagline: 'Keys in hand. Miles ahead.',
+  strapline: 'Well-kept vehicles across Arizona, from a team that treats every trip like its own.',
 
-  logo: '/logo.png',
-
+  // Social accounts, if there are any.
+  //
+  // Empty, because this business has none yet — and the footer now checks
+  // rather than assuming, so no column of dead links appears. A buyer fills
+  // these in and the column comes back.
   social: {
-    facebookUrl: 'https://www.facebook.com/rentaridealbaybranch',
-    facebookName: 'Rent-A-Ride Albay',
-    facebookHandle: '@rentaridealbay',
-    messengerUrl: 'https://m.me/rentaridealbaybranch',
+    facebookUrl: '',
+    facebookName: '',
+    facebookHandle: '',
+    messengerUrl: '',
   },
 };
 
@@ -86,22 +111,27 @@ export const BRAND = {
 // real timezone and to miles each has a place to read from rather than
 // inventing one — see docs/US-MIGRATION.md, phases 2 to 4. Until then the
 // peso is still spelt out in 56 files and the offset still lives inside
-// utils/phTime.js.
+// utils/phTime.js, which is why those two phases exist.
 export const LOCALE = {
-  currency: 'PHP',
-  currencySymbol: '₱',
-  locale: 'en-PH',
+  currency: 'USD',
+  currencySymbol: '$',
+  locale: 'en-US',
   // An IANA zone, never a label like "Mountain Time". A label is wrong for
-  // half the year anywhere that daylight saving applies.
-  timezone: 'Asia/Manila',
-  distanceUnit: 'km',
+  // half the year anywhere daylight saving applies — and for Arizona, which
+  // does not observe it, a label is wrong in the other direction: the state
+  // matches Pacific time in summer and Mountain time in winter.
+  timezone: 'America/Phoenix',
+  distanceUnit: 'mi',
 };
 
 // The brand accent.
 //
-// Gold, pulled from the Rent-A-Ride Philippines logo ring. It lives here
-// rather than in theme.js because it belongs to whoever owns the brand, and
-// theme.js is the mechanism rather than the decision.
+// Still gold, and worth saying why it stayed: it was pulled from the
+// Rent-A-Ride Philippines logo ring, so the reason for it left with that
+// brand. It is kept because it reads well in both themes, and because a
+// palette is a decision to make deliberately rather than in passing. It now
+// lives in one file, so changing it is a five-minute job whenever that
+// decision gets made.
 //
 // Red is deliberately not here. It is not a brand colour and never changes
 // with one: it means something has gone wrong, in any livery.

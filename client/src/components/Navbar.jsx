@@ -160,8 +160,9 @@ const Navbar = () => {
             textDecoration: 'none',
             whiteSpace: 'nowrap',
           }}>
-            <span style={{ color: textColor }}>{BRAND.short}</span>{' '}
-            <span style={{ color: isDark ? GOLD_DARK : GOLD }}>{BRAND.region}</span>
+            <span style={{ color: textColor }}>{BRAND.wordmark.lead}</span>
+            {BRAND.wordmark.gap ? ' ' : ''}
+            <span style={{ color: isDark ? GOLD_DARK : GOLD }}>{BRAND.wordmark.accent}</span>
           </Link>
 
           <div className="navbar-nav-links" style={{ gap: '52px', alignItems: 'center' }}>

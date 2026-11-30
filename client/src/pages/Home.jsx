@@ -355,7 +355,7 @@ const Home = () => {
             <h1 className="display-heading" style={styles.heroTitle}>
               Experience the Drive You <span style={styles.heroTitleAccent}>Deserve</span>
             </h1>
-            <p style={styles.heroSubtitle}>We provide reliable and affordable car rental services in Albay. Safe. Comfortable. Hassle-free.</p>
+            <p style={styles.heroSubtitle}>Reliable, affordable car rental across Arizona. Safe. Comfortable. Hassle-free.</p>
 
             <div className="hero-search-box" style={styles.searchBox}>
               <div className="hero-search-field" style={styles.searchField}>
