@@ -76,6 +76,43 @@ const bookingSchema = new mongoose.Schema({
   // receipt can show it and so repricing the VEHICLE (a swap, an adjusted
   // offer) can put it back afterwards instead of silently dropping it.
   deliveryFee: { type: Number, default: 0 },
+  // What a driver between 21 and 24 paid on top, over the whole rental.
+  // Part of totalPrice, kept separately so the receipt can name it.
+  youngDriverFee: { type: Number, default: 0 },
+  // What the government took, and the rates it was taken at.
+  //
+  // Copied here for the same reason the promo above is: the rates are a
+  // setting, settings are meant to be changed, and a receipt reprinted
+  // next year at next year's rates would be a different receipt. Absent on
+  // every booking made before there was any tax, which is correct — those
+  // really had none.
+  tax: {
+    salesPercent: { type: Number, default: 0 },
+    surchargePercent: { type: Number, default: 0 },
+    airportPercent: { type: Number, default: 0 },
+    // What the percentages were applied to: the rental, the drive out, the
+    // surcharge and the waiver, before tax.
+    taxableAmount: { type: Number, default: 0 },
+    total: { type: Number, default: 0 },
+  },
+  // Whether they took the damage waiver, and what they were told it cost.
+  //
+  // THE DECISION IS THE POINT, not the money. A waiver is us agreeing not
+  // to bill the renter for damage to our own vehicle, so somebody who
+  // declined and then crashed will say they were never asked. accepted is
+  // three-valued: null means the question was never put — a with-driver
+  // booking, or one made before any waiver existed — and false means they
+  // were asked and said no. Those must never be stored as the same thing.
+  //
+  // See utils/damageWaiver.js, which also holds the wording. It is not
+  // insurance and nothing in this system may describe it as insurance.
+  damageWaiver: {
+    accepted: { type: Boolean, default: null },
+    perDay: { type: Number, default: 0 },
+    days: { type: Number, default: 0 },
+    amount: { type: Number, default: 0 },
+    decidedAt: { type: Date, default: null },
+  },
   status: { type: String, enum: ['pending', 'confirmed', 'cancelled', 'completed'], default: 'pending' },
   // When the office accepted this booking, and when it died. Neither was
   // recorded, so "half our bookings are cancelled" could never say whether

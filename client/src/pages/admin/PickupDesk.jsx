@@ -435,6 +435,27 @@ const PickupDesk = () => {
                 {' — check the card itself'}
               </div>
             )}
+            {/* What they decided about the damage waiver, said plainly
+                either way.
+
+                The decline is the half that matters here: it is the one
+                that gets argued about after a dent, and the counter is the
+                last moment anybody can change their mind. Nothing is shown
+                where the question was never put. */}
+            {booking.damageWaiver?.accepted === true && (
+              <div style={s.field}>
+                <span style={s.fieldLabel}>Damage waiver: </span>
+                taken, {money(booking.damageWaiver.amount)} paid. Damage to the vehicle is not billed to
+                them.
+              </div>
+            )}
+            {booking.damageWaiver?.accepted === false && (
+              <div style={s.field}>
+                <span style={s.fieldLabel}>Damage waiver: </span>
+                declined. They are responsible for damage to the vehicle. Say so out loud before you
+                hand over the keys.
+              </div>
+            )}
             {/* No photographs to compare against any more — the documents
                 are checked here, in person, which is the only place that
                 check was ever worth anything. What is on file is the type

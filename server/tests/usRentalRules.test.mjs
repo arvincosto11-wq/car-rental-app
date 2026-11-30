@@ -9,6 +9,9 @@ import { instantFrom } from '../utils/phTime.js';
 import { roundMoney } from '../utils/money.js';
 import { registrationProblem, registrationMessage, registrationLapsed } from '../utils/registration.js';
 import { US_STATES, isStateCode, stateName } from '../utils/usStates.js';
+import {
+  DEFAULT_WAIVER_PER_DAY, waiverSettings, waiverOffered, waiverFee, waiverProblem, waiverNote,
+} from '../utils/damageWaiver.js';
 
 export default function run() {
   suite('US rental rules');
@@ -208,4 +211,86 @@ export default function run() {
   check('blank is not a state', isStateCode(''), false);
   check('and neither is nothing at all', isStateCode(undefined), false);
   check('an unrecorded state has no name', stateName(''), '');
+
+  group('the damage waiver');
+
+  const SELF = { bookingType: 'self-drive' };
+  const DRIVEN = { bookingType: 'with-driver' };
+
+  check('fifteen a day by default', waiverSettings(null).perDay, DEFAULT_WAIVER_PER_DAY);
+  check('and sold unless switched off', waiverSettings(null).enabled, true);
+  // Self-drive only. With one of our drivers at the wheel, damage is our
+  // driver's doing and there is nothing to waive.
+  check('asked of a self-drive booking', waiverOffered(SELF), true);
+  check('never asked with a driver', waiverOffered(DRIVEN), false);
+  check('nor when it is switched off',
+    waiverOffered({ ...SELF, settings: { damageWaiver: { enabled: false } } }), false);
+  // A free waiver is not a waiver, it is a term of the rental, and asking
+  // somebody to choose between nothing and nothing is a wasted screen.
+  check('nor when it is priced at nothing',
+    waiverOffered({ ...SELF, settings: { damageWaiver: { perDay: 0 } } }), false);
+
+  const took = waiverFee({ ...SELF, accepted: true, totalDays: 4 });
+  check('four days of waiver', took.amount, 60);
+  check('and it is a charge', took.applies, true);
+  check('declining costs nothing', waiverFee({ ...SELF, accepted: false, totalDays: 4 }).amount, 0);
+  // THE DISTINCTION THE WHOLE FILE EXISTS FOR. Not asked is not the same
+  // as asked and refused: one is a gap in our records, the other is a
+  // decision somebody made and will be held to.
+  check('not being asked is not declining',
+    waiverFee({ ...DRIVEN, accepted: null, totalDays: 4 }).accepted, false);
+  check('and the question was never put', waiverFee({ ...DRIVEN, accepted: null }).offered, false);
+  check('where it was put, and refused, that is recorded',
+    waiverFee({ ...SELF, accepted: false }).offered, true);
+  // Anything that is not exactly true is not an acceptance. A string, a
+  // 1, a truthy object: none of them is somebody agreeing to pay.
+  check('only a real yes is a yes', waiverFee({ ...SELF, accepted: 'yes', totalDays: 4 }).amount, 0);
+
+  // No answer is the only thing that stops a booking. Saying no is the
+  // whole point of asking.
+  check('no answer stops a self-drive booking',
+    waiverProblem({ ...SELF, accepted: null }) !== '', true);
+  check('declining stops nothing', waiverProblem({ ...SELF, accepted: false }), '');
+  check('taking it stops nothing', waiverProblem({ ...SELF, accepted: true }), '');
+  check('and a with-driver booking is never asked',
+    waiverProblem({ ...DRIVEN, accepted: null }), '');
+
+  // The wording is the part that can get us in trouble. We may promise not
+  // to bill them; we may not tell them they are insured.
+  check('we promise not to bill, not to cover',
+    waiverNote(true).includes('not be billed') && !waiverNote(true).toLowerCase().includes('insur'), true);
+  check('a decline says whose problem damage is',
+    waiverNote(false).includes('responsible'), true);
+  check('and no answer says nothing at all', waiverNote(null), '');
+
+  group('the waiver on a real quote');
+
+  const WCAR = { pricePerDay: 50 };
+  const wq = (accepted) => quoteBooking({
+    car: WCAR, days: 4, bookingType: 'self-drive',
+    // Over 24, so no young-driver surcharge muddles the arithmetic.
+    driverBirthDate: '1990-01-01', start: TRIP,
+    damageWaiver: accepted,
+  });
+
+  // $200 rental + $60 waiver = $260 taxable, taxed at 5.6% + 3.25%.
+  check('the waiver is on the receipt', wq(true).damageWaiverFee, 60);
+  check('and the rental is unchanged', wq(true).vehiclePrice, 200);
+  // THE WAIVER IS TAXED. It is a thing we sold, not a refundable hold, so
+  // the state takes its share of it like everything else on the bill.
+  check('tax is worked out including it', wq(true).taxableAmount, 260);
+  check('declining leaves the rental alone', wq(false).taxableAmount, 200);
+  check('the total carries it',
+    wq(true).totalPrice, roundMoney(260 + roundMoney(260 * 0.056) + roundMoney(260 * 0.0325)));
+  // A line, not a silent increase. The whole reason tax is itemised.
+  check('it has its own line',
+    wq(true).lines.some((l) => l.key === 'damageWaiver' && l.amount === 60), true);
+  check('and a declined one has no line',
+    wq(false).lines.some((l) => l.key === 'damageWaiver'), false);
+  check('the line says the daily rate',
+    wq(true).lines.find((l) => l.key === 'damageWaiver').label.includes('4 days'), true);
+  // A with-driver booking carrying a yes is a confused request, and it
+  // must not be charged for.
+  check('a with-driver booking is never charged for one',
+    quoteBooking({ car: WCAR, days: 4, bookingType: 'with-driver', damageWaiver: true }).damageWaiverFee, 0);
 }

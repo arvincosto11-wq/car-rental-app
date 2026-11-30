@@ -67,6 +67,17 @@ const settingsSchema = new mongoose.Schema({
     perDay: { type: Number, default: 25, min: 0 },
   },
 
+  // What the damage waiver costs per day, if we sell one.
+  //
+  // Not insurance: it is us agreeing not to bill the renter for damage to
+  // our own vehicle. Declining is always allowed and always recorded — see
+  // utils/damageWaiver.js. Setting enabled to false stops the question
+  // being asked at all.
+  damageWaiver: {
+    enabled: { type: Boolean, default: true },
+    perDay: { type: Number, default: 15, min: 0 },
+  },
+
   // The hold placed on a card at pickup, for fuel and damage.
   //
   // A commercial decision, so it is a setting rather than a constant. Zero

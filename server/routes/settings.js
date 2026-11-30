@@ -5,6 +5,7 @@ import { deliverySettings, DEFAULTS } from '../utils/delivery.js';
 import { appointmentSettings } from '../utils/appointments.js';
 import { clampPercent } from '../utils/revenueShare.js';
 import { fail } from '../utils/respond.js';
+import { roundMoney } from '../utils/money.js';
 import { USER_AGENT } from '../config/brand.js';
 
 const router = express.Router();
@@ -100,6 +101,46 @@ router.put('/', protect, adminOnly, async (req, res) => {
       a.slotMinutes = Math.min(240, Math.max(15, asNumber(appointments.slotMinutes, a.slotMinutes)));
       a.leadHours = Math.max(0, asNumber(appointments.leadHours, a.leadHours));
       a.horizonDays = Math.min(180, Math.max(1, asNumber(appointments.horizonDays, a.horizonDays)));
+    }
+
+    // The money rules that arrived with the US migration: the tax rates,
+    // the young-driver surcharge, the damage waiver and the card hold.
+    //
+    // Their comments in the model say somebody can correct them without a
+    // developer, and until this block existed that was not true — the
+    // schema held them, nothing accepted them, and Arizona's real rates
+    // could not have been entered at all.
+    const { tax, youngDriver, damageWaiver, hold } = req.body || {};
+
+    if (tax) {
+      if (tax.enabled !== undefined) current.tax.enabled = !!tax.enabled;
+      // Capped at 100 per cent each, which is not a tax rate anybody will
+      // ever enter — it is there so a typo cannot produce a receipt where
+      // the tax dwarfs the rental.
+      for (const key of ['salesPercent', 'surchargePercent', 'airportPercent']) {
+        if (tax[key] === undefined) continue;
+        const asked = asNumber(tax[key], current.tax[key]);
+        if (asked < 0 || asked > 100) {
+          return res.status(400).json({ message: 'A tax rate has to be between 0 and 100 per cent.' });
+        }
+        current.tax[key] = asked;
+      }
+    }
+
+    // Both are per-day amounts, and zero is a real answer for either: an
+    // operator who does not load young drivers, or does not sell a waiver,
+    // sets it to nothing and stops being asked.
+    for (const [key, sent] of [['youngDriver', youngDriver], ['damageWaiver', damageWaiver], ['hold', hold]]) {
+      if (!sent) continue;
+      if (sent.enabled !== undefined) current[key].enabled = !!sent.enabled;
+      const field = key === 'hold' ? 'amount' : 'perDay';
+      if (sent[field] !== undefined) {
+        const asked = asNumber(sent[field], current[key][field]);
+        if (asked < 0) {
+          return res.status(400).json({ message: 'That amount cannot be less than nothing.' });
+        }
+        current[key][field] = roundMoney(asked);
+      }
     }
 
     if (delivery) {

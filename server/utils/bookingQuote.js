@@ -20,6 +20,7 @@ import { deliveryQuote } from './delivery.js';
 import { daysBetween } from './phTime.js';
 import { money, roundMoney } from './money.js';
 import { youngDriverFee } from './renterAge.js';
+import { waiverFee } from './damageWaiver.js';
 import { taxOn } from './tax.js';
 import { formatDistance } from './distance.js';
 
@@ -62,6 +63,10 @@ export const quoteBooking = ({
   // carries a surcharge — see utils/renterAge.js.
   bookingType = 'with-driver',
   driverBirthDate = null,
+  // Whether they took the damage waiver. Three-valued on purpose: null is
+  // "not asked yet", which is not the same as declining — see
+  // utils/damageWaiver.js.
+  damageWaiver = null,
 } = {}) => {
   const totalDays = Number.isFinite(days) ? Math.max(0, days) : daysFor(start, end);
   const ratePerDay = car?.pricePerDay || 0;
@@ -92,10 +97,15 @@ export const quoteBooking = ({
     settings,
   });
 
+  // The damage waiver, if they took it. Outside the discount for the same
+  // reason as the surcharge: a promo is the owner discounting their own
+  // vehicle, not them paying to carry somebody's risk.
+  const waiver = waiverFee({ bookingType, accepted: damageWaiver, totalDays, settings });
+
   // What the government takes, worked out on everything that was sold:
   // the rental, the drive out, and the surcharge. A refundable hold is not
   // a sale and is never in here.
-  const taxable = vehiclePrice + delivery.fee + youngDriver.amount;
+  const taxable = vehiclePrice + delivery.fee + youngDriver.amount + waiver.amount;
   const tax = taxOn(taxable, settings);
 
   const totalPrice = roundMoney(taxable + tax.total);
@@ -129,6 +139,15 @@ export const quoteBooking = ({
       amount: youngDriver.amount,
     });
   }
+  // A declined waiver costs nothing and so has no line. What they decided
+  // is on the booking either way; a receipt is a list of charges.
+  if (waiver.applies) {
+    lines.push({
+      key: 'damageWaiver',
+      label: `Damage waiver · ${waiver.days} day${waiver.days === 1 ? '' : 's'} × ${money(waiver.perDay)}`,
+      amount: waiver.amount,
+    });
+  }
   for (const line of tax.lines) {
     lines.push({ key: `tax:${line.key}`, label: line.label, amount: line.amount });
   }
@@ -146,6 +165,8 @@ export const quoteBooking = ({
     deliveryFee: delivery.fee,
     youngDriver,
     youngDriverFee: youngDriver.amount,
+    waiver,
+    damageWaiverFee: waiver.amount,
     tax,
     taxTotal: tax.total,
     // What tax was worked out on, kept so a receipt can be re-read later

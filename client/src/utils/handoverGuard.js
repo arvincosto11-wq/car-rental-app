@@ -15,7 +15,10 @@ import { registrationProblem } from './registration.js';
 export function handoverBlock(car, booking, now = new Date()) {
   if (car?.offRoad?.since) return { kind: 'off_road' };
   const papers = registrationProblem(car, { endDate: booking?.endDate }, now);
-  if (papers) return { kind: papers.kind, expiry: papers.expiry };
+  // Which paper, carried through. The message used to say "registration"
+  // whatever had lapsed, so a counter told to renew the registration would
+  // go and look at a registration that was perfectly in date.
+  if (papers) return { kind: papers.kind, expiry: papers.expiry, doc: papers.doc };
   return null;
 }
 
@@ -27,11 +30,12 @@ export function handoverBlockMessage(block) {
     return 'This vehicle is off the road, so it cannot be handed over. '
       + 'Put it back on the road in Manage Cars first, or move this booking to another vehicle.';
   }
+  const word = block.doc === 'insurance' ? 'insurance' : 'registration';
   if (block.kind === 'expired') {
-    return 'This vehicle’s registration has expired, so it cannot be handed over. '
+    return `This vehicle’s ${word} has expired, so it cannot be handed over. `
       + 'Renew the expiry date in Manage Cars, or move this booking to another vehicle.';
   }
-  return `This vehicle’s registration runs out on ${new Date(block.expiry).toLocaleDateString()}, `
+  return `This vehicle’s ${word} runs out on ${new Date(block.expiry).toLocaleDateString()}, `
     + 'before this booking ends, so it cannot be handed over. '
     + 'Renew the expiry date in Manage Cars, or move this booking to another vehicle.';
 }

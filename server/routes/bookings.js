@@ -33,6 +33,7 @@ import { isAbandoned, NO_SHOW_REASON } from '../utils/noShow.js';
 import { handoverBlock, handoverBlockMessage } from '../utils/handoverGuard.js';
 import { money } from '../utils/money.js';
 import { selfDriveAgeProblem } from '../utils/renterAge.js';
+import { waiverProblem } from '../utils/damageWaiver.js';
 
 const router = express.Router();
 
@@ -373,9 +374,27 @@ router.post('/', protect, async (req, res) => {
     // customer agreed to is the figure they are charged: the discount comes
     // off the rental, the drives out are added after, and the deposit is a
     // fifth of the result. See utils/bookingQuote.js.
+    // Whether they took the damage waiver. Read as a strict boolean, so
+    // anything the browser sends that is not exactly true or false counts
+    // as no answer rather than quietly as a decline — somebody who was
+    // never properly asked must not end up recorded as having refused.
+    const waiverAnswer = req.body.damageWaiver === true ? true
+      : req.body.damageWaiver === false ? false : null;
+    // The only waiver refusal there is: no answer, where the question was
+    // put. Saying no is a valid choice and never blocks a booking.
+    const waiverMissing = waiverProblem({
+      bookingType: bookingType || 'with-driver',
+      accepted: waiverAnswer,
+      settings,
+    });
+    if (waiverMissing) {
+      return res.status(400).json({ reason: 'damageWaiver', message: waiverMissing });
+    }
+
     const {
       subtotal, discountAmount, promoLabel, delivery: quote,
       totalPrice: computedTotalPrice, amountToPay: computedAmountPaid,
+      waiver, tax, taxableAmount, youngDriverFee: computedYoungDriverFee,
     } = quoteBooking({
       car, start, end, days: totalDays, pickupPoint, returnPoint,
       settings, longRentalRules,
@@ -383,6 +402,7 @@ router.post('/', protect, async (req, res) => {
       // old they are on the day — never on who is logged in today.
       bookingType: bookingType || 'with-driver',
       driverBirthDate: currentUser?.birthDate || null,
+      damageWaiver: waiverAnswer,
     });
     if (!quote.ok) {
       return res.status(400).json({ reason: 'range', message: deliveryRefusal(quote.reason, settings) });
@@ -440,6 +460,27 @@ router.post('/', protect, async (req, res) => {
       pickupPlace: place(pickupPlace, pickupPoint, quote.pickup),
       returnPlace: place(returnPlace, returnPoint, quote.return),
       deliveryFee: quote.fee,
+      youngDriverFee: computedYoungDriverFee,
+      // The rates this receipt was worked out at, fixed now. Settings can
+      // move afterwards; this booking's tax cannot.
+      tax: {
+        salesPercent: tax.salesPercent,
+        surchargePercent: tax.surchargePercent,
+        airportPercent: tax.airportPercent,
+        taxableAmount,
+        total: tax.total,
+      },
+      // The decision, with what they were told it cost and when they said
+      // it. Recorded whichever way they answered — a decline is the half
+      // that gets argued about later. Null stays null where the question
+      // was never put.
+      damageWaiver: {
+        accepted: waiver.offered ? waiver.accepted : null,
+        perDay: waiver.perDay,
+        days: waiver.days,
+        amount: waiver.amount,
+        decidedAt: waiver.offered ? new Date() : null,
+      },
       payment: paymentMethod === 'card' ? 'awaiting_payment' : 'offline'
     });
 
@@ -583,8 +624,11 @@ router.get('/all', protect, adminOnly, async (req, res) => {
       // position with every booking that mentions it — 664 KB to render a
       // name, a photo and a plate.
       // The papers travel with the admin list so the Pickup Desk can say
-      // "this one can't go out" before anybody starts the handover.
-      .populate('car', 'brand model year category image plateNumber pricePerDay owner registrationExpiry offRoad')
+      // "this one can't go out" before anybody starts the handover. BOTH
+      // papers: the insurance expiry was added to the rules without being
+      // added here, so a lapsed policy was checked against a field that
+      // never arrived and the handover guard let the vehicle out.
+      .populate('car', 'brand model year category image plateNumber pricePerDay owner registrationExpiry insuranceExpiry offRoad')
       .populate('user', 'name email image avgRating ratingCount licenseExpiry')
       // The number too: this is the list somebody works from when a driver
       // has to be rung on the morning of a pickup.

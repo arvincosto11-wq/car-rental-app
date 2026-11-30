@@ -91,6 +91,33 @@ const BookingDetailsModal = ({ booking, isDark, onClose, onCollectBalance, onAss
               />
             </>
           )}
+          {/* Everything between the rental and the total, named. The
+              total used to jump from the subtotal with nothing in
+              between, and the pieces are all on the booking now because a
+              receipt reprinted at next year's rates is a different
+              receipt. */}
+          {booking.deliveryFee > 0 && (
+            <Row s={s} label="Delivery and collection" value={`${money(booking.deliveryFee)}`} />
+          )}
+          {booking.youngDriverFee > 0 && (
+            <Row s={s} label="Young driver surcharge" value={`${money(booking.youngDriverFee)}`} />
+          )}
+          {/* Shown whichever way they answered, because the decline is the
+              half that gets argued about after a dent. */}
+          {booking.damageWaiver?.accepted === true && (
+            <Row s={s} label="Damage waiver" value={`${money(booking.damageWaiver.amount)}`} />
+          )}
+          {booking.damageWaiver?.accepted === false && (
+            <Row s={s} label="Damage waiver" value="Declined" />
+          )}
+          {booking.tax?.total > 0 && (
+            <Row
+              s={s}
+              label={`Tax and surcharges (${[booking.tax.salesPercent, booking.tax.surchargePercent, booking.tax.airportPercent]
+                .filter((p) => p > 0).join('% + ')}%)`}
+              value={`${money(booking.tax.total)}`}
+            />
+          )}
           <Row s={s} label="Total price" value={`${money(booking.totalPrice)}`} />
           <Row s={s} label="Paid so far" value={`${money(booking.amountPaid)}`} />
           {remaining > 0 && <Row s={s} label="Remaining balance" value={`${money(remaining)}`} />}

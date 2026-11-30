@@ -120,6 +120,10 @@ const CarDetail = () => {
   }, []);
   usePageTitle(car ? `${car.brand} ${car.model}` : 'Vehicle');
   const [bookingType, setBookingType] = useState('with-driver');
+  // The damage waiver answer. Null means not asked yet, which is not the
+  // same as declining and must never be sent as one — see
+  // utils/damageWaiver.js.
+  const [damageWaiver, setDamageWaiver] = useState(null);
   // Who they asked for, or null for "whoever you send". Null is a real
   // answer here rather than an unfinished form — see utils/drivers.js.
   const [askedFor, setAskedFor] = useState(null);
@@ -318,10 +322,11 @@ const CarDetail = () => {
     // than believing this.
     bookingType,
     driverBirthDate: user?.birthDate || null,
+    damageWaiver,
   });
   const {
     totalDays, subtotal, discountAmount,
-    delivery, deliveryFee, totalPrice, amountToPay, youngDriver, tax,
+    delivery, deliveryFee, totalPrice, amountToPay, youngDriver, tax, waiver,
   } = quote;
   const deliveryBlocked = !delivery.ok;
   const usingLongRental = quote.discountKind === 'longRental';
@@ -531,6 +536,12 @@ const CarDetail = () => {
           <span>{money(youngDriver.amount)}</span>
         </div>
       )}
+      {waiver.applies && (
+        <div style={s.breakdownRow}>
+          <span>Damage waiver ({waiver.days} {dayWord(waiver.days)} × {money(waiver.perDay)})</span>
+          <span>{money(waiver.amount)}</span>
+        </div>
+      )}
       {/* Spelt out, not folded into the total. A figure that grows between
           the rental and the total with nothing to explain it is the single
           most complained-about thing in this industry. */}
@@ -563,7 +574,11 @@ const CarDetail = () => {
     let driving = '';
     if (maxStep > 2) {
       if (bookingType === 'self-drive') {
-        driving = 'Self-drive';
+        // The waiver answer rides along, so the review step shows a
+        // decline rather than leaving it to be discovered at the counter.
+        driving = damageWaiver === true ? 'Self-drive · waiver added'
+          : damageWaiver === false ? 'Self-drive · waiver declined'
+            : 'Self-drive';
       } else {
         const chosen = driverId ? (drivers || []).find((d) => d._id === driverId) : null;
         driving = chosen ? `With ${chosen.name}` : 'With a driver we assign';
@@ -632,6 +647,11 @@ const CarDetail = () => {
     if (licenceIssue || selfDriveBlocked) {
       return setError("You can't drive this one yourself yet — see the note below.");
     }
+    // Saying no is fine. Saying nothing is not: somebody who was never
+    // asked will not accept having been recorded as refusing.
+    if (waiver.offered && damageWaiver === null) {
+      return setError('Please choose whether you want the damage waiver.');
+    }
     setError('');
     advanceTo(3);
   };
@@ -691,6 +711,9 @@ const CarDetail = () => {
         amountPaid: amountToPay,
         totalPrice,
         bookingType,
+        // Their answer, exactly as given. The server asks again and
+        // refuses a self-drive booking that arrives without one.
+        damageWaiver,
         // Null means "whoever you send", which the office fills in later.
         driver: bookingType === 'with-driver' ? driverId : null,
         // Coordinates and the client's own words for the place. The fee is
@@ -1574,7 +1597,11 @@ const CarDetail = () => {
                             type="button"
                             aria-pressed={bookingType === 'with-driver'}
                             style={s.choiceCard(bookingType === 'with-driver')}
-                            onClick={() => setBookingType('with-driver')}
+                            // The waiver answer goes with it. There is
+                            // nothing to waive when our driver is at the
+                            // wheel, and an answer left behind from a
+                            // moment ago would be charged for.
+                            onClick={() => { setBookingType('with-driver'); setDamageWaiver(null); }}
                           >
                             <WheelIcon />
                             <span style={s.choiceTitle(bookingType === 'with-driver')}>With Driver</span>
@@ -1708,6 +1735,57 @@ const CarDetail = () => {
                               we&apos;ll send someone else and tell you before pickup.
                             </p>
                           </>
+                        )}
+                      </>
+                    )}
+
+                    {/* The damage waiver. Only self-drive, and only when
+                        there is one to sell.
+
+                        Two buttons, no default. A pre-ticked yes is how
+                        this product earned its reputation, and a pre-ticked
+                        no is a decline nobody made. The wording is careful
+                        on purpose: we promise not to bill them, which is a
+                        promise we can keep, and never that they are
+                        "covered", which would be a claim about insurance we
+                        are not selling. */}
+                    {waiver.offered && (
+                      <>
+                        <div style={s.sectionLabel} id="cd-waiver-label">Damage waiver</div>
+                        <p style={s.fieldHint}>
+                          {money(waiver.perDay)} a day. If you take it and the vehicle is damaged while
+                          it&apos;s with you, we won&apos;t bill you for the repair. It isn&apos;t insurance,
+                          and it doesn&apos;t cover anyone else&apos;s vehicle or anyone&apos;s injuries.
+                        </p>
+                        <div role="group" aria-labelledby="cd-waiver-label" style={s.choiceGrid}>
+                          <button
+                            type="button"
+                            aria-pressed={damageWaiver === true}
+                            style={s.choiceCard(damageWaiver === true)}
+                            onClick={() => { setDamageWaiver(true); setError(''); }}
+                          >
+                            <span style={s.choiceTitle(damageWaiver === true)}>Add the waiver</span>
+                            <span style={s.choiceSub}>
+                              {money(waiver.perDay)} × {totalDays} {dayWord(totalDays)} ={' '}
+                              {money(waiver.perDay * totalDays)}
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            aria-pressed={damageWaiver === false}
+                            style={s.choiceCard(damageWaiver === false)}
+                            onClick={() => { setDamageWaiver(false); setError(''); }}
+                          >
+                            <span style={s.choiceTitle(damageWaiver === false)}>No thanks</span>
+                            <span style={s.choiceSub}>I&apos;ll cover damage myself</span>
+                          </button>
+                        </div>
+                        {damageWaiver === false && (
+                          <p style={s.fieldHint}>
+                            You&apos;ll be responsible for damage to the vehicle. Your own auto policy or
+                            the card you pay with may already cover a rental — it&apos;s worth asking them
+                            before you collect.
+                          </p>
                         )}
                       </>
                     )}

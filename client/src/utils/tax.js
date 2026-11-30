@@ -72,7 +72,11 @@ export const combinedPercent = (settings) => {
 export function taxOn(taxable, settings) {
   const base = Math.max(0, Number(taxable) || 0);
   const t = taxSettings(settings);
-  if (!t.enabled || base <= 0) return { lines: [], total: 0, percent: 0 };
+  // The rates go out with the answer either way, so a caller storing a
+  // receipt stores what it was worked out at — including the honest zeros
+  // when tax is switched off.
+  const rates0 = { salesPercent: 0, surchargePercent: 0, airportPercent: 0 };
+  if (!t.enabled || base <= 0) return { lines: [], total: 0, percent: 0, ...rates0 };
 
   const rates = [
     ['sales', 'Sales tax', t.salesPercent],
@@ -94,5 +98,8 @@ export function taxOn(taxable, settings) {
     lines,
     total: roundMoney(lines.reduce((sum, l) => sum + l.amount, 0)),
     percent: combinedPercent(settings),
+    salesPercent: t.salesPercent,
+    surchargePercent: t.surchargePercent,
+    airportPercent: t.airportPercent,
   };
 }
