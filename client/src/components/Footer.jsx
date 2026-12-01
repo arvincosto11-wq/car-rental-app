@@ -168,7 +168,7 @@ const Footer = () => {
             <ul style={s.list}>
               <li><Link to="/login" className="footer-link" style={s.link}>Log In</Link></li>
               <li><Link to="/register" className="footer-link" style={s.link}>Sign Up</Link></li>
-              <li><Link to="/consignment/register" className="footer-link" style={s.link}>List Your Vehicle</Link></li>
+              <li><Link to="/host/apply" className="footer-link" style={s.link}>List Your Vehicle</Link></li>
             </ul>
           </nav>
         </div>

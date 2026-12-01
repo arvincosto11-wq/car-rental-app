@@ -117,8 +117,8 @@ const Navbar = () => {
     ...(!user || user.role !== 'consignor' ? [{ to: '/', label: 'Home' }, { to: '/cars', label: 'Vehicles' }] : []),
     ...(user && user.role === 'user' ? [{ to: '/my-bookings', label: 'My Bookings' }, { to: '/my-favorites', label: 'Favorites' }] : []),
     ...(user && user.role === 'admin' ? [{ to: '/admin', label: 'Admin Dashboard' }] : []),
-    ...(user && user.role === 'consignor' ? [{ to: '/consignor', label: 'My Vehicles' }] : []),
-    ...(!user ? [{ to: '/consignment/register', label: 'List Your Car' }] : []),
+    ...(user && user.role === 'consignor' ? [{ to: '/host', label: 'My Vehicles' }] : []),
+    ...(!user ? [{ to: '/host/apply', label: 'List Your Car' }] : []),
     { to: '/help', label: 'Help' },
   ];
 
@@ -153,7 +153,7 @@ const Navbar = () => {
             reference template) instead of the links being centered across
             the whole bar — only the actions/CTA group sits on the right. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '68px' }}>
-          <Link to={user && user.role === 'consignor' ? '/consignor' : '/'} style={{
+          <Link to={user && user.role === 'consignor' ? '/host' : '/'} style={{
             fontSize: '18px',
             fontWeight: '700',
             letterSpacing: '-0.02em',

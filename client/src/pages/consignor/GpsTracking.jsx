@@ -19,7 +19,7 @@ const ConsignorGpsTracking = () => {
   return (
     <div style={s.page}>
       <div style={s.container}>
-        <BackButton text="Back to My Vehicles" onClick={() => navigate('/consignor')} />
+        <BackButton text="Back to My Vehicles" onClick={() => navigate('/host')} />
         <h1 style={s.title}>GPS Tracking</h1>
         <p style={s.subtitle}>Live positions for the vehicles you've listed.</p>
         <GpsTrackingView />

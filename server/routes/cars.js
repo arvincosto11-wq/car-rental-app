@@ -352,7 +352,7 @@ router.post('/:id/blocked-dates', protect, activeAccount, async (req, res) => {
     await car.save();
 
     if (isConsignor) {
-      await notifyAdmins('New Blocked Date Request', `A consignor requested to block dates on "${car.brand} ${car.model}".`, '/admin/availability-requests');
+      await notifyAdmins('New Blocked Date Request', `A host requested to block dates on "${car.brand} ${car.model}".`, '/admin/availability-requests');
     }
 
     res.json(car);
@@ -469,7 +469,7 @@ router.put('/:id/off-road', protect, adminOnly, async (req, res) => {
         `${car.brand} ${car.model} has been taken out of service`
           + `${car.offRoad.note ? `: ${car.offRoad.note}` : '.'} `
           + 'It will not take new bookings until it is marked roadworthy again, and anyone already booked has been offered another vehicle or a refund.',
-        '/consignor',
+        '/host',
         { email: true }
       );
     }
@@ -509,7 +509,7 @@ router.delete('/:id/off-road', protect, adminOnly, async (req, res) => {
         car.owner,
         'Your vehicle is back on the road',
         `${car.brand} ${car.model} is taking bookings again.`,
-        '/consignor'
+        '/host'
       );
     }
 
@@ -545,9 +545,9 @@ router.put('/:id/blocked-dates/:blockId/decision', protect, adminOnly, async (re
     await car.save();
 
     if (decision === 'approved') {
-      await notifyUser(car.owner, 'Blocked Dates Approved', `Your blocked dates for "${car.brand} ${car.model}" have been approved.`, '/consignor');
+      await notifyUser(car.owner, 'Blocked Dates Approved', `Your blocked dates for "${car.brand} ${car.model}" have been approved.`, '/host');
     } else {
-      await notifyUser(car.owner, 'Blocked Dates Declined', `Your blocked-date request for "${car.brand} ${car.model}" was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/consignor');
+      await notifyUser(car.owner, 'Blocked Dates Declined', `Your blocked-date request for "${car.brand} ${car.model}" was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/host');
     }
 
     res.json(car);
@@ -950,7 +950,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
     const incomplete = consignment.validateSync();
     if (incomplete) {
       return res.status(400).json({
-        message: `A consigned vehicle needs ${Object.keys(incomplete.errors).join(', ')} filled in.`,
+        message: `A hosted vehicle needs ${Object.keys(incomplete.errors).join(', ')} filled in.`,
       });
     }
 
@@ -975,7 +975,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
         'Vehicle approved',
         `Your ${car.brand} ${car.model} passed its check and is now listed with us. You can see it, and any `
         + 'bookings it gets, on your dashboard.',
-        '/consignor',
+        '/host',
         { email: true },
       );
     } else {
@@ -984,7 +984,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
         'Vehicle checked',
         `Thanks for bringing your ${consignment.brand} ${consignment.model} in. We have everything we need `
         + 'and will come back to you shortly about listing it.',
-        '/consignor',
+        '/host',
         { email: true },
       );
     }
@@ -1244,7 +1244,7 @@ router.put('/:id/toggle', protect, consignorOnly, activeAccount, async (req, res
     const requestType = car.isAvailable ? 'unavailable' : 'available';
     car.availabilityRequest = { status: 'pending', type: requestType, reason: req.body.reason || '', requestedAt: new Date(), adminNotes: '' };
     await car.save();
-    await notifyAdmins('New Availability Request', `A consignor requested to mark "${car.brand} ${car.model}" ${requestType}.`, '/admin/availability-requests');
+    await notifyAdmins('New Availability Request', `A host requested to mark "${car.brand} ${car.model}" ${requestType}.`, '/admin/availability-requests');
     res.json(car);
   } catch (err) {
     fail(res, err);
@@ -1274,9 +1274,9 @@ router.put('/:id/availability-request', protect, adminOnly, async (req, res) => 
     await car.save();
 
     if (decision === 'approved') {
-      await notifyUser(car.owner, 'Availability Request Approved', `Your request to mark "${car.brand} ${car.model}" ${requestType} has been approved.`, '/consignor');
+      await notifyUser(car.owner, 'Availability Request Approved', `Your request to mark "${car.brand} ${car.model}" ${requestType} has been approved.`, '/host');
     } else {
-      await notifyUser(car.owner, 'Availability Request Declined', `Your request to mark "${car.brand} ${car.model}" ${requestType} was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/consignor');
+      await notifyUser(car.owner, 'Availability Request Declined', `Your request to mark "${car.brand} ${car.model}" ${requestType} was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/host');
     }
 
     res.json(car);

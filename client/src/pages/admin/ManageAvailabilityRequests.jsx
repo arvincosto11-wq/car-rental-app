@@ -198,7 +198,7 @@ const ManageAvailabilityRequests = () => {
     <AdminLayout activePage="Availability Requests">
       <h1 style={s.title}>Availability Requests</h1>
       <p style={s.subtitle}>
-        Consignors ask here to take a vehicle off the platform, bring it back, or block dates on their
+        Hosts ask here to take a vehicle off the platform, bring it back, or block dates on their
         own vehicle.
       </p>
 

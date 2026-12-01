@@ -39,7 +39,7 @@ const CONSIGN_TAGLINES = {
 };
 
 const ConsignmentRegister = () => {
-  usePageTitle('Apply for Consignment');
+  usePageTitle('List your vehicle');
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({
     // Owner info
@@ -139,7 +139,7 @@ const ConsignmentRegister = () => {
       const res = await api.post('/consignments/register', form);
 
       login(res.data.user, res.data.token);
-      navigate('/consignor');
+      navigate('/host');
     } catch (err) {
       setError(err.response?.data?.message || 'Application failed. Please try again.');
     } finally {
@@ -266,7 +266,7 @@ const ConsignmentRegister = () => {
         </div>
 
         <div style={styles.formSide}>
-        <h1 style={styles.title}>Apply for Consignment</h1>
+        <h1 style={styles.title}>List your vehicle with us</h1>
         <p style={styles.subtitle}>List your vehicle with us and start earning. Fill out your details and your vehicle's information below.</p>
 
         <div style={styles.notice}>

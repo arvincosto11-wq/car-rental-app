@@ -128,7 +128,7 @@ const ExpiringDocuments = () => {
       // a row that only said "lapses in 4 days" would not say what to
       // renew.
       doc: r.doc || 'Registration',
-      owner: r.ownerName ? `Consignor · ${r.ownerName}` : null,
+      owner: r.ownerName ? `Host · ${r.ownerName}` : null,
       expiry,
       days: d,
       lapsed,

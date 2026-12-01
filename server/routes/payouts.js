@@ -74,7 +74,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
 
     const consignor = await User.findById(consignorId).select('name role payoutAccount');
     if (!consignor || consignor.role !== 'consignor') {
-      return res.status(400).json({ message: 'That owner no longer has a consignor account.' });
+      return res.status(400).json({ message: 'That host no longer has a host account.' });
     }
 
     // Their vehicles, so a trip on somebody else's car cannot be settled
@@ -138,7 +138,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
       'Payment recorded',
       `${money(amount)} has been sent to you by ${methodLabel(method)} for ${bookings.length} trip${bookings.length === 1 ? '' : 's'}.`
         + ' Open your dashboard to check it arrived.',
-      '/consignor',
+      '/host',
       { email: true },
     );
 
@@ -172,7 +172,7 @@ router.put('/:id/void', protect, adminOnly, async (req, res) => {
       'A payment was voided',
       `The ${money(payout.amount)} payment recorded for you has been voided. Reason: ${payout.voidReason}.`
         + ' Those trips are owed to you again.',
-      '/consignor',
+      '/host',
       { email: true },
     );
 

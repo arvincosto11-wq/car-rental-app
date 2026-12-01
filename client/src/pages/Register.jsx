@@ -395,7 +395,7 @@ const Register = () => {
         <p style={styles.subtitle}>Sign up to get started</p>
 
         <div style={styles.consignmentNotice}>
-          <CarGlyph /> Have a car to rent out? <Link to="/consignment/register" style={styles.consignmentLink}>Apply for consignment</Link> instead.
+          <CarGlyph /> Have a car to rent out? <Link to="/host/apply" style={styles.consignmentLink}>Become a host</Link> instead.
         </div>
 
         <form onSubmit={handleSubmit}>

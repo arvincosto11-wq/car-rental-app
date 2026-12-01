@@ -105,7 +105,7 @@ router.post('/', protect, consignorOnly, activeAccount, async (req, res) => {
       + `${whenLabel(appointment.at)}. We will confirm it shortly — please wait for that before you travel. `
       + 'When you come, bring the vehicle, its OR and CR (the originals), and one valid ID. Our place is in '
       + 'Salugan, Camalig. If you need to change it, you can cancel from your dashboard and book another time.',
-      '/consignor',
+      '/host',
       { email: true },
     );
 
@@ -153,7 +153,7 @@ router.delete('/:id', protect, async (req, res) => {
         'Inspection cancelled',
         `Your inspection on ${whenLabel(appointment.at)} has been cancelled by our team. Please book another time that suits you, `
         + 'or call us on 0950-651-0479.',
-        '/consignor',
+        '/host',
         { email: true },
       );
     }
@@ -202,7 +202,7 @@ router.put('/:id/accept', protect, adminOnly, async (req, res) => {
       `Your inspection on ${whenLabel(appointment.at)} is confirmed. Please bring the vehicle, its OR and CR `
       + '(the originals), and one valid ID to our place in Salugan, Camalig. If something changes, you can '
       + 'cancel from your dashboard or call us on 0950-651-0479.',
-      '/consignor',
+      '/host',
       { email: true },
     );
 
@@ -252,7 +252,7 @@ router.put('/:id/outcome', protect, adminOnly, async (req, res) => {
       appointment.owner,
       outcome === 'rejected' ? 'Vehicle not approved' : 'Appointment missed',
       messages[outcome],
-      '/consignor',
+      '/host',
       { email: true },
     );
 

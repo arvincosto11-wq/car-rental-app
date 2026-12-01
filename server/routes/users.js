@@ -80,7 +80,7 @@ router.put('/:id/suspend', protect, adminOnly, async (req, res) => {
         'Your contract is on hold',
         `${reason} Your vehicles have been taken off the site while this is sorted out. `
         + 'Bookings already made will go ahead as normal. Please call us on 0950-651-0479.',
-        '/consignor',
+        '/host',
         { email: true },
       );
       return res.json({ suspension: user.suspension, vehiclesArchived: modifiedCount });
@@ -97,7 +97,7 @@ router.put('/:id/suspend', protect, adminOnly, async (req, res) => {
       user._id,
       'Your contract is active again',
       'Your contract is off hold and your vehicles are back on the site. Thank you for sorting it out.',
-      '/consignor',
+      '/host',
       { email: true },
     );
     res.json({ suspension: user.suspension, vehiclesRestored: modifiedCount });

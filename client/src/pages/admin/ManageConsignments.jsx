@@ -28,7 +28,7 @@ import { money } from '../../utils/money';
 // the common thing gets the body of the page.
 //
 // The body is organised by PERSON, not by vehicle, because the job the
-// page exists for is paying somebody. You pay a consignor, not a Honda
+// page exists for is paying somebody. You pay a host, not a Honda
 // City. It used to carry a register of vehicle cards grouped by owner as
 // well as a list of owners above it, which meant two sections quoting
 // different figures about the same month — so the register is gone and
@@ -51,7 +51,7 @@ const cutoffFor = (range) => {
 };
 
 const ManageConsignments = () => {
-  usePageTitle('Manage Consignments');
+  usePageTitle('Hosts');
   const { isDark } = useTheme();
   const { toast } = useUIFeedback();
   const { refetch: refetchPendingCounts } = useAdminPendingCounts();
@@ -196,10 +196,10 @@ const ManageConsignments = () => {
   };
 
   return (
-    <AdminLayout activePage="Manage Consignments">
+    <AdminLayout activePage="Hosts">
       <div style={s.head}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <h1 style={s.title}>Manage Consignments</h1>
+          <h1 style={s.title}>Hosts</h1>
           <p style={s.subtitle}>
             Vehicles owners have placed with us, what they earn, and any application waiting for a decision.
           </p>

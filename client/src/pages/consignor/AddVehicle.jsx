@@ -20,7 +20,7 @@ const AddVehicle = () => {
 
   const load = () => api.get('/appointments/stage')
     .then((res) => setStage(res.data))
-    .catch(() => navigate('/consignor'));
+    .catch(() => navigate('/host'));
 
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -34,7 +34,7 @@ const AddVehicle = () => {
     );
   }
 
-  return <BookInspection stage={stage} onBooked={load} onBack={() => navigate('/consignor')} />;
+  return <BookInspection stage={stage} onBooked={load} onBack={() => navigate('/host')} />;
 };
 
 export default AddVehicle;

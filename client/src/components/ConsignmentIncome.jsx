@@ -247,7 +247,7 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
   }), { rental: 0, ownerEarned: 0, weKept: 0, trips: 0 });
 
   return (
-    <section style={s.wrap} aria-label="Earnings from consigned vehicles">
+    <section style={s.wrap} aria-label="Earnings from hosted vehicles">
       <div style={s.head}>
         <div>
           <h2 style={s.heading}>Earnings and owners</h2>
@@ -289,7 +289,7 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
             <div style={s.figure}>
               <div style={s.figureLabel}>OWNERS EARNED</div>
               <div style={s.figureValue}>{money(totals.ownerEarned)}</div>
-              <div style={s.figureNote}>across {rows.length} consignor{rows.length === 1 ? '' : 's'}</div>
+              <div style={s.figureNote}>across {rows.length} host{rows.length === 1 ? '' : 's'}</div>
             </div>
             <div style={s.figureLast}>
               <div style={s.figureLabel}>WE KEPT</div>
@@ -300,7 +300,7 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
 
           {rows.length === 0 ? (
             <p style={s.empty}>
-              No vehicles are consigned yet. An owner appears here once their application is approved.
+              No vehicles are hosted with us yet. A host appears here once their application is approved.
             </p>
           ) : (
             <>

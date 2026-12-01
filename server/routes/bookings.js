@@ -904,7 +904,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         { email: true }
       );
       if (car.owner) {
-        await notifyUser(car.owner, 'Vehicle Booked', `Your vehicle ${car.brand} ${car.model} has a new confirmed booking.`, '/consignor');
+        await notifyUser(car.owner, 'Vehicle Booked', `Your vehicle ${car.brand} ${car.model} has a new confirmed booking.`, '/host');
       }
 
       // A with-driver booking that is now on, with nobody to drive it.
@@ -1038,7 +1038,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
           `${carForOwner.brand} ${carForOwner.model} came back with damage recorded at return`
             + `${booking.condition.atReturn?.note ? `: ${booking.condition.atReturn.note}` : '.'} `
             + 'Photos from both ends of the rental are on the booking.',
-          '/consignor',
+          '/host',
           { email: true }
         );
       }
@@ -1794,7 +1794,7 @@ router.put('/:id/reschedule', protect, adminOnly, async (req, res) => {
 
       const car = await Car.findById(booking.car).select('brand model owner');
       if (car?.owner) {
-        await notifyUser(car.owner, 'Booking Rescheduled', `A booking for your vehicle ${car.brand} ${car.model} was moved to new dates.`, '/consignor');
+        await notifyUser(car.owner, 'Booking Rescheduled', `A booking for your vehicle ${car.brand} ${car.model} was moved to new dates.`, '/host');
       }
     } else {
       booking.rescheduleRequest.status = 'declined';

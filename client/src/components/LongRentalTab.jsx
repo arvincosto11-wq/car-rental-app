@@ -280,7 +280,7 @@ const LongRentalTab = ({ cars, isDark, onRulesChanged }) => {
         <p style={s.sub}>
           Customers get these automatically once their trip is long enough — nothing to choose.
           If a trip also qualifies for a date promo, they get whichever takes more off; discounts
-          never stack. Consignors are still paid the full price, and you cover the discount.
+          never stack. Hosts are still paid the full price, and you cover the discount.
         </p>
 
         <div style={s.label}>Current discounts</div>

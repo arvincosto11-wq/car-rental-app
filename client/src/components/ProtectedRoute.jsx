@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 // - Logged in but wrong role -> redirect to their own dashboard
 const getHomeRoute = (role) => {
   if (role === 'admin') return '/admin';
-  if (role === 'consignor') return '/consignor';
+  if (role === 'consignor') return '/host';
   return '/my-bookings';
 };
 

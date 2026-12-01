@@ -27,7 +27,7 @@ const DAY_LABEL = { weekday: 'short', month: 'short', day: 'numeric' };
 // the real dashboard empty would be showing somebody a room full of things
 // that are not theirs yet.
 // `onBack` is passed only when this page was opened from My Vehicles, as
-// the second door into it (/consignor/add-vehicle). An applicant who has
+// the second door into it (/host/add-vehicle). An applicant who has
 // no listing yet sees this page AS their My Vehicles, and has nowhere to
 // go back to — so they get no back button.
 const BookInspection = ({ stage, onBooked, suspension, onBack }) => {

@@ -237,7 +237,7 @@ export async function notifyOverdueReturns({ userId = null } = {}) {
         'Your vehicle is overdue',
         `${car} has not been returned. It was due back on ${formatMoment(booking.endDate, booking.hasPickupTime)}, `
           + `${days} day${days === 1 ? '' : 's'} ago. We are chasing the client and the dates stay blocked until it is back.`,
-        '/consignor'
+        '/host'
       );
     }
 

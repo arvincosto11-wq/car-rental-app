@@ -554,7 +554,7 @@ const Dashboard = () => {
     { label: 'Refund requests', n: w.refunds || 0, to: '/admin/manage-bookings' },
     { label: 'Reschedule requests', n: w.reschedules || 0, to: '/admin/manage-bookings' },
     { label: 'With-driver trips, no driver', n: w.needsDriver || 0, to: '/admin/manage-bookings' },
-    { label: 'Consignment applications', n: w.consignments || 0, to: '/admin/manage-consignments' },
+    { label: 'Host applications', n: w.consignments || 0, to: '/admin/manage-consignments' },
     { label: 'Inspection appointments', n: w.appointments || 0, to: '/admin/appointments' },
     { label: 'Availability requests', n: w.availability || 0, to: '/admin/availability-requests' },
     { label: 'Blocked-date requests', n: w.blockedDates || 0, to: '/admin/availability-requests' },

@@ -73,7 +73,7 @@ function App() {
             <Route path="/login" element={<><Navbar /><Login /></>} />
             <Route path="/register" element={<><Navbar /><Register /></>} />
             <Route path="/forgot-password" element={<><Navbar /><ForgotPassword /></>} />
-            <Route path="/consignment/register" element={<><Navbar /><ConsignmentRegister /></>} />
+
             <Route path="/help" element={<><Navbar /><Help /></>} />
 
             {/* Client-only Routes */}
@@ -111,9 +111,14 @@ function App() {
               }
             />
 
-            {/* Consignor-only Routes */}
+            {/* A host's own pages.
+
+                The role stored on the account is still 'consignor' — see
+                models/User.js — because renaming a role value is a
+                migration across live accounts that no reader benefits
+                from. What people read says host. */}
             <Route
-              path="/consignor"
+              path="/host"
               element={
                 <ProtectedRoute allowedRoles={['consignor']}>
                   <><Navbar /><ConsignorDashboard /></>
@@ -121,7 +126,7 @@ function App() {
               }
             />
             <Route
-              path="/consignor/add-vehicle"
+              path="/host/add-vehicle"
               element={
                 <ProtectedRoute allowedRoles={['consignor']}>
                   <><Navbar /><AddVehicle /></>
@@ -129,13 +134,23 @@ function App() {
               }
             />
             <Route
-              path="/consignor/gps-tracking"
+              path="/host/gps-tracking"
               element={
                 <ProtectedRoute allowedRoles={['consignor']}>
                   <><Navbar /><ConsignorGpsTracking /></>
                 </ProtectedRoute>
               }
             />
+            <Route path="/host/apply" element={<><Navbar /><ConsignmentRegister /></>} />
+
+            {/* The old paths, kept for good. Every notification sent
+                before today links to one of them, and those rows are not
+                rewritten — a message from last month must still open the
+                page it was about. */}
+            <Route path="/consignor" element={<Navigate to="/host" replace />} />
+            <Route path="/consignor/add-vehicle" element={<Navigate to="/host/add-vehicle" replace />} />
+            <Route path="/consignor/gps-tracking" element={<Navigate to="/host/gps-tracking" replace />} />
+            <Route path="/consignment/register" element={<Navigate to="/host/apply" replace />} />
 
             {/* Admin-only Routes (AdminLayout renders its own top bar/sidebar) */}
             <Route

@@ -227,8 +227,8 @@ const AddCar = () => {
       // the next thing to look at is the consignment, not another blank form.
       if (appointmentId) {
         setSuccess(decideLater
-          ? 'Filed for a decision. The owner has been told you have everything you need. Opening Manage Consignments…'
-          : 'Listed, and the owner has been told. Opening Manage Consignments…');
+          ? 'Filed for a decision. The host has been told you have everything you need. Opening Hosts…'
+          : 'Listed, and the host has been told. Opening Hosts…');
         setTimeout(() => navigate('/admin/manage-consignments'), 1400);
         return;
       }

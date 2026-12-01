@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: 'How do I list my own vehicle for rent?',
-    a: 'Click "List Your Car" to submit a consignment application with your vehicle\'s details and photos. Once approved, you\'ll get a consignor account to track bookings and earnings for it.',
+    a: 'Click "List Your Car" to apply with your vehicle\'s details and photos. Once approved, you\'ll get a host account to track bookings and earnings for it.',
   },
   {
     q: 'How do I reach support?',

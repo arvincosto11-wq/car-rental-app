@@ -1249,7 +1249,7 @@ const ManageCars = ({ view = 'active' }) => {
                       {!car.isAvailable && !car.availabilityRequest?.requestedAt && car.status !== 'draft' && (
                         <span
                           style={styles.checkPill}
-                          title="Hidden without a consignor unavailability request on file — worth double-checking this isn't left over from a past bug rather than a deliberate hide."
+                          title="Hidden without a host unavailability request on file — worth double-checking this isn't left over from a past bug rather than a deliberate hide."
                         >
                           Check
                         </span>

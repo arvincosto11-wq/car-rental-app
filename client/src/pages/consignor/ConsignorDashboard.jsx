@@ -111,6 +111,10 @@ const ConsignorDashboard = () => {
   // only cleared when the client opened the bell and clicked each one, so
   // it stayed lit even after they'd already come here and seen the update.
   useEffect(() => {
+    markReadByLinkPrefix('/host');
+    // And the path these notifications used to be sent with. Rows already
+    // in the database still carry it, and clearing only the new prefix
+    // would leave a host with a bell that never empties.
     markReadByLinkPrefix('/consignor');
   }, [notifications]);
 
@@ -670,7 +674,7 @@ const ConsignorDashboard = () => {
               </button>
             ))}
             {/* A page of its own, not a panel — it is a live map. */}
-            <Link to="/consignor/gps-tracking" className="consignor-menu-btn" style={s.menuBtn(false)}>
+            <Link to="/host/gps-tracking" className="consignor-menu-btn" style={s.menuBtn(false)}>
               <PinIcon />
               GPS Tracking
               <span style={s.menuArrow} aria-hidden="true">↗</span>
@@ -705,7 +709,7 @@ const ConsignorDashboard = () => {
           )}
 
           {!onHold && (
-            <Link className="btn-like" to="/consignor/add-vehicle" style={s.addBtn}>
+            <Link className="btn-like" to="/host/add-vehicle" style={s.addBtn}>
               + Book another inspection
             </Link>
           )}
@@ -739,7 +743,7 @@ const ConsignorDashboard = () => {
             <>
               <div>
                 <h1 style={s.h1}>Overview</h1>
-                <p style={s.lead}>Track the status of your consignment applications.</p>
+                <p style={s.lead}>Track the status of your listing applications.</p>
               </div>
 
               <div className="consignor-overview" style={s.overviewGrid}>
@@ -832,7 +836,7 @@ const ConsignorDashboard = () => {
               ) : consignments.length === 0 ? (
                 <div style={s.empty}>
                   <p>You haven&apos;t submitted any vehicles yet.</p>
-                  <Link className="btn-like" to="/consignor/add-vehicle" style={s.addBtn}>Book an inspection</Link>
+                  <Link className="btn-like" to="/host/add-vehicle" style={s.addBtn}>Book an inspection</Link>
                 </div>
               ) : (
                 consignments

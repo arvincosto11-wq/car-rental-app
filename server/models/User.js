@@ -4,6 +4,17 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
+  // 'consignor' IS A HOST. The word people read is host, everywhere:
+  // every screen, every notification, every URL. The stored value stays
+  // 'consignor' on purpose, and so do the identifiers, routes and models
+  // built on it — consignorOnly, /api/consignments, the Consignment
+  // collection.
+  //
+  // Renaming a role value means a migration across live accounts, with a
+  // window where some say one thing and some the other and every guard in
+  // the system has to accept both. Nobody reads it. The two names are not
+  // a mess to clean up later; they are a boundary, and this is where it
+  // sits: inside the database it is a consignor, outside it is a host.
   role: { type: String, enum: ['user', 'admin', 'consignor'], default: 'user' },
   image: { type: String, default: '' },
   imageFileId: { type: String, default: '' },

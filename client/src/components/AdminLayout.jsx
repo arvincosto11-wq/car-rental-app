@@ -106,7 +106,7 @@ const AdminLayout = ({ children, activePage }) => {
       label: 'Operations', links: [
         { to: '/admin/manage-clients', label: 'Manage Clients', Icon: ClientsIcon },
         { to: '/admin/rate-clients', label: 'Client Ratings', Icon: ClientRatingsIcon },
-        { to: '/admin/manage-consignments', label: 'Manage Consignments', Icon: ConsignmentsIcon },
+        { to: '/admin/manage-consignments', label: 'Hosts', Icon: ConsignmentsIcon },
         { to: '/admin/appointments', label: 'Appointments', Icon: AppointmentIcon },
         { to: '/admin/drivers', label: 'Drivers', Icon: DriverIcon },
         { to: '/admin/manage-reviews', label: 'Manage Reviews', Icon: ReviewsIcon },
