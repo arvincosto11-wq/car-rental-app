@@ -171,7 +171,7 @@ const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
       boxShadow: isDark ? '0 16px 40px rgba(0,0,0,0.5)' : '0 16px 40px rgba(0,0,0,0.12)',
       cursor: 'pointer',
     },
-    imgWrap: { position: 'relative', width: '100%', height: '250px', background: 'var(--rd-sunk)', overflow: 'hidden' },
+    imgWrap: { position: 'relative', width: '100%', height: '250px', background: 'var(--rd-photo)', overflow: 'hidden' },
     // object-contain (not cover) + a deep drop-shadow instead of cropping
     // the photo to fill the box — gives the "car floating on its own"
     // look from the reference mockups, at the cost of some empty space

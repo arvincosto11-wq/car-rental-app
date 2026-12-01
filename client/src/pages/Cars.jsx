@@ -341,9 +341,15 @@ const Cars = () => {
       overflow: 'hidden',
       display: 'grid',
       placeItems: 'center',
+      // White, not sand, and the one place on this page that ignores the
+      // palette. These photographs are cut-outs shot against white: on
+      // cream the ground shows through everywhere the car is not and
+      // tints the car with it. The radial is a soft light above the
+      // vehicle and keeps its own alpha, which is why it is still a
+      // ternary — the two themes need different strengths of it.
       background: isDark
-        ? 'radial-gradient(68% 56% at 50% 60%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, #2b2419 0%, #15110c 100%)'
-        : 'radial-gradient(68% 56% at 50% 60%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, #f3ead7 0%, #e4d6b9 100%)',
+        ? 'radial-gradient(68% 56% at 50% 60%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, var(--rd-photo) 0%, var(--rd-photo-floor) 100%)'
+        : 'radial-gradient(68% 56% at 50% 60%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, var(--rd-photo) 0%, var(--rd-photo-floor) 100%)',
     },
     img: {
       width: '100%',

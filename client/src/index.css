@@ -1784,6 +1784,10 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   --rd-bar: rgba(250, 243, 230, 0.82);
   /* A chip: a filter that is off, a category tag, a count bubble. */
   --rd-chip: #e6d8bb;
+  /* The stage a vehicle photograph sits on, and the floor it stands on.
+     Deliberately outside the palette — see the vehicles list for why. */
+  --rd-photo: #ffffff;
+  --rd-photo-floor: #eef0f2;
   --rd-accent: #3f6f3a;
   /* The accent as TEXT is a different colour from the accent as a fill,
      for the same reason the gold was: #3f6f3a on sand measures under 4.5:1
@@ -1819,6 +1823,8 @@ body.dark {
   --rd-sunk: #211b15;
   --rd-bar: rgba(27, 23, 17, 0.72);
   --rd-chip: #332b21;
+  --rd-photo: #2a2b2f;
+  --rd-photo-floor: #101215;
   --rd-accent: #8cc07a;
   --rd-accent-text: #9fd08c;
   --rd-on-accent: #122010;

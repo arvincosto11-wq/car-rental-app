@@ -784,7 +784,7 @@ const CarDetail = () => {
       // reaches it on its own — at 300 a 310px-wide 4:3 shot left a grey
       // band top and bottom.
       width: '100%', minHeight: '220px', borderRadius: '16px', overflow: 'hidden',
-      background: 'var(--rd-chip)', marginBottom: '16px',
+      background: 'var(--rd-photo)', marginBottom: '16px',
       display: 'grid', placeItems: 'center', alignSelf: 'stretch',
     },
     // contain, not cover: a vehicle photo cropped to fill is a vehicle

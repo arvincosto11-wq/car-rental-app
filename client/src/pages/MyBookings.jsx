@@ -1154,7 +1154,7 @@ const MyBookings = () => {
       width: '54px', height: '42px', borderRadius: '9px', flexShrink: 0, overflow: 'hidden',
       background: isDark
         ? 'radial-gradient(120% 82% at 50% 10%, #2c2d30 0%, #141517 100%)'
-        : 'radial-gradient(120% 82% at 50% 10%, #f3ead7 0%, #e4d6b9 100%)',
+        : 'radial-gradient(120% 82% at 50% 10%, var(--rd-photo) 0%, var(--rd-photo-floor) 100%)',
       border: `1px solid ${'var(--rd-line)'}`,
       display: 'grid', placeItems: 'center',
     },
@@ -1334,7 +1334,7 @@ const MyBookings = () => {
       borderRadius: '20px',
       overflow: 'hidden',
       background: isDark
-        ? 'radial-gradient(120% 82% at 50% 10%, #2b2419 0%, #15110c 100%)'
+        ? 'radial-gradient(120% 82% at 50% 10%, var(--rd-photo) 0%, var(--rd-photo-floor) 100%)'
         : 'radial-gradient(120% 82% at 50% 10%, #eef0f2 0%, #e5e7eb 100%)',
       border: `1px solid ${'var(--rd-line)'}`,
       flexShrink: 0,
