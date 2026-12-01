@@ -39,7 +39,7 @@ const WRITE = process.argv.includes('--write');
 
 // Each entry: the booking, the first words of the comment as it stands
 // now (the guard), and what it becomes.
-const REWRITES = [
+export const REWRITES = [
   {
     id: '6aa148a1b359e510b2d200af',
     expect: 'Overall satisfied with the rental.',
@@ -146,7 +146,13 @@ async function main() {
   await mongoose.disconnect();
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// Only when run, not when imported. The table above is worth reading from
+// elsewhere — a preview that shows the before and after without touching
+// the database wants exactly it, and importing a module should never
+// connect to anything.
+if (process.argv[1] && process.argv[1].endsWith('rewriteLegacyReviews.mjs')) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
