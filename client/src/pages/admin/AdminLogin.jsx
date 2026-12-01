@@ -8,12 +8,16 @@ const AdminLogin = () => {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login, logout } = useAuth();
+  const { login, clearSession } = useAuth();
   const navigate = useNavigate();
 
+  // clearSession, not logout: this runs on mount to throw away a stale
+  // session, and nobody asked for it. logout() raises the veil and says
+  // "You're signed out", which here would be announcing something the
+  // person did not do.
   useEffect(() => {
-    logout();
-  }, []);
+    clearSession();
+  }, [clearSession]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

@@ -1732,6 +1732,51 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   }
 }
 
+/* ── Signing out ──────────────────────────────────────────────────────────
+   Covers the swap from a page built for one person to the public
+   homepage. See components/SignOutVeil.jsx for why this is not a loading
+   screen and has no spinner in it.
+
+   The ground is opaque and comes from the palette, so it works over
+   whichever page is being left and whichever is arriving, in either
+   theme. zIndex sits above the navbar, which is 100 and fixed. */
+.signout-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: var(--rd-app-bg);
+  animation: signout-veil-in 150ms ease-out both;
+}
+.signout-veil.is-leaving {
+  animation: signout-veil-out 200ms ease-in both;
+}
+.signout-veil-mark {
+  font-family: var(--rd-font-display);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: -0.01em;
+  color: var(--rd-ink);
+}
+
+@keyframes signout-veil-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes signout-veil-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Somebody who has asked for less movement still needs the cover — it is
+   what stops the half-rendered flash — so the veil stays and only the
+   fade goes. */
+@media (prefers-reduced-motion: reduce) {
+  .signout-veil,
+  .signout-veil.is-leaving { animation-duration: 1ms; }
+}
+
 /* ── Desert Neighbour ─────────────────────────────────────────────────────
    The palette, for the whole application.
 
