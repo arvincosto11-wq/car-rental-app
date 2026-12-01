@@ -1796,8 +1796,8 @@ body.dark .doc-dot:not(:disabled):focus-visible {
      It has been both extremes — white, which made every card look like
      it had a hole in it, and the card's own cream, which sat heavier
      than the page it floats above. */
-  --rd-photo: #fdfaf3;
-  --rd-photo-floor: #f4ecdd;
+  --rd-photo: #fffefb;
+  --rd-photo-floor: #faf5ec;
   --rd-accent: #3f6f3a;
   /* The accent as TEXT is a different colour from the accent as a fill,
      for the same reason the gold was: #3f6f3a on sand measures under 4.5:1
