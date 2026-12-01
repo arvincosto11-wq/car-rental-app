@@ -1790,12 +1790,14 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   /* A chip: a filter that is off, a category tag, a count bubble. */
   --rd-chip: #e6d8bb;
   /* The stage a vehicle photograph sits on, and the floor it stands on.
-     Cream, inside a cream card, on a white page: the stage and the card
-     read as one object, and the card reads as lifted off the ground. It
-     was briefly white, which worked for the photographs and made every
-     card look like it had a hole in it. */
-  --rd-photo: #f3ead7;
-  --rd-photo-floor: #e4d6b9;
+     The lightest cream in the palette, which puts it between the white
+     page and the deeper cream of the card it sits in: warm enough to
+     belong to the card, light enough not to weigh against the ground.
+     It has been both extremes — white, which made every card look like
+     it had a hole in it, and the card's own cream, which sat heavier
+     than the page it floats above. */
+  --rd-photo: #fdfaf3;
+  --rd-photo-floor: #f4ecdd;
   --rd-accent: #3f6f3a;
   /* The accent as TEXT is a different colour from the accent as a fill,
      for the same reason the gold was: #3f6f3a on sand measures under 4.5:1
