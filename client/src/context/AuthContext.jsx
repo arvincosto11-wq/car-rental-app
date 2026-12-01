@@ -62,10 +62,17 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     if (!signingOut) return undefined;
 
-    // Long enough for the fade-in to finish and the caller's navigate()
-    // to have landed; short enough that nobody is waiting on it.
-    const drop = setTimeout(clearSession, 170);
-    const fade = setTimeout(() => setLeaving(true), 200);
+    // Four numbers, and they have to agree with the two animation
+    // durations in index.css or the veil pops instead of fading.
+    //
+    //   240  the fade-in has finished and the caller's navigate() has
+    //        landed, so the session can go now (see the note above)
+    //   380  a short hold at full cover, which is the only part of this
+    //        that is a pause rather than a movement — it is what makes
+    //        the transition read as a beat instead of a flicker
+    //   660  the 280ms fade-out has finished; tear the veil down
+    const drop = setTimeout(clearSession, 240);
+    const fade = setTimeout(() => setLeaving(true), 380);
     const done = setTimeout(() => {
       setSigningOut(false);
       setLeaving(false);
@@ -73,7 +80,7 @@ export const AuthProvider = ({ children }) => {
       // it is the part a screen reader hears and the part that is still
       // there a second later.
       toastRef.current?.info("You're signed out.");
-    }, 400);
+    }, 660);
 
     return () => { clearTimeout(drop); clearTimeout(fade); clearTimeout(done); };
   }, [signingOut, clearSession]);

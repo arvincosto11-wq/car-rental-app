@@ -1747,10 +1747,10 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   display: grid;
   place-items: center;
   background: var(--rd-app-bg);
-  animation: signout-veil-in 150ms ease-out both;
+  animation: signout-veil-in 220ms ease-out both;
 }
 .signout-veil.is-leaving {
-  animation: signout-veil-out 200ms ease-in both;
+  animation: signout-veil-out 280ms ease-in both;
 }
 .signout-veil-mark {
   font-family: var(--rd-font-display);
