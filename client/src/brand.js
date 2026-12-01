@@ -78,6 +78,13 @@ export const BRAND = {
   // are the places the copy is allowed to name.
   locations: ['Phoenix', 'Tucson', 'Flagstaff'],
 
+  // A ZIP to START FROM when somebody picks one of those cities, not the
+  // ZIP for that city — there is no such thing. Phoenix alone has about
+  // ninety. These are the downtown one for each, offered as a head start
+  // and labelled in the form as a guess, because a number nobody checked
+  // looks exactly like a number somebody entered.
+  cityZips: { Phoenix: '85004', Tucson: '85701', Flagstaff: '86001' },
+
   // When somebody can actually reach a person.
   //
   // These are the hours the system already enforces — OPEN_HOUR 7 and

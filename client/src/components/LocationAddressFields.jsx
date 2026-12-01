@@ -16,6 +16,19 @@ import { formatZip, isZip } from '../utils/inputMasks';
 // use it keep their existing `address` field and the server needs no
 // change. The pieces are reported alongside it for anything that later
 // wants the state on its own — a tax rate, for instance, which is phase 6.
+// The dropdown value that means "not one of ours". A sentinel rather
+// than '' so it can be told apart from nothing-picked-yet.
+const OTHER = '__other__';
+
+// Used when the form passing `styles` in has no hint style of its own.
+// Every caller styles its own fields and not all of them have thought
+// about a line of help under one.
+const hintStyle = {
+  margin: '6px 0 0',
+  fontSize: '12px',
+  color: 'var(--rd-ink-faint)',
+};
+
 const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onChange, idPrefix = 'loc' }) => {
   const [street, setStreet] = useState('');
   const [city, setCity] = useState('');
@@ -23,6 +36,31 @@ const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onCh
   // picker that opens on the right answer saves fifty scrolls.
   const [state, setState] = useState(BRAND.stateCode || '');
   const [zip, setZip] = useState('');
+
+  // Which line of the city dropdown is showing. Held apart from `city`
+  // because they stop agreeing the moment somebody picks "Other city…":
+  // the dropdown is on OTHER and the city is whatever they type.
+  const [choice, setChoice] = useState('');
+  // Whether the ZIP in the box was put there by us rather than by them.
+  const [zipGuessed, setZipGuessed] = useState(false);
+
+  const pickCity = (value) => {
+    setChoice(value);
+    if (value === OTHER || value === '') {
+      // Their own city, so we have nothing to offer for the rest of it.
+      setCity('');
+      setZip('');
+      setZipGuessed(false);
+      return;
+    }
+    setCity(value);
+    // One of ours, so the state is known and the ZIP has a sensible
+    // starting point. Both stay editable; the ZIP says it is a guess.
+    setState(BRAND.stateCode || '');
+    const guess = BRAND.cityZips?.[value] || '';
+    setZip(guess);
+    setZipGuessed(!!guess);
+  };
 
   useEffect(() => {
     const line = [street, city, [state, zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
@@ -48,20 +86,41 @@ const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onCh
 
       <div style={styles.field}>
         <label style={styles.label} htmlFor={`${idPrefix}-city`}>City</label>
-        <input
+        <select
           id={`${idPrefix}-city`}
           style={styles.input}
-          type="text"
-          autoComplete="address-level2"
-          placeholder={`e.g. ${BRAND.city}`}
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          // On blur, not on change: capitalising mid-word fights the
-          // person typing, and a caret that jumps is worse than a
-          // lowercase c.
-          onBlur={(e) => setCity(titleCaseCity(e.target.value))}
+          value={choice}
+          onChange={(e) => pickCity(e.target.value)}
           required
-        />
+        >
+          <option value="">Select city</option>
+          {BRAND.locations.map((name) => (
+            <option key={name} value={name}>{name}</option>
+          ))}
+          <option value={OTHER}>Other city…</option>
+        </select>
+
+        {/* Only once they have said they live somewhere else. autoFocus
+            is safe here precisely because this input does not exist until
+            that moment — it is never stealing focus from a page load. */}
+        {choice === OTHER && (
+          <input
+            id={`${idPrefix}-city-other`}
+            style={{ ...styles.input, marginTop: '8px' }}
+            type="text"
+            autoComplete="address-level2"
+            autoFocus
+            aria-label="City"
+            placeholder="Type your city"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            // On blur, not on change: capitalising mid-word fights the
+            // person typing, and a caret that jumps is worse than a
+            // lowercase c.
+            onBlur={(e) => setCity(titleCaseCity(e.target.value))}
+            required
+          />
+        )}
       </div>
 
       <div className={rowClassName} style={{ gap: '12px' }}>
@@ -93,10 +152,21 @@ const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onCh
             value={zip}
             // Five digits, or nine written 12345-6789. Masked as it is
             // typed so the hyphen never has to be remembered.
-            onChange={(e) => setZip(formatZip(e.target.value))}
+            onChange={(e) => {
+              setZip(formatZip(e.target.value));
+              // Touched is theirs. The hint goes the moment they type in
+              // it, whatever they type.
+              setZipGuessed(false);
+            }}
             aria-invalid={zip.length > 0 && !isZip(zip)}
+            aria-describedby={zipGuessed ? `${idPrefix}-zip-hint` : undefined}
             required
           />
+          {zipGuessed && (
+            <p id={`${idPrefix}-zip-hint`} style={styles.hint || hintStyle}>
+              A starting point for {city} — check it is your ZIP.
+            </p>
+          )}
         </div>
       </div>
     </>
