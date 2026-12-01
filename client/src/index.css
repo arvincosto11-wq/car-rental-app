@@ -1858,12 +1858,27 @@ body.dark {
    It was drawn on a cream ground, where these four are a gentle step up
    from the page. Every other page stands on white now, where the same
    four are a weight. The exception lives here rather than in a second
-   set of token names, because it is one page and four values. */
+   set of token names, because it is one page and four values.
+
+   BOTH THEMES HAVE TO BE WRITTEN OUT HERE, and the reason is not
+   specificity. body.dark is the more specific selector — an element and
+   a class beats a class — but it sets these on <body>, and .rd-home sets
+   them on a div inside it. A custom property declared on a descendant
+   replaces the one it would otherwise inherit, whatever either selector
+   scores. So a light-only override silently wins in dark mode, and the
+   homepage painted cream cards on a dark page until somebody looked. */
 .rd-home {
   --rd-surface: #f0e4cc;
   --rd-line: #dccdb0;
   --rd-sunk: #e9ddc3;
   --rd-chip: #e6d8bb;
+}
+
+body.dark .rd-home {
+  --rd-surface: #27211a;
+  --rd-line: #3a3226;
+  --rd-sunk: #211b15;
+  --rd-chip: #332b21;
 }
 
 .rd-page {
