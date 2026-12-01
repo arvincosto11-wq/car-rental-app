@@ -66,14 +66,19 @@ const Vehicle = ({ body, roof, cab, c, width, height, style }) => (
   </svg>
 );
 
-const DesertScene = ({ isDark, height = 420, radius = 28 }) => {
+// height comes from the stylesheet, not from here. It used to be an inline
+// style, which beats a class rule — so the phone override that shrinks this
+// to 210px never applied and a 420px picture pushed the search card off the
+// screen.
+const DesertScene = ({ isDark, className = '', radius = 28 }) => {
   const s = isDark ? SCENE.dark : SCENE.light;
 
   return (
     <div
       role="img"
       aria-label="Illustration: desert mesas with two vehicles parked on a road"
-      style={{ position: 'relative', width: '100%', height: `${height}px`, borderRadius: `${radius}px`, overflow: 'hidden' }}
+      className={className}
+      style={{ position: 'relative', width: '100%', borderRadius: `${radius}px`, overflow: 'hidden' }}
     >
       <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style={{ position: 'absolute', inset: 0 }}>
         <rect width="600" height="420" fill={s.sky} />

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useUIFeedback } from '../context/UIFeedbackContext';
 import DesertScene from '../components/home/DesertScene';
+import StackedCarCarousel from '../components/StackedCarCarousel';
 import HomeFooter from '../components/home/HomeFooter';
 import HOME_ICONS from '../components/home/desertIcons';
 import usePageTitle from '../hooks/usePageTitle';
@@ -92,7 +93,10 @@ const Home = () => {
       WebkitFontSmoothing: 'antialiased',
       minHeight: '100vh',
     },
-    section: { maxWidth: '1160px', margin: '0 auto', padding: '12px 32px 0' },
+    // The top padding clears the navbar, which on the homepage alone is
+    // position:fixed and transparent — the old hero was built to sit under
+    // it. Without this the city pill lands on top of the nav links.
+    section: { maxWidth: '1160px', margin: '0 auto', padding: '104px 32px 0' },
 
     cityPill: {
       display: 'inline-flex', alignItems: 'center', gap: '8px',
@@ -141,6 +145,7 @@ const Home = () => {
       padding: '8px 16px', fontWeight: 600, fontSize: '15px',
     },
 
+    vehicles: { maxWidth: '1160px', margin: '88px auto 0', padding: '0 32px' },
     steps: { maxWidth: '1160px', margin: '88px auto 0', padding: '0 32px' },
     stepsHead: { textAlign: 'center', maxWidth: '620px', margin: '0 auto 36px' },
     h2: {
@@ -173,9 +178,14 @@ const Home = () => {
 
   return (
     <div className="rd-home" style={s.page}>
-      <section style={s.section}>
+      <section className="rd-top" style={s.section}>
         <div className="rd-hero">
-          <div>
+          {/* The bottom padding is what the search card overlaps. The card
+              is pulled up 58px, and at narrower widths the headline wraps
+              to three lines and this column becomes the taller of the two
+              — so without a reserved strip here the card lands on the last
+              line of the paragraph instead of on the illustration. */}
+          <div className="rd-hero-copy">
             <span style={s.cityPill}>
               <Icon name="pin" size={16} />
               {BRAND.locations.join(' · ')}
@@ -186,7 +196,7 @@ const Home = () => {
               pickup in {BRAND.locations.slice(0, -1).join(', ')} or {BRAND.locations.at(-1)}.
             </p>
           </div>
-          <DesertScene isDark={isDark} />
+          <DesertScene isDark={isDark} className="rd-scene" />
         </div>
 
         <div className="rd-search" style={s.card}>
@@ -274,6 +284,23 @@ const Home = () => {
           <span style={s.chip}><Icon name="receipt" /><span>No hidden fees</span></span>
           <span style={s.chip}><Icon name="clock" /><span>Open {BRAND.hours}</span></span>
         </div>
+      </section>
+
+      {/* Real vehicles, from the database. This is the stacked carousel
+          the old homepage opened with: it moved out of the hero to make
+          room for the illustration, and it is not going away.
+
+          Its own cards still carry the gold accent, because the carousel
+          is shared with nothing yet and recolouring it here would have
+          meant editing a component the rest of the site will want. It
+          reads as a seam against the green until the rest of the site
+          lands in this direction, same as the navbar above it. */}
+      <section style={s.vehicles} aria-labelledby="home-vehicles">
+        <div style={s.stepsHead}>
+          <h2 className="rd-h2" id="home-vehicles" style={s.h2}>Ready to go</h2>
+          <p style={s.stepsLead}>A few of the vehicles on the books right now.</p>
+        </div>
+        <StackedCarCarousel isDark={isDark} />
       </section>
 
       <section style={s.steps} id="how-it-works">

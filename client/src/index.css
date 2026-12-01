@@ -1780,6 +1780,11 @@ body.dark .rd-home {
 .rd-home *:focus-visible { outline: 2px solid var(--rd-accent-text); outline-offset: 2px; }
 
 .rd-hero { display: grid; grid-template-columns: 1fr 1.02fr; gap: 48px; align-items: center; }
+/* The strip the search card is allowed to overlap. The card is pulled up
+   58px; this reserves more than that below the paragraph so it can never
+   land on a line of text, however the headline happens to wrap. */
+.rd-hero-copy { padding-bottom: 76px; }
+.rd-scene { height: 420px; }
 .rd-h1 { font-size: 68px; }
 .rd-h2 { font-size: 46px; }
 .rd-search-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 14px; align-items: end; }
@@ -1796,11 +1801,24 @@ body.dark .rd-home {
    rather than beside the headline, because a 420px picture above the fold
    on a phone pushes the thing people came to do off the screen. */
 @media (max-width: 760px) {
-  .rd-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .rd-hero > div:last-child { order: 3; height: 210px; }
+  /* The whole top of the page becomes one column so its four parts can be
+     reordered. .rd-hero dissolves with display:contents, which lifts the
+     copy and the illustration up to be siblings of the search card — they
+     are in different containers otherwise, and `order` cannot move a child
+     past its parent.
+
+     The order matters: the illustration goes LAST. It is the thing people
+     came to look at least, and 420px of picture above the search box is
+     420px of somebody scrolling to find the thing they came to do. */
+  .rd-top { display: flex; flex-direction: column; }
+  .rd-hero { display: contents; }
+  .rd-hero-copy { order: 1; padding-bottom: 0; }
+  .rd-search { order: 2; }
+  .rd-trust { order: 3; }
+  .rd-scene { order: 4; height: 210px; margin-top: 24px; }
   .rd-h1 { font-size: 44px; line-height: 1.06; }
   .rd-h2 { font-size: 34px; }
-  .rd-search { margin-top: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .rd-search { margin: 20px 0 0 !important; }
   .rd-search-row { grid-template-columns: 1fr 1fr; }
   .rd-search-row > label:nth-child(3),
   .rd-search-row > button { grid-column: 1 / -1; }
