@@ -18,6 +18,18 @@ export const BRAND = {
   short: 'RentDrive',
   city: 'Phoenix, Arizona',
 
+  // Where the business operates, and the state those cities are in.
+  //
+  // These two seed the Location collection on a fresh install — see
+  // models/Location.js. They were missing from this file while the client's
+  // twin had them, and the first live request seeded a single location
+  // called "Main office" from the fallback, because that is all the server
+  // knew. The two halves of this file have to agree; that is the whole
+  // reason the comment above says so.
+  stateCode: 'AZ',
+  locations: ['Phoenix', 'Tucson', 'Flagstaff'],
+  address: 'Phoenix, Arizona',
+
   // PLACEHOLDER. 602 is Phoenix, and 555-01xx is the range reserved for
   // fiction, so this cannot ring a real person by accident.
   phone: '(602) 555-0142',

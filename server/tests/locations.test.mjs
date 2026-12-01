@@ -7,6 +7,8 @@ import { legQuote, deliveryQuote, deliveryRefusal } from '../utils/delivery.js';
 import { taxOn, combinedPercent } from '../utils/tax.js';
 import { quoteBooking } from '../utils/bookingQuote.js';
 import { roundMoney } from '../utils/money.js';
+import { BRAND } from '../config/brand.js';
+import { isStateCode } from '../utils/usStates.js';
 
 export default function run() {
   suite('Locations');
@@ -15,6 +17,21 @@ export default function run() {
   const TUCSON = { _id: 't1', name: 'Tucson', label: 'Tucson, AZ', lat: 32.2226, lng: -110.9747 };
   // A city somebody named before they stood on a map.
   const UNPINNED = { _id: 'u1', name: 'Yuma', label: 'Yuma, AZ', lat: null, lng: null };
+
+  group('what a fresh install seeds');
+
+  // THIS IS A REAL BUG'S TEST. The server's brand config had no `locations`
+  // and no `stateCode` while the client's twin had both, so the first live
+  // request seeded one location called "Main office" from the fallback —
+  // the only thing the server knew. The two halves of that file are meant
+  // to agree, and nothing checked that they did.
+  check('the deployment names at least one city', BRAND.locations?.length > 0, true);
+  check('and they are real names',
+    BRAND.locations.every((n) => typeof n === 'string' && n.trim().length > 1), true);
+  check('no city is named twice', new Set(BRAND.locations).size, BRAND.locations.length);
+  // The state code labels every seeded city, so a wrong one is on every
+  // vehicle card in the system.
+  check('the state is a real state', isStateCode(BRAND.stateCode), true);
 
   group('what a location says about itself');
 
