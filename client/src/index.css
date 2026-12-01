@@ -1727,3 +1727,84 @@ body.dark .doc-dot:not(:disabled):focus-visible {
     top: 80px;
   }
 }
+
+/* ── The homepage: Desert Neighbour ───────────────────────────────────────
+   Scoped to .rd-home rather than :root, and that is the whole point. The
+   redesign starts with the homepage; every other page keeps the gold-on-
+   grey design until its own turn. Putting these on :root would have
+   repainted thirty pages that were laid out for a different palette.
+
+   Dark follows body.dark, which is how this app has always done dark — a
+   class on the body set by ThemeContext, not a prefers-color-scheme query
+   and not a data-theme attribute.
+
+   When the rest of the site lands in this direction these move to :root
+   and the .rd-home wrapper goes away. */
+.rd-home {
+  --rd-bg: #faf3e6;
+  --rd-surface: #f0e4cc;
+  --rd-ink: #2a2118;
+  --rd-ink-muted: #5b4e3d;
+  --rd-line: #dccdb0;
+  --rd-accent: #3f6f3a;
+  /* The accent as TEXT is a different colour from the accent as a fill,
+     for the same reason the gold was: #3f6f3a on sand measures under 4.5:1
+     at small sizes. This one reads at 6.3:1 and still looks like the same
+     green. */
+  --rd-accent-text: #2f5b2b;
+  --rd-on-accent: #ffffff;
+  --rd-danger: #b42318;
+  --rd-radius-card: 24px;
+  --rd-radius-field: 14px;
+  --rd-radius-pill: 999px;
+  --rd-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --rd-font-body: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body.dark .rd-home {
+  --rd-bg: #1b1711;
+  --rd-surface: #27211a;
+  --rd-ink: #f3e9d6;
+  --rd-ink-muted: #bdae97;
+  --rd-line: #3a3226;
+  --rd-accent: #8cc07a;
+  --rd-accent-text: #9fd08c;
+  --rd-on-accent: #122010;
+  --rd-danger: #f97066;
+}
+
+.rd-home a { text-decoration: none; color: inherit; }
+.rd-home input,
+.rd-home select,
+.rd-home button { font: inherit; }
+.rd-home *:focus-visible { outline: 2px solid var(--rd-accent-text); outline-offset: 2px; }
+
+.rd-hero { display: grid; grid-template-columns: 1fr 1.02fr; gap: 48px; align-items: center; }
+.rd-h1 { font-size: 68px; }
+.rd-h2 { font-size: 46px; }
+.rd-search-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 14px; align-items: end; }
+.rd-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.rd-footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+
+@media (max-width: 1040px) {
+  .rd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-h1 { font-size: 54px; }
+}
+
+/* The phone layout from the comp: the illustration moves below the search
+   rather than beside the headline, because a 420px picture above the fold
+   on a phone pushes the thing people came to do off the screen. */
+@media (max-width: 760px) {
+  .rd-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .rd-hero > div:last-child { order: 3; height: 210px; }
+  .rd-h1 { font-size: 44px; line-height: 1.06; }
+  .rd-h2 { font-size: 34px; }
+  .rd-search { margin-top: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .rd-search-row { grid-template-columns: 1fr 1fr; }
+  .rd-search-row > label:nth-child(3),
+  .rd-search-row > button { grid-column: 1 / -1; }
+  .rd-search-row > button { height: 56px; }
+  .rd-steps,
+  .rd-footer-cols { grid-template-columns: minmax(0, 1fr); }
+}
