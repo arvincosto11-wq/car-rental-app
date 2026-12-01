@@ -1783,8 +1783,13 @@ body.dark .rd-home {
 /* The strip the search card is allowed to overlap. The card is pulled up
    58px; this reserves more than that below the paragraph so it can never
    land on a line of text, however the headline happens to wrap. */
-.rd-hero-copy { padding-bottom: 76px; }
-.rd-scene { height: 420px; }
+/* Nothing overlaps the copy any more — the search card sits below the
+   hero rather than being pulled up over it, because what is beside the
+   copy now is the vehicle stack and covering the front card would cover
+   the one thing on it that is clickable. */
+.rd-hero-copy { padding-bottom: 0; }
+.rd-hero-stack { min-width: 0; }
+.rd-scene { height: 260px; }
 .rd-h1 { font-size: 68px; }
 .rd-h2 { font-size: 46px; }
 .rd-search-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 14px; align-items: end; }
@@ -1813,9 +1818,15 @@ body.dark .rd-home {
   .rd-top { display: flex; flex-direction: column; }
   .rd-hero { display: contents; }
   .rd-hero-copy { order: 1; padding-bottom: 0; }
+  /* Search first, vehicles second. On a desktop the stack sits beside the
+     headline and costs nothing; stacked on a phone it is 520px tall, and
+     putting it above the search box pushed the one thing people came to
+     do a whole screen down. The vehicles are still right there, under a
+     form that takes four seconds. */
   .rd-search { order: 2; }
   .rd-trust { order: 3; }
-  .rd-scene { order: 4; height: 210px; margin-top: 24px; }
+  .rd-hero-stack { order: 4; margin-top: 28px; }
+  .rd-scene { height: 180px; }
   .rd-h1 { font-size: 44px; line-height: 1.06; }
   .rd-h2 { font-size: 34px; }
   .rd-search { margin: 20px 0 0 !important; }

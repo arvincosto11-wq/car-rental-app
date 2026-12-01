@@ -111,7 +111,10 @@ const Home = () => {
     lead: { margin: '20px 0 0', fontSize: '20px', lineHeight: 1.55, color: 'var(--rd-ink-muted)', maxWidth: '520px' },
 
     card: {
-      position: 'relative', marginTop: '-58px', marginLeft: '32px', marginRight: '32px',
+      // It used to be pulled up 58px to overlap the illustration. With the
+      // vehicles there instead, overlapping would cover the front card —
+      // the one that is clickable — so it sits below the hero now.
+      position: 'relative', marginTop: '28px', marginLeft: '32px', marginRight: '32px',
       background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '28px', padding: '24px',
       boxShadow: '0 22px 44px -22px rgba(40, 25, 5, 0.45)',
@@ -145,7 +148,7 @@ const Home = () => {
       padding: '8px 16px', fontWeight: 600, fontSize: '15px',
     },
 
-    vehicles: { maxWidth: '1160px', margin: '88px auto 0', padding: '0 32px' },
+    scenery: { maxWidth: '1160px', margin: '64px auto 0', padding: '0 32px' },
     steps: { maxWidth: '1160px', margin: '88px auto 0', padding: '0 32px' },
     stepsHead: { textAlign: 'center', maxWidth: '620px', margin: '0 auto 36px' },
     h2: {
@@ -196,7 +199,13 @@ const Home = () => {
               pickup in {BRAND.locations.slice(0, -1).join(', ')} or {BRAND.locations.at(-1)}.
             </p>
           </div>
-          <DesertScene isDark={isDark} className="rd-scene" />
+          {/* Real vehicles, back where they were. The comp put an
+              illustration here; a stack of the actual cars on the books,
+              priced and clickable, is a better hero than a drawing of two
+              cars we do not own. */}
+          <div className="rd-hero-stack">
+            <StackedCarCarousel isDark={isDark} />
+          </div>
         </div>
 
         <div className="rd-search" style={s.card}>
@@ -286,21 +295,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Real vehicles, from the database. This is the stacked carousel
-          the old homepage opened with: it moved out of the hero to make
-          room for the illustration, and it is not going away.
-
-          Its own cards still carry the gold accent, because the carousel
-          is shared with nothing yet and recolouring it here would have
-          meant editing a component the rest of the site will want. It
-          reads as a seam against the green until the rest of the site
-          lands in this direction, same as the navbar above it. */}
-      <section style={s.vehicles} aria-labelledby="home-vehicles">
-        <div style={s.stepsHead}>
-          <h2 className="rd-h2" id="home-vehicles" style={s.h2}>Ready to go</h2>
-          <p style={s.stepsLead}>A few of the vehicles on the books right now.</p>
-        </div>
-        <StackedCarCarousel isDark={isDark} />
+      {/* The desert, kept from the approved direction but given a job
+          rather than a column: it is the band between the search and the
+          steps, and the page's one piece of weather. Shorter than the
+          hero version was, because it is scenery now and not the subject. */}
+      <section style={s.scenery} aria-hidden="true">
+        <DesertScene isDark={isDark} className="rd-scene" />
       </section>
 
       <section style={s.steps} id="how-it-works">
