@@ -3,3 +3,4 @@ node_modules
 dist
 # Snapshots the browser-automation tool drops while testing the live site.
 .playwright-mcp
+ed.py
