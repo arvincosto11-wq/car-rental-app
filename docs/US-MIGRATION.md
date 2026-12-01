@@ -302,6 +302,30 @@ from Tucson is priced from Tucson.
 **Risk:** medium to high. It changes the `Car` and `Booking` shapes, so it needs
 designing early even though it is built late.
 
+### BUILT, 2026-12-01
+
+Locations are a collection, seeded once from `config/brand.js` and never
+re-seeded. A vehicle points at one; a booking records the id AND the name, so a
+receipt still reads correctly after a city is renamed or closed.
+
+Two decisions that differ from the plan above:
+
+- **Delivery is measured from the vehicle's own location**, not from the nearest
+  one. A vehicle lives in exactly one city, so the drive starts there. Nearest
+  would have been right only if vehicles moved, and they deliberately do not.
+- **The city is a filter, not a gate.** It only becomes binding at booking.
+  Making somebody choose a city before seeing any vehicles hides fourteen
+  vehicles out of fifteen from a first visit.
+
+A location's own tax rates **replace** the business-wide ones rather than adding
+to them. Closing a location is refused while vehicles live there or trips are
+unfinished, and refused outright on the last open one.
+
+**Still open:** the 15 live vehicles have no location recorded yet — they read as
+the default city but fall out of a city filter until each is assigned. Per-location
+admin views (a Tucson counter seeing only Tucson handovers) were not built; admin
+sees every city, with the city named on each booking.
+
 ---
 
 ## Phase 8 — Hosts
