@@ -17,7 +17,7 @@ const HomeFooter = () => {
   const Icon = HOME_ICONS;
   const s = {
     footer: { background: 'var(--rd-surface)', borderTop: '1px solid var(--rd-line)', marginTop: '72px' },
-    inner: { maxWidth: '1160px', margin: '0 auto', padding: '56px 32px 40px' },
+    inner: { maxWidth: '1280px', margin: '0 auto', padding: '56px 32px 40px' },
     cols: { display: 'grid', gap: '32px' },
     wordmark: {
       fontFamily: 'var(--rd-font-display)', fontWeight: 700, fontSize: '26px',

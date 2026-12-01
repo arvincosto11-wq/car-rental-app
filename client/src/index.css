@@ -1779,7 +1779,13 @@ body.dark .rd-home {
 .rd-home button { font: inherit; }
 .rd-home *:focus-visible { outline: 2px solid var(--rd-accent-text); outline-offset: 2px; }
 
-.rd-hero { display: grid; grid-template-columns: 1fr 1.02fr; gap: 48px; align-items: center; }
+/* The vehicle stack caps itself at 600px wide, so the only way to make it
+   bigger is to give it a column that reaches the cap. 1.3fr of a 1280
+   page does: the stack gets its full 600 instead of the 529 it had, and
+   the headline keeps just over 500 to wrap in. Widening the column inside
+   a 1160 page would have hit the cap only by squeezing the headline to
+   448, which is three words a line at this type size. */
+.rd-hero { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
 /* The strip the search card is allowed to overlap. The card is pulled up
    58px; this reserves more than that below the paragraph so it can never
    land on a line of text, however the headline happens to wrap. */
@@ -1789,7 +1795,6 @@ body.dark .rd-home {
    the one thing on it that is clickable. */
 .rd-hero-copy { padding-bottom: 0; }
 .rd-hero-stack { min-width: 0; }
-.rd-scene { height: 260px; }
 .rd-h1 { font-size: 68px; }
 .rd-h2 { font-size: 46px; }
 .rd-search-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 14px; align-items: end; }
@@ -1826,7 +1831,6 @@ body.dark .rd-home {
   .rd-search { order: 2; }
   .rd-trust { order: 3; }
   .rd-hero-stack { order: 4; margin-top: 28px; }
-  .rd-scene { height: 180px; }
   .rd-h1 { font-size: 44px; line-height: 1.06; }
   .rd-h2 { font-size: 34px; }
   .rd-search { margin: 20px 0 0 !important; }

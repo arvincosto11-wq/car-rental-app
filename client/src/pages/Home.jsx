@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useUIFeedback } from '../context/UIFeedbackContext';
-import DesertScene from '../components/home/DesertScene';
 import StackedCarCarousel from '../components/StackedCarCarousel';
 import HomeFooter from '../components/home/HomeFooter';
 import HOME_ICONS from '../components/home/desertIcons';
@@ -96,7 +95,7 @@ const Home = () => {
     // The top padding clears the navbar, which on the homepage alone is
     // position:fixed and transparent — the old hero was built to sit under
     // it. Without this the city pill lands on top of the nav links.
-    section: { maxWidth: '1160px', margin: '0 auto', padding: '104px 32px 0' },
+    section: { maxWidth: '1280px', margin: '0 auto', padding: '104px 32px 0' },
 
     cityPill: {
       display: 'inline-flex', alignItems: 'center', gap: '8px',
@@ -148,8 +147,7 @@ const Home = () => {
       padding: '8px 16px', fontWeight: 600, fontSize: '15px',
     },
 
-    scenery: { maxWidth: '1160px', margin: '64px auto 0', padding: '0 32px' },
-    steps: { maxWidth: '1160px', margin: '88px auto 0', padding: '0 32px' },
+    steps: { maxWidth: '1280px', margin: '88px auto 0', padding: '0 32px' },
     stepsHead: { textAlign: 'center', maxWidth: '620px', margin: '0 auto 36px' },
     h2: {
       fontFamily: 'var(--rd-font-display)', fontWeight: 600, lineHeight: 1.1,
@@ -293,14 +291,6 @@ const Home = () => {
           <span style={s.chip}><Icon name="receipt" /><span>No hidden fees</span></span>
           <span style={s.chip}><Icon name="clock" /><span>Open {BRAND.hours}</span></span>
         </div>
-      </section>
-
-      {/* The desert, kept from the approved direction but given a job
-          rather than a column: it is the band between the search and the
-          steps, and the page's one piece of weather. Shorter than the
-          hero version was, because it is scenery now and not the subject. */}
-      <section style={s.scenery} aria-hidden="true">
-        <DesertScene isDark={isDark} className="rd-scene" />
       </section>
 
       <section style={s.steps} id="how-it-works">

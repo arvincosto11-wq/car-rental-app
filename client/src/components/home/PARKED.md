@@ -26,6 +26,13 @@ What each one was doing, so the next version does not lose it:
   `GET /cars/reviews/featured`. That endpoint now has no caller in the browser.
   It stays on the server for the same reason these files stay here.
 
+`DesertScene.jsx` is parked too, as of the same day. The approved direction
+put an illustrated desert beside the headline; the vehicle stack went back
+there instead, and the desert ran for a few hours as a band between the search
+and the steps before that was dropped as well. The drawing is good and it is
+the direction's own artwork, so it stays on disk: a band, a page header or a
+link preview could still want it. Nothing imports it today.
+
 One behaviour went with them and is worth knowing about: the old homepage used
 `useScrollMemory`, because the page grew by about 900px when the reviews
 arrived and somebody's scroll position had to survive that. The new page has no
