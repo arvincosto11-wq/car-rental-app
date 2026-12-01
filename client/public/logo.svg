@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="RentDrive">
-  <!-- A gold tile with a dark glyph, rather than a line drawing on a
-       transparent ground. The mark sits on a white navbar, a near-black
-       admin sidebar and a photograph, and a single-colour outline cannot
-       hold all three. -->
-  <rect width="48" height="48" rx="12" fill="#b8790a"/>
-  <!-- A road running to a vanishing point: the shortest way to draw
-       "drive" without drawing a car. -->
-  <g fill="none" stroke="#17130e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M13 37 L21 13"/>
-    <path d="M35 37 L27 13"/>
-    <path d="M24 34 L24 30" stroke-width="2.8"/>
-    <path d="M24 25.5 L24 22" stroke-width="2.4"/>
-    <path d="M24 18.5 L24 16" stroke-width="2"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="RentDrive"><title>RentDrive</title><style>.f-INK{fill:#17130e}.s-INK{stroke:#17130e}.f-GOLD{fill:#b8790a}.s-GOLD{stroke:#b8790a}.f-TILE{fill:#b8790a}.s-TILE{stroke:#b8790a}.f-ON{fill:#17130e}.s-ON{stroke:#17130e}@media (prefers-color-scheme:dark){.f-INK{fill:#f4eee3}.s-INK{stroke:#f4eee3}.f-GOLD{fill:#e8a100}.s-GOLD{stroke:#e8a100}.f-TILE{fill:#e8a100}.s-TILE{stroke:#e8a100}.f-ON{fill:#17130e}.s-ON{stroke:#17130e}}</style><g><path class="f-TILE" d="M9.2 4.3 C20 3.7 30 4.3 39 4.1 C42.7 4.1 43.9 5.4 44 9.1 C44.3 20 43.6 30 43.9 39 C43.9 42.7 42.6 43.9 38.9 44 C29 44.4 19 43.7 9 44 C5.3 44 4.1 42.8 4.1 39 C3.8 30 4.4 20 4.1 9 C4.1 5.5 5.5 4.2 9.2 4.3 Z" style=""/><g transform="translate(24 24) scale(0.8) translate(-24 -27.3)"><path class="s-ON" d="M9.9 34 L6.3 34 C5.1 34 4.5 33.3 4.4 32.1 C4.1 28.6 5.6 27 9.2 26.1 L13.1 18.4 C14.1 16.5 15.9 15.6 18.4 15.6 L28.6 15.5 C31.1 15.5 32.9 16.6 34.4 18.9 L38.1 25.7 C41.9 26.4 43.9 27.7 43.7 30.9 L43.5 32.3 C43.4 33.4 42.7 34 41.6 34 L38.9 34 M29.8 34 L19.1 34" style="fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round" /><path class="s-ON" d="M9.9 34.4 C9.8 31.9 11.9 29.8 14.5 29.9 C17.1 29.8 19.2 32 19.1 34.5 C19.1 37 17 39.1 14.4 39 C11.9 39.1 9.8 37 9.9 34.4 Z" style="fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round" /><path class="s-ON" d="M29.7 34.5 C29.6 32 31.8 29.8 34.3 29.9 C36.9 29.9 39 32 38.9 34.5 C39 37 36.9 39.1 34.3 39 C31.7 39.1 29.6 37 29.7 34.5 Z" style="fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round" /></g></g></svg>

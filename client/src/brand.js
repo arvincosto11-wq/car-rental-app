@@ -86,6 +86,14 @@ export const BRAND = {
   // no small rental business keeps and a customer can hold you to.
   hours: '7am to 8pm, seven days a week',
 
+  // The square mark: a gold tile with the hand-drawn car on it.
+  //
+  // Square because every place that shows it is small and round — 28px in
+  // the admin sidebar, 30px in the footer, 36px on the admin sign-in, 72px
+  // on the auth panel, all cropped to a circle. The horizontal lockup that
+  // pairs the car with the wordmark is in public/logo-wordmark.svg (and a
+  // -dark twin) and nothing uses it yet; it is there for a header, an
+  // email banner or a link preview when one of those is built.
   logo: '/logo.svg',
 
   // What the footer says beneath the copyright line.
