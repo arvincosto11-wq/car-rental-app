@@ -33,12 +33,12 @@ const PayoutSummary = ({ rows }) => {
     .filter(Boolean)
     .sort((a, b) => new Date(a) - new Date(b))[0];
 
-  const card = isDark ? '#242526' : '#ffffff';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
-  const line = isDark ? '#3a3b3c' : '#e5e7eb';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const card = 'var(--rd-surface)';
+  const inset = 'var(--rd-sunk)';
+  const line = 'var(--rd-line)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
   const green = isDark ? '#6fcf8f' : '#15803d';

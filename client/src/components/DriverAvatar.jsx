@@ -32,7 +32,7 @@ const DriverAvatar = ({ driver, isDark, size = 34 }) => {
     fontSize: `${Math.max(10, Math.round(size * 0.36))}px`,
     fontWeight: '700',
     letterSpacing: '0.02em',
-    border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+    border: `1px solid ${'var(--rd-line)'}`,
     background: isDark ? GOLD_TINT_DARK : GOLD_TINT,
     color: isDark ? GOLD_DARK : GOLD,
     overflow: 'hidden',

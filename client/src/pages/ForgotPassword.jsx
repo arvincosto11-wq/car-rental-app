@@ -84,11 +84,11 @@ const ForgotPassword = () => {
   const styles = {
     container: {
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: isDark ? '#18191a' : '#f9fafb', padding: '40px 16px',
+      background: 'var(--rd-sunk)', padding: '40px 16px',
     },
     card: {
       display: 'flex', width: '100%', maxWidth: '900px', borderRadius: '20px', overflow: 'hidden',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: `1px solid ${'var(--rd-line)'}`,
       boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 20px 60px rgba(0,0,0,0.08)',
     },
     panel: {
@@ -97,14 +97,14 @@ const ForgotPassword = () => {
       background: isDark
         ? 'linear-gradient(160deg, #242526 0%, #18191a 100%)'
         : 'linear-gradient(160deg, #e3efe0 0%, #fff 100%)',
-      borderRight: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      borderRight: `1px solid ${'var(--rd-line)'}`,
     },
     formSide: {
       flex: 1, minWidth: 0, padding: '48px 40px',
-      background: isDark ? '#242526' : '#fff',
+      background: 'var(--rd-surface)',
     },
-    title: { fontSize: '24px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
-    subtitle: { fontSize: '14px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '24px' },
+    title: { fontSize: '24px', fontWeight: '600', color: 'var(--rd-ink)', marginBottom: '4px' },
+    subtitle: { fontSize: '14px', color: 'var(--rd-ink-muted)', marginBottom: '24px' },
     error: {
       background: isDark ? 'rgba(220,38,38,0.15)' : '#fef2f2', color: isDark ? '#fca5a5' : '#dc2626',
       padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px',
@@ -114,16 +114,16 @@ const ForgotPassword = () => {
       padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px',
     },
     field: { marginBottom: '16px' },
-    label: { display: 'block', fontSize: '13px', color: isDark ? '#b0b3b8' : '#374151', marginBottom: '6px', fontWeight: '500' },
+    label: { display: 'block', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px', fontWeight: '500' },
     input: {
-      width: '100%', padding: '10px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px',
-      fontSize: '14px', outline: 'none', boxSizing: 'border-box', background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      width: '100%', padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px',
+      fontSize: '14px', outline: 'none', boxSizing: 'border-box', background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     btn: {
       width: '100%', padding: '11px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD,
       border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: '500', cursor: 'pointer', marginTop: '8px',
     },
-    footer: { textAlign: 'center', fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '20px' },
+    footer: { textAlign: 'center', fontSize: '13px', color: 'var(--rd-ink-muted)', marginTop: '20px' },
     footerLink: { color: goldInk(isDark), textDecoration: 'none', fontWeight: '500' },
   };
 
@@ -172,12 +172,12 @@ const ForgotPassword = () => {
             </button>
             <div style={styles.field}>
               <label style={styles.label} htmlFor="fp-new-password">New Password</label>
-              <PasswordInput id="fp-new-password" style={styles.input} isDark={isDark} minLength={8}
+              <PasswordInput id="fp-new-password" style={styles.input} minLength={8}
                 value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
             </div>
             <div style={styles.field}>
               <label style={styles.label} htmlFor="fp-confirm-password">Confirm New Password</label>
-              <PasswordInput id="fp-confirm-password" style={styles.input} isDark={isDark} minLength={8}
+              <PasswordInput id="fp-confirm-password" style={styles.input} minLength={8}
                 value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
             </div>
             <button type="submit" style={styles.btn} disabled={loading}>

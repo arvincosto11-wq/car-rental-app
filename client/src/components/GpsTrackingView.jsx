@@ -160,19 +160,19 @@ const GpsTrackingView = () => {
     livePill: (ok) => ({
       display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '7px 14px', borderRadius: '20px',
       fontSize: '12px', fontWeight: '600', whiteSpace: 'nowrap',
-      background: ok ? (isDark ? 'rgba(22,163,74,0.18)' : '#dcfce7') : (isDark ? '#3a3b3c' : '#e5e7eb'),
-      color: ok ? (isDark ? '#4ade80' : '#15803d') : (isDark ? '#b0b3b8' : '#6b7280'),
+      background: ok ? (isDark ? 'rgba(22,163,74,0.18)' : '#dcfce7') : ('var(--rd-line)'),
+      color: ok ? (isDark ? '#4ade80' : '#15803d') : ('var(--rd-ink-muted)'),
     }),
     liveDot: (ok) => ({
       width: '8px', height: '8px', borderRadius: '50%', flexShrink: 0,
-      background: ok ? '#16a34a' : (isDark ? '#8a8d91' : '#9ca3af'),
+      background: ok ? '#16a34a' : ('var(--rd-ink-faint)'),
     }),
     chips: { display: 'flex', gap: '8px', flexWrap: 'wrap' },
     chip: (active) => ({
       fontSize: '12px', fontWeight: '600', padding: '7px 14px', borderRadius: '20px', cursor: 'pointer',
-      border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
-      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : (isDark ? '#242526' : '#fff'),
-      color: active ? goldInk(isDark) : (isDark ? '#b0b3b8' : '#6b7280'),
+      border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-line)')}`,
+      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : ('var(--rd-surface)'),
+      color: active ? goldInk(isDark) : ('var(--rd-ink-muted)'),
     }),
     chipCount: { marginLeft: '5px', opacity: 0.75, fontVariantNumeric: 'tabular-nums' },
     notice: {
@@ -181,12 +181,12 @@ const GpsTrackingView = () => {
       color: isDark ? '#e8c463' : '#8a6d1a', fontSize: '13px', marginBottom: '16px',
     },
     searchInput: {
-      width: '100%', padding: '9px 12px', marginBottom: '10px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      width: '100%', padding: '9px 12px', marginBottom: '10px', border: `1px solid ${'var(--rd-line-strong)'}`,
       borderRadius: '8px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', flexShrink: 0,
-      background: isDark ? '#242526' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      background: 'var(--rd-surface)', color: 'var(--rd-ink)',
     },
     layout: { display: 'grid', gridTemplateColumns: '1fr 320px', gap: '16px', alignItems: 'start' },
-    mapWrap: { height: '520px', borderRadius: '12px', overflow: 'hidden', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}` },
+    mapWrap: { height: '520px', borderRadius: '12px', overflow: 'hidden', border: `1px solid ${'var(--rd-line)'}` },
     // Search sits inside this panel (above the scrollable card stack)
     // rather than spanning the whole width above the map too, since it's
     // really filtering the list someone is scanning — the map just
@@ -194,7 +194,7 @@ const GpsTrackingView = () => {
     // scrolling region so the input doesn't scroll away with the cards.
     listPanel: {
       display: 'flex', flexDirection: 'column',
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '12px', padding: '10px',
     },
     list: {
@@ -203,22 +203,22 @@ const GpsTrackingView = () => {
     card: (active) => ({
       textAlign: 'left', padding: '10px 12px', borderRadius: '10px', cursor: 'pointer',
       border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : 'transparent'}`,
-      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : (isDark ? '#18191a' : '#f9fafb'),
+      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : ('var(--rd-sunk)'),
     }),
     cardTop: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px' },
-    cardName: { fontSize: '13px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    cardName: { fontSize: '13px', fontWeight: '600', color: 'var(--rd-ink)' },
     // Two vehicles of the same make and model were two identical rows
     // before this — the plate is the only thing that tells them apart.
     cardPlate: {
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.05em',
-      color: isDark ? '#b0b3b8' : '#6b7280', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap',
+      color: 'var(--rd-ink-muted)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap',
     },
-    cardMeta: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '3px', fontVariantNumeric: 'tabular-nums' },
+    cardMeta: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '3px', fontVariantNumeric: 'tabular-nums' },
     pills: { display: 'flex', gap: '4px', flexWrap: 'wrap', marginTop: '6px' },
     pill: (mock) => ({
       fontSize: '10px', fontWeight: '600', padding: '2px 8px',
-      borderRadius: '20px', background: mock ? (isDark ? '#3a3b3c' : '#e5e7eb') : '#16a34a',
-      color: mock ? (isDark ? '#b0b3b8' : '#6b7280') : '#fff',
+      borderRadius: '20px', background: mock ? ('var(--rd-line)') : '#16a34a',
+      color: mock ? ('var(--rd-ink-muted)') : '#fff',
     }),
     idlePill: {
       fontSize: '10px', fontWeight: '600', padding: '2px 8px', borderRadius: '20px',
@@ -231,13 +231,13 @@ const GpsTrackingView = () => {
     // actually has the car out, a separate axis of information.
     statusPill: (rented) => ({
       fontSize: '10px', fontWeight: '600', padding: '2px 8px',
-      borderRadius: '20px', background: rented ? (isDark ? '#1e40af' : '#dbeafe') : (isDark ? '#3a3b3c' : '#e5e7eb'),
-      color: rented ? (isDark ? '#bfdbfe' : '#1e40af') : (isDark ? '#b0b3b8' : '#6b7280'),
+      borderRadius: '20px', background: rented ? (isDark ? '#1e40af' : '#dbeafe') : ('var(--rd-line)'),
+      color: rented ? (isDark ? '#bfdbfe' : '#1e40af') : ('var(--rd-ink-muted)'),
     }),
     popRows: { display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '3px 12px', margin: '8px 0 0', fontSize: '11.5px' },
     popKey: { color: '#6b7280' },
     popVal: { margin: 0, textAlign: 'right', fontVariantNumeric: 'tabular-nums' },
-    empty: { padding: '40px 20px', textAlign: 'center', color: isDark ? '#b0b3b8' : '#6b7280', fontSize: '14px' },
+    empty: { padding: '40px 20px', textAlign: 'center', color: 'var(--rd-ink-muted)', fontSize: '14px' },
   };
 
   if (loading) {

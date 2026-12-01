@@ -27,9 +27,9 @@ const AvailabilityStrip = ({
   pricePerDay, days, discount, total, longRentalRule, nextFree,
 }) => {
   const gold = isDark ? GOLD_DARK : GOLD;
-  const border = isDark ? '#3a3b3c' : '#e5e7eb';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#6b7280';
+  const border = 'var(--rd-line)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
 
   const today = midnight(new Date());
   const spans = busySpansFrom(bookedRanges);
@@ -58,7 +58,7 @@ const AvailabilityStrip = ({
   const s = {
     card: {
       padding: '18px', borderRadius: '16px', border: `1px solid ${border}`,
-      background: isDark ? '#242526' : '#fff',
+      background: 'var(--rd-surface)',
       display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0,
     },
     head: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px' },
@@ -104,7 +104,7 @@ const AvailabilityStrip = ({
     sw: (bg) => ({ width: '12px', height: '12px', borderRadius: '4px', background: bg, flexShrink: 0 }),
     sum: {
       marginTop: 'auto', padding: '12px 14px', borderRadius: '10px',
-      background: isDark ? '#1e1f20' : '#f6f7f8',
+      background: 'var(--rd-sunk)',
       fontSize: '13px', display: 'flex', gap: '12px', alignItems: 'center',
     },
     sumLeft: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' },
@@ -119,7 +119,7 @@ const AvailabilityStrip = ({
     },
     cta: (ready) => ({
       minHeight: '48px', borderRadius: '12px', border: 'none',
-      background: ready ? gold : (isDark ? '#3a3b3c' : '#e5e7eb'),
+      background: ready ? gold : ('var(--rd-line)'),
       color: ready ? ON_GOLD : text2,
       fontFamily: 'inherit', fontSize: '15px', fontWeight: '700',
       cursor: ready ? 'pointer' : 'not-allowed',

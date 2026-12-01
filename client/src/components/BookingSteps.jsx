@@ -18,25 +18,25 @@ const BookingSteps = ({ steps, currentStep, onStepClick, isDark }) => {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       fontSize: '12px', fontWeight: '800',
       background: state === 'upcoming' ? 'transparent' : gold,
-      color: state === 'upcoming' ? (isDark ? '#8a8d91' : '#9ca3af') : ON_GOLD,
-      border: state === 'upcoming' ? `2px solid ${isDark ? '#3a3b3c' : '#d1d5db'}` : 'none',
+      color: state === 'upcoming' ? ('var(--rd-ink-faint)') : ON_GOLD,
+      border: state === 'upcoming' ? `2px solid ${'var(--rd-line-strong)'}` : 'none',
       // A soft ring marks where you are now, without a second colour.
       boxShadow: state === 'active' ? `0 0 0 4px ${isDark ? GOLD_TINT_DARK : GOLD_TINT}` : 'none',
     }),
     num: (state) => ({
       display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.16em',
       textTransform: 'uppercase',
-      color: state === 'active' ? gold : (isDark ? '#6b7280' : '#9ca3af'),
+      color: state === 'active' ? gold : ('var(--rd-ink-faint)'),
     }),
     label: (state) => ({
       display: 'block',
       fontSize: '13.5px', fontWeight: state === 'active' ? '700' : '600',
-      color: state === 'upcoming' ? (isDark ? '#8a8d91' : '#9ca3af') : (isDark ? '#e4e6eb' : '#1a1a1a'),
+      color: state === 'upcoming' ? ('var(--rd-ink-faint)') : ('var(--rd-ink)'),
     }),
-    desc: { fontSize: '11.5px', lineHeight: 1.45, color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '2px' },
+    desc: { fontSize: '11.5px', lineHeight: 1.45, color: 'var(--rd-ink-faint)', marginTop: '2px' },
     connector: (done) => ({
       width: '2px', height: '26px', margin: '4px 0 4px 14px', borderRadius: '2px',
-      background: done ? gold : (isDark ? '#3a3b3c' : '#d1d5db'),
+      background: done ? gold : ('var(--rd-line-strong)'),
     }),
   };
 

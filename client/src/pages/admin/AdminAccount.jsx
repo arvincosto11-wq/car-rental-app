@@ -644,7 +644,7 @@ const AdminAccount = () => {
                       <label style={s.label} htmlFor="aa-email-pw">
                         Your current password
                         <PasswordInput
-                          id="aa-email-pw" style={s.input} isDark={isDark} required
+                          id="aa-email-pw" style={s.input} required
                           value={emailForm.currentPassword}
                           onChange={(e) => setEmailForm({ ...emailForm, currentPassword: e.target.value })}
                         />
@@ -737,7 +737,7 @@ const AdminAccount = () => {
                       <label style={s.label} htmlFor="aa-cur-pw">
                         Current password
                         <PasswordInput
-                          id="aa-cur-pw" style={s.input} isDark={isDark} required
+                          id="aa-cur-pw" style={s.input} required
                           value={pwForm.currentPassword}
                           onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })}
                         />
@@ -745,7 +745,7 @@ const AdminAccount = () => {
                       <label style={s.label} htmlFor="aa-new-pw">
                         New password
                         <PasswordInput
-                          id="aa-new-pw" style={s.input} isDark={isDark} required
+                          id="aa-new-pw" style={s.input} required
                           value={pwForm.newPassword}
                           onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
                         />
@@ -753,7 +753,7 @@ const AdminAccount = () => {
                       <label style={s.label} htmlFor="aa-confirm-pw">
                         Confirm new password
                         <PasswordInput
-                          id="aa-confirm-pw" style={s.input} isDark={isDark} required
+                          id="aa-confirm-pw" style={s.input} required
                           value={pwForm.confirmPassword}
                           onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })}
                         />

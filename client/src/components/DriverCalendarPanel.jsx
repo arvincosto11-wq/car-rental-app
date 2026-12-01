@@ -121,26 +121,26 @@ const DriverCalendarPanel = ({ driver, isDark, onClose, onChanged }) => {
     // scrolls — otherwise the × scrolls off the top with the header, which
     // is exactly what it did.
     card: {
-      background: isDark ? '#242526' : '#fff', borderRadius: '12px',
+      background: 'var(--rd-surface)', borderRadius: '12px',
       maxWidth: '560px', width: '100%', maxHeight: '88vh', position: 'relative',
       display: 'flex', flexDirection: 'column', overflow: 'hidden',
     },
     body: { padding: '22px', overflowY: 'auto', flex: 1, minHeight: 0 },
     head: { display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' },
-    title: { fontSize: '17px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    sub: { fontSize: '12.5px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '2px' },
+    title: { fontSize: '17px', fontWeight: '700', color: 'var(--rd-ink)' },
+    sub: { fontSize: '12.5px', color: 'var(--rd-ink-muted)', marginTop: '2px' },
     sectionTitle: {
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
-      color: isDark ? '#8a8d91' : '#9ca3af', margin: '18px 0 8px',
+      color: 'var(--rd-ink-faint)', margin: '18px 0 8px',
     },
     row: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
-      padding: '10px 0', fontSize: '13px', borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`,
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      padding: '10px 0', fontSize: '13px', borderBottom: `1px solid ${'var(--rd-chip)'}`,
+      color: 'var(--rd-ink)',
     },
-    rowSub: { fontSize: '11.5px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '2px' },
-    empty: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', padding: '10px 0' },
-    chosen: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', margin: '0 0 4px' },
+    rowSub: { fontSize: '11.5px', color: 'var(--rd-ink-faint)', marginTop: '2px' },
+    empty: { fontSize: '13px', color: 'var(--rd-ink-muted)', padding: '10px 0' },
+    chosen: { fontSize: '13px', color: 'var(--rd-ink-muted)', margin: '0 0 4px' },
     // The chosen days read as one object you can put down again, rather
     // than a sentence with a word underlined in it.
     chosenRow: {
@@ -149,19 +149,19 @@ const DriverCalendarPanel = ({ driver, isDark, onClose, onChanged }) => {
       border: `1px solid ${gold}`,
       background: isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)',
     },
-    chosenDates: { fontSize: '13px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    chosenDates: { fontSize: '13px', fontWeight: '700', color: 'var(--rd-ink)' },
     clearBtn: {
       width: '20px', height: '20px', lineHeight: '18px', padding: 0, borderRadius: '50%',
       border: 'none', cursor: 'pointer', fontSize: '14px',
-      background: isDark ? '#3a3b3c' : '#e5e7eb',
+      background: 'var(--rd-line)',
       color: isDark ? '#e4e6eb' : '#4b5563',
     },
     grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '10px', marginTop: '10px' },
-    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: isDark ? '#e4e6eb' : '#374151' },
+    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: 'var(--rd-ink)' },
     input: {
       width: '100%', padding: '8px 10px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', outline: 'none',
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', outline: 'none',
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     btn: {
       marginTop: '12px', padding: '9px 16px', borderRadius: '8px', border: 'none', fontSize: '13px',
@@ -171,8 +171,8 @@ const DriverCalendarPanel = ({ driver, isDark, onClose, onChanged }) => {
     putBack: {
       flexShrink: 0, padding: '5px 12px', borderRadius: '999px', fontSize: '12px', fontWeight: '700',
       cursor: 'pointer', background: 'transparent',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
-      color: isDark ? '#b0b3b8' : '#6b7280',
+      border: `1px solid ${'var(--rd-line)'}`,
+      color: 'var(--rd-ink-muted)',
     },
   };
 

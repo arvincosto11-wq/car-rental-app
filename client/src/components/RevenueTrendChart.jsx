@@ -33,9 +33,10 @@ const formatShort = (n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : `${Math.rou
 // than a month in progress — the rich version would state four things there
 // that are not true. Everything below defaults to the original behaviour,
 // so that page renders exactly as it did.
+// No isDark: the axis, grid and label colours are tokens, and the bar
+// colours were always passed in by whoever drew the chart.
 const RevenueTrendChart = ({
   data,
-  isDark,
   barColor,
   barColorHover,
   formatValue,
@@ -102,10 +103,10 @@ const RevenueTrendChart = ({
   // never rounds down, so the top is always at least the peak.
   const step = detailed ? niceMax(maxValue / 4) : 0;
   const scaleMax = detailed ? step * 4 : niceMax(maxValue);
-  const gridColor = isDark ? '#3a3b3c' : '#e5e7eb';
-  const axisTextColor = isDark ? '#8a8d91' : '#9ca3af';
-  const labelColor = isDark ? '#e4e6eb' : '#1a1a1a';
-  const mutedLabelColor = isDark ? '#b0b3b8' : '#4b5563';
+  const gridColor = 'var(--rd-line)';
+  const axisTextColor = 'var(--rd-ink-faint)';
+  const labelColor = 'var(--rd-ink)';
+  const mutedLabelColor = 'var(--rd-ink-muted)';
 
   const bandWidth = chartW / data.length;
   const barWidth = Math.min(detailed ? 44 : 24, bandWidth - 10);
@@ -154,7 +155,7 @@ const RevenueTrendChart = ({
           <rect
             x={padLeft + (chartW - 300) / 2} y={padTop + chartH / 2 - 15}
             width="300" height="30" rx="8"
-            fill={isDark ? '#242526' : '#ffffff'} stroke={gridColor} strokeWidth={1}
+            fill={'var(--rd-surface)'} stroke={gridColor} strokeWidth={1}
           />
           <text x={padLeft + chartW / 2} y={padTop + chartH / 2 + 4} textAnchor="middle" fontSize="12" fill={mutedLabelColor}>
             {emptyMessage}
@@ -223,8 +224,8 @@ const RevenueTrendChart = ({
 
             {isActive && (
               <g>
-                <rect x={Math.min(Math.max(x + barWidth / 2 - 42, padLeft), width - padRight - 84)} y={Math.max(y - 32, padTop)} width="84" height="24" rx="6" fill={isDark ? '#e4e6eb' : '#1a1a1a'} />
-                <text x={Math.min(Math.max(x + barWidth / 2, padLeft + 42), width - padRight - 42)} y={Math.max(y - 32, padTop) + 16} textAnchor="middle" fontSize="11" fontWeight="700" fill={isDark ? '#18191a' : '#ffffff'}>
+                <rect x={Math.min(Math.max(x + barWidth / 2 - 42, padLeft), width - padRight - 84)} y={Math.max(y - 32, padTop)} width="84" height="24" rx="6" fill={'var(--rd-ink)'} />
+                <text x={Math.min(Math.max(x + barWidth / 2, padLeft + 42), width - padRight - 42)} y={Math.max(y - 32, padTop) + 16} textAnchor="middle" fontSize="11" fontWeight="700" fill={'var(--rd-bg)'}>
                   {format(d.value)}
                 </text>
               </g>

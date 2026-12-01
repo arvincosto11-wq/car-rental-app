@@ -89,11 +89,11 @@ const BeforeYouConfirm = ({
   onCancel, onConfirm, now = new Date(),
 }) => {
   const gold = isDark ? GOLD_DARK : GOLD;
-  const border = isDark ? '#3a3b3c' : '#e5e7eb';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#6b7280';
-  const card = isDark ? '#242526' : '#fff';
-  const sunk = isDark ? '#1e1f20' : '#f6f7f8';
+  const border = 'var(--rd-line)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const card = 'var(--rd-surface)';
+  const sunk = 'var(--rd-sunk)';
   const danger = isDark ? '#f28b82' : '#b91c1c';
   const dangerSoft = isDark ? 'rgba(242,139,130,0.12)' : '#fdecec';
 

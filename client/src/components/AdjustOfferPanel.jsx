@@ -139,13 +139,13 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
       background: isDark ? GOLD_TINT_DARK : GOLD_TINT,
     },
     head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' },
-    title: { fontSize: '14px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    title: { fontSize: '14px', fontWeight: '800', color: 'var(--rd-ink)' },
     countdown: {
       display: 'inline-flex', alignItems: 'center', gap: '5px',
       fontSize: '11px', fontWeight: '800', letterSpacing: '0.02em',
       color: isDark ? GOLD_DARK : '#92400e',
     },
-    reason: { fontSize: '12.5px', lineHeight: 1.5, color: isDark ? '#b0b3b8' : '#4b5563', margin: '6px 0 0' },
+    reason: { fontSize: '12.5px', lineHeight: 1.5, color: 'var(--rd-ink-muted)', margin: '6px 0 0' },
     promoWarn: {
       margin: '10px 0 0', padding: '9px 12px', borderRadius: '9px',
       fontSize: '11.5px', lineHeight: 1.45, fontWeight: '600',
@@ -155,26 +155,26 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     },
     listLabel: {
       display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em',
-      textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#6b7280', margin: '14px 0 6px',
+      textTransform: 'uppercase', color: 'var(--rd-ink-faint)', margin: '14px 0 6px',
     },
     vehicleRow: { display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 },
     upgradeNote: {
       fontSize: '11px', lineHeight: 1.45, marginTop: '3px',
-      color: isDark ? '#8a8d91' : '#6b7280',
+      color: 'var(--rd-ink-faint)',
     },
     vehicleThumb: {
       width: '54px', height: '40px', objectFit: 'cover', borderRadius: '8px', flexShrink: 0,
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: `1px solid ${'var(--rd-line)'}`,
     },
     option: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       flexWrap: 'wrap', padding: '10px 12px', borderRadius: '9px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
-      background: isDark ? '#242526' : '#ffffff',
+      border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-surface)',
       marginBottom: '8px',
     },
-    optionDates: { fontSize: '13px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    optionPrice: { fontSize: '11.5px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '2px' },
+    optionDates: { fontSize: '13px', fontWeight: '700', color: 'var(--rd-ink)' },
+    optionPrice: { fontSize: '11.5px', color: 'var(--rd-ink-muted)', marginTop: '2px' },
     optionPriceUp: { fontSize: '11.5px', fontWeight: '700', color: isDark ? '#fca5a5' : '#b91c1c', marginTop: '2px' },
     takeBtn: {
       padding: '8px 16px', borderRadius: '8px', border: 'none', cursor: busy ? 'default' : 'pointer',
@@ -198,13 +198,13 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       flexWrap: 'wrap', marginTop: '10px',
     },
-    pickDates: { fontSize: '12.5px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    pickDates: { fontSize: '12.5px', fontWeight: '700', color: 'var(--rd-ink)' },
     timeRow: { display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '4px' },
     timeChip: (active, open) => ({
       padding: '6px 11px', borderRadius: '999px',
-      border: `1px solid ${active ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${active ? gold : ('var(--rd-line)')}`,
       background: active ? gold : 'transparent',
-      color: active ? ON_GOLD : (isDark ? '#e4e6eb' : '#1a1a1a'),
+      color: active ? ON_GOLD : ('var(--rd-ink)'),
       fontSize: '11.5px', fontWeight: active ? '800' : '600', fontFamily: 'inherit',
       cursor: open ? 'pointer' : 'not-allowed',
       opacity: open ? 1 : 0.32,
@@ -214,7 +214,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     refundRow: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       flexWrap: 'wrap', marginTop: '12px',
-      paddingTop: '12px', borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      paddingTop: '12px', borderTop: `1px solid ${'var(--rd-line)'}`,
     },
     refundBtn: {
       padding: '8px 16px', borderRadius: '8px', cursor: busy ? 'default' : 'pointer',
@@ -222,14 +222,14 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
       color: isDark ? '#f87171' : '#dc2626', fontSize: '12px', fontWeight: '800', fontFamily: 'inherit',
       opacity: busy ? 0.6 : 1,
     },
-    foot: { fontSize: '11px', lineHeight: 1.5, color: isDark ? '#8a8d91' : '#6b7280', margin: '10px 0 0' },
+    foot: { fontSize: '11px', lineHeight: 1.5, color: 'var(--rd-ink-faint)', margin: '10px 0 0' },
     checkBox: {
       padding: '14px 16px', borderRadius: '10px',
-      background: isDark ? '#242526' : '#ffffff',
+      background: 'var(--rd-surface)',
       border: `1px solid ${isDark ? '#f87171' : '#dc2626'}`,
     },
     checkTitle: { fontSize: '13px', fontWeight: '800', color: isDark ? '#fca5a5' : '#b91c1c' },
-    checkBody: { fontSize: '12px', lineHeight: 1.55, color: isDark ? '#b0b3b8' : '#4b5563', margin: '6px 0 0' },
+    checkBody: { fontSize: '12px', lineHeight: 1.55, color: 'var(--rd-ink-muted)', margin: '6px 0 0' },
     checkRow: { display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' },
     // The second way to settle a difference: as real a choice as paying
     // now, so it reads as an option rather than a way out.
@@ -241,8 +241,8 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     },
     backBtn: {
       padding: '8px 14px', borderRadius: '8px', cursor: 'pointer',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, background: 'transparent',
-      color: isDark ? '#b0b3b8' : '#6b7280', fontSize: '12px', fontWeight: '700', fontFamily: 'inherit',
+      border: `1px solid ${'var(--rd-line)'}`, background: 'transparent',
+      color: 'var(--rd-ink-muted)', fontSize: '12px', fontWeight: '700', fontFamily: 'inherit',
     },
   };
 

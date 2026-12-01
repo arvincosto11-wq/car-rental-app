@@ -76,18 +76,18 @@ const StatusDropdown = ({ value, options, onChange, isDark }) => {
     wrap: { position: 'relative', display: 'inline-block' },
     trigger: {
       display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 10px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '6px', fontSize: '12px',
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#1a1a1a', cursor: 'pointer',
+      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '6px', fontSize: '12px',
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)', cursor: 'pointer',
     },
     menu: {
       position: 'fixed', top: at?.top ?? 0, left: at?.left ?? 0, minWidth: '150px', zIndex: 1200,
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '8px', boxShadow: '0 8px 20px rgba(0,0,0,0.16)', overflow: 'hidden', padding: '4px',
     },
     item: (disabled, highlighted, color) => ({
       display: 'block', width: '100%', textAlign: 'left', padding: '7px 10px', border: 'none', borderRadius: '6px',
       background: highlighted ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : 'transparent',
-      color: disabled ? (isDark ? '#4e4f50' : '#9ca3af') : (color || (isDark ? '#e4e6eb' : '#1a1a1a')),
+      color: disabled ? ('var(--rd-ink-faint)') : (color || ('var(--rd-ink)')),
       fontWeight: color ? '600' : '400',
       fontSize: '12px', cursor: disabled ? 'not-allowed' : 'pointer',
     }),

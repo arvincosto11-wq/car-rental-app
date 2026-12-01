@@ -284,14 +284,14 @@ const Profile = () => {
   const red = isDark ? '#fca5a5' : '#b91c1c';
   const redTint = isDark ? 'rgba(220,38,38,0.12)' : '#fef2f2';
   const redLine = isDark ? 'rgba(220,38,38,0.4)' : '#fecaca';
-  const border = isDark ? '#3a3b3c' : '#e5e7eb';
-  const divider = isDark ? '#303132' : '#eef0f2';
-  const card = isDark ? '#242526' : '#ffffff';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
-  const page = isDark ? '#18191a' : '#f4f5f6';
+  const border = 'var(--rd-line)';
+  const divider = 'var(--rd-chip)';
+  const card = 'var(--rd-surface)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
+  const inset = 'var(--rd-sunk)';
+  const page = 'var(--rd-bg)';
 
   // Has anything actually been typed since Edit profile was pressed?
   // Compared field by field against what the form opened with, so leaving
@@ -397,7 +397,7 @@ const Profile = () => {
     roleTag: {
       display: 'inline-block', fontSize: '10px', fontWeight: '700', letterSpacing: '0.04em',
       textTransform: 'uppercase', padding: '3px 11px', borderRadius: '20px',
-      background: isDark ? '#3a3b3c' : '#e5e7eb', color: isDark ? '#e4e6eb' : '#374151',
+      background: 'var(--rd-line)', color: 'var(--rd-ink)',
     },
     hint: { fontSize: '12px', color: text3, margin: '6px 0 0', lineHeight: 1.5 },
 
@@ -663,17 +663,17 @@ const Profile = () => {
         <form style={s.pwForm} onSubmit={handleRequestPasswordChange}>
           <div>
             <label style={s.label} htmlFor="pw-current">Current password</label>
-            <PasswordInput id="pw-current" style={s.pwInput} value={pwForm.currentPassword} isDark={isDark}
+            <PasswordInput id="pw-current" style={s.pwInput} value={pwForm.currentPassword}
               onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })} required />
           </div>
           <div>
             <label style={s.label} htmlFor="pw-new">New password</label>
-            <PasswordInput id="pw-new" style={s.pwInput} value={pwForm.newPassword} minLength={8} isDark={isDark}
+            <PasswordInput id="pw-new" style={s.pwInput} value={pwForm.newPassword} minLength={8}
               onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })} required />
           </div>
           <div>
             <label style={s.label} htmlFor="pw-confirm">Confirm new password</label>
-            <PasswordInput id="pw-confirm" style={s.pwInput} value={pwForm.confirmPassword} minLength={8} isDark={isDark}
+            <PasswordInput id="pw-confirm" style={s.pwInput} value={pwForm.confirmPassword} minLength={8}
               onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })} required />
           </div>
           <div>

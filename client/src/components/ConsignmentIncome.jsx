@@ -96,13 +96,13 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
     }
   };
 
-  const card = isDark ? '#242526' : '#ffffff';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
-  const line = isDark ? '#3a3b3c' : '#e5e7eb';
-  const divider = isDark ? '#303132' : '#f3f4f6';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const card = 'var(--rd-surface)';
+  const inset = 'var(--rd-sunk)';
+  const line = 'var(--rd-line)';
+  const divider = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
   const goldSoft = isDark ? 'rgba(140, 192, 122,0.12)' : '#ecf3ea';
@@ -230,7 +230,7 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
     },
     splitInput: {
       width: '72px', minHeight: '34px', padding: '0 8px', borderRadius: '8px',
-      border: `1px solid ${line}`, background: isDark ? '#18191a' : '#fff',
+      border: `1px solid ${line}`, background: 'var(--rd-bg)',
       color: text, fontFamily: 'inherit', fontSize: '13px',
       fontVariantNumeric: 'tabular-nums',
     },

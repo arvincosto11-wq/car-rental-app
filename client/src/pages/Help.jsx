@@ -1,4 +1,3 @@
-import { useTheme } from '../context/ThemeContext';
 import usePageTitle from '../hooks/usePageTitle';
 import { BRAND } from '../brand';
 
@@ -47,22 +46,21 @@ const FAQS = [
 
 const Help = () => {
   usePageTitle('Help & FAQ');
-  const { isDark } = useTheme();
 
   const s = {
-    page: { minHeight: '100vh', background: isDark ? '#18191a' : '#f9fafb' },
+    page: { minHeight: '100vh', background: 'var(--rd-bg)' },
     container: { maxWidth: '760px', margin: '0 auto', padding: '48px 32px' },
-    title: { fontSize: '28px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '8px', textAlign: 'center' },
-    subtitle: { fontSize: '14px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '32px', textAlign: 'center' },
+    title: { fontSize: '28px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '8px', textAlign: 'center' },
+    subtitle: { fontSize: '14px', color: 'var(--rd-ink-muted)', marginBottom: '32px', textAlign: 'center' },
     item: {
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '10px',
       padding: '14px 18px',
       marginBottom: '10px',
     },
-    question: { fontSize: '14px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a', cursor: 'pointer', listStyle: 'none' },
-    answer: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#4b5563', lineHeight: '1.6', marginTop: '10px' },
+    question: { fontSize: '14px', fontWeight: '600', color: 'var(--rd-ink)', cursor: 'pointer', listStyle: 'none' },
+    answer: { fontSize: '13px', color: 'var(--rd-ink-muted)', lineHeight: '1.6', marginTop: '10px' },
   };
 
   return (

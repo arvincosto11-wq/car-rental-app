@@ -59,13 +59,13 @@ const ConditionPhotos = ({ id, label, photos, onChange, isDark, disabled }) => {
   const s = {
     label: {
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
-      color: isDark ? '#8a8d91' : '#9ca3af', margin: '12px 0 7px',
+      color: 'var(--rd-ink-faint)', margin: '12px 0 7px',
     },
     drop: {
       position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
       padding: '12px', borderRadius: '10px', cursor: disabled || busy ? 'default' : 'pointer',
-      border: `1px dashed ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      color: isDark ? '#b0b3b8' : '#6b7280', fontSize: '12px',
+      border: `1px dashed ${'var(--rd-line-strong)'}`,
+      color: 'var(--rd-ink-muted)', fontSize: '12px',
       opacity: disabled ? 0.5 : 1,
     },
     input: {
@@ -76,7 +76,7 @@ const ConditionPhotos = ({ id, label, photos, onChange, isDark, disabled }) => {
     thumbWrap: { position: 'relative', width: '86px', height: '64px' },
     thumb: {
       width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, cursor: 'zoom-in',
+      border: `1px solid ${'var(--rd-line)'}`, cursor: 'zoom-in',
     },
     remove: {
       position: 'absolute', top: '-6px', right: '-6px', width: '20px', height: '20px',

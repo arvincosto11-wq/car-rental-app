@@ -52,31 +52,31 @@ const DiscountsPanel = ({ cars, isDark, onClose, onCarUpdated, ruleCount, onRule
     },
     card: {
       position: 'relative', width: '100%', maxWidth: '580px', outline: 'none',
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '16px', padding: '24px',
     },
-    title: { fontSize: '17px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', paddingRight: '40px' },
+    title: { fontSize: '17px', fontWeight: '700', color: 'var(--rd-ink)', paddingRight: '40px' },
     // A single sunken strip with the selected tab raised out of it — reads as
     // "one of these two", which separate buttons wouldn't.
     tabList: {
       display: 'grid', gridTemplateColumns: `repeat(${TABS.length}, 1fr)`, gap: '4px',
       padding: '4px', margin: '16px 0 18px', borderRadius: '12px',
-      background: isDark ? '#18191a' : '#f3f4f6', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)', border: `1px solid ${'var(--rd-line)'}`,
     },
     tab: (active) => ({
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '7px',
       padding: '9px 12px', borderRadius: '9px', border: 'none', cursor: 'pointer',
       fontSize: '13px', fontWeight: '700', fontFamily: 'inherit',
       background: active ? (isDark ? '#3a3b3c' : '#fff') : 'transparent',
-      color: active ? (isDark ? '#e4e6eb' : '#1a1a1a') : (isDark ? '#8a8d91' : '#6b7280'),
+      color: active ? ('var(--rd-ink)') : ('var(--rd-ink-faint)'),
       boxShadow: active ? (isDark ? '0 1px 3px rgba(0,0,0,0.4)' : '0 1px 3px rgba(0,0,0,0.1)') : 'none',
       transition: 'background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease',
     }),
     count: (active) => ({
       minWidth: '20px', height: '20px', padding: '0 6px', borderRadius: '999px',
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '800',
-      background: active ? gold : (isDark ? '#3a3b3c' : '#e5e7eb'),
-      color: active ? ON_GOLD : (isDark ? '#b0b3b8' : '#4b5563'),
+      background: active ? gold : ('var(--rd-line)'),
+      color: active ? ON_GOLD : ('var(--rd-ink-muted)'),
     }),
   };
 

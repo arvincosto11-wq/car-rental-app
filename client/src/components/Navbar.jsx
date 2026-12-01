@@ -82,9 +82,9 @@ const Navbar = () => {
   // (and can be near-white in light mode), always use the normal
   // theme-aware colors instead, or light-mode text would render invisibly
   // white-on-white while the navbar is still transparent at the top.
-  const textColor = isDark ? '#e4e6eb' : '#1a1a1a';
-  const mutedColor = isDark ? '#b0b3b8' : '#4b5563';
-  const btnBg = isDark ? '#242526' : '#f9fafb';
+  const textColor = 'var(--rd-ink)';
+  const mutedColor = 'var(--rd-ink-muted)';
+  const btnBg = 'var(--rd-sunk)';
   // The accent. One value per role, no longer one per route.
   //
   // These were conditional on isHome for a few hours, while the homepage
@@ -102,9 +102,9 @@ const Navbar = () => {
   const onAccent = ON_GOLD;
   const accentInk = goldInk(isDark);
 
-  const btnBorder = isDark ? '#3a3b3c' : '#d1d5db';
-  const menuBg = isDark ? '#242526' : '#fff';
-  const menuBorder = isDark ? '#3a3b3c' : '#e5e7eb';
+  const btnBorder = 'var(--rd-line-strong)';
+  const menuBg = 'var(--rd-surface)';
+  const menuBorder = 'var(--rd-line)';
 
   const navLinkStyle = {
     textDecoration: 'none',
@@ -115,10 +115,10 @@ const Navbar = () => {
   };
   const mobileLinkStyle = {
     textDecoration: 'none',
-    color: isDark ? '#b0b3b8' : '#4b5563',
+    color: 'var(--rd-ink-muted)',
     fontSize: '14px',
     padding: '10px 0',
-    borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`,
+    borderBottom: `1px solid ${'var(--rd-chip)'}`,
   };
   const navBadgeStyle = {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -147,13 +147,11 @@ const Navbar = () => {
       right: 0,
       zIndex: 100,
       borderBottom: transparent ? 'none' : `1px solid ${isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.07)'}`,
-      // Frosted rather than solid, so content dissolves as it scrolls under
-      // the bar instead of disappearing at a hard edge. Light mode needs
-      // noticeably more opacity than dark: at dark's 0.72 a white page
-      // shows straight through and the bar stops reading as a surface.
-      background: transparent
-        ? 'transparent'
-        : (isDark ? 'rgba(24,25,26,0.72)' : 'rgba(255,255,255,0.82)'),
+      // Frosted rather than solid, so content dissolves as it scrolls
+      // under the bar instead of disappearing at a hard edge. The two
+      // opacities and the reason they differ are in index.css, with the
+      // colour they are an alpha of.
+      background: transparent ? 'transparent' : 'var(--rd-bar)',
       backdropFilter: transparent ? 'none' : 'blur(16px) saturate(140%)',
       WebkitBackdropFilter: transparent ? 'none' : 'blur(16px) saturate(140%)',
       transition: 'background 0.25s ease, border-color 0.25s ease',
@@ -265,8 +263,8 @@ const Navbar = () => {
                       padding: '10px 16px',
                       textDecoration: 'none',
                       fontSize: '13px',
-                      color: isDark ? '#e4e6eb' : '#1a1a1a',
-                      borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`,
+                      color: 'var(--rd-ink)',
+                      borderBottom: `1px solid ${'var(--rd-chip)'}`,
                     }}
                   >
                     Profile

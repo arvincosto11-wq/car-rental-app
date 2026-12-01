@@ -109,9 +109,9 @@ const OccasionsSection = ({ cars }) => {
     h2: {
       fontSize: 'clamp(30px, 4.4vw, 46px)', fontWeight: '800', lineHeight: 1.06,
       letterSpacing: '-0.02em', textWrap: 'balance', margin: '0 0 10px',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
     },
-    intro: { fontSize: '16px', lineHeight: 1.6, color: isDark ? '#b0b3b8' : '#4b5563', margin: 0, maxWidth: '520px' },
+    intro: { fontSize: '16px', lineHeight: 1.6, color: 'var(--rd-ink-muted)', margin: 0, maxWidth: '520px' },
     call: {
       display: 'inline-flex', alignItems: 'center', gap: '9px', minHeight: '44px', flexShrink: 0,
       padding: '0 22px', borderRadius: '12px', textDecoration: 'none',
@@ -122,9 +122,9 @@ const OccasionsSection = ({ cars }) => {
       gap: '16px', listStyle: 'none', padding: 0, margin: 0,
     },
     card: (on) => ({
-      border: `1px solid ${on ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${on ? gold : ('var(--rd-line)')}`,
       borderRadius: '18px', overflow: 'hidden', minWidth: 0,
-      background: isDark ? '#242526' : '#fff',
+      background: 'var(--rd-surface)',
       display: 'flex', flexDirection: 'column',
     }),
     stage: {
@@ -143,16 +143,16 @@ const OccasionsSection = ({ cars }) => {
     photo: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' },
     body: { padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', flex: 1 },
     titleRow: { display: 'flex', alignItems: 'center', gap: '9px', marginBottom: '8px', color: goldInk(isDark) },
-    title: { fontSize: '16px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    text: { fontSize: '13.5px', lineHeight: 1.55, color: isDark ? '#b0b3b8' : '#4b5563', margin: '0 0 14px' },
+    title: { fontSize: '16px', fontWeight: '800', color: 'var(--rd-ink)' },
+    text: { fontSize: '13.5px', lineHeight: 1.55, color: 'var(--rd-ink-muted)', margin: '0 0 14px' },
     foot: {
       marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       gap: '10px', flexWrap: 'wrap', paddingTop: '12px',
-      borderTop: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      borderTop: `1px solid ${'var(--rd-chip)'}`,
     },
     price: (on) => ({
       fontSize: '14px', fontWeight: '800',
-      color: on ? goldInk(isDark) : (isDark ? '#8a8d91' : '#6b7280'),
+      color: on ? goldInk(isDark) : ('var(--rd-ink-faint)'),
     }),
     links: { display: 'inline-flex', alignItems: 'center', gap: '8px' },
     linkSplit: { fontSize: '12px', color: isDark ? '#4a4b4d' : '#d6d9de' },

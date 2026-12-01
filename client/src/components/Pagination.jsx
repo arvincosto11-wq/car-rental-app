@@ -37,19 +37,19 @@ const Pagination = ({ page, totalPages, onPageChange, isDark, style }) => {
     arrowBtn: (disabled) => ({
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       width: '34px', height: '34px', borderRadius: '8px', cursor: disabled ? 'not-allowed' : 'pointer',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      background: isDark ? '#242526' : '#fff',
-      color: disabled ? (isDark ? '#4e4f50' : '#9ca3af') : (isDark ? '#e4e6eb' : '#374151'),
+      border: `1px solid ${'var(--rd-line-strong)'}`,
+      background: 'var(--rd-surface)',
+      color: disabled ? ('var(--rd-ink-faint)') : ('var(--rd-ink)'),
       opacity: disabled ? 0.6 : 1,
     }),
     pageBtn: (active) => ({
       minWidth: '34px', height: '34px', padding: '0 6px', fontSize: '13px', fontWeight: '600',
       borderRadius: '8px', cursor: 'pointer', fontVariantNumeric: 'tabular-nums',
-      border: active ? 'none' : `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      background: active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#242526' : '#fff'),
-      color: active ? ON_GOLD : (isDark ? '#e4e6eb' : '#374151'),
+      border: active ? 'none' : `1px solid ${'var(--rd-line-strong)'}`,
+      background: active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-surface)'),
+      color: active ? ON_GOLD : ('var(--rd-ink)'),
     }),
-    dots: { minWidth: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', color: isDark ? '#8a8d91' : '#9ca3af' },
+    dots: { minWidth: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', color: 'var(--rd-ink-faint)' },
   };
 
   return (

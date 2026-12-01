@@ -80,13 +80,13 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
     shell: {
       width: '100%', maxWidth: '880px', outline: 'none',
       display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '24px', overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,0.3)',
     },
     left: {
       background: isDark ? '#1c1d1e' : '#f6f7f9',
-      borderRight: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      borderRight: `1px solid ${'var(--rd-line)'}`,
       padding: '40px 32px', textAlign: 'center',
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px',
     },
@@ -106,8 +106,8 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
       border: `3px solid ${isDark ? 'rgba(140, 192, 122,0.45)' : 'rgba(63, 111, 58,0.45)'}`,
       borderTopColor: gold,
     },
-    headline: { margin: 0, fontSize: '21px', fontWeight: '800', letterSpacing: '-0.01em', lineHeight: 1.25, maxWidth: '15ch', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    blurb: { margin: 0, fontSize: '13px', lineHeight: 1.6, color: isDark ? '#8a8d91' : '#9ca3af', maxWidth: '34ch' },
+    headline: { margin: 0, fontSize: '21px', fontWeight: '800', letterSpacing: '-0.01em', lineHeight: 1.25, maxWidth: '15ch', color: 'var(--rd-ink)' },
+    blurb: { margin: 0, fontSize: '13px', lineHeight: 1.6, color: 'var(--rd-ink-faint)', maxWidth: '34ch' },
     btns: { display: 'flex', flexDirection: 'column', gap: '8px', width: '100%', maxWidth: '260px', marginTop: '10px' },
     primaryBtn: {
       padding: '12px 18px', borderRadius: '14px', border: 'none', cursor: 'pointer',
@@ -116,22 +116,22 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
     },
     ghostBtn: {
       padding: '12px 18px', borderRadius: '14px', border: '1px solid transparent', cursor: 'pointer',
-      fontSize: '13.5px', fontWeight: '800', background: 'none', color: isDark ? '#8a8d91' : '#9ca3af',
+      fontSize: '13.5px', fontWeight: '800', background: 'none', color: 'var(--rd-ink-faint)',
     },
     right: { position: 'relative', padding: '32px', minWidth: 0 },
-    title: { margin: '0 0 22px', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em', paddingRight: '36px', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    pairKey: { fontSize: '12px', color: isDark ? '#8a8d91' : '#9ca3af' },
-    pairVal: { fontSize: '14px', fontWeight: '700', marginTop: '1px', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    rule: { height: '1px', background: isDark ? '#303132' : '#eef0f2', margin: '20px 0' },
+    title: { margin: '0 0 22px', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em', paddingRight: '36px', color: 'var(--rd-ink)' },
+    pairKey: { fontSize: '12px', color: 'var(--rd-ink-faint)' },
+    pairVal: { fontSize: '14px', fontWeight: '700', marginTop: '1px', color: 'var(--rd-ink)' },
+    rule: { height: '1px', background: 'var(--rd-chip)', margin: '20px 0' },
     line: {
       display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px',
-      fontSize: '13px', color: isDark ? '#8a8d91' : '#9ca3af', marginBottom: '11px',
+      fontSize: '13px', color: 'var(--rd-ink-faint)', marginBottom: '11px',
     },
-    num: { fontVariantNumeric: 'tabular-nums', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    num: { fontVariantNumeric: 'tabular-nums', fontWeight: '600', color: 'var(--rd-ink)' },
     grand: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' },
-    grandKey: { fontSize: '14px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    grandKey: { fontSize: '14px', fontWeight: '800', color: 'var(--rd-ink)' },
     grandVal: { fontSize: '26px', fontWeight: '900', letterSpacing: '-0.02em', color: gold, fontVariantNumeric: 'tabular-nums' },
-    ref: { marginTop: '18px', fontSize: '11px', fontFamily: 'ui-monospace, Consolas, monospace', wordBreak: 'break-all', color: isDark ? '#8a8d91' : '#9ca3af' },
+    ref: { marginTop: '18px', fontSize: '11px', fontFamily: 'ui-monospace, Consolas, monospace', wordBreak: 'break-all', color: 'var(--rd-ink-faint)' },
   };
 
   const onPrimary = () => {
@@ -191,7 +191,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
 
           <div style={s.line}><span>Pickup</span><span style={s.num}>{moment(booking.startDate, booking.hasPickupTime)}</span></div>
           <div style={s.line}><span>Return</span><span style={s.num}>{moment(booking.endDate, booking.hasPickupTime)}</span></div>
-          <div style={{ ...s.line, color: isDark ? '#e4e6eb' : '#1a1a1a', fontWeight: '800' }}>
+          <div style={{ ...s.line, color: 'var(--rd-ink)', fontWeight: '800' }}>
             <span>Duration</span><span style={s.num}>{booking.totalDays} {dayWord(booking.totalDays)}</span>
           </div>
 
@@ -209,7 +209,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
               <span style={{ ...s.num, color: gold }}>−{money(booking.discountAmount)}</span>
             </div>
           )}
-          <div style={{ ...s.line, color: isDark ? '#e4e6eb' : '#1a1a1a', fontWeight: '800' }}>
+          <div style={{ ...s.line, color: 'var(--rd-ink)', fontWeight: '800' }}>
             <span>Total</span><span style={s.num}>{money(booking.totalPrice)}</span>
           </div>
           {paid && booking.amountPaid > 0 && (

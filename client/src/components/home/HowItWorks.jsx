@@ -37,9 +37,9 @@ const HowItWorks = ({ onPickDates }) => {
   const s = {
     band: {
       padding: 'clamp(56px, 8vw, 96px) clamp(16px, 4vw, 40px)',
-      background: isDark ? '#242526' : '#fff',
-      borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
-      borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      borderTop: `1px solid ${'var(--rd-line)'}`,
+      borderBottom: `1px solid ${'var(--rd-line)'}`,
     },
     inner: { maxWidth: '1200px', margin: '0 auto', textAlign: 'center' },
     label: {
@@ -49,7 +49,7 @@ const HowItWorks = ({ onPickDates }) => {
     h2: {
       fontSize: 'clamp(30px, 4.4vw, 46px)', fontWeight: '800', lineHeight: 1.06,
       letterSpacing: '-0.02em', textWrap: 'balance', margin: '0 0 36px',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
     },
     grid: {
       display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
@@ -57,7 +57,7 @@ const HowItWorks = ({ onPickDates }) => {
     },
     card: {
       background: isDark ? '#1e1f20' : '#f7f8fa', borderRadius: '18px', padding: '26px 20px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, textAlign: 'center', minWidth: 0,
+      border: `1px solid ${'var(--rd-line)'}`, textAlign: 'center', minWidth: 0,
     },
     circle: {
       width: '56px', height: '56px', borderRadius: '50%', margin: '0 auto 14px',
@@ -68,8 +68,8 @@ const HowItWorks = ({ onPickDates }) => {
       fontSize: '11px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase',
       color: goldInk(isDark), marginBottom: '6px',
     },
-    title: { fontSize: '18px', fontWeight: '800', margin: '0 0 8px', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    text: { fontSize: '14.5px', lineHeight: 1.6, color: isDark ? '#b0b3b8' : '#4b5563', margin: 0 },
+    title: { fontSize: '18px', fontWeight: '800', margin: '0 0 8px', color: 'var(--rd-ink)' },
+    text: { fontSize: '14.5px', lineHeight: 1.6, color: 'var(--rd-ink-muted)', margin: 0 },
     cta: {
       display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '44px',
       padding: '0 24px', borderRadius: '12px', border: 'none', cursor: 'pointer',

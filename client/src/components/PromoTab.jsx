@@ -207,55 +207,55 @@ const PromoTab = ({ cars, isDark, onCarUpdated }) => {
 
   const gold = isDark ? GOLD_DARK : GOLD;
   const s = {
-    sub: { fontSize: '12px', lineHeight: 1.55, color: isDark ? '#b0b3b8' : '#6b7280', margin: '0 0 18px' },
+    sub: { fontSize: '12px', lineHeight: 1.55, color: 'var(--rd-ink-muted)', margin: '0 0 18px' },
     label: {
       fontSize: '10px', fontWeight: '700', letterSpacing: '0.06em', textTransform: 'uppercase',
-      color: isDark ? '#8a8d91' : '#9ca3af', marginBottom: '8px',
+      color: 'var(--rd-ink-faint)', marginBottom: '8px',
     },
     list: { display: 'flex', flexDirection: 'column', gap: '8px' },
     item: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       padding: '11px 13px', borderRadius: '12px',
-      background: isDark ? '#18191a' : '#f9fafb', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)', border: `1px solid ${'var(--rd-line)'}`,
     },
-    itemMain: { fontSize: '14px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    itemMain: { fontSize: '14px', fontWeight: '800', color: 'var(--rd-ink)' },
     itemSub: { display: 'block', fontSize: '11px', marginTop: '2px', color: gold, fontWeight: '700' },
     btns: { display: 'flex', gap: '10px', flexShrink: 0 },
     linkBtn: (danger) => ({
       background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '12px', fontWeight: '700',
       color: danger ? (isDark ? '#f87171' : '#dc2626') : gold,
     }),
-    empty: { fontSize: '12px', color: isDark ? '#8a8d91' : '#9ca3af' },
-    divider: { height: '1px', background: isDark ? '#3a3b3c' : '#eef0f2', margin: '20px 0' },
-    fieldLabel: { display: 'block', fontSize: '12px', fontWeight: '600', color: isDark ? '#b0b3b8' : '#374151', margin: '12px 0 5px' },
+    empty: { fontSize: '12px', color: 'var(--rd-ink-faint)' },
+    divider: { height: '1px', background: 'var(--rd-line)', margin: '20px 0' },
+    fieldLabel: { display: 'block', fontSize: '12px', fontWeight: '600', color: 'var(--rd-ink-muted)', margin: '12px 0 5px' },
     input: {
       width: '100%', padding: '9px 11px', boxSizing: 'border-box', borderRadius: '8px', fontSize: '13px',
-      fontFamily: 'inherit', outline: 'none', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      fontFamily: 'inherit', outline: 'none', border: `1px solid ${'var(--rd-line-strong)'}`,
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     typeRow: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' },
     typeBtn: (active) => ({
       padding: '10px', borderRadius: '8px', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
-      border: active ? `2px solid ${gold}` : `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      background: active ? (isDark ? GOLD_TINT_DARK : GOLD_TINT) : (isDark ? '#18191a' : '#fff'),
-      color: active ? gold : (isDark ? '#b0b3b8' : '#374151'),
+      border: active ? `2px solid ${gold}` : `1px solid ${'var(--rd-line-strong)'}`,
+      background: active ? (isDark ? GOLD_TINT_DARK : GOLD_TINT) : ('var(--rd-bg)'),
+      color: active ? gold : ('var(--rd-ink-muted)'),
     }),
-    hint: { fontSize: '11px', lineHeight: 1.5, color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '6px' },
+    hint: { fontSize: '11px', lineHeight: 1.5, color: 'var(--rd-ink-faint)', marginTop: '6px' },
     carList: {
       maxHeight: '180px', overflowY: 'auto', padding: '6px',
-      borderRadius: '10px', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      borderRadius: '10px', border: `1px solid ${'var(--rd-line)'}`,
     },
     carOption: {
       display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 8px', borderRadius: '8px',
-      fontSize: '13px', cursor: 'pointer', color: isDark ? '#e4e6eb' : '#1a1a1a',
+      fontSize: '13px', cursor: 'pointer', color: 'var(--rd-ink)',
     },
-    carMeta: { fontSize: '10px', fontWeight: '700', color: isDark ? '#8a8d91' : '#9ca3af', marginLeft: 'auto', whiteSpace: 'nowrap' },
+    carMeta: { fontSize: '10px', fontWeight: '700', color: 'var(--rd-ink-faint)', marginLeft: 'auto', whiteSpace: 'nowrap' },
     rangeRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', margin: '12px 0 8px' },
-    rangeValue: { fontSize: '13px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    rangeValue: { fontSize: '13px', fontWeight: '600', color: 'var(--rd-ink)' },
     preview: {
       marginTop: '14px', padding: '11px 13px', borderRadius: '10px', fontSize: '12px',
-      background: isDark ? '#18191a' : '#f9fafb', border: `1px dashed ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      background: 'var(--rd-sunk)', border: `1px dashed ${'var(--rd-line-strong)'}`,
+      color: 'var(--rd-ink-muted)',
     },
     actions: { display: 'flex', gap: '8px', marginTop: '18px' },
     primaryBtn: {
@@ -274,8 +274,8 @@ const PromoTab = ({ cars, isDark, onCarUpdated }) => {
     costNote: { marginTop: '8px', opacity: 0.85 },
     secondaryBtn: {
       padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '13px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      background: isDark ? '#18191a' : '#f3f4f6', color: isDark ? '#e4e6eb' : '#374151',
+      border: `1px solid ${'var(--rd-line-strong)'}`,
+      background: 'var(--rd-sunk)', color: 'var(--rd-ink)',
     },
   };
 

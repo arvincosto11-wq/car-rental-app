@@ -36,15 +36,15 @@ const BookingDetailsModal = ({ booking, isDark, onClose, onCollectBalance, onAss
 
   const s = {
     modalOverlay: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '20px' },
-    modalContent: { background: isDark ? '#242526' : '#fff', borderRadius: '12px', padding: '24px', maxWidth: '460px', width: '100%', maxHeight: '85vh', overflowY: 'auto' },
+    modalContent: { background: 'var(--rd-surface)', borderRadius: '12px', padding: '24px', maxWidth: '460px', width: '100%', maxHeight: '85vh', overflowY: 'auto' },
     headerRow: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '18px' },
-    modalTitle: { fontSize: '18px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    modalSubtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '2px' },
+    modalTitle: { fontSize: '18px', fontWeight: '700', color: 'var(--rd-ink)' },
+    modalSubtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginTop: '2px' },
     section: { marginBottom: '18px' },
-    sectionTitle: { fontSize: '11px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#9ca3af', marginBottom: '8px' },
-    row: { display: 'flex', justifyContent: 'space-between', gap: '12px', padding: '5px 0', fontSize: '13px', borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}` },
-    label: { color: isDark ? '#b0b3b8' : '#6b7280', flexShrink: 0 },
-    value: { color: isDark ? '#e4e6eb' : '#1a1a1a', textAlign: 'right', wordBreak: 'break-word' },
+    sectionTitle: { fontSize: '11px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)', marginBottom: '8px' },
+    row: { display: 'flex', justifyContent: 'space-between', gap: '12px', padding: '5px 0', fontSize: '13px', borderBottom: `1px solid ${'var(--rd-chip)'}` },
+    label: { color: 'var(--rd-ink-muted)', flexShrink: 0 },
+    value: { color: 'var(--rd-ink)', textAlign: 'right', wordBreak: 'break-word' },
     mono: { fontFamily: 'monospace', fontSize: '11px' },
     discount: { color: goldInk(isDark), fontWeight: '700' },
     collectBtn: {

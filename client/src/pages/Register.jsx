@@ -203,7 +203,7 @@ const Register = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: isDark ? '#18191a' : '#f9fafb',
+      background: 'var(--rd-sunk)',
       padding: '40px 16px',
     },
     card: {
@@ -218,7 +218,7 @@ const Register = () => {
       minHeight: '560px',
       borderRadius: '20px',
       overflow: 'hidden',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: `1px solid ${'var(--rd-line)'}`,
       boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 20px 60px rgba(0,0,0,0.08)',
     },
     panel: {
@@ -233,13 +233,13 @@ const Register = () => {
       background: isDark
         ? 'linear-gradient(160deg, #242526 0%, #18191a 100%)'
         : 'linear-gradient(160deg, #e3efe0 0%, #fff 100%)',
-      borderRight: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      borderRight: `1px solid ${'var(--rd-line)'}`,
     },
     formSide: {
       flex: 1,
       minWidth: 0,
       padding: '40px',
-      background: isDark ? '#242526' : '#fff',
+      background: 'var(--rd-surface)',
       // Centred so a short step sits in the middle of the taller card
       // rather than clinging to the top with a field of empty space under
       // it. Safe on the tall steps too: the card grows past its floor to
@@ -251,12 +251,12 @@ const Register = () => {
     title: {
       fontSize: '24px',
       fontWeight: '600',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
       marginBottom: '4px',
     },
     subtitle: {
       fontSize: '14px',
-      color: isDark ? '#b0b3b8' : '#6b7280',
+      color: 'var(--rd-ink-muted)',
       marginBottom: '24px',
     },
     consignmentNotice: {
@@ -286,36 +286,36 @@ const Register = () => {
     label: {
       display: 'block',
       fontSize: '13px',
-      color: isDark ? '#b0b3b8' : '#374151',
+      color: 'var(--rd-ink-muted)',
       marginBottom: '6px',
       fontWeight: '500',
     },
     input: {
       width: '100%',
       padding: '10px 12px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: `1px solid ${'var(--rd-line-strong)'}`,
       borderRadius: '8px',
       fontSize: '14px',
       outline: 'none',
       boxSizing: 'border-box',
-      background: isDark ? '#18191a' : '#fff',
-      color: isDark ? '#e4e6eb' : '#111827',
+      background: 'var(--rd-bg)',
+      color: 'var(--rd-ink)',
     },
     upload: {
       position: 'relative',
       width: '100%',
       height: '140px',
-      border: `2px dashed ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: `2px dashed ${'var(--rd-line-strong)'}`,
       borderRadius: '12px',
       overflow: 'hidden',
       cursor: 'pointer',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: isDark ? '#18191a' : '#fff',
+      background: 'var(--rd-bg)',
     },
     uploadPlaceholder: { textAlign: 'center', padding: '16px' },
-    uploadHint: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '6px' },
+    uploadHint: { fontSize: '12px', color: 'var(--rd-ink-muted)', marginTop: '6px' },
     uploadPreview: { width: '100%', height: '100%', objectFit: 'cover' },
     fileInput: {
       position: 'absolute',
@@ -342,9 +342,9 @@ const Register = () => {
     backBtn: {
       flex: '0 0 auto',
       padding: '11px 20px',
-      background: isDark ? '#18191a' : '#f3f4f6',
-      color: isDark ? '#e4e6eb' : '#374151',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      background: 'var(--rd-sunk)',
+      color: 'var(--rd-ink)',
+      border: `1px solid ${'var(--rd-line-strong)'}`,
       borderRadius: '8px',
       fontSize: '14px',
       fontWeight: '500',
@@ -364,7 +364,7 @@ const Register = () => {
     footer: {
       textAlign: 'center',
       fontSize: '13px',
-      color: isDark ? '#b0b3b8' : '#6b7280',
+      color: 'var(--rd-ink-muted)',
       marginTop: '20px',
     },
     footerLink: {
@@ -471,7 +471,6 @@ const Register = () => {
                         aria-describedby={fieldErrors.password ? 'reg-password-error' : undefined}
                         required
                         minLength={8}
-                        isDark={isDark}
                       />
                       {fieldErrors.password && <p id="reg-password-error" style={styles.fieldError}>{fieldErrors.password}</p>}
                     </div>
@@ -488,7 +487,6 @@ const Register = () => {
                         aria-describedby={fieldErrors.confirmPassword ? 'reg-confirm-password-error' : undefined}
                         required
                         minLength={8}
-                        isDark={isDark}
                       />
                       {fieldErrors.confirmPassword && <p id="reg-confirm-password-error" style={styles.fieldError}>{fieldErrors.confirmPassword}</p>}
                     </div>

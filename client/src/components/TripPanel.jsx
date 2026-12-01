@@ -25,10 +25,10 @@ const TripPanel = ({
   steps, currentStep, onStepClick, isDark, vehicleName, vehicleMeta, money,
 }) => {
   const gold = isDark ? GOLD_DARK : GOLD;
-  const border = isDark ? '#3a3b3c' : '#e5e7eb';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#6b7280';
-  const card = isDark ? '#242526' : '#ffffff';
+  const border = 'var(--rd-line)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const card = 'var(--rd-surface)';
   const hatch = isDark ? '#4a4b4d' : '#d7dade';
 
   const s = {

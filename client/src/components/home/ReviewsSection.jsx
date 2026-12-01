@@ -19,9 +19,9 @@ const ReviewsSection = ({ testimonials }) => {
   const s = {
     band: {
       padding: 'clamp(56px, 8vw, 96px) clamp(16px, 4vw, 40px)',
-      background: isDark ? '#242526' : '#fff',
-      borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
-      borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      borderTop: `1px solid ${'var(--rd-line)'}`,
+      borderBottom: `1px solid ${'var(--rd-line)'}`,
     },
     inner: { maxWidth: '1200px', margin: '0 auto' },
     label: {
@@ -31,7 +31,7 @@ const ReviewsSection = ({ testimonials }) => {
     h2: {
       fontSize: 'clamp(30px, 4.4vw, 46px)', fontWeight: '800', lineHeight: 1.06,
       letterSpacing: '-0.02em', textWrap: 'balance', margin: '0 0 32px',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
     },
     grid: {
       display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
@@ -39,7 +39,7 @@ const ReviewsSection = ({ testimonials }) => {
     },
     card: {
       background: isDark ? '#1e1f20' : '#f7f8fa', borderRadius: '16px', padding: '22px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, margin: 0, minWidth: 0,
+      border: `1px solid ${'var(--rd-line)'}`, margin: 0, minWidth: 0,
     },
     head: { display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' },
     thumbWrap: {
@@ -50,11 +50,11 @@ const ReviewsSection = ({ testimonials }) => {
         : 'linear-gradient(160deg, #ffffff, #e6e8ec)',
     },
     thumb: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' },
-    vehicle: { fontSize: '14px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a', lineHeight: 1.2 },
-    who: { fontSize: '12px', color: isDark ? '#8a8d91' : '#6b7280', marginTop: '3px' },
+    vehicle: { fontSize: '14px', fontWeight: '800', color: 'var(--rd-ink)', lineHeight: 1.2 },
+    who: { fontSize: '12px', color: 'var(--rd-ink-faint)', marginTop: '3px' },
     quote: {
       fontSize: '15px', lineHeight: 1.6, margin: '12px 0 0',
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      color: 'var(--rd-ink-muted)',
     },
   };
 

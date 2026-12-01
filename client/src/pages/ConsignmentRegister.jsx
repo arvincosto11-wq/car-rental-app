@@ -153,7 +153,7 @@ const ConsignmentRegister = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: isDark ? '#18191a' : '#f9fafb',
+      background: 'var(--rd-sunk)',
       padding: '40px 16px',
     },
     card: {
@@ -162,7 +162,7 @@ const ConsignmentRegister = () => {
       maxWidth: '1040px',
       borderRadius: '20px',
       overflow: 'hidden',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: `1px solid ${'var(--rd-line)'}`,
       boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 20px 60px rgba(0,0,0,0.08)',
     },
     panel: {
@@ -177,16 +177,16 @@ const ConsignmentRegister = () => {
       background: isDark
         ? 'linear-gradient(160deg, #242526 0%, #18191a 100%)'
         : 'linear-gradient(160deg, #e3efe0 0%, #fff 100%)',
-      borderRight: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      borderRight: `1px solid ${'var(--rd-line)'}`,
     },
     formSide: {
       flex: 1,
       minWidth: 0,
       padding: '40px',
-      background: isDark ? '#242526' : '#fff',
+      background: 'var(--rd-surface)',
     },
-    title: { fontSize: '24px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
-    subtitle: { fontSize: '14px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '16px' },
+    title: { fontSize: '24px', fontWeight: '600', color: 'var(--rd-ink)', marginBottom: '4px' },
+    subtitle: { fontSize: '14px', color: 'var(--rd-ink-muted)', marginBottom: '16px' },
     notice: {
       background: isDark ? 'rgba(37,99,235,0.15)' : '#eff6ff', border: `1px solid ${isDark ? '#1e40af' : '#bfdbfe'}`, color: isDark ? '#93c5fd' : '#1e40af',
       padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px',
@@ -199,33 +199,33 @@ const ConsignmentRegister = () => {
     row: { gap: '12px' },
     row3: { gap: '12px' },
     field: { marginBottom: '16px' },
-    fieldHint: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '4px' },
-    checkboxLabel: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: isDark ? '#e4e6eb' : '#374151', cursor: 'pointer' },
-    label: { display: 'block', fontSize: '13px', color: isDark ? '#b0b3b8' : '#374151', marginBottom: '6px', fontWeight: '500' },
+    fieldHint: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '4px' },
+    checkboxLabel: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--rd-ink)', cursor: 'pointer' },
+    label: { display: 'block', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px', fontWeight: '500' },
     typeToggleRow: { display: 'flex', gap: '10px', marginBottom: '16px' },
     typeToggleBtn: (active) => ({
       flex: 1, padding: '12px', borderRadius: '10px', fontSize: '14px', fontWeight: '600',
-      border: active ? `2px solid ${isDark ? GOLD_DARK : GOLD}` : `1px solid ${isDark ? '#4e4f50' : '#9ca3af'}`,
-      background: active ? (isDark ? GOLD_TINT_DARK : GOLD_TINT) : (isDark ? '#18191a' : '#f9fafb'),
-      color: active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#b0b3b8' : '#374151'),
+      border: active ? `2px solid ${isDark ? GOLD_DARK : GOLD}` : `1px solid ${'var(--rd-ink-faint)'}`,
+      background: active ? (isDark ? GOLD_TINT_DARK : GOLD_TINT) : ('var(--rd-sunk)'),
+      color: active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-ink-muted)'),
       cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
     }),
-    categoryFixed: { padding: '10px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', fontSize: '14px', background: isDark ? '#18191a' : '#f9fafb', color: isDark ? '#b0b3b8' : '#6b7280' },
+    categoryFixed: { padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', fontSize: '14px', background: 'var(--rd-sunk)', color: 'var(--rd-ink-muted)' },
     input: {
-      width: '100%', padding: '10px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px',
-      fontSize: '14px', outline: 'none', boxSizing: 'border-box', color: isDark ? '#e4e6eb' : '#111827', background: isDark ? '#18191a' : '#fff',
+      width: '100%', padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px',
+      fontSize: '14px', outline: 'none', boxSizing: 'border-box', color: 'var(--rd-ink)', background: 'var(--rd-bg)',
     },
     textarea: {
-      width: '100%', padding: '10px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px',
-      fontSize: '14px', outline: 'none', boxSizing: 'border-box', minHeight: '80px', resize: 'vertical', color: isDark ? '#e4e6eb' : '#111827', background: isDark ? '#18191a' : '#fff',
+      width: '100%', padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px',
+      fontSize: '14px', outline: 'none', boxSizing: 'border-box', minHeight: '80px', resize: 'vertical', color: 'var(--rd-ink)', background: 'var(--rd-bg)',
     },
     upload: {
-      position: 'relative', width: '100%', height: '130px', border: `2px dashed ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      position: 'relative', width: '100%', height: '130px', border: `2px dashed ${'var(--rd-line-strong)'}`,
       borderRadius: '12px', overflow: 'hidden', cursor: 'pointer',
-      display: 'flex', alignItems: 'center', justifyContent: 'center', background: isDark ? '#18191a' : '#fff',
+      display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--rd-bg)',
     },
     uploadPlaceholder: { textAlign: 'center', padding: '16px' },
-    uploadHint: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '6px' },
+    uploadHint: { fontSize: '12px', color: 'var(--rd-ink-muted)', marginTop: '6px' },
     uploadPreview: { width: '100%', height: '100%', objectFit: 'cover' },
     fileInput: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' },
     photoGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(90px, 1fr))', gap: '8px', marginTop: '10px' },
@@ -242,14 +242,14 @@ const ConsignmentRegister = () => {
     },
     stepActions: { display: 'flex', gap: '10px', marginTop: '8px' },
     backBtn: {
-      flex: '0 0 auto', padding: '11px 20px', background: isDark ? '#18191a' : '#f3f4f6', color: isDark ? '#e4e6eb' : '#374151',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', fontSize: '14px', fontWeight: '500', cursor: 'pointer',
+      flex: '0 0 auto', padding: '11px 20px', background: 'var(--rd-sunk)', color: 'var(--rd-ink)',
+      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', fontSize: '14px', fontWeight: '500', cursor: 'pointer',
     },
     nextBtn: {
       flex: 1, padding: '11px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, border: 'none',
       borderRadius: '8px', fontSize: '14px', fontWeight: '500', cursor: 'pointer',
     },
-    footer: { textAlign: 'center', fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '20px' },
+    footer: { textAlign: 'center', fontSize: '13px', color: 'var(--rd-ink-muted)', marginTop: '20px' },
     footerLink: { color: goldInk(isDark), textDecoration: 'none', fontWeight: '500' },
     fieldError: { fontSize: '11px', color: isDark ? '#fca5a5' : '#dc2626', marginTop: '4px' },
   };
@@ -306,14 +306,14 @@ const ConsignmentRegister = () => {
                       </div>
                       <div style={styles.field}>
                         <label style={styles.label} htmlFor="cr-password">Password</label>
-                        <PasswordInput id="cr-password" style={inputStyle('password')} placeholder="Create a password (min. 8 characters)" isDark={isDark}
+                        <PasswordInput id="cr-password" style={inputStyle('password')} placeholder="Create a password (min. 8 characters)"
                           value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required minLength={8} />
                         {fieldErrors.password && <p style={styles.fieldError}>{fieldErrors.password}</p>}
                       </div>
                     </div>
                     <div style={styles.field}>
                       <label style={styles.label} htmlFor="cr-confirm-password">Confirm Password</label>
-                      <PasswordInput id="cr-confirm-password" style={inputStyle('confirmPassword')} placeholder="Re-enter your password" isDark={isDark}
+                      <PasswordInput id="cr-confirm-password" style={inputStyle('confirmPassword')} placeholder="Re-enter your password"
                         value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required minLength={8} />
                       {fieldErrors.confirmPassword && <p style={styles.fieldError}>{fieldErrors.confirmPassword}</p>}
                     </div>

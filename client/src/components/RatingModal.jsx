@@ -21,19 +21,19 @@ const RatingModal = ({ booking, isDark, onClose, onSubmitted }) => {
       alignItems: 'center', justifyContent: 'center', zIndex: LAYERS.modal,
     },
     modalContent: {
-      background: isDark ? '#242526' : '#fff', borderRadius: '12px', padding: '24px',
+      background: 'var(--rd-surface)', borderRadius: '12px', padding: '24px',
       maxWidth: '440px', width: '90%', maxHeight: '90vh', overflowY: 'auto',
       display: 'flex', flexDirection: 'column', gap: '12px',
     },
-    modalTitle: { fontSize: '18px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', margin: 0 },
+    modalTitle: { fontSize: '18px', fontWeight: '700', color: 'var(--rd-ink)', margin: 0 },
     errorBox: {
       background: isDark ? 'rgba(220,38,38,0.15)' : '#fef2f2', color: isDark ? '#fca5a5' : '#dc2626',
       fontSize: '13px', padding: '10px 14px', borderRadius: '8px',
     },
     modalActions: { display: 'flex', gap: '10px', marginTop: '2px' },
     modalCancelBtn: {
-      flex: 1, minHeight: '44px', background: isDark ? '#3a3b3c' : '#f3f4f6',
-      color: isDark ? '#e4e6eb' : '#374151',
+      flex: 1, minHeight: '44px', background: 'var(--rd-chip)',
+      color: 'var(--rd-ink)',
       border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500',
     },
     modalSubmitBtn: {
@@ -53,7 +53,7 @@ const RatingModal = ({ booking, isDark, onClose, onSubmitted }) => {
           r={r}
           booking={booking}
           isDark={isDark}
-          surface={isDark ? '#18191a' : '#fff'}
+          surface={'var(--rd-bg)'}
         />
 
         <div style={s.modalActions}>

@@ -138,8 +138,8 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
     // whatever preceded them, which made the spacing depend on which
     // optional blocks happened to be showing.
     wrap: {
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '14px', padding: '16px',
       display: 'flex', flexDirection: 'column', gap: '12px',
     },
@@ -149,15 +149,15 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
     // punctuation beside the month rather than as the way to move.
     navBtn: {
       width: '32px', height: '32px', borderRadius: '99px', padding: 0,
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
-      background: 'transparent', color: isDark ? '#b0b3b8' : '#6b7280',
+      border: `1px solid ${'var(--rd-line)'}`,
+      background: 'transparent', color: 'var(--rd-ink-muted)',
       cursor: 'pointer', display: 'grid', placeItems: 'center',
     },
-    monthLabel: { fontSize: '14px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    monthLabel: { fontSize: '14px', fontWeight: '700', color: 'var(--rd-ink)' },
     grid: { display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: '4px' },
     weekday: {
       textAlign: 'center', fontSize: '10px', fontWeight: '700', letterSpacing: '0.08em',
-      color: isDark ? '#8a8d91' : '#9ca3af', padding: '2px 0 4px',
+      color: 'var(--rd-ink-faint)', padding: '2px 0 4px',
     },
     day: (inMonth, booked, selected, past, clickable, onPromo, part) => ({
       position: 'relative',
@@ -200,7 +200,7 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
       pointerEvents: clickable ? 'auto' : 'none',
     }),
     legendRow: { display: 'flex', gap: '14px', flexWrap: 'wrap' },
-    legendItem: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    legendItem: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--rd-ink-muted)' },
     legendDot: (bg) => ({ width: '10px', height: '10px', borderRadius: '3px', background: bg, flexShrink: 0 }),
     // Runs the full width of the cell and sits flush on its bottom edge, so
     // consecutive promo days read as one gold band under the range rather

@@ -46,7 +46,7 @@ const Login = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: isDark ? '#18191a' : '#f9fafb',
+      background: 'var(--rd-sunk)',
       padding: '40px 16px',
     },
     card: {
@@ -55,7 +55,7 @@ const Login = () => {
       maxWidth: '900px',
       borderRadius: '20px',
       overflow: 'hidden',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: `1px solid ${'var(--rd-line)'}`,
       boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 20px 60px rgba(0,0,0,0.08)',
     },
     panel: {
@@ -69,21 +69,21 @@ const Login = () => {
       background: isDark
         ? 'linear-gradient(160deg, #242526 0%, #18191a 100%)'
         : `linear-gradient(160deg, #e3efe0 0%, #fff 100%)`,
-      borderRight: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      borderRight: `1px solid ${'var(--rd-line)'}`,
     },
     formSide: {
       flex: 1, minWidth: 0, padding: '48px 40px', display: 'flex', flexDirection: 'column', justifyContent: 'center',
-      background: isDark ? '#242526' : '#fff',
+      background: 'var(--rd-surface)',
     },
     title: {
       fontSize: '24px',
       fontWeight: '600',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
       marginBottom: '4px',
     },
     subtitle: {
       fontSize: '14px',
-      color: isDark ? '#b0b3b8' : '#6b7280',
+      color: 'var(--rd-ink-muted)',
       marginBottom: '24px',
     },
     error: {
@@ -98,20 +98,20 @@ const Login = () => {
     label: {
       display: 'block',
       fontSize: '13px',
-      color: isDark ? '#b0b3b8' : '#374151',
+      color: 'var(--rd-ink-muted)',
       marginBottom: '6px',
       fontWeight: '500',
     },
     input: {
       width: '100%',
       padding: '10px 12px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: `1px solid ${'var(--rd-line-strong)'}`,
       borderRadius: '8px',
       fontSize: '14px',
       outline: 'none',
       boxSizing: 'border-box',
-      background: isDark ? '#18191a' : '#fff',
-      color: isDark ? '#e4e6eb' : '#111827',
+      background: 'var(--rd-bg)',
+      color: 'var(--rd-ink)',
     },
     btn: {
       width: '100%',
@@ -129,7 +129,7 @@ const Login = () => {
     footer: {
       textAlign: 'center',
       fontSize: '13px',
-      color: isDark ? '#b0b3b8' : '#6b7280',
+      color: 'var(--rd-ink-muted)',
       marginTop: '20px',
     },
     footerLink: {
@@ -174,7 +174,6 @@ const Login = () => {
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 required
-                isDark={isDark}
               />
               <p style={{ textAlign: 'right', marginTop: '6px' }}>
                 <Link to="/forgot-password" style={{ ...styles.footerLink, fontSize: '12px' }}>Forgot password?</Link>

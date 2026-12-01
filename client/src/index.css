@@ -9,16 +9,16 @@
 }
 
 :root {
-  --bg: #ffffff;
-  --bg-secondary: #f9fafb;
-  --text: #1a1a1a;
-  --text-secondary: #6b7280;
-  --border: #e5e7eb;
-  --card-bg: #ffffff;
-  --input-bg: #ffffff;
-  --input-text: #111827;
-  --navbar-bg: #ffffff;
-  --sidebar-bg: #ffffff;
+  --bg: var(--rd-bg);
+  --bg-secondary: var(--rd-sunk);
+  --text: var(--rd-ink);
+  --text-secondary: var(--rd-ink-muted);
+  --border: var(--rd-line);
+  --card-bg: var(--rd-surface);
+  --input-bg: var(--rd-surface);
+  --input-text: var(--rd-ink);
+  --navbar-bg: var(--rd-bg);
+  --sidebar-bg: var(--rd-surface);
   --gold: var(--rd-accent);
   --on-gold: var(--rd-on-accent);
   /* Tells the browser which palette its OWN widgets should use — the popup
@@ -40,16 +40,20 @@ body {
 }
 
 body.dark {
-  --bg: #18191a;
-  --bg-secondary: #242526;
-  --text: #e4e6eb;
-  --text-secondary: #b0b3b8;
-  --border: #3a3b3c;
-  --card-bg: #242526;
-  --input-bg: #242526;
-  --input-text: #e4e6eb;
-  --navbar-bg: #18191a;
-  --sidebar-bg: #18191a;
+  /* Identical to the light block above, and that is correct: both sides
+     now name tokens, and the tokens are what differ by theme. The whole
+     block stays rather than being deleted because body.dark must still
+     flip color-scheme for the browser's own widgets. */
+  --bg: var(--rd-bg);
+  --bg-secondary: var(--rd-sunk);
+  --text: var(--rd-ink);
+  --text-secondary: var(--rd-ink-muted);
+  --border: var(--rd-line);
+  --card-bg: var(--rd-surface);
+  --input-bg: var(--rd-surface);
+  --input-text: var(--rd-ink);
+  --navbar-bg: var(--rd-bg);
+  --sidebar-bg: var(--rd-surface);
   --gold: var(--rd-accent);
   --on-gold: var(--rd-on-accent);
   color-scheme: dark;
@@ -1758,7 +1762,28 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   --rd-surface: #f0e4cc;
   --rd-ink: #2a2118;
   --rd-ink-muted: #5b4e3d;
+  /* A third step down, for the small uppercase labels over a field and
+     the "3 of 14" counts. Measured at 4.7:1 on the card, which the grey
+     it replaces was not — #9ca3af on white was about 2.8:1, and those
+     labels are the only words some of these panels have. */
+  --rd-ink-faint: #736449;
   --rd-line: #dccdb0;
+  /* The border of something you type into, as against a divider between
+     two paragraphs. One step stronger, because an input has to look like
+     it has an edge before it is focused. */
+  --rd-line-strong: #cbb995;
+  /* A well sunk INTO a card: a read-only total, an empty state, the box
+     a price range sits in. Deeper than the card, not lighter — a lighter
+     inset reads as a raised panel. */
+  --rd-sunk: #e9ddc3;
+  /* The navbar, which is frosted rather than solid so the page dissolves
+     as it scrolls under it. It needs --rd-bg with an alpha, and a solid
+     token cannot be given one, so the colour is restated here. Light
+     needs noticeably more opacity than dark: at dark's 0.72 the page
+     shows straight through and the bar stops reading as a surface. */
+  --rd-bar: rgba(250, 243, 230, 0.82);
+  /* A chip: a filter that is off, a category tag, a count bubble. */
+  --rd-chip: #e6d8bb;
   --rd-accent: #3f6f3a;
   /* The accent as TEXT is a different colour from the accent as a fill,
      for the same reason the gold was: #3f6f3a on sand measures under 4.5:1
@@ -1785,7 +1810,15 @@ body.dark {
   --rd-surface: #27211a;
   --rd-ink: #f3e9d6;
   --rd-ink-muted: #bdae97;
+  --rd-ink-faint: #8f8370;
   --rd-line: #3a3226;
+  --rd-line-strong: #4a4031;
+  /* Darker than the card in dark mode too, for the same reason: on a
+     dark ground a lighter inset reads as something lifted off the page,
+     which is the opposite of what a well is. */
+  --rd-sunk: #211b15;
+  --rd-bar: rgba(27, 23, 17, 0.72);
+  --rd-chip: #332b21;
   --rd-accent: #8cc07a;
   --rd-accent-text: #9fd08c;
   --rd-on-accent: #122010;
@@ -1797,11 +1830,22 @@ body.dark {
   --rd-danger: #f97066;
 }
 
-.rd-home a { text-decoration: none; color: inherit; }
-.rd-home input,
-.rd-home select,
-.rd-home button { font: inherit; }
-.rd-home *:focus-visible { outline: 2px solid var(--rd-accent-text); outline-offset: 2px; }
+/* The shell every repainted page sits in. It was .rd-home, because the
+   homepage was the only one; the name changed when the second page
+   arrived. .rd-home still exists as the hook for the hero's own layout,
+   and a page that is only repainted — not redesigned — needs just this. */
+.rd-page {
+  background: var(--rd-bg);
+  color: var(--rd-ink);
+  font-family: var(--rd-font-body);
+  min-height: 100vh;
+}
+.rd-page a { text-decoration: none; color: inherit; }
+.rd-page input,
+.rd-page select,
+.rd-page textarea,
+.rd-page button { font: inherit; }
+.rd-page *:focus-visible { outline: 2px solid var(--rd-accent-text); outline-offset: 2px; }
 
 /* The vehicle stack caps itself at 600px wide, so the only way to make it
    bigger is to give it a column that reaches the cap. 1.3fr of a 1280

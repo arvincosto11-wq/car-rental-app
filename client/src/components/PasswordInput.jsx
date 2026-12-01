@@ -3,7 +3,10 @@ import { EyeToggleIcon } from './AnimatedStateIcons';
 
 // Password <input> with a show/hide toggle. Accepts the same props as a
 // plain <input type="password"> plus `isDark` for the toggle icon's color.
-const PasswordInput = ({ id, style, value, onChange, placeholder, required, minLength, isDark, ...rest }) => {
+// isDark is gone from the signature and not from the callers: it used to
+// pick the border and text greys, which are tokens now. Anything still
+// passing it lands in ...rest, where React drops an unknown prop.
+const PasswordInput = ({ id, style, value, onChange, placeholder, required, minLength, ...rest }) => {
   const [visible, setVisible] = useState(false);
 
   return (
@@ -28,10 +31,10 @@ const PasswordInput = ({ id, style, value, onChange, placeholder, required, minL
           position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
           background: 'none', border: 'none', cursor: 'pointer', padding: '4px',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: isDark ? '#b0b3b8' : '#6b7280',
+          color: 'var(--rd-ink-muted)',
         }}
       >
-        <EyeToggleIcon active={!visible} size={20} color={isDark ? '#b0b3b8' : '#6b7280'} />
+        <EyeToggleIcon active={!visible} size={20} color={'var(--rd-ink-muted)'} />
       </button>
     </div>
   );

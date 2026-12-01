@@ -51,7 +51,7 @@ const StarPicker = ({
           aria-live="polite"
           style={{
             marginLeft: '6px', fontSize: '13px',
-            color: isDark ? '#b0b3b8' : '#5f5c55',
+            color: 'var(--rd-ink-muted)',
           }}
         >
           {labels[value] || labels[0]}

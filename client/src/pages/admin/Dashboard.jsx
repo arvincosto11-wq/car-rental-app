@@ -810,7 +810,6 @@ const Dashboard = () => {
               </div>
               <RevenueTrendChart
                 data={monthlyTrend}
-                isDark={isDark}
                 barColor={isDark ? GOLD_DARK : GOLD}
                 barColorHover={isDark ? GOLD : GOLD_DARK}
                 detailed

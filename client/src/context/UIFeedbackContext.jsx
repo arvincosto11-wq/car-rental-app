@@ -59,8 +59,8 @@ export const UIFeedbackProvider = ({ children }) => {
       maxWidth: 'min(360px, calc(100vw - 40px))',
     },
     toast: (type) => ({
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderLeft: `4px solid ${typeStyles[type].border}`,
       borderRadius: '8px',
       padding: '12px 14px',
@@ -70,7 +70,7 @@ export const UIFeedbackProvider = ({ children }) => {
       gap: '10px',
       fontSize: '13px',
       lineHeight: '1.5',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
       animation: 'toast-in 0.25s ease',
     }),
     toastClose: {
@@ -100,7 +100,7 @@ export const UIFeedbackProvider = ({ children }) => {
       padding: '20px',
     },
     confirmCard: {
-      background: isDark ? '#242526' : '#fff',
+      background: 'var(--rd-surface)',
       borderRadius: '12px',
       padding: '24px',
       maxWidth: '400px',
@@ -111,13 +111,13 @@ export const UIFeedbackProvider = ({ children }) => {
       // Lets a caller lay out a list of affected items over several lines
       // rather than cramming everything into one sentence.
       whiteSpace: 'pre-line',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
       marginBottom: '20px',
       lineHeight: '1.5',
     },
     confirmActions: { display: 'flex', gap: '10px' },
     confirmCancelBtn: {
-      flex: 1, padding: '10px', background: isDark ? '#3a3b3c' : '#f3f4f6', color: isDark ? '#e4e6eb' : '#374151',
+      flex: 1, padding: '10px', background: 'var(--rd-chip)', color: 'var(--rd-ink)',
       border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500',
     },
     confirmOkBtn: (danger) => ({

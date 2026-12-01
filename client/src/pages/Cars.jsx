@@ -228,14 +228,14 @@ const Cars = () => {
     },
     title: {
       fontSize: 'clamp(24px, 3.2vw, 32px)', fontWeight: '900', letterSpacing: '-0.01em',
-      textTransform: 'uppercase', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px',
+      textTransform: 'uppercase', color: 'var(--rd-ink)', marginBottom: '4px',
     },
     subtitle: { fontSize: '14px', fontStyle: 'italic', color: goldInk(isDark), marginBottom: '24px' },
     // The filters used to float loose above the grid; collecting them into
     // one panel is what makes the row read as designed rather than assembled.
     toolbelt: {
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '20px',
       padding: '22px 24px 20px',
       marginBottom: '26px',
@@ -243,7 +243,7 @@ const Cars = () => {
     filterGroup: { display: 'flex', flexDirection: 'column', gap: '7px', minWidth: 0 },
     filterLabel: {
       fontSize: '10px', fontWeight: '700', letterSpacing: '0.06em', textTransform: 'uppercase',
-      color: isDark ? '#8a8d91' : '#9ca3af',
+      color: 'var(--rd-ink-faint)',
     },
     // One shared shape for all seven controls, so nothing in the row is a
     // different height from its neighbour. Sizing lives on filterGroup (the
@@ -252,25 +252,25 @@ const Cars = () => {
       width: '100%',
       height: '44px',
       padding: '0 13px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: `1px solid ${'var(--rd-line-strong)'}`,
       borderRadius: '10px',
       fontFamily: 'inherit',
       fontSize: '14px',
       outline: 'none',
-      background: isDark ? '#18191a' : '#fff',
-      color: isDark ? '#e4e6eb' : '#111827',
+      background: 'var(--rd-bg)',
+      color: 'var(--rd-ink)',
       boxSizing: 'border-box',
     },
     searchWrap: { position: 'relative' },
     searchIcon: {
       position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)',
-      color: isDark ? '#8a8d91' : '#9ca3af', pointerEvents: 'none',
+      color: 'var(--rd-ink-faint)', pointerEvents: 'none',
     },
     // A native select's arrow can't be styled, so it's hidden and redrawn.
     selectWrap: { position: 'relative' },
     selectArrow: {
       position: 'absolute', right: '13px', top: '50%', transform: 'translateY(-50%)',
-      color: isDark ? '#8a8d91' : '#9ca3af', pointerEvents: 'none',
+      color: 'var(--rd-ink-faint)', pointerEvents: 'none',
     },
     // Min and max share one bordered box instead of sitting in two of their
     // own, so the pair reads as a single range control and the two fields
@@ -280,9 +280,9 @@ const Cars = () => {
       alignItems: 'center',
       width: '196px',
       height: '44px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: `1px solid ${'var(--rd-line-strong)'}`,
       borderRadius: '10px',
-      background: isDark ? '#18191a' : '#fff',
+      background: 'var(--rd-bg)',
       overflow: 'hidden',
     },
     priceRangeInput: {
@@ -295,26 +295,26 @@ const Cars = () => {
       fontFamily: 'inherit',
       fontSize: '14px',
       outline: 'none',
-      color: isDark ? '#e4e6eb' : '#111827',
+      color: 'var(--rd-ink)',
     },
-    priceRangeSep: { fontSize: '13px', color: isDark ? '#8a8d91' : '#9ca3af', flexShrink: 0 },
+    priceRangeSep: { fontSize: '13px', color: 'var(--rd-ink-faint)', flexShrink: 0 },
     bookableRow: {
       marginTop: '16px',
       paddingTop: '16px',
-      borderTop: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      borderTop: `1px solid ${'var(--rd-chip)'}`,
     },
     availableToggle: {
       display: 'inline-flex', alignItems: 'center', gap: '10px',
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.06em', textTransform: 'uppercase',
-      color: isDark ? '#b0b3b8' : '#4b5563', cursor: 'pointer', whiteSpace: 'nowrap',
+      color: 'var(--rd-ink-muted)', cursor: 'pointer', whiteSpace: 'nowrap',
     },
     resultsCount: {
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.06em', textTransform: 'uppercase',
       color: goldInk(isDark), marginBottom: '14px',
     },
     skeletonCard: {
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '24px',
       overflow: 'hidden',
     },
@@ -323,8 +323,8 @@ const Cars = () => {
       gap: '20px',
     },
     card: {
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '24px',
       overflow: 'hidden',
       cursor: 'pointer',
@@ -342,8 +342,8 @@ const Cars = () => {
       display: 'grid',
       placeItems: 'center',
       background: isDark
-        ? 'radial-gradient(68% 56% at 50% 60%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, #2a2b2f 0%, #101215 100%)'
-        : 'radial-gradient(68% 56% at 50% 60%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, #f4f5f7 0%, #e3e6ea 100%)',
+        ? 'radial-gradient(68% 56% at 50% 60%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, #2b2419 0%, #15110c 100%)'
+        : 'radial-gradient(68% 56% at 50% 60%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, #f3ead7 0%, #e4d6b9 100%)',
     },
     img: {
       width: '100%',
@@ -355,7 +355,7 @@ const Cars = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      color: isDark ? '#8a8d91' : '#9ca3af',
+      color: 'var(--rd-ink-faint)',
       fontSize: '13px',
     },
     // Dark glass base rather than a pastel fill: these sit on top of a
@@ -425,14 +425,14 @@ const Cars = () => {
       fontWeight: '800',
       textTransform: 'uppercase',
       letterSpacing: '-0.005em',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
     },
     carSub: {
       fontSize: '12px',
       fontWeight: '600',
       textTransform: 'uppercase',
       letterSpacing: '0.02em',
-      color: isDark ? '#8a8d91' : '#9ca3af',
+      color: 'var(--rd-ink-faint)',
     },
     ratingRow: {
       display: 'flex',
@@ -442,10 +442,10 @@ const Cars = () => {
     },
     ratingText: {
       fontSize: '13px',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
       fontWeight: '700',
     },
-    ratingCountText: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', fontWeight: '500' },
+    ratingCountText: { fontSize: '11px', color: 'var(--rd-ink-faint)', fontWeight: '500' },
     // Three across on a single row — seats, fuel and transmission are the
     // three specs every vehicle actually stores, so there's no fourth slot
     // to pad out.
@@ -456,7 +456,7 @@ const Cars = () => {
       fontSize: '11px',
       fontWeight: '600',
       textTransform: 'uppercase',
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      color: 'var(--rd-ink-muted)',
     },
     metaItem: { display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 },
     // Truncates instead of wrapping, so one long value ("Semi-Automatic")
@@ -472,9 +472,9 @@ const Cars = () => {
       fontWeight: '700',
       letterSpacing: '0.03em',
       textTransform: 'uppercase',
-      color: isDark ? '#b0b3b8' : '#4b5563',
-      background: isDark ? '#18191a' : '#f3f4f6',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      color: 'var(--rd-ink-muted)',
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
       padding: '8px 6px',
       borderRadius: '8px',
     },
@@ -485,25 +485,25 @@ const Cars = () => {
       display: 'block', width: '100%', textAlign: 'center',
       padding: '11px', fontSize: '12px', fontWeight: '800', letterSpacing: '0.04em', textTransform: 'uppercase',
       fontFamily: 'inherit',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
-      background: isDark ? '#18191a' : '#f9fafb',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      color: 'var(--rd-ink)',
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line-strong)'}`,
       borderRadius: '10px', cursor: 'pointer',
       transition: 'background 0.22s ease, color 0.22s ease, border-color 0.22s ease',
     },
     emptyState: {
-      border: `1px dashed ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: `1px dashed ${'var(--rd-line)'}`,
       borderRadius: '24px',
       padding: '56px 28px',
       textAlign: 'center',
-      color: isDark ? '#8a8d91' : '#9ca3af',
+      color: 'var(--rd-ink-faint)',
       fontSize: '13px',
     },
     emptyTitle: {
       display: 'block',
       fontSize: '15px',
       fontWeight: '800',
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      color: 'var(--rd-ink-muted)',
       marginBottom: '6px',
     },
     dateNotice: {
@@ -512,10 +512,10 @@ const Cars = () => {
       justifyContent: 'space-between',
       gap: '10px',
       fontSize: '13px',
-      color: isDark ? '#b0b3b8' : '#6b7280',
+      color: 'var(--rd-ink-muted)',
       marginBottom: '16px',
-      background: isDark ? '#242526' : '#f9fafb',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '8px',
       padding: '10px 14px',
     },

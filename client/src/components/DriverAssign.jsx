@@ -50,16 +50,16 @@ const DriverAssign = ({ booking, isDark, onAssigned }) => {
     wrap: { marginBottom: '18px' },
     title: {
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
-      color: isDark ? '#8a8d91' : '#9ca3af', marginBottom: '8px',
+      color: 'var(--rd-ink-faint)', marginBottom: '8px',
     },
-    current: { fontSize: '13px', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '8px' },
-    rating: { display: 'block', fontSize: '11.5px', color: isDark ? '#8a8d91' : '#9ca3af' },
-    sub: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '8px', lineHeight: 1.5 },
+    current: { fontSize: '13px', color: 'var(--rd-ink)', marginBottom: '8px' },
+    rating: { display: 'block', fontSize: '11.5px', color: 'var(--rd-ink-faint)' },
+    sub: { fontSize: '12px', color: 'var(--rd-ink-muted)', marginBottom: '8px', lineHeight: 1.5 },
     row: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' },
     select: {
       flex: 1, minWidth: '160px', padding: '8px 10px', fontSize: '13px', borderRadius: '8px', outline: 'none',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      border: `1px solid ${'var(--rd-line-strong)'}`,
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     btn: {
       padding: '8px 14px', fontSize: '13px', fontWeight: '700', border: 'none', borderRadius: '8px',

@@ -57,16 +57,16 @@ const ExperienceSection = () => {
     h2: {
       fontSize: 'clamp(30px, 4.4vw, 46px)', fontWeight: '800', lineHeight: 1.06,
       letterSpacing: '-0.02em', textWrap: 'balance', margin: '0 0 14px',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
     },
-    story: { fontSize: '16px', lineHeight: 1.6, color: isDark ? '#b0b3b8' : '#4b5563', margin: '0 0 26px' },
+    story: { fontSize: '16px', lineHeight: 1.6, color: 'var(--rd-ink-muted)', margin: '0 0 26px' },
     grid: {
       display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
       gap: '14px', marginBottom: '26px', listStyle: 'none', padding: 0,
     },
     card: {
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderRadius: '16px', padding: '18px',
-      background: isDark ? '#242526' : '#fff', minWidth: 0,
+      border: `1px solid ${'var(--rd-line)'}`, borderRadius: '16px', padding: '18px',
+      background: 'var(--rd-surface)', minWidth: 0,
     },
     cardHead: { display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' },
     well: {
@@ -74,10 +74,10 @@ const ExperienceSection = () => {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5', color: goldInk(isDark),
     },
-    cardTitle: { fontSize: '14.5px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    cardText: { fontSize: '13.5px', lineHeight: 1.55, color: isDark ? '#b0b3b8' : '#4b5563', margin: 0 },
+    cardTitle: { fontSize: '14.5px', fontWeight: '800', color: 'var(--rd-ink)' },
+    cardText: { fontSize: '13.5px', lineHeight: 1.55, color: 'var(--rd-ink-muted)', margin: 0 },
     checks: { listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '12px' },
-    check: { display: 'flex', alignItems: 'center', gap: '12px', fontSize: '14px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    check: { display: 'flex', alignItems: 'center', gap: '12px', fontSize: '14px', fontWeight: '600', color: 'var(--rd-ink)' },
     checkCircle: {
       width: '22px', height: '22px', borderRadius: '50%', flexShrink: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',

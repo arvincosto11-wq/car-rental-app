@@ -189,7 +189,7 @@ const Home = () => {
   ];
 
   return (
-    <div className="rd-home" style={s.page}>
+    <div className="rd-page rd-home" style={s.page}>
       <section className="rd-top" style={s.section}>
         <div className="rd-hero">
           {/* The bottom padding is what the search card overlaps. The card

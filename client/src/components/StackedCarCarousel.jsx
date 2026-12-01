@@ -112,7 +112,7 @@ const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
         <div style={{ position: 'relative', width: '100%', maxWidth: '600px', height: '460px', margin: '0 auto' }}>
           <div style={{ position: 'absolute', top: 0, left: '13%', width: '74%' }}>
             <Skeleton height="210px" radius="16px 16px 0 0" isDark={isDark} />
-            <div style={{ padding: '20px 22px', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderTop: 'none', borderRadius: '0 0 16px 16px' }}>
+            <div style={{ padding: '20px 22px', border: `1px solid ${'var(--rd-line)'}`, borderTop: 'none', borderRadius: '0 0 16px 16px' }}>
               <Skeleton width="70%" height="19px" isDark={isDark} style={{ marginBottom: '11px' }} />
               <Skeleton width="45%" height="12px" isDark={isDark} style={{ marginBottom: '16px' }} />
               <Skeleton height="38px" radius="8px" isDark={isDark} />
@@ -165,13 +165,13 @@ const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
     // blurred slivers, matching a compact hero-embedded look.
     card: {
       position: 'absolute', top: 0, left: '13%', width: '74%',
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '16px', overflow: 'hidden',
       boxShadow: isDark ? '0 16px 40px rgba(0,0,0,0.5)' : '0 16px 40px rgba(0,0,0,0.12)',
       cursor: 'pointer',
     },
-    imgWrap: { position: 'relative', width: '100%', height: '250px', background: isDark ? '#18191a' : '#f3f4f6', overflow: 'hidden' },
+    imgWrap: { position: 'relative', width: '100%', height: '250px', background: 'var(--rd-sunk)', overflow: 'hidden' },
     // object-contain (not cover) + a deep drop-shadow instead of cropping
     // the photo to fill the box — gives the "car floating on its own"
     // look from the reference mockups, at the cost of some empty space
@@ -191,13 +191,13 @@ const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
     promoBadge: { position: 'absolute', bottom: '14px', left: '14px', zIndex: 2 },
     body: { padding: '20px 22px' },
     headRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '5px' },
-    name: { fontSize: '19px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    name: { fontSize: '19px', fontWeight: '700', color: 'var(--rd-ink)' },
     sub: {
       fontSize: '11.5px', fontWeight: '600', letterSpacing: '0.03em', textTransform: 'uppercase',
-      color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '14px',
+      color: 'var(--rd-ink-muted)', marginBottom: '14px',
     },
     price: { fontSize: '26px', fontWeight: '900', letterSpacing: '-0.01em', color: ink, textAlign: 'right' },
-    priceUnit: { fontSize: '11.5px', fontWeight: '500', color: isDark ? '#b0b3b8' : '#6b7280' },
+    priceUnit: { fontSize: '11.5px', fontWeight: '500', color: 'var(--rd-ink-muted)' },
     reserveBtn: {
       display: 'block', width: '100%', padding: '12px', marginTop: '2px',
       background: fill, color: onFill,
@@ -206,7 +206,7 @@ const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
     dots: { display: 'flex', justifyContent: 'center', gap: '7px', marginTop: '16px' },
     dot: (active) => ({
       width: active ? '30px' : '8px', height: '8px', borderRadius: '4px',
-      background: active ? fill : (isDark ? '#3a3b3c' : '#d1d5db'),
+      background: active ? fill : ('var(--rd-line-strong)'),
       transition: 'width 0.3s, background 0.3s',
     }),
   };

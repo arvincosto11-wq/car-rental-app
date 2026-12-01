@@ -7,10 +7,10 @@ import { SCORES } from '../utils/ratingForm';
 // Bookings puts them in an inline panel, the Rate My Bookings page in a
 // dialog. The state behind them is useRatingForm in utils/ratingForm.js.
 export function RatingFormFields({ r, booking, isDark, surface }) {
-  const muted = isDark ? '#b0b3b8' : '#5f5c55';
-  const text = isDark ? '#e4e6eb' : '#1c1b19';
-  const border = isDark ? '#3a3b3c' : '#e3e1dc';
-  const field = surface || (isDark ? '#242526' : '#ffffff');
+  const muted = 'var(--rd-ink-muted)';
+  const text = 'var(--rd-ink)';
+  const border = 'var(--rd-line)';
+  const field = surface || ('var(--rd-surface)');
 
   const label = { display: 'block', fontSize: '12px', fontWeight: '600', color: muted };
   const textarea = {

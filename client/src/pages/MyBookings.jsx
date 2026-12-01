@@ -1100,33 +1100,33 @@ const MyBookings = () => {
     headerRow: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' },
     title: {
       fontSize: '28px', fontWeight: '800', letterSpacing: '-0.02em',
-      color: isDark ? '#e4e6eb' : '#1c1b19', margin: '6px 0 18px', padding: '0 6px',
+      color: 'var(--rd-ink)', margin: '6px 0 18px', padding: '0 6px',
     },
     statsRow: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', marginBottom: '28px' },
     statCard: {
       display: 'flex', alignItems: 'center', gap: '14px',
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderRadius: '14px', padding: '18px',
+      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`, borderRadius: '14px', padding: '18px',
     },
     statIconBadge: (bg, color) => ({
       width: '38px', height: '38px', borderRadius: '10px', flexShrink: 0,
       background: bg, color, display: 'flex', alignItems: 'center', justifyContent: 'center',
     }),
-    statLabel: { fontSize: '11px', fontWeight: '700', letterSpacing: '0.05em', textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#9ca3af', marginBottom: '4px' },
-    statNum: { fontSize: '26px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    statLabel: { fontSize: '11px', fontWeight: '700', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)', marginBottom: '4px' },
+    statNum: { fontSize: '26px', fontWeight: '800', color: 'var(--rd-ink)' },
     statusTabRow: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' },
     statusTab: (active) => ({
       display: 'flex', alignItems: 'center', gap: '6px',
       padding: '8px 16px', borderRadius: '999px', fontSize: '13px', fontWeight: '600',
-      border: active ? 'none' : `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      background: active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#242526' : '#fff'),
-      color: active ? ON_GOLD : (isDark ? '#e4e6eb' : '#374151'),
+      border: active ? 'none' : `1px solid ${'var(--rd-line-strong)'}`,
+      background: active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-surface)'),
+      color: active ? ON_GOLD : ('var(--rd-ink)'),
       cursor: 'pointer', whiteSpace: 'nowrap',
     }),
     statusTabCount: (active) => ({
       fontSize: '12px', fontWeight: '600', opacity: active ? 0.85 : 0.6,
     }),
     statusTabDot: { width: '7px', height: '7px', borderRadius: '50%', background: '#dc2626', flexShrink: 0 },
-    empty: { textAlign: 'center', padding: '48px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    empty: { textAlign: 'center', padding: '48px', color: 'var(--rd-ink-muted)' },
     browseBtn: {
       marginTop: '16px',
       padding: '10px 24px',
@@ -1145,37 +1145,37 @@ const MyBookings = () => {
     row: (faded) => ({
       display: 'flex', alignItems: 'center', gap: '14px', width: '100%', textAlign: 'left',
       padding: '13px 16px', borderRadius: '14px', cursor: 'pointer',
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e3e5e8'}`,
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
+      color: 'var(--rd-ink)',
       opacity: faded ? 0.72 : 1,
     }),
     rowThumb: {
       width: '54px', height: '42px', borderRadius: '9px', flexShrink: 0, overflow: 'hidden',
       background: isDark
         ? 'radial-gradient(120% 82% at 50% 10%, #2c2d30 0%, #141517 100%)'
-        : 'radial-gradient(120% 82% at 50% 10%, #f3f4f6 0%, #e2e4e8 100%)',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e3e5e8'}`,
+        : 'radial-gradient(120% 82% at 50% 10%, #f3ead7 0%, #e4d6b9 100%)',
+      border: `1px solid ${'var(--rd-line)'}`,
       display: 'grid', placeItems: 'center',
     },
     rowThumbImg: { width: '100%', height: '100%', objectFit: 'contain' },
-    rowThumbEmpty: { fontSize: '14px', color: isDark ? '#8a8d91' : '#6b7280' },
+    rowThumbEmpty: { fontSize: '14px', color: 'var(--rd-ink-faint)' },
     rowMain: { display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0, flex: 1 },
     rowTitle: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' },
     rowCar: { fontSize: '14px', fontWeight: '800' },
     rowBadge: (status) => {
       const [bg, fg, bd] = {
-        pending: [isDark ? '#303132' : '#f1f2f4', isDark ? '#b0b3b8' : '#4b5563', isDark ? '#3a3b3c' : '#e3e5e8'],
+        pending: ['var(--rd-chip)', 'var(--rd-ink-muted)', 'var(--rd-line)'],
         confirmed: [isDark ? GOLD_TINT_DARK : GOLD_TINT, goldInk(isDark), isDark ? 'rgba(140, 192, 122,0.42)' : '#bcd9b5'],
         completed: [isDark ? 'rgba(37,99,235,0.15)' : '#dbeafe', isDark ? '#93c5fd' : '#1e40af', isDark ? 'rgba(37,99,235,0.4)' : '#bfdbfe'],
         cancelled: [isDark ? 'rgba(248,113,113,0.12)' : '#fef2f2', isDark ? '#f87171' : '#b91c1c', isDark ? 'rgba(248,113,113,0.38)' : '#fecaca'],
-      }[status] || [isDark ? '#303132' : '#f1f2f4', isDark ? '#b0b3b8' : '#4b5563', isDark ? '#3a3b3c' : '#e3e5e8'];
+      }[status] || ['var(--rd-chip)', 'var(--rd-ink-muted)', 'var(--rd-line)'];
       return {
         fontSize: '9.5px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase',
         padding: '3px 8px', borderRadius: '999px', background: bg, color: fg, border: `1px solid ${bd}`,
       };
     },
-    rowDates: { fontSize: '12px', color: isDark ? '#8a8d91' : '#6b7280', fontVariantNumeric: 'tabular-nums' },
+    rowDates: { fontSize: '12px', color: 'var(--rd-ink-faint)', fontVariantNumeric: 'tabular-nums' },
     // The one line saying why this booking wants them. Colour carries the
     // same meaning it does everywhere else: red owes or is late, amber
     // needs a decision, blue is only telling them something. The tone is
@@ -1187,14 +1187,14 @@ const MyBookings = () => {
       color: tone === 'red' ? (isDark ? '#f87171' : '#b91c1c')
         : tone === 'gold' ? ATTN_INK
           : tone === 'blue' ? (isDark ? '#93c5fd' : '#1e40af')
-            : (isDark ? '#b0b3b8' : '#4b5563'),
+            : ('var(--rd-ink-muted)'),
     }),
     rowDot: (tone) => ({
       width: '6px', height: '6px', borderRadius: '50%', flexShrink: 0,
       background: tone === 'red' ? (isDark ? '#f87171' : '#b91c1c')
         : tone === 'gold' ? ATTN
           : tone === 'blue' ? (isDark ? '#93c5fd' : '#1e40af')
-            : (isDark ? '#8a8d91' : '#9ca3af'),
+            : ('var(--rd-ink-faint)'),
     }),
     rowTotal: { fontSize: '15px', fontWeight: '800', flexShrink: 0, fontVariantNumeric: 'tabular-nums' },
 
@@ -1202,17 +1202,17 @@ const MyBookings = () => {
     // overdue must not be reachable only by first choosing the right tab.
     attnWrap: { display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' },
     attnHeadRow: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' },
-    attnCount: { fontSize: '12px', color: isDark ? '#8a8d91' : '#6b7280' },
+    attnCount: { fontSize: '12px', color: 'var(--rd-ink-faint)' },
     attnGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' },
     // Four kinds of urgency, four borders. Overdue is the only one that gets
     // red — the rest want an answer, not an apology.
     attnCard: (tone) => ({
       display: 'flex', flexDirection: 'column', gap: '10px', padding: '18px', borderRadius: '18px',
       background: tone === 'red' ? (isDark ? 'rgba(248,113,113,0.10)' : '#fef2f2')
-        : tone === 'muted' ? (isDark ? '#242526' : '#fff')
+        : tone === 'muted' ? ('var(--rd-surface)')
           : ATTN_TINT,
       border: `1px solid ${tone === 'red' ? (isDark ? 'rgba(248,113,113,0.45)' : '#fecaca')
-        : tone === 'muted' ? (isDark ? '#3a3b3c' : '#e3e5e8')
+        : tone === 'muted' ? ('var(--rd-line)')
           : ATTN_LINE}`,
     }),
     attnTop: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' },
@@ -1227,17 +1227,17 @@ const MyBookings = () => {
             : ATTN_SOFT,
       color: tone === 'solid' ? ON_ATTN
         : tone === 'red' ? (isDark ? '#f87171' : '#b91c1c')
-          : tone === 'muted' ? (isDark ? '#b0b3b8' : '#4b5563')
+          : tone === 'muted' ? ('var(--rd-ink-muted)')
             : ATTN_INK,
       border: tone === 'red' ? `1px solid ${isDark ? 'rgba(248,113,113,0.4)' : '#fecaca'}` : 'none',
     }),
-    attnNum: { fontSize: '12px', fontWeight: '700', color: isDark ? '#8a8d91' : '#9ca3af' },
+    attnNum: { fontSize: '12px', fontWeight: '700', color: 'var(--rd-ink-faint)' },
     attnHead: (tone) => ({
       fontSize: '20px', fontWeight: '800', lineHeight: 1.15,
-      color: tone === 'red' ? (isDark ? '#f87171' : '#b91c1c') : (isDark ? '#e4e6eb' : '#1a1a1a'),
+      color: tone === 'red' ? (isDark ? '#f87171' : '#b91c1c') : ('var(--rd-ink)'),
     }),
-    attnCar: { fontSize: '12.5px', fontWeight: '700', color: isDark ? '#b0b3b8' : '#4b5563', marginTop: '-4px' },
-    attnBody: { fontSize: '12.5px', lineHeight: 1.55, color: isDark ? '#8a8d91' : '#6b7280', margin: 0 },
+    attnCar: { fontSize: '12.5px', fontWeight: '700', color: 'var(--rd-ink-muted)', marginTop: '-4px' },
+    attnBody: { fontSize: '12.5px', lineHeight: 1.55, color: 'var(--rd-ink-faint)', margin: 0 },
     attnActions: { display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '4px' },
 
     // A panel rather than a page: the list stays where it was, so closing it
@@ -1250,8 +1250,8 @@ const MyBookings = () => {
       position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: LAYERS.drawer,
       width: 'min(620px, 100vw)', overflowY: 'auto',
       display: 'flex', flexDirection: 'column', gap: '18px',
-      background: isDark ? '#242526' : '#fff',
-      borderLeft: `1px solid ${isDark ? '#3a3b3c' : '#e3e5e8'}`,
+      background: 'var(--rd-surface)',
+      borderLeft: `1px solid ${'var(--rd-line)'}`,
       padding: '28px',
       boxSizing: 'border-box',
     },
@@ -1259,8 +1259,8 @@ const MyBookings = () => {
       display: 'flex',
       flexDirection: 'column',
       gap: '20px',
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '32px',
       padding: '40px',
     },
@@ -1334,9 +1334,9 @@ const MyBookings = () => {
       borderRadius: '20px',
       overflow: 'hidden',
       background: isDark
-        ? 'radial-gradient(120% 82% at 50% 10%, #2a2b2f 0%, #101215 100%)'
+        ? 'radial-gradient(120% 82% at 50% 10%, #2b2419 0%, #15110c 100%)'
         : 'radial-gradient(120% 82% at 50% 10%, #eef0f2 0%, #e5e7eb 100%)',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: `1px solid ${'var(--rd-line)'}`,
       flexShrink: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
     },
@@ -1351,14 +1351,14 @@ const MyBookings = () => {
       alignItems: 'center',
       justifyContent: 'center',
       fontSize: '11px',
-      color: isDark ? '#8a8d91' : '#9ca3af',
+      color: 'var(--rd-ink-faint)',
     },
     info: {
       flex: '1 1 auto', minWidth: 0, overflowWrap: 'anywhere',
       display: 'flex', flexDirection: 'column', gap: '7px',
     },
     topRow: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' },
-    bookingNum: { fontSize: '17px', fontWeight: '800', marginRight: '4px', textTransform: 'uppercase', letterSpacing: '0.02em', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    bookingNum: { fontSize: '17px', fontWeight: '800', marginRight: '4px', textTransform: 'uppercase', letterSpacing: '0.02em', color: 'var(--rd-ink)' },
     // Every badge below shares this shape/type treatment — only the color
     // trio (bg/text/border) changes per status. Dark mode uses a
     // translucent tint + matching border (a "glowing chip" look) instead
@@ -1453,7 +1453,7 @@ const MyBookings = () => {
         fontSize: '12px', lineHeight: '1.6', padding: '10px 14px', borderRadius: '10px',
         background: isDark ? `rgba(${tint.c},0.1)` : tint.light,
         border: `1px solid ${isDark ? `rgba(${tint.c},0.3)` : tint.border}`,
-        color: isDark ? '#b0b3b8' : '#4b5563',
+        color: 'var(--rd-ink-muted)',
       };
     },
     refundNoteLabel: (refundStatus) => {
@@ -1465,9 +1465,9 @@ const MyBookings = () => {
     refNote: {
       display: 'flex', alignItems: 'center', gap: '6px',
       fontSize: '10.5px', fontFamily: 'monospace', letterSpacing: '0.02em',
-      color: isDark ? '#6b7280' : '#9ca3af',
+      color: 'var(--rd-ink-faint)',
     },
-    plainNote: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', fontStyle: 'italic' },
+    plainNote: { fontSize: '12px', color: 'var(--rd-ink-muted)', fontStyle: 'italic' },
     // A separate info panel (not tinted green overall — only the pickup
     // line's text is green, return line's text is neutral gray) so it
     // reads as its own box within the card rather than a colored alert.
@@ -1480,19 +1480,19 @@ const MyBookings = () => {
       display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
       gap: '10px 24px',
       fontSize: '12px', lineHeight: '1.5', padding: '16px 18px', borderRadius: '14px',
-      background: isDark ? '#1e1f20' : '#f8f9fa',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e3e5e8'}`,
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
     },
     pickupLine: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', color: isDark ? '#86efac' : '#166534', fontWeight: '700' },
-    returnLine: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', color: isDark ? '#b0b3b8' : '#6b7280', fontWeight: '700', marginTop: '6px' },
-    driverNote: { marginTop: '8px', fontStyle: 'italic', fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', gridColumn: '1 / -1',
+    returnLine: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', color: 'var(--rd-ink-muted)', fontWeight: '700', marginTop: '6px' },
+    driverNote: { marginTop: '8px', fontStyle: 'italic', fontSize: '11px', color: 'var(--rd-ink-faint)', gridColumn: '1 / -1',
     },
     // actionsIndent sits in topSection's own grid now (see actionsCell),
     // so it's exactly as wide as the details row above it — no separate
     // grid, no guessed indent number.
     actionsIndent: {
       display: 'flex', gap: '10px', flexWrap: 'wrap',
-      paddingTop: '14px', borderTop: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`,
+      paddingTop: '14px', borderTop: `1px solid ${'var(--rd-chip)'}`,
     },
     // Same shape as the card's own actions, so the strip does not introduce
     // a third kind of button to the page.
@@ -1507,8 +1507,8 @@ const MyBookings = () => {
     ghostBtn: {
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '10px 16px',
       fontSize: '13px', fontWeight: '700',
-      background: 'transparent', color: isDark ? '#e4e6eb' : '#1a1a1a',
-      border: `1px solid ${isDark ? '#4a4b4c' : '#d1d5db'}`, borderRadius: '10px', cursor: 'pointer', whiteSpace: 'nowrap',
+      background: 'transparent', color: 'var(--rd-ink)',
+      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '10px', cursor: 'pointer', whiteSpace: 'nowrap',
     },
     rescheduleBtn: {
       display: 'inline-flex',
@@ -1543,14 +1543,14 @@ const MyBookings = () => {
     rescheduleTimeBlock: { marginTop: '14px' },
     rescheduleTimeLabel: {
       display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em',
-      textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#9ca3af', marginBottom: '8px',
+      textTransform: 'uppercase', color: 'var(--rd-ink-faint)', marginBottom: '8px',
     },
     rescheduleTimeRow: { display: 'flex', flexWrap: 'wrap', gap: '6px' },
     rescheduleTimeChip: (active, open) => ({
       padding: '6px 11px', borderRadius: '999px',
-      border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-line)')}`,
       background: active ? (isDark ? GOLD_DARK : GOLD) : 'transparent',
-      color: active ? ON_GOLD : (isDark ? '#e4e6eb' : '#1a1a1a'),
+      color: active ? ON_GOLD : ('var(--rd-ink)'),
       fontSize: '11.5px', fontWeight: active ? '800' : '600', fontFamily: 'inherit',
       cursor: open ? 'pointer' : 'not-allowed',
       opacity: open ? 1 : 0.32,
@@ -1569,13 +1569,13 @@ const MyBookings = () => {
       margin: '10px 0 0', padding: '10px 12px', borderRadius: '10px',
       fontSize: '12px', lineHeight: 1.5,
       background: isDark ? 'rgba(255,255,255,0.04)' : '#f9fafb',
-      color: isDark ? '#b0b3b8' : '#6b7280',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`,
+      color: 'var(--rd-ink-muted)',
+      border: `1px solid ${'var(--rd-chip)'}`,
     },
     tripPhotosRow: { display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '4px' },
     tripPhoto: {
       width: '58px', height: '44px', objectFit: 'cover', borderRadius: '6px', cursor: 'zoom-in',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: `1px solid ${'var(--rd-line)'}`,
     },
     dueSoonBanner: {
       margin: '10px 0 0', padding: '11px 13px', borderRadius: '10px',
@@ -1597,8 +1597,8 @@ const MyBookings = () => {
       background: settled
         ? (isDark ? 'rgba(255,255,255,0.04)' : '#f9fafb')
         : (isDark ? 'rgba(248,113,113,0.12)' : '#fef2f2'),
-      color: settled ? (isDark ? '#b0b3b8' : '#6b7280') : (isDark ? '#f87171' : '#991b1b'),
-      border: `1px solid ${settled ? (isDark ? '#3a3b3c' : '#f3f4f6') : (isDark ? 'rgba(248,113,113,0.3)' : '#fecaca')}`,
+      color: settled ? ('var(--rd-ink-muted)') : (isDark ? '#f87171' : '#991b1b'),
+      border: `1px solid ${settled ? ('var(--rd-chip)') : (isDark ? 'rgba(248,113,113,0.3)' : '#fecaca')}`,
     }),
     lateFeeNote: {
       margin: '10px 0 0', padding: '10px 12px', borderRadius: '10px',
@@ -1628,11 +1628,11 @@ const MyBookings = () => {
       color: isDark ? '#fca5a5' : '#991b1b',
       border: isDark ? '1px solid rgba(220,38,38,0.35)' : 'none',
     },
-    modalSub: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '14px', lineHeight: '1.5' },
+    modalSub: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '14px', lineHeight: '1.5' },
     field: { marginBottom: '14px' },
-    rescheduleSelectedNote: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '-6px', marginBottom: '14px' },
+    rescheduleSelectedNote: { fontSize: '12px', color: 'var(--rd-ink-muted)', marginTop: '-6px', marginBottom: '14px' },
     ratingSummary: { display: 'flex', alignItems: 'center', gap: '8px' },
-    ratingScore: { fontSize: '14px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    ratingScore: { fontSize: '14px', fontWeight: '800', color: 'var(--rd-ink)' },
     editRatingBtn: {
       display: 'inline-flex',
       alignItems: 'center',
@@ -1660,8 +1660,8 @@ const MyBookings = () => {
     // level with "BOOKING #N", while the actual amount/payment/booked-on
     // sit lower, level with the date/model and pickup-panel content.
     priceDetails: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', marginTop: '38px' },
-    priceLabel: { fontSize: '11px', fontWeight: '700', letterSpacing: '0.05em', textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#9ca3af' },
-    price: { fontSize: '30px', fontWeight: '900', letterSpacing: '-0.01em', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    priceLabel: { fontSize: '11px', fontWeight: '700', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)' },
+    price: { fontSize: '30px', fontWeight: '900', letterSpacing: '-0.01em', color: 'var(--rd-ink)' },
     // Reads off the booking's own stored fields, never the car's current
     // promo — this line has to keep saying what was actually agreed.
     promoSaved: {
@@ -1673,7 +1673,7 @@ const MyBookings = () => {
     },
     promoSavedWas: {
       fontSize: '11px', fontWeight: '500', letterSpacing: '0.02em', textTransform: 'none',
-      color: isDark ? '#8a8d91' : '#9ca3af', textDecoration: 'line-through',
+      color: 'var(--rd-ink-faint)', textDecoration: 'line-through',
     },
     // A distinct box — lighter than the card in dark mode (a "raised" panel
     // reads better against a near-black card than a darker recessed one) —
@@ -1692,19 +1692,19 @@ const MyBookings = () => {
       color: goldInk(isDark),
     },
     balanceDue: {
-      fontSize: '10px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '3px',
+      fontSize: '10px', color: 'var(--rd-ink-muted)', marginTop: '3px',
     },
-    bookedOn: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '8px' },
+    bookedOn: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '8px' },
     modalOverlay: {
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'rgba(0,0,0,0.5)', display: 'flex',
       alignItems: 'center', justifyContent: 'center', zIndex: LAYERS.modal,
     },
     modalContent: {
-      background: isDark ? '#242526' : '#fff', borderRadius: '12px', padding: '24px',
+      background: 'var(--rd-surface)', borderRadius: '12px', padding: '24px',
       maxWidth: '440px', width: '90%',
     },
-    modalTitle: { fontSize: '18px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '14px' },
+    modalTitle: { fontSize: '18px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '14px' },
     warningBox: {
       background: isDark ? 'rgba(217,119,6,0.15)' : '#fef3c7', color: isDark ? '#fbbf24' : '#92400e', fontSize: '13px',
       padding: '12px 14px', borderRadius: '8px', marginBottom: '14px', lineHeight: '1.5',
@@ -1713,15 +1713,15 @@ const MyBookings = () => {
       background: isDark ? 'rgba(220,38,38,0.15)' : '#fef2f2', color: isDark ? '#fca5a5' : '#dc2626', fontSize: '13px',
       padding: '10px 14px', borderRadius: '8px', marginBottom: '14px',
     },
-    modalLabel: { display: 'block', fontSize: '13px', color: isDark ? '#b0b3b8' : '#374151', marginBottom: '6px', fontWeight: '500' },
+    modalLabel: { display: 'block', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px', fontWeight: '500' },
     modalSelect: {
-      width: '100%', padding: '10px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
-      borderRadius: '8px', fontSize: '13px', marginBottom: '18px', color: isDark ? '#e4e6eb' : '#1a1a1a',
-      background: isDark ? '#18191a' : '#fff',
+      width: '100%', padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`,
+      borderRadius: '8px', fontSize: '13px', marginBottom: '18px', color: 'var(--rd-ink)',
+      background: 'var(--rd-bg)',
     },
     modalActions: { display: 'flex', gap: '10px' },
     modalCancelBtn: {
-      flex: 1, padding: '10px', background: isDark ? '#3a3b3c' : '#f3f4f6', color: isDark ? '#e4e6eb' : '#374151',
+      flex: 1, padding: '10px', background: 'var(--rd-chip)', color: 'var(--rd-ink)',
       border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500',
     },
     modalSubmitBtn: {

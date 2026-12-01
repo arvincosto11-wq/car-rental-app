@@ -77,7 +77,7 @@ const ColorPicker = ({ id, value, onChange, isDark }) => {
     }
   }, [value]);
 
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
+  const line = 'var(--rd-line)';
   const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
   const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
 
@@ -87,7 +87,7 @@ const ColorPicker = ({ id, value, onChange, isDark }) => {
     borderRadius: '10px', cursor: 'pointer', textAlign: 'left', fontSize: '12.5px',
     border: on ? `1.5px solid ${goldLine}` : `1px solid ${line}`,
     background: on ? goldTint : 'transparent',
-    color: on ? goldInk(isDark) : (isDark ? '#e4e6eb' : '#1a1a1a'),
+    color: on ? goldInk(isDark) : ('var(--rd-ink)'),
   });
   const swatch = {
     width: '20px', height: '20px', borderRadius: '50%', flexShrink: 0,
@@ -146,9 +146,9 @@ const ColorPicker = ({ id, value, onChange, isDark }) => {
             onChange={(e) => onChange(sanitize(e.target.value))}
             style={{
               width: '100%', marginTop: '8px', padding: '8px 10px',
-              border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+              border: `1px solid ${'var(--rd-line-strong)'}`,
               borderRadius: '6px', fontSize: '13px', outline: 'none', boxSizing: 'border-box',
-              color: isDark ? '#e4e6eb' : '#111827', background: isDark ? '#18191a' : '#fff',
+              color: 'var(--rd-ink)', background: 'var(--rd-bg)',
             }}
           />
           {suggestion && (

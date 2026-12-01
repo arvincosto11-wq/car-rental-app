@@ -87,24 +87,24 @@ const Autocomplete = ({
     wrap: { position: 'relative' },
     input: {
       width: '100%', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', outline: 'none',
-      background: disabled ? (isDark ? '#242526' : '#f3f4f6') : (isDark ? '#18191a' : '#fff'),
-      color: isDark ? '#e4e6eb' : '#111827',
+      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', outline: 'none',
+      background: disabled ? (isDark ? '#242526' : '#f3f4f6') : ('var(--rd-bg)'),
+      color: 'var(--rd-ink)',
     },
     list: {
       position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 1200,
       margin: 0, padding: '4px', listStyle: 'none', maxHeight: '240px', overflowY: 'auto',
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '8px', boxShadow: '0 6px 20px rgba(0,0,0,0.18)',
     },
     option: (on) => ({
       // Comfortably tappable: a 13px line of text is not a touch target.
       padding: '10px 10px', borderRadius: '6px', cursor: 'pointer', fontSize: '13px',
       background: on ? (isDark ? 'rgba(140, 192, 122,0.14)' : 'rgba(63, 111, 58,0.10)') : 'transparent',
-      color: on ? goldInk(isDark) : (isDark ? '#e4e6eb' : '#1a1a1a'),
+      color: on ? goldInk(isDark) : ('var(--rd-ink)'),
       fontWeight: on ? '700' : '500',
     }),
-    hint: { fontSize: '11.5px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '5px', lineHeight: 1.5 },
+    hint: { fontSize: '11.5px', color: 'var(--rd-ink-faint)', marginTop: '5px', lineHeight: 1.5 },
   };
 
   const listId = `${id}-suggestions`;

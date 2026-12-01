@@ -761,7 +761,14 @@ const CarDetail = () => {
   };
 
   const s = {
-    page: { minHeight: '100vh', background: isDark ? '#18191a' : '#f9fafb' },
+    // A full-height page takes --rd-bg, not --rd-sunk.
+    //
+    // Before the repaint these pages set a very light grey ground and put
+    // white cards on it. The sweep mapped that grey to --rd-sunk, which is
+    // right for a well INSIDE a card and wrong for the ground beneath one:
+    // --rd-sunk and --rd-surface are a shade apart, so the cards vanished
+    // into the page. The ground is the lightest of the three.
+    page: { minHeight: '100vh', background: 'var(--rd-bg)' },
     // 1160 with 40px sides, which is what the page was drawn to. At 1100
     // and 32 the content ran 1036px wide and the whole thing read as
     // squeezed into the middle of the screen.
@@ -777,13 +784,13 @@ const CarDetail = () => {
       // reaches it on its own — at 300 a 310px-wide 4:3 shot left a grey
       // band top and bottom.
       width: '100%', minHeight: '220px', borderRadius: '16px', overflow: 'hidden',
-      background: isDark ? '#3a3b3c' : '#f3f4f6', marginBottom: '16px',
+      background: 'var(--rd-chip)', marginBottom: '16px',
       display: 'grid', placeItems: 'center', alignSelf: 'stretch',
     },
     // contain, not cover: a vehicle photo cropped to fill is a vehicle
     // photo with its roof or its number plate cut off.
     img: { width: '100%', height: '100%', objectFit: 'contain', display: 'block' },
-    noImg: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: isDark ? '#8a8d91' : '#9ca3af' },
+    noImg: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--rd-ink-faint)' },
     thumbRow: { display: 'flex', gap: '8px', marginBottom: '16px', overflowX: 'auto' },
     thumbBtn: (active) => ({
       flexShrink: 0, width: '64px', height: '48px', borderRadius: '8px', overflow: 'hidden', padding: 0, cursor: 'pointer',
@@ -791,42 +798,42 @@ const CarDetail = () => {
       opacity: active ? 1 : 0.7,
     }),
     thumbImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
-    carName: { fontSize: '28px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
-    carSub: { fontSize: '15px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '20px' },
+    carName: { fontSize: '28px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '4px' },
+    carSub: { fontSize: '15px', color: 'var(--rd-ink-muted)', marginBottom: '20px' },
     metaGrid: { gap: '12px', marginBottom: '20px' },
-    metaItem: { background: isDark ? '#242526' : '#f9fafb', padding: '12px', borderRadius: '8px', textAlign: 'center', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}` },
-    metaLabel: { display: 'block', fontSize: '11px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '4px' },
-    metaValue: { fontSize: '14px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    description: { fontSize: '14px', color: isDark ? '#b0b3b8' : '#4b5563', lineHeight: '1.6' },
+    metaItem: { background: 'var(--rd-sunk)', padding: '12px', borderRadius: '8px', textAlign: 'center', border: `1px solid ${'var(--rd-line)'}` },
+    metaLabel: { display: 'block', fontSize: '11px', color: 'var(--rd-ink-muted)', marginBottom: '4px' },
+    metaValue: { fontSize: '14px', fontWeight: '600', color: 'var(--rd-ink)' },
+    description: { fontSize: '14px', color: 'var(--rd-ink-muted)', lineHeight: '1.6' },
     reviewsSection: { marginTop: '40px', maxWidth: '760px' },
-    reviewsTitle: { fontSize: '20px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
-    reviewsSubtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '18px' },
-    reviewCard: { background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderRadius: '12px', padding: '16px', marginBottom: '12px' },
+    reviewsTitle: { fontSize: '20px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '4px' },
+    reviewsSubtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '18px' },
+    reviewCard: { background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`, borderRadius: '12px', padding: '16px', marginBottom: '12px' },
     reviewHeader: { display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' },
     reviewAvatar: { width: '30px', height: '30px', borderRadius: '50%', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, fontSize: '13px', fontWeight: '700', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-    reviewerName: { fontSize: '13px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    reviewDate: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af' },
+    reviewerName: { fontSize: '13px', fontWeight: '600', color: 'var(--rd-ink)' },
+    reviewDate: { fontSize: '11px', color: 'var(--rd-ink-faint)' },
     reviewComment: { fontSize: '13px', color: isDark ? '#cbd5e1' : '#374151', lineHeight: '1.5', marginTop: '8px' },
-    reviewEmpty: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    reviewEmpty: { fontSize: '13px', color: 'var(--rd-ink-muted)' },
     // Quiet, because it is context rather than an instruction: the gold is
     // on the date itself and the rest sits back.
     crumbs: {
       display: 'flex', gap: '8px', fontSize: '13px', alignItems: 'center',
-      color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '14px',
+      color: 'var(--rd-ink-muted)', marginBottom: '14px',
     },
     crumbLink: { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px' },
-    crumbNow: { color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    crumbNow: { color: 'var(--rd-ink)' },
     // One row, ending in the way in. Wraps rather than squashing, because
     // the price and the button are the two things that must stay legible.
     vehicleHead: {
       display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'flex-end',
       paddingBottom: '20px', marginBottom: '20px',
-      borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      borderBottom: `1px solid ${'var(--rd-line)'}`,
     },
-    carNameMeta: { fontWeight: '500', fontSize: '21px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    carNameMeta: { fontWeight: '500', fontSize: '21px', color: 'var(--rd-ink-muted)' },
     headFacts: {
       display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center',
-      fontSize: '13.5px', color: isDark ? '#b0b3b8' : '#6b7280',
+      fontSize: '13.5px', color: 'var(--rd-ink-muted)',
     },
     headRating: { display: 'flex', alignItems: 'center', gap: '6px' },
     headPrice: { textAlign: 'right', minWidth: 0 },
@@ -850,40 +857,40 @@ const CarDetail = () => {
     pinnedBar: {
       display: 'none', position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40,
       alignItems: 'center', gap: '12px', padding: '10px 16px',
-      background: isDark ? '#242526' : '#fff',
-      borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      borderTop: `1px solid ${'var(--rd-line)'}`,
       boxShadow: '0 -6px 20px rgba(0,0,0,0.12)',
     },
-    pinnedPrice: { fontSize: '20px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    noteHead: { fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    noteBody: { margin: 0, fontSize: '13.5px', lineHeight: 1.5, color: isDark ? '#b0b3b8' : '#6b7280', textWrap: 'pretty' },
+    pinnedPrice: { fontSize: '20px', fontWeight: '800', color: 'var(--rd-ink)' },
+    noteHead: { fontWeight: '700', color: 'var(--rd-ink)' },
+    noteBody: { margin: 0, fontSize: '13.5px', lineHeight: 1.5, color: 'var(--rd-ink-muted)', textWrap: 'pretty' },
     nextFreeLine: {
       display: 'flex', alignItems: 'center', gap: '8px',
       padding: '9px 11px', borderRadius: '10px',
-      background: isDark ? '#3a3b3c' : '#f3f4f6',
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      background: 'var(--rd-chip)',
+      color: 'var(--rd-ink-muted)',
       fontSize: '12.5px', lineHeight: 1.4,
     },
     reviewsHead: { display: 'flex', flexWrap: 'wrap', gap: '10px 16px', alignItems: 'center', marginBottom: '16px' },
     reviewsScore: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' },
-    reviewsSpread: { fontSize: '13.5px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    reviewsSpread: { fontSize: '13.5px', color: 'var(--rd-ink-muted)' },
     // auto-fit, not a fixed two: a vehicle with one written review should
     // show one full-width card, not one half-width card beside a hole.
     // It also collapses to a single column on a phone without a rule.
     quoteGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '16px' },
     quote: {
       margin: 0, padding: '22px', borderRadius: '16px',
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       display: 'flex', flexDirection: 'column', gap: '14px',
     },
     quoteText: {
       margin: 0, fontSize: '16.5px', lineHeight: 1.5, textWrap: 'pretty',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
     },
     quoteBy: {
       display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center',
-      fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: 'auto',
+      fontSize: '13px', color: 'var(--rd-ink-muted)', marginTop: 'auto',
     },
     seeAll: {
       alignSelf: 'flex-start', marginTop: '16px', padding: 0, border: 'none',
@@ -893,18 +900,18 @@ const CarDetail = () => {
     reviewFilterRow: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' },
     reviewFilterBtn: (active) => ({
       padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: '600',
-      border: active ? 'none' : `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: active ? 'none' : `1px solid ${'var(--rd-line-strong)'}`,
       background: active ? (isDark ? GOLD_DARK : GOLD) : 'transparent',
-      color: active ? ON_GOLD : (isDark ? '#b0b3b8' : '#6b7280'),
+      color: active ? ON_GOLD : ('var(--rd-ink-muted)'),
       cursor: 'pointer', whiteSpace: 'nowrap',
     }),
     reviewPhotoGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(72px, 1fr))', gap: '8px', marginTop: '10px', maxWidth: '360px' },
     reviewPhoto: { width: '100%', height: '64px', objectFit: 'cover', borderRadius: '8px' },
-    bookingCard: { background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderRadius: '12px', padding: '20px', height: 'fit-content' },
+    bookingCard: { background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`, borderRadius: '12px', padding: '20px', height: 'fit-content' },
     priceRow: { display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '16px' },
-    price: { fontSize: '28px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    perDay: { fontSize: '14px', color: isDark ? '#b0b3b8' : '#6b7280' },
-    priceBreakdown: { background: isDark ? '#18191a' : '#f9fafb', borderRadius: '8px', padding: '12px', marginBottom: '14px', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}` },
+    price: { fontSize: '28px', fontWeight: '700', color: 'var(--rd-ink)' },
+    perDay: { fontSize: '14px', color: 'var(--rd-ink-muted)' },
+    priceBreakdown: { background: 'var(--rd-sunk)', borderRadius: '8px', padding: '12px', marginBottom: '14px', border: `1px solid ${'var(--rd-line)'}` },
     offRoadBox: {
       background: isDark ? 'rgba(248,113,113,0.12)' : '#fef2f2',
       border: `1px solid ${isDark ? 'rgba(248,113,113,0.35)' : '#fecaca'}`,
@@ -916,7 +923,7 @@ const CarDetail = () => {
     },
     licenseBox: { background: isDark ? 'rgba(37,99,235,0.1)' : '#eff6ff', border: `1px solid ${isDark ? '#1e40af' : '#bfdbfe'}`, borderRadius: '8px', padding: '12px', marginBottom: '14px' },
     licenseNote: { fontSize: '12px', color: isDark ? '#93c5fd' : '#1e40af', marginBottom: '10px', marginTop: 0 },
-    fieldHint: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '14px' },
+    fieldHint: { fontSize: '12px', color: 'var(--rd-ink-muted)', marginBottom: '14px' },
     promoBadge: { marginBottom: '10px' },
     longRentalNote: {
       display: 'inline-flex', alignItems: 'center', gap: '6px', marginTop: '6px',
@@ -926,10 +933,10 @@ const CarDetail = () => {
     dateHeadBox: {
       display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px',
       padding: '12px 14px', borderRadius: '10px', marginBottom: '14px',
-      background: isDark ? '#1e1f20' : '#f6f7f8',
+      background: 'var(--rd-sunk)',
     },
-    dateHeadLine: { fontSize: '16px', fontWeight: '650', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    dateHeadSub: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginTop: '1px' },
+    dateHeadLine: { fontSize: '16px', fontWeight: '650', color: 'var(--rd-ink)' },
+    dateHeadSub: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginTop: '1px' },
     // Two columns that become one on their own: the flex-basis decides
     // when, so there is no breakpoint to keep in step with the dialog's.
     dateSplit: { display: 'flex', flexWrap: 'wrap', gap: '20px 28px', alignItems: 'flex-start' },
@@ -950,15 +957,15 @@ const CarDetail = () => {
     timeRow: { display: 'flex', flexWrap: 'wrap', gap: '7px' },
     timeChip: (active, open) => ({
       padding: '8px 13px', borderRadius: '999px',
-      border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-line)')}`,
       background: active ? (isDark ? GOLD_DARK : GOLD) : 'transparent',
-      color: active ? ON_GOLD : (isDark ? '#e4e6eb' : '#1a1a1a'),
+      color: active ? ON_GOLD : ('var(--rd-ink)'),
       fontSize: '12.5px', fontWeight: active ? '800' : '600', fontFamily: 'inherit',
       cursor: open ? 'pointer' : 'not-allowed',
       opacity: open ? 1 : 0.32,
       textDecoration: open ? 'none' : 'line-through',
     }),
-    timeNote: { marginTop: '10px', fontSize: '11.5px', lineHeight: 1.5, color: isDark ? '#8a8d91' : '#9ca3af' },
+    timeNote: { marginTop: '10px', fontSize: '11.5px', lineHeight: 1.5, color: 'var(--rd-ink-faint)' },
     timeWarn: {
       marginTop: '10px', padding: '9px 12px', borderRadius: '9px',
       fontSize: '11.5px', lineHeight: 1.45, fontWeight: '600',
@@ -966,12 +973,12 @@ const CarDetail = () => {
       border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.38)' : 'rgba(63, 111, 58,0.32)'}`,
       color: goldInk(isDark),
     },
-    breakdownRow: { display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '6px' },
-    breakdownTotal: { display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, paddingTop: '8px', marginTop: '8px' },
-    termsRow: { display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '14px', fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    breakdownRow: { display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px' },
+    breakdownTotal: { display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: '700', color: 'var(--rd-ink)', borderTop: `1px solid ${'var(--rd-line)'}`, paddingTop: '8px', marginTop: '8px' },
+    termsRow: { display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '14px', fontSize: '12px', color: 'var(--rd-ink-muted)' },
     termsLink: { color: goldInk(isDark), cursor: 'pointer', textDecoration: 'underline' },
     error: { background: isDark ? 'rgba(220,38,38,0.15)' : '#fef2f2', color: isDark ? '#fca5a5' : '#dc2626', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '14px' },
-    noCC: { textAlign: 'center', fontSize: '12px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '8px' },
+    noCC: { textAlign: 'center', fontSize: '12px', color: 'var(--rd-ink-faint)', marginTop: '8px' },
     // ---- booking modal shell: sidebar + content, its own scroll ----
     bookShell: {
       // 1040 x 680, the size the flow was drawn at. Capped by the viewport
@@ -987,60 +994,60 @@ const CarDetail = () => {
       // fold was unreachable. minmax(0, 1fr) lets the row shrink to the
       // shell instead, which is what hands the overflow to bookBody.
       gridTemplateRows: 'minmax(0, 1fr)',
-      background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)',
+      border: `1px solid ${'var(--rd-line)'}`,
       borderRadius: '24px', overflow: 'hidden',
       boxShadow: '0 30px 70px rgba(0,0,0,0.28)',
     },
     bookSide: {
-      background: isDark ? '#1e1f20' : '#f6f7f8',
-      borderLeft: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)',
+      borderLeft: `1px solid ${'var(--rd-line)'}`,
       padding: '22px 18px', overflowY: 'auto',
       display: 'flex', flexDirection: 'column', gap: '16px',
     },
     // Step N of 5, above the question. The step list says the same thing,
     // but it is on the other side of the dialog and this is the line
     // somebody reads while deciding whether they have time for this.
-    bookStepOf: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    bookStepOf: { fontSize: '12px', color: 'var(--rd-ink-muted)' },
     bookBars: { display: 'flex', gap: '4px', padding: '0 26px 12px' },
     bookBar: (state) => ({
       height: '4px', flex: 1, borderRadius: '999px',
       background: state === 'todo'
-        ? (isDark ? '#3a3b3c' : '#e5e7eb')
+        ? ('var(--rd-line)')
         : (isDark ? GOLD_DARK : GOLD),
       opacity: state === 'now' ? 0.5 : 1,
     }),
     bookMain: { display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 },
     bookHead: {
       display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px',
-      padding: '24px 26px 18px', borderBottom: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      padding: '24px 26px 18px', borderBottom: `1px solid ${'var(--rd-chip)'}`,
     },
-    bookHeadTitle: { margin: 0, fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    bookHeadSub: { margin: '3px 0 0', fontSize: '12.5px', color: isDark ? '#8a8d91' : '#9ca3af' },
+    bookHeadTitle: { margin: 0, fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em', color: 'var(--rd-ink)' },
+    bookHeadSub: { margin: '3px 0 0', fontSize: '12.5px', color: 'var(--rd-ink-faint)' },
     // The body scrolls, so the footer's action stays reachable without
     // scrolling the whole dialog.
     bookBody: { padding: '22px 26px', overflowY: 'auto', flex: 1, minHeight: 0 },
     bookFoot: {
       display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap',
-      padding: '16px 26px', borderTop: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
-      background: isDark ? '#18191a' : '#f9fafb',
+      padding: '16px 26px', borderTop: `1px solid ${'var(--rd-chip)'}`,
+      background: 'var(--rd-sunk)',
     },
-    footKey: { display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#9ca3af' },
-    footValue: { display: 'block', fontSize: '14px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    footKey: { display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)' },
+    footValue: { display: 'block', fontSize: '14px', fontWeight: '800', color: 'var(--rd-ink)' },
     footPush: { marginLeft: 'auto', display: 'flex', gap: '10px' },
     // Phone only (see .book-back-top in index.css). A 44px target, which is
     // the smallest thing a thumb finds reliably.
     backTopBtn: {
       width: '44px', height: '44px', flexShrink: 0, marginLeft: '-10px',
       borderRadius: '999px', border: 'none', background: 'transparent',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
       // Hidden by default; .book-back-top turns it on below the breakpoint.
       // An inline `display: grid` here would beat the media query and leave
       // the arrow showing on desktop beside the footer's own Back button.
       display: 'none', placeItems: 'center', cursor: 'pointer', padding: 0,
     },
     moneyMini: { display: 'none', flexDirection: 'column', minWidth: 0, flex: 1 },
-    moneyMiniLine: { fontSize: '13px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    moneyMiniLine: { fontSize: '13px', fontWeight: '800', color: 'var(--rd-ink)' },
     moneyMiniToggle: {
       alignSelf: 'flex-start', minHeight: '28px', padding: 0, border: 'none',
       background: 'none', color: goldInk(isDark), fontSize: '12.5px', fontWeight: '700',
@@ -1048,15 +1055,15 @@ const CarDetail = () => {
     },
     moneySheet: {
       display: 'none',
-      padding: '14px 26px', borderTop: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
-      background: isDark ? '#1e1f20' : '#f6f7f8',
+      padding: '14px 26px', borderTop: `1px solid ${'var(--rd-chip)'}`,
+      background: 'var(--rd-sunk)',
     },
     // ---- pieces shared by the steps ----
     selectedPill: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       padding: '12px 14px', borderRadius: '14px', marginBottom: '18px',
-      background: isDark ? '#18191a' : '#f9fafb',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
     },
     pillLeft: { display: 'flex', alignItems: 'center', gap: '11px', minWidth: 0 },
     pillIcon: {
@@ -1064,8 +1071,8 @@ const CarDetail = () => {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: isDark ? GOLD_TINT_DARK : GOLD_TINT, color: isDark ? GOLD_DARK : GOLD,
     },
-    pillLabel: { display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#9ca3af' },
-    pillValue: { display: 'block', fontSize: '13px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    pillLabel: { display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)' },
+    pillValue: { display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--rd-ink)' },
     pillAction: {
       background: 'none', border: 'none', padding: 0, cursor: 'pointer', flexShrink: 0,
       fontSize: '12px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase',
@@ -1073,38 +1080,38 @@ const CarDetail = () => {
     },
     sectionLabel: {
       fontSize: '10px', fontWeight: '800', letterSpacing: '0.16em', textTransform: 'uppercase',
-      color: isDark ? '#8a8d91' : '#9ca3af', marginBottom: '10px',
+      color: 'var(--rd-ink-faint)', marginBottom: '10px',
     },
     choiceGrid: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px' },
     choiceCard: (active) => ({
       display: 'grid', justifyItems: 'center', gap: '7px', padding: '16px', borderRadius: '16px',
       cursor: 'pointer', fontFamily: 'inherit', textAlign: 'center',
-      border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-line)')}`,
       background: active ? (isDark ? GOLD_TINT_DARK : GOLD_TINT) : (isDark ? '#2f3031' : '#fff'),
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
       boxShadow: active ? `0 0 0 1px ${isDark ? GOLD_DARK : GOLD}` : 'none',
     }),
-    choiceTitle: (active) => ({ fontSize: '13.5px', fontWeight: '700', color: active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#e4e6eb' : '#1a1a1a') }),
-    choiceSub: { fontSize: '11.5px', color: isDark ? '#8a8d91' : '#9ca3af' },
+    choiceTitle: (active) => ({ fontSize: '13.5px', fontWeight: '700', color: active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-ink)') }),
+    choiceSub: { fontSize: '11.5px', color: 'var(--rd-ink-faint)' },
     // --- the driver block ------------------------------------------------
     driverSwitch: {
       display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', padding: '4px',
       borderRadius: '12px', marginBottom: '12px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e3e5e8'}`,
-      background: isDark ? '#1e1f20' : '#f8f9fa',
+      border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-sunk)',
     },
     driverSwitchBtn: (on, off) => ({
       height: '38px', borderRadius: '9px', border: 'none', fontFamily: 'inherit',
       fontSize: '13px', fontWeight: '700',
       cursor: off ? 'not-allowed' : 'pointer',
       opacity: off ? 0.5 : 1,
-      background: on ? (isDark ? '#242526' : '#fff') : 'transparent',
-      color: on ? (isDark ? '#e4e6eb' : '#1a1a1a') : (isDark ? '#8a8d91' : '#6b7280'),
+      background: on ? ('var(--rd-surface)') : 'transparent',
+      color: on ? ('var(--rd-ink)') : ('var(--rd-ink-faint)'),
     }),
     driverAnyRow: {
       display: 'flex', gap: '14px', alignItems: 'center', padding: '14px 16px',
       borderRadius: '12px', marginBottom: '14px',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e3e5e8'}`,
+      border: `1px solid ${'var(--rd-line)'}`,
     },
     faceStack: { display: 'flex', flexShrink: 0 },
     // Overlapped, so a row of faces reads as "these people" rather than as
@@ -1112,13 +1119,13 @@ const CarDetail = () => {
     faceWrap: (i) => ({
       display: 'flex', borderRadius: '50%',
       marginLeft: i === 0 ? 0 : '-9px',
-      boxShadow: `0 0 0 2px ${isDark ? '#242526' : '#fff'}`,
+      boxShadow: `0 0 0 2px ${'var(--rd-surface)'}`,
     }),
     faceSkeleton: {
       width: '34px', height: '34px', borderRadius: '50%', display: 'block',
-      background: isDark ? '#3a3b3c' : '#e5e7eb',
+      background: 'var(--rd-line)',
     },
-    driverAnyText: { fontSize: '12.5px', lineHeight: 1.55, margin: 0, color: isDark ? '#b0b3b8' : '#4b5563' },
+    driverAnyText: { fontSize: '12.5px', lineHeight: 1.55, margin: 0, color: 'var(--rd-ink-muted)' },
     driverGrid: {
       display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px', marginBottom: '10px',
     },
@@ -1126,7 +1133,7 @@ const CarDetail = () => {
       position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
       padding: '18px 10px 14px', borderRadius: '14px', textAlign: 'center', cursor: 'pointer',
       fontFamily: 'inherit',
-      border: `1px solid ${on ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#e3e5e8')}`,
+      border: `1px solid ${on ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-line)')}`,
       background: on ? (isDark ? GOLD_TINT_DARK : GOLD_TINT) : 'transparent',
     }),
     driverCheck: {
@@ -1134,12 +1141,12 @@ const CarDetail = () => {
       borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: isDark ? GOLD_DARK : GOLD,
     },
-    driverCardName: { fontSize: '13px', fontWeight: '700', lineHeight: 1.25, color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    driverCardName: { fontSize: '13px', fontWeight: '700', lineHeight: 1.25, color: 'var(--rd-ink)' },
     driverCardRating: {
       display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11.5px',
-      color: isDark ? '#8a8d91' : '#6b7280',
+      color: 'var(--rd-ink-faint)',
     },
-    driverCardScore: { color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    driverCardScore: { color: 'var(--rd-ink)' },
     // A driver in their first week has not been judged badly, and an empty
     // row of stars says they have.
     newDriverPill: {
@@ -1148,16 +1155,16 @@ const CarDetail = () => {
       background: isDark ? 'rgba(37,99,235,0.15)' : '#dbeafe',
       color: isDark ? '#93c5fd' : '#1e40af',
     },
-    choiceAmount: (active) => ({ fontSize: '17px', fontWeight: '800', letterSpacing: '-0.01em', color: active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#e4e6eb' : '#1a1a1a') }),
+    choiceAmount: (active) => ({ fontSize: '17px', fontWeight: '800', letterSpacing: '-0.01em', color: active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-ink)') }),
     sameRow: {
       display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px',
-      fontSize: '13px', color: isDark ? '#b0b3b8' : '#4b5563', cursor: 'pointer',
+      fontSize: '13px', color: 'var(--rd-ink-muted)', cursor: 'pointer',
     },
     noteRow: {
       display: 'flex', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap',
-      fontSize: '11.5px', lineHeight: 1.5, color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '12px',
+      fontSize: '11.5px', lineHeight: 1.5, color: 'var(--rd-ink-faint)', marginTop: '12px',
     },
-    noteStrong: { color: isDark ? '#b0b3b8' : '#4b5563' },
+    noteStrong: { color: 'var(--rd-ink-muted)' },
     licenseLink: {
       display: 'inline-block', marginTop: '8px', padding: '8px 14px', borderRadius: '10px',
       textDecoration: 'none', fontSize: '13px', fontWeight: '700',
@@ -1165,10 +1172,10 @@ const CarDetail = () => {
     },
     cardBadge: {
       display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', borderRadius: '999px',
-      background: isDark ? '#18191a' : '#f3f4f6',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
       fontSize: '11px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase',
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      color: 'var(--rd-ink-muted)',
     },
     // Stripe's own indigo, as a dot rather than their logo — we don't have the
     // brand asset and it isn't ours to use.
@@ -1176,20 +1183,20 @@ const CarDetail = () => {
     summaryGrid: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px' },
     summaryBox: {
       padding: '14px', borderRadius: '14px',
-      background: isDark ? '#18191a' : '#f9fafb',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
     },
-    summaryKey: { display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#9ca3af' },
+    summaryKey: { display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)' },
     summaryValue: { display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px' },
     summaryThumb: { width: '42px', height: '32px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 },
-    summaryMain: { display: 'block', fontSize: '13.5px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    summarySub: { display: 'block', fontSize: '11.5px', color: isDark ? '#8a8d91' : '#9ca3af' },
+    summaryMain: { display: 'block', fontSize: '13.5px', fontWeight: '700', color: 'var(--rd-ink)' },
+    summarySub: { display: 'block', fontSize: '11.5px', color: 'var(--rd-ink-faint)' },
     payPanel: {
       marginTop: '14px', padding: '16px', borderRadius: '16px', textAlign: 'center',
-      background: isDark ? '#18191a' : '#f9fafb',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
     },
-    payPanelText: { margin: '10px 0 0', fontSize: '12.5px', lineHeight: 1.55, color: isDark ? '#b0b3b8' : '#4b5563' },
+    payPanelText: { margin: '10px 0 0', fontSize: '12.5px', lineHeight: 1.55, color: 'var(--rd-ink-muted)' },
     nextBtn: {
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
       padding: '12px 20px', border: 'none', borderRadius: '14px', cursor: 'pointer',
@@ -1199,18 +1206,18 @@ const CarDetail = () => {
     },
     backStepBtn: {
       padding: '12px 20px', borderRadius: '14px', cursor: 'pointer', fontSize: '13.5px', fontWeight: '800',
-      background: isDark ? '#2f3031' : '#fff', color: isDark ? '#e4e6eb' : '#1a1a1a',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      background: isDark ? '#2f3031' : '#fff', color: 'var(--rd-ink)',
+      border: `1px solid ${'var(--rd-line-strong)'}`,
     },
     modal: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 },
-    modalContent: { background: isDark ? '#242526' : '#fff', borderRadius: '12px', padding: '24px', maxWidth: '500px', width: '90%', maxHeight: '80vh', overflow: 'auto' },
-    modalTitle: { fontSize: '18px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '16px' },
-    modalText: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#4b5563', lineHeight: '1.8' },
+    modalContent: { background: 'var(--rd-surface)', borderRadius: '12px', padding: '24px', maxWidth: '500px', width: '90%', maxHeight: '80vh', overflow: 'auto' },
+    modalTitle: { fontSize: '18px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '16px' },
+    modalText: { fontSize: '13px', color: 'var(--rd-ink-muted)', lineHeight: '1.8' },
     // Tighter than the paragraphs around it: the 1.8 that gives prose room
     // to breathe leaves three short lines floating apart.
     closeBtn: { marginTop: '16px', padding: '10px 24px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', width: '100%' },
     refundNoticeActions: { display: 'flex', gap: '10px', marginTop: '20px' },
-    refundNoticeCancel: { flex: 1, padding: '10px', background: isDark ? '#3a3b3c' : '#f3f4f6', color: isDark ? '#e4e6eb' : '#374151', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500' },
+    refundNoticeCancel: { flex: 1, padding: '10px', background: 'var(--rd-chip)', color: 'var(--rd-ink)', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500' },
     refundNoticeConfirm: { flex: 1, padding: '10px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '600' },
   };
 
@@ -1228,7 +1235,7 @@ const CarDetail = () => {
       </div>
     </div>
   );
-  if (!car) return <div style={s.page}><p style={{ textAlign: 'center', padding: '40px', color: isDark ? '#b0b3b8' : '#6b7280' }}>Car not found.</p></div>;
+  if (!car) return <div style={s.page}><p style={{ textAlign: 'center', padding: '40px', color: 'var(--rd-ink-muted)' }}>Car not found.</p></div>;
 
   // Cars added before multi-photo support just have the single `image`
   // field — fall back to that as a one-item gallery.
@@ -1533,7 +1540,7 @@ const CarDetail = () => {
                             {pickupHour !== null && (
                               <p style={s.timeNote}>
                                 You bring it back at the same time:{' '}
-                                <strong style={{ color: isDark ? '#e4e6eb' : '#1a1a1a' }}>
+                                <strong style={{ color: 'var(--rd-ink)' }}>
                                   {formatHour(pickupHour)} on {formatPhDate(instantFrom(endDate, pickupHour))}
                                 </strong>.
                               </p>
@@ -2169,7 +2176,7 @@ const CarDetail = () => {
               {car.ratingCount > 0 ? (
                 <span style={s.headRating}>
                   <StarRating value={car.avgRating} size={15} readOnly />
-                  <strong style={{ color: isDark ? '#e4e6eb' : '#1a1a1a' }}>{car.avgRating.toFixed(1)}</strong>
+                  <strong style={{ color: 'var(--rd-ink)' }}>{car.avgRating.toFixed(1)}</strong>
                   <span>·</span>
                   <a href="#reviews" style={s.crumbLink}>{car.ratingCount} review{car.ratingCount === 1 ? '' : 's'}</a>
                 </span>
@@ -2205,7 +2212,7 @@ const CarDetail = () => {
             isFavorite={isFavorite(car._id)}
             onToggle={toggleFavorite}
             size={44}
-            style={{ background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderRadius: '12px', color: isFavorite(car._id) ? '#ef4444' : (isDark ? '#b0b3b8' : '#6b7280'), flexShrink: 0 }}
+            style={{ background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`, borderRadius: '12px', color: isFavorite(car._id) ? '#ef4444' : ('var(--rd-ink-muted)'), flexShrink: 0 }}
           />
 
           {car.isAvailable !== false && !overdueBooking && (
@@ -2358,7 +2365,7 @@ const CarDetail = () => {
                         actually sends — it masks the name itself and has no
                         createdAt at all. Reading the wrong two put "Renter"
                         and "Invalid Date" on every quote. */}
-                    <strong style={{ color: isDark ? '#e4e6eb' : '#1a1a1a' }}>{r.reviewerName || 'Renter'}</strong>
+                    <strong style={{ color: 'var(--rd-ink)' }}>{r.reviewerName || 'Renter'}</strong>
                     <span>{new Date(r.ratedAt).toLocaleDateString()}</span>
                   </figcaption>
                 </figure>
@@ -2417,7 +2424,7 @@ const CarDetail = () => {
                   </div>
                   <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <StarRating value={r.overall} size={14} readOnly />
-                    <span style={{ fontSize: '12px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' }}>{r.overall.toFixed(1)}</span>
+                    <span style={{ fontSize: '12px', fontWeight: '600', color: 'var(--rd-ink)' }}>{r.overall.toFixed(1)}</span>
                   </div>
                 </div>
                 {r.comment && <p style={s.reviewComment}>{r.comment}</p>}

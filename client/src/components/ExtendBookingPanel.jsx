@@ -129,27 +129,27 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
 
   const gold = isDark ? GOLD_DARK : GOLD;
   const s = {
-    sub: { fontSize: '12.5px', lineHeight: 1.55, color: isDark ? '#b0b3b8' : '#6b7280', margin: '0 0 12px' },
+    sub: { fontSize: '12.5px', lineHeight: 1.55, color: 'var(--rd-ink-muted)', margin: '0 0 12px' },
     stepper: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' },
     stepBtn: (on) => ({
       width: '44px', height: '44px', borderRadius: '12px', flexShrink: 0,
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e3e1dc'}`,
-      background: isDark ? '#242526' : '#fff',
-      color: on ? (isDark ? '#e4e6eb' : '#1c1b19') : (isDark ? '#5a5b5d' : '#c4c0b8'),
+      border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-surface)',
+      color: on ? ('var(--rd-ink)') : (isDark ? '#5a5b5d' : '#c4c0b8'),
       fontSize: '20px', fontFamily: 'inherit', cursor: on ? 'pointer' : 'not-allowed',
     }),
-    stepDays: { fontSize: '18px', fontWeight: '750', color: isDark ? '#e4e6eb' : '#1c1b19', textAlign: 'center' },
-    stepExtra: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#5f5c55', textAlign: 'center' },
-    newReturn: { fontSize: '13px', color: isDark ? '#e4e6eb' : '#1c1b19', margin: 0 },
+    stepDays: { fontSize: '18px', fontWeight: '750', color: 'var(--rd-ink)', textAlign: 'center' },
+    stepExtra: { fontSize: '12px', color: 'var(--rd-ink-muted)', textAlign: 'center' },
+    newReturn: { fontSize: '13px', color: 'var(--rd-ink)', margin: 0 },
     current: {
       padding: '10px 12px', borderRadius: '9px', marginBottom: '14px',
-      background: isDark ? '#18191a' : '#f9fafb',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
-      fontSize: '12.5px', color: isDark ? '#e4e6eb' : '#1a1a1a',
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
+      fontSize: '12.5px', color: 'var(--rd-ink)',
     },
     label: {
       display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em',
-      textTransform: 'uppercase', color: isDark ? '#8a8d91' : '#9ca3af', margin: '0 0 8px',
+      textTransform: 'uppercase', color: 'var(--rd-ink-faint)', margin: '0 0 8px',
     },
     limitNote: {
       fontSize: '11.5px', lineHeight: 1.5, marginTop: '10px',
@@ -164,12 +164,12 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
     },
     breakdown: {
       marginTop: '16px', padding: '14px 16px', borderRadius: '11px',
-      background: isDark ? '#18191a' : '#f9fafb',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-sunk)',
+      border: `1px solid ${'var(--rd-line)'}`,
     },
     row: {
       display: 'flex', justifyContent: 'space-between', gap: '14px',
-      fontSize: '12.5px', marginBottom: '7px', color: isDark ? '#b0b3b8' : '#4b5563',
+      fontSize: '12.5px', marginBottom: '7px', color: 'var(--rd-ink-muted)',
     },
     lateBlock: {
       margin: '10px 0', padding: '10px 12px', borderRadius: '10px',
@@ -180,18 +180,18 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
       fontSize: '12.5px', fontWeight: '800', marginBottom: '6px',
       color: isDark ? '#f87171' : '#991b1b',
     },
-    lateStruck: { textDecoration: 'line-through', color: isDark ? '#8a8d91' : '#9ca3af' },
+    lateStruck: { textDecoration: 'line-through', color: 'var(--rd-ink-faint)' },
     lateNow: { fontWeight: '800', color: isDark ? '#f87171' : '#991b1b' },
-    lateNote: { fontSize: '11px', marginTop: '6px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    lateNote: { fontSize: '11px', marginTop: '6px', color: 'var(--rd-ink-muted)' },
     rowStrong: {
       display: 'flex', justifyContent: 'space-between', gap: '14px',
-      fontSize: '13.5px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a',
-      borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, paddingTop: '9px', marginTop: '9px',
+      fontSize: '13.5px', fontWeight: '800', color: 'var(--rd-ink)',
+      borderTop: `1px solid ${'var(--rd-line)'}`, paddingTop: '9px', marginTop: '9px',
     },
     rowDue: {
       display: 'flex', justifyContent: 'space-between', gap: '14px',
       fontSize: '15px', fontWeight: '800', color: gold,
-      borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, paddingTop: '9px', marginTop: '9px',
+      borderTop: `1px solid ${'var(--rd-line)'}`, paddingTop: '9px', marginTop: '9px',
     },
     discount: { color: gold, fontWeight: '700' },
     note: {
@@ -215,14 +215,14 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
     modeBtn: (active) => ({
       display: 'flex', flexDirection: 'column', gap: '3px', textAlign: 'left',
       padding: '10px 12px', borderRadius: '10px', cursor: 'pointer',
-      border: `1px solid ${active ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${active ? gold : ('var(--rd-line)')}`,
       background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : 'transparent',
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      color: 'var(--rd-ink-muted)',
       fontSize: '11.5px', fontWeight: '600', fontFamily: 'inherit', lineHeight: 1.35,
     }),
     modeAmount: (active) => ({
       fontSize: '14px', fontWeight: '800',
-      color: active ? gold : (isDark ? '#e4e6eb' : '#1a1a1a'),
+      color: active ? gold : ('var(--rd-ink)'),
     }),
   };
 
