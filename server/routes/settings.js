@@ -7,7 +7,7 @@ import { clampPercent } from '../utils/revenueShare.js';
 import { fail } from '../utils/respond.js';
 import { roundMoney } from '../utils/money.js';
 import { applyBrandOverrides } from '../config/brand.js';
-import { BRAND_FIELDS, LOCALE_FIELDS, localeProblem } from '../utils/brandOverrides.js';
+import { BRAND_FIELDS } from '../utils/brandOverrides.js';
 import { USER_AGENT } from '../config/brand.js';
 
 const router = express.Router();
@@ -16,12 +16,11 @@ const router = express.Router();
 // we charge. Public on purpose — it is the price list, and a customer is
 // about to be shown every one of these numbers anyway. Nothing else from
 // the settings document is exposed here.
-// The operator's own name, number and locale, for anybody.
+// The operator's own name and contact details, for anybody.
 //
 // Public because the browser asks for it before anybody has logged in —
-// it is the name in the tab, the number in the footer and the currency on
-// every price. Nothing here is private: it is what the site says about
-// itself on its own front page.
+// it is the name in the tab and the number in the footer. Nothing here is
+// private: it is what the site says about itself on its own front page.
 //
 // Answers with THE OVERRIDES ONLY, not the merged result, and only the
 // fields on the editable list.
@@ -47,10 +46,7 @@ router.get('/brand', async (req, res) => {
       }
       return out;
     };
-    res.json({
-      brand: { ...only(BRAND_FIELDS, saved.brand), ...(saved.brand?.since ? { since: saved.brand.since } : {}) },
-      locale: only(LOCALE_FIELDS, saved.locale),
-    });
+    res.json({ brand: only(BRAND_FIELDS, saved.brand) });
   } catch (err) {
     // A failure here must not stop the page loading. The browser already
     // has the compiled-in defaults and carries on with them.
@@ -149,34 +145,15 @@ router.put('/', protect, adminOnly, async (req, res) => {
 
     // Who this deployment belongs to.
     //
-    // Saved field by field like everything else here, and the locale is
-    // checked against the platform before it is stored: a timezone typo
-    // moves every booking in the system between days, so it is refused
-    // rather than accepted and discovered.
-    const { brand, locale } = req.body || {};
+    // Field by field off the editable list, like everything else here, so
+    // a request cannot introduce keys the schema never meant to hold. A
+    // blank value is a real answer: it clears the override and puts the
+    // built-in value back.
+    const { brand } = req.body || {};
     if (brand) {
       for (const key of BRAND_FIELDS) {
         if (brand[key] === undefined) continue;
         current.brand[key] = String(brand[key] ?? '').trim();
-      }
-      if (brand.since !== undefined) {
-        const year = Number(brand.since);
-        const thisYear = new Date().getFullYear();
-        if (brand.since === '' || brand.since === null) {
-          current.brand.since = null;
-        } else if (!Number.isFinite(year) || year < 1900 || year > thisYear) {
-          return res.status(400).json({ message: `A founding year has to be between 1900 and ${thisYear}, or left empty.` });
-        } else {
-          current.brand.since = year;
-        }
-      }
-    }
-    if (locale) {
-      const problem = localeProblem(locale);
-      if (problem) return res.status(400).json({ message: problem });
-      for (const key of LOCALE_FIELDS) {
-        if (locale[key] === undefined) continue;
-        current.locale[key] = String(locale[key] ?? '').trim();
       }
     }
 

@@ -1,13 +1,13 @@
 import { BRAND, LOCALE } from './brand';
-import { mergeBrand, mergeLocale } from './utils/brandOverrides';
+import { mergeBrand } from './utils/brandOverrides';
 import { setOfficePhone } from './utils/documents';
 import { setCurrency } from './utils/money';
 import { setTimezone, setTimeLocale } from './utils/phTime';
 import { setDistanceUnit } from './utils/distance';
 import api from './api';
 
-// The operator's own name, number and locale, arriving after the page has
-// already drawn itself.
+// The operator's own name and contact details, arriving after the page
+// has already drawn itself.
 //
 // Separate from brand.js on purpose. That file promises to import nothing,
 // so that anything at all can read it — including the rule files shared
@@ -47,23 +47,23 @@ export function applyLocale() {
   setDistanceUnit(LOCALE.distanceUnit);
 }
 
-// BRAND and LOCALE are mutated IN PLACE rather than replaced, because a
-// hundred files imported the objects themselves — rebinding the exports
-// would leave every one of them holding the old copy.
+// BRAND is mutated IN PLACE rather than replaced, because a hundred files
+// imported the object itself — rebinding the export would leave every one
+// of them holding the old copy.
 export function applyBrandOverrides(saved) {
   const brand = mergeBrand(BRAND, saved?.brand);
-  const locale = mergeLocale(LOCALE, saved?.locale);
 
   // Nothing to do, which is the normal case: a deployment nobody has
   // renamed answers with exactly what is already compiled in. Checked so
   // the whole tree is not re-rendered for no reason on every page load.
-  const changed = Object.keys(brand).some((k) => brand[k] !== BRAND[k])
-    || Object.keys(locale).some((k) => locale[k] !== LOCALE[k]);
+  const changed = Object.keys(brand).some((k) => brand[k] !== BRAND[k]);
   if (!changed) return false;
 
   for (const key of Object.keys(brand)) BRAND[key] = brand[key];
-  for (const key of Object.keys(locale)) LOCALE[key] = locale[key];
-  applyLocale();
+  // Only the office number moves with the brand. The currency, timezone,
+  // language and distance unit are not overridable — they are what this
+  // deployment is, set in brand.js.
+  setOfficePhone(BRAND.phone);
   for (const fn of listeners) fn();
   return true;
 }

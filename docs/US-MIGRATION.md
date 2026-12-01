@@ -425,14 +425,25 @@ in one query.
 breaks without it, the first-run order, the pre-launch checklist, and the
 decisions already made with a pointer to the file that argues each one.
 
-### Item 4 — BUILT, 2026-12-01
+### Item 4 — BUILT, 2026-12-01, then deliberately narrowed
 
-The brand and locale **can** now be changed from the admin screens. A **Brand**
-screen under "You" edits the name, short name, admin title, tagline, strapline,
-phone, support email, address, city, state, hours, logo and founding year, plus
-the currency, symbol, language tag, timezone and distance unit. Saving applies it
-to the admin's own browser immediately, to the server in the same request, and to
-every visitor on their next page load.
+A **Brand** screen under "You" edits the business name, phone, support email,
+address, city, state and opening hours. Saving applies it to the admin's own
+browser immediately, to the server in the same request, and to every visitor on
+their next page load.
+
+It was built wider — tagline, strapline, short name, admin title, logo, founding
+year, currency, symbol, language, timezone and distance unit as well — and
+narrowed the same day on the user's instruction: keep only the details a business
+would ring up and ask to have changed. The rest came off the screen and out of
+the schema rather than being left as fields nothing writes.
+
+So the answer to "can the whole brand and locale be changed without a developer"
+is: the name and the contact details, yes. The locale and the copy, no, and on
+purpose — a currency and a timezone are what a deployment is, not something
+anybody changes their mind about, and a typo in the timezone moves every booking
+in the system between days. Both live in `brand.js`, where changing one is a
+deliberate edit by somebody who knows what it touches.
 
 How it works, and why not the obvious way:
 
@@ -450,9 +461,9 @@ How it works, and why not the obvious way:
   old copy. One line in `App.jsx` consumes a version counter, which is what
   actually re-renders the tree — a provider wrapping `<App />` cannot do it alone,
   because App's element is created once and React skips an identical subtree.
-- **The locale is checked against the platform, not a list.** A timezone typo
-  moves every booking between days, so `Intl` is asked whether it is real before
-  it is stored.
+- **The editable list is the whole gate.** A request carrying a tagline, a logo
+  or a timezone has them dropped on the way in rather than refused, because the
+  only way to send one is a stale browser. Verified against a running server.
 - **The public endpoint answers with the overrides only.** Answering with the
   merged object put the server's fallback mail sender address on a public
   endpoint. Each half merges against its own defaults.

@@ -161,29 +161,35 @@ test.
 
 ## 5. What to make yours first
 
-**Most of this is an admin screen.** Sign in as admin and open **Brand**: the
-business name, short name, admin title, tagline, strapline, phone, support
-email, address, city, state, opening hours, logo and founding year, plus the
-currency, currency symbol, language, timezone and distance unit. Save, and every
-screen, email and price follows — no deploy, no developer.
+**The details a business changes its mind about are an admin screen.** Sign in as
+admin and open **Brand**: business name, phone, support email, address, city,
+state and opening hours. Save, and every screen and every email follows — no
+deploy, no developer.
 
 Each field is an override: leave one empty and it keeps what the system was built
-with, which the screen shows in grey behind the box. The timezone and currency
-are checked against the platform before they are stored, because a timezone typo
-moves every booking in the system between days.
+with, which the screen shows in grey behind the box. Clearing a field you had
+filled in puts the built-in value back.
 
-Two things that screen deliberately cannot reach:
+That list is short on purpose. The test for being on it is whether somebody would
+ring up and ask for it to be changed. These are **not** on it, and each is a
+one-line edit in the two files below:
 
+- **The tagline, strapline, short name and admin title.** Marketing copy and
+  typography, written once with the rest of the site's words.
+- **The logo.** Changing it means putting a file somewhere, which is the real work.
+- **The currency, timezone, language and distance unit.** Not things anybody
+  changes their mind about — they are what a deployment *is*, and a typo in the
+  timezone would move every booking in the system between days.
 - **The accent colour.** A hundred files read it once when they load, so a colour
   arriving from the database later would repaint the CSS variables and not the
-  inline styles — half a page, which looks worse than none.
+  inline styles. Half a page looks worse than none.
 - **The browser tab before any JavaScript runs**, which lives in `index.html`
   along with the link-preview tags.
 
-Both are a one-line edit in the files below, which are also where the DEFAULTS
-live — what a brand-new install shows before anybody has configured anything, and
-what the browser paints in the first second while it waits for the server. Two
-files, one per half, and they are twins. Change one and change the other:
+Those files are also where the DEFAULTS live — what a brand-new install shows
+before anybody has configured anything, and what the browser paints in the first
+second while it waits for the server. Two files, one per half, and they are twins.
+Change one and change the other:
 
 - `client/src/brand.js` — name, wordmark, phone, email, address, cities, hours,
   logo, accent colour, and `LOCALE` (currency, locale, timezone, distance unit)
@@ -193,13 +199,17 @@ files, one per half, and they are twins. Change one and change the other:
 Everything downstream reads those: the theme, every price, every date, every
 distance, every email signature.
 
-Why defaults in code AND overrides in the database, when that looks like two
-sources of truth: the browser needs a name before it can draw a page, and a free
-Render instance can take thirty seconds to wake up. Asking the server first would
-mean a blank screen for that long. So the page renders with the compiled-in name
-immediately and swaps when the answer lands — usually within a second. The code
-holds the defaults, the database holds the changes, and a blank field in the
-database means "no change". See `utils/brandOverrides.js`.
+Changing the currency to `GBP` and the unit to `km` changes every figure in the
+system and needs no other edit.
+
+Why defaults in code AND overrides in the database for the handful of fields that
+have both, when that looks like two sources of truth: the browser needs a name
+before it can draw a page, and a free Render instance can take thirty seconds to
+wake up. Asking the server first would mean a blank screen for that long. So the
+page renders with the compiled-in name immediately and swaps when the answer
+lands — usually within a second. The code holds the defaults, the database holds
+the changes, and a blank field in the database means "no change". See
+`utils/brandOverrides.js`.
 
 The cities in `BRAND.locations` **seed the Location collection on first use and
 are never read again**. After that, locations are records you edit in the admin
@@ -271,8 +281,9 @@ discounts and the inspection calendar are all admin screens. See
       **Nothing in this repository deletes production data, on purpose.**
 - [ ] Rotate `JWT_SECRET`, the database password and the admin password if any of
       them has ever been pasted into a chat, an issue or a screenshot.
-- [ ] Set your own name, number, address and hours on the **Brand** screen, and
-      replace `logo.svg` and the favicon.
+- [ ] Set your own name, number, address and hours on the **Brand** screen.
+- [ ] Replace `logo.svg` and the favicon, and set the currency, timezone and
+      units in `brand.js` if you are not operating in Arizona.
 - [ ] Check the footer, the Help page and the Terms text say true things about
       *your* business. They are written for a small operator and name hours,
       pickup requirements and a cancellation policy.

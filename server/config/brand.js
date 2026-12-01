@@ -13,10 +13,7 @@
 // models/Settings.js instead, not here. This is the deployment's identity:
 // what it is called and where it lives.
 
-import { mergeBrand, mergeLocale } from '../utils/brandOverrides.js';
-import { setCurrency } from '../utils/money.js';
-import { setTimezone, setTimeLocale } from '../utils/phTime.js';
-import { setDistanceUnit } from '../utils/distance.js';
+import { mergeBrand } from '../utils/brandOverrides.js';
 import { setOfficePhone } from '../utils/documents.js';
 
 export const BRAND = {
@@ -67,7 +64,7 @@ export const LOCALE = {
   distanceUnit: 'mi',
 };
 
-// The operator's own name, number and locale, once the database has had
+// The operator's own name and contact details, once the database has had
 // its say.
 //
 // Called at boot and again whenever the settings are saved. The objects
@@ -83,19 +80,17 @@ export function applyBrandOverrides(saved) {
   const brand = mergeBrand(BRAND, saved?.brand);
   for (const key of Object.keys(brand)) BRAND[key] = brand[key];
 
-  const locale = mergeLocale(LOCALE, saved?.locale);
-  for (const key of Object.keys(locale)) LOCALE[key] = locale[key];
-
-  // The shared rule files take their configuration through setters so they
-  // can be copied to the client unchanged, and they were handed it once at
-  // startup. Handed it again, because the answer has changed.
-  setCurrency(LOCALE);
-  setTimezone(LOCALE.timezone);
-  setTimeLocale(LOCALE.locale);
-  setDistanceUnit(LOCALE.distanceUnit);
+  // utils/documents.js quotes the office number when something has to be
+  // sorted out by telephone, and it takes it through a setter so it can be
+  // copied to the client unchanged. It was handed the compiled-in one at
+  // startup; handed it again, because the answer has changed.
+  //
+  // The locale is NOT re-set here: the currency, timezone, language and
+  // distance unit are not overridable. They are what a deployment is,
+  // fixed in this file. See utils/brandOverrides.js.
   setOfficePhone(BRAND.phone);
 
-  return { BRAND, LOCALE };
+  return BRAND;
 }
 
 // The brand accent, for the one place the server draws anything: email.
