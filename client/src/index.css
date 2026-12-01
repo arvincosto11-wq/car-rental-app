@@ -1767,7 +1767,7 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   /* Light enough to sit on white without reading as a block. The
      homepage overrides this, and the three below it, back to the deeper
      cream they were drawn against — see .rd-home. */
-  --rd-surface: #faf3e6;
+  --rd-surface: #fdfaf4;
   --rd-ink: #2a2118;
   --rd-ink-muted: #5b4e3d;
   /* A third step down, for the small uppercase labels over a field and
@@ -1775,7 +1775,7 @@ body.dark .doc-dot:not(:disabled):focus-visible {
      it replaces was not — #9ca3af on white was about 2.8:1, and those
      labels are the only words some of these panels have. */
   --rd-ink-faint: #736449;
-  --rd-line: #e4d7bb;
+  --rd-line: #ece3cf;
   /* The border of something you type into, as against a divider between
      two paragraphs. One step stronger, because an input has to look like
      it has an edge before it is focused. */
@@ -1783,7 +1783,7 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   /* A well sunk INTO a card: a read-only total, an empty state, the box
      a price range sits in. Deeper than the card, not lighter — a lighter
      inset reads as a raised panel. */
-  --rd-sunk: #f2e9d6;
+  --rd-sunk: #f8f2e7;
   /* The navbar, which is frosted rather than solid so the page dissolves
      as it scrolls under it. It needs --rd-bg with an alpha, and a solid
      token cannot be given one, so the colour is restated here. Light
@@ -1791,7 +1791,7 @@ body.dark .doc-dot:not(:disabled):focus-visible {
      shows straight through and the bar stops reading as a surface. */
   --rd-bar: rgba(255, 255, 255, 0.82);
   /* A chip: a filter that is off, a category tag, a count bubble. */
-  --rd-chip: #efe5cf;
+  --rd-chip: #f6efe1;
   /* The stage a vehicle photograph sits on, and the floor it stands on.
      The lightest cream in the palette, which puts it between the white
      page and the deeper cream of the card it sits in: warm enough to
