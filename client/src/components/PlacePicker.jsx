@@ -95,12 +95,12 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy, or
       // corner panes, and the results list sits directly over the map. At
       // anything lower the + and − punch straight through the dropdown.
       position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 1200,
-      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '8px', overflow: 'hidden', boxShadow: '0 6px 20px rgba(0,0,0,0.18)',
     },
     result: {
       display: 'block', width: '100%', textAlign: 'left', padding: '9px 12px', cursor: 'pointer',
-      border: 'none', borderBottom: `1px solid ${'var(--rd-chip)'}`,
+      border: 'none', borderBottom: '1px solid var(--rd-chip)',
       background: 'transparent', color: 'var(--rd-ink)', fontSize: '12.5px',
     },
     resultSub: { display: 'block', fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '2px' },
@@ -115,17 +115,17 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy, or
     choiceSub: { display: 'block', fontSize: '11px', fontWeight: '500', marginTop: '2px', color: 'var(--rd-ink-muted)' },
     map: {
       height: '200px', marginTop: '10px', borderRadius: '10px', overflow: 'hidden',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     hint: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '6px' },
     input: {
       width: '100%', marginTop: '8px', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', outline: 'none',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', outline: 'none',
       background: 'var(--rd-surface)', color: 'var(--rd-ink)',
     },
     quote: {
       marginTop: '8px', padding: '9px 12px', borderRadius: '8px', fontSize: '12px',
-      background: 'var(--rd-sunk)', border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-sunk)', border: '1px solid var(--rd-line)',
       display: 'flex', justifyContent: 'space-between', gap: '10px', alignItems: 'center',
     },
     fee: { fontWeight: '700', color: goldInk(isDark), whiteSpace: 'nowrap' },

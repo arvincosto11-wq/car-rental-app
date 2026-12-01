@@ -109,27 +109,27 @@ const Appointments = () => {
 
   const gold = isDark ? GOLD_DARK : GOLD;
   const s = {
-    title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '20px' },
+    title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: 'var(--rd-ink)' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '20px' },
     card: {
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '12px', padding: '18px', marginBottom: '18px',
     },
-    h2: { fontSize: '14px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', margin: '0 0 2px' },
-    sub: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', margin: '0 0 14px', lineHeight: 1.5 },
-    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: isDark ? '#e4e6eb' : '#374151' },
+    h2: { fontSize: '14px', fontWeight: '700', color: 'var(--rd-ink)', margin: '0 0 2px' },
+    sub: { fontSize: '12px', color: 'var(--rd-ink-muted)', margin: '0 0 14px', lineHeight: 1.5 },
+    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: 'var(--rd-ink)' },
     grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px', marginBottom: '14px' },
     input: {
       width: '100%', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', outline: 'none',
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', outline: 'none',
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     dayRow: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '14px' },
     day: (on) => ({
       padding: '7px 12px', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: '600',
-      border: `1px solid ${on ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${on ? gold : ('var(--rd-line)')}`,
       background: on ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : 'transparent',
-      color: on ? goldInk(isDark) : (isDark ? '#b0b3b8' : '#6b7280'),
+      color: on ? goldInk(isDark) : ('var(--rd-ink-muted)'),
     }),
     save: {
       padding: '9px 18px', borderRadius: '8px', border: 'none', cursor: saving ? 'default' : 'pointer',
@@ -137,17 +137,17 @@ const Appointments = () => {
     },
     row: {
       display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '14px', flexWrap: 'wrap',
-      padding: '14px 0', borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`,
+      padding: '14px 0', borderBottom: '1px solid var(--rd-chip)',
     },
-    when: { fontSize: '13.5px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    who: { fontSize: '12.5px', color: isDark ? '#b0b3b8' : '#4b5563', marginTop: '3px' },
-    meta: { fontSize: '11.5px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '3px' },
+    when: { fontSize: '13.5px', fontWeight: '700', color: 'var(--rd-ink)' },
+    who: { fontSize: '12.5px', color: 'var(--rd-ink-muted)', marginTop: '3px' },
+    meta: { fontSize: '11.5px', color: 'var(--rd-ink-faint)', marginTop: '3px' },
     actions: { display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' },
     btn: (tone) => ({
       fontSize: '12px', fontWeight: '700', padding: '6px 12px', borderRadius: '8px', cursor: 'pointer',
-      border: `1px solid ${tone === 'pass' ? '#16a34a' : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${tone === 'pass' ? '#16a34a' : ('var(--rd-line)')}`,
       background: tone === 'pass' ? '#16a34a' : 'transparent',
-      color: tone === 'pass' ? '#fff' : (isDark ? '#b0b3b8' : '#6b7280'),
+      color: tone === 'pass' ? '#fff' : ('var(--rd-ink-muted)'),
     }),
     tag: (status) => {
       const map = {
@@ -162,7 +162,7 @@ const Appointments = () => {
       };
     },
     noteBox: { display: 'flex', gap: '6px', marginTop: '8px', width: '100%' },
-    empty: { padding: '28px', textAlign: 'center', color: isDark ? '#b0b3b8' : '#6b7280', fontSize: '13.5px' },
+    empty: { padding: '28px', textAlign: 'center', color: 'var(--rd-ink-muted)', fontSize: '13.5px' },
   };
 
   if (loading || !hours) {

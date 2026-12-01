@@ -56,17 +56,22 @@ const AdminLayout = ({ children, activePage }) => {
   const handleLogout = () => { logout(); navigate('/login'); };
 
   const s = {
-    page: { minHeight: '100vh', background: isDark ? '#18191a' : '#f9fafb' },
-    topbar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 32px', background: isDark ? '#242526' : '#fff', borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}` },
+    // --rd-app-bg, not --rd-sunk. The sweep maps the near-white this
+    // used to the colour of a well sunk INTO a card, which is right
+    // everywhere except under everything: a ground is not a well, and
+    // the sidebar and topbar on it would have had nothing to stand out
+    // against. Same correction the car page needed.
+    page: { minHeight: '100vh', background: 'var(--rd-app-bg)' },
+    topbar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 32px', background: 'var(--rd-surface)', borderBottom: '1px solid var(--rd-line)' },
     topRight: { display: 'flex', alignItems: 'center', gap: '12px' },
-    welcome: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280' },
-    toggleBtn: { padding: '6px 12px', borderRadius: '8px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, background: isDark ? '#242526' : '#f9fafb', color: isDark ? '#e4e6eb' : '#1a1a1a', fontSize: '16px', cursor: 'pointer' },
+    welcome: { fontSize: '13px', color: 'var(--rd-ink-muted)' },
+    toggleBtn: { padding: '6px 12px', borderRadius: '8px', border: '1px solid var(--rd-line-strong)', background: 'var(--rd-sunk)', color: 'var(--rd-ink)', fontSize: '16px', cursor: 'pointer' },
     logoutBtn: { padding: '7px 16px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, border: 'none', borderRadius: '8px', fontSize: '13px', cursor: 'pointer' },
     layout: { display: 'grid', gridTemplateColumns: '180px 1fr' },
-    sidebar: { background: isDark ? '#242526' : '#fff', borderRight: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, padding: '24px 0', minHeight: 'calc(100vh - 45px)' },
+    sidebar: { background: 'var(--rd-surface)', borderRight: '1px solid var(--rd-line)', padding: '24px 0', minHeight: 'calc(100vh - 45px)' },
     avatarImg: { width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' },
     avatar: { width: '48px', height: '48px', overflow: 'hidden', borderRadius: '50%', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', fontWeight: '600', margin: '0 auto 8px' },
-    adminName: { textAlign: 'center', fontSize: '13px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '24px' },
+    adminName: { textAlign: 'center', fontSize: '13px', fontWeight: '600', color: 'var(--rd-ink)', marginBottom: '24px' },
     sideNav: { display: 'flex', flexDirection: 'column', padding: '0 12px' },
     sideGroup: { display: 'flex', flexDirection: 'column', gap: '2px' },
     // Every group after the first gets a divider line above it — the first
@@ -74,13 +79,13 @@ const AdminLayout = ({ children, activePage }) => {
     // a natural break, so it doesn't need one too.
     sideGroupSpacer: (first) => ({
       marginTop: first ? 0 : '18px', paddingTop: first ? 0 : '16px',
-      borderTop: first ? 'none' : `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      borderTop: first ? 'none' : '1px solid var(--rd-line)',
     }),
     sideGroupLabel: {
       fontSize: '10px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase',
-      color: isDark ? '#6b7280' : '#9ca3af', padding: '0 14px', marginBottom: '6px',
+      color: 'var(--rd-ink-faint)', padding: '0 14px', marginBottom: '6px',
     },
-    sideItem: { display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 14px', borderRadius: '10px', fontSize: '13px', color: isDark ? '#b0b3b8' : '#4b5563', textDecoration: 'none' },
+    sideItem: { display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 14px', borderRadius: '10px', fontSize: '13px', color: 'var(--rd-ink-muted)', textDecoration: 'none' },
     sideItemActive: { background: isDark ? GOLD_TINT_DARK : GOLD_TINT, color: goldInk(isDark), fontWeight: '600' },
     sideItemLabel: { flex: 1 },
     sideDot: { width: '8px', height: '8px', borderRadius: '50%', background: '#dc2626', flexShrink: 0 },
@@ -132,11 +137,11 @@ const AdminLayout = ({ children, activePage }) => {
             className="admin-mobile-toggle"
             onClick={() => setSidebarOpen((v) => !v)}
             aria-label="Toggle menu"
-            style={{ alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', borderRadius: '8px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, background: isDark ? '#18191a' : '#f9fafb', color: isDark ? '#e4e6eb' : '#1a1a1a', fontSize: '15px', cursor: 'pointer' }}
+            style={{ alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', borderRadius: '8px', border: '1px solid var(--rd-line-strong)', background: 'var(--rd-sunk)', color: 'var(--rd-ink)', fontSize: '15px', cursor: 'pointer' }}
           >
             <MenuCloseIcon active={sidebarOpen} size={16} />
           </button>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '16px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '16px', fontWeight: '600', color: 'var(--rd-ink)' }}>
             <img src={BRAND.logo} alt="" style={{ width: '28px', height: '28px', borderRadius: '50%' }} />
             {BRAND.adminTitle}
           </span>
@@ -145,9 +150,9 @@ const AdminLayout = ({ children, activePage }) => {
           <span className="admin-welcome-text" style={s.welcome}>Welcome, {user?.name}</span>
           <NotificationBell
             isDark={isDark}
-            iconColor={isDark ? '#e4e6eb' : '#1a1a1a'}
-            btnBg={isDark ? '#18191a' : '#f9fafb'}
-            btnBorder={isDark ? '#3a3b3c' : '#d1d5db'}
+            iconColor={'var(--rd-ink)'}
+            btnBg={'var(--rd-sunk)'}
+            btnBorder={'var(--rd-line-strong)'}
           />
           <button style={s.toggleBtn} onClick={toggleTheme} aria-label="Toggle theme">{isDark ? <SunGlyph size={16} /> : <MoonGlyph size={16} />}</button>
           <button style={s.logoutBtn} onClick={handleLogout}>Logout</button>

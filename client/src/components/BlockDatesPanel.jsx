@@ -177,7 +177,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
     card: {
       position: 'relative', width: '100%', maxWidth: '480px', outline: 'none',
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       borderRadius: '16px', padding: '24px',
     },
     // Two columns while picking dates: the calendar on the left stays put
@@ -187,7 +187,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
     cardWide: {
       position: 'relative', width: '100%', maxWidth: '860px', outline: 'none',
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       borderRadius: '16px', padding: '24px',
     },
     columns: { display: 'flex', flexWrap: 'wrap', gap: '24px', alignItems: 'flex-start' },
@@ -216,7 +216,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px',
       padding: '9px 12px', borderRadius: '10px', fontSize: '12px',
       background: 'var(--rd-sunk)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       color: 'var(--rd-ink)',
     },
     itemSub: { display: 'block', fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '2px' },
@@ -232,7 +232,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
     empty: { fontSize: '12px', color: 'var(--rd-ink-faint)', marginBottom: '8px' },
     pastToggle: {
       display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '6px 12px',
-      borderRadius: '999px', border: `1px dashed ${'var(--rd-line-strong)'}`,
+      borderRadius: '999px', border: '1px dashed var(--rd-line-strong)',
       background: 'transparent', fontSize: '11px', fontWeight: '700', letterSpacing: '0.05em',
       textTransform: 'uppercase', cursor: 'pointer', color: 'var(--rd-ink-faint)',
     },
@@ -242,7 +242,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
     linkBtn: { background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: gold },
     input: {
       width: '100%', padding: '9px 11px', marginTop: '8px', boxSizing: 'border-box',
-      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px',
       fontSize: '13px', fontFamily: 'inherit', outline: 'none',
       background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
@@ -268,7 +268,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
     },
     secondaryBtn: {
       padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '13px',
-      border: `1px solid ${'var(--rd-line-strong)'}`,
+      border: '1px solid var(--rd-line-strong)',
       background: 'var(--rd-sunk)', color: 'var(--rd-ink)',
     },
     conflictRefund: { fontWeight: '800', color: gold, whiteSpace: 'nowrap' },
@@ -276,7 +276,7 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
       marginTop: '12px', padding: '11px 13px', borderRadius: '10px',
       fontSize: '12px', lineHeight: 1.5, fontStyle: 'italic',
       background: 'var(--rd-sunk)',
-      border: `1px dashed ${'var(--rd-line-strong)'}`,
+      border: '1px dashed var(--rd-line-strong)',
       color: 'var(--rd-ink-muted)',
     },
     previewLabel: {

@@ -42,7 +42,7 @@ const BookingDetailsModal = ({ booking, isDark, onClose, onCollectBalance, onAss
     modalSubtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginTop: '2px' },
     section: { marginBottom: '18px' },
     sectionTitle: { fontSize: '11px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)', marginBottom: '8px' },
-    row: { display: 'flex', justifyContent: 'space-between', gap: '12px', padding: '5px 0', fontSize: '13px', borderBottom: `1px solid ${'var(--rd-chip)'}` },
+    row: { display: 'flex', justifyContent: 'space-between', gap: '12px', padding: '5px 0', fontSize: '13px', borderBottom: '1px solid var(--rd-chip)' },
     label: { color: 'var(--rd-ink-muted)', flexShrink: 0 },
     value: { color: 'var(--rd-ink)', textAlign: 'right', wordBreak: 'break-word' },
     mono: { fontFamily: 'monospace', fontSize: '11px' },

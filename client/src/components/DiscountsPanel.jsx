@@ -52,7 +52,7 @@ const DiscountsPanel = ({ cars, isDark, onClose, onCarUpdated, ruleCount, onRule
     },
     card: {
       position: 'relative', width: '100%', maxWidth: '580px', outline: 'none',
-      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '16px', padding: '24px',
     },
     title: { fontSize: '17px', fontWeight: '700', color: 'var(--rd-ink)', paddingRight: '40px' },
@@ -61,7 +61,7 @@ const DiscountsPanel = ({ cars, isDark, onClose, onCarUpdated, ruleCount, onRule
     tabList: {
       display: 'grid', gridTemplateColumns: `repeat(${TABS.length}, 1fr)`, gap: '4px',
       padding: '4px', margin: '16px 0 18px', borderRadius: '12px',
-      background: 'var(--rd-sunk)', border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-sunk)', border: '1px solid var(--rd-line)',
     },
     tab: (active) => ({
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '7px',

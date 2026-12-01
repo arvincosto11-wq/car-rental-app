@@ -66,36 +66,36 @@ const DeliverySettings = () => {
 
   const gold = isDark ? GOLD_DARK : GOLD;
   const s = {
-    title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '20px' },
+    title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: 'var(--rd-ink)' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '20px' },
     grid: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 360px', gap: '20px', alignItems: 'start' },
     card: {
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '12px', padding: '18px',
     },
-    cardTitle: { fontSize: '14px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '2px' },
-    cardSub: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '14px', lineHeight: 1.5 },
-    map: { height: '320px', borderRadius: '10px', overflow: 'hidden', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}` },
+    cardTitle: { fontSize: '14px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '2px' },
+    cardSub: { fontSize: '12px', color: 'var(--rd-ink-muted)', marginBottom: '14px', lineHeight: 1.5 },
+    map: { height: '320px', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--rd-line)' },
     field: { marginBottom: '14px' },
-    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: isDark ? '#e4e6eb' : '#374151' },
+    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: 'var(--rd-ink)' },
     // The unit, beside the name of the field rather than after the
     // sentence under it. Which unit it is comes from configuration.
-    unit: { fontWeight: '500', color: isDark ? '#8a8d91' : '#9ca3af' },
-    hint: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '4px', lineHeight: 1.5 },
+    unit: { fontWeight: '500', color: 'var(--rd-ink-faint)' },
+    hint: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '4px', lineHeight: 1.5 },
     input: {
       width: '100%', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', outline: 'none',
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', outline: 'none',
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
-    toggleRow: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: isDark ? '#e4e6eb' : '#374151', marginBottom: '14px', cursor: 'pointer' },
+    toggleRow: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--rd-ink)', marginBottom: '14px', cursor: 'pointer' },
     save: {
       padding: '10px 22px', borderRadius: '8px', border: 'none', cursor: saving ? 'default' : 'pointer',
       background: gold, color: ON_GOLD, fontSize: '13px', fontWeight: '700', opacity: saving ? 0.6 : 1,
     },
     example: {
       marginTop: '14px', padding: '12px 14px', borderRadius: '10px',
-      background: isDark ? '#18191a' : '#f9fafb', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
-      fontSize: '12px', color: isDark ? '#b0b3b8' : '#4b5563', lineHeight: 1.7,
+      background: 'var(--rd-sunk)', border: '1px solid var(--rd-line)',
+      fontSize: '12px', color: 'var(--rd-ink-muted)', lineHeight: 1.7,
     },
     exampleFee: { fontWeight: '700', color: goldInk(isDark) },
   };

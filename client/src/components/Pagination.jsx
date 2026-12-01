@@ -37,7 +37,7 @@ const Pagination = ({ page, totalPages, onPageChange, isDark, style }) => {
     arrowBtn: (disabled) => ({
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       width: '34px', height: '34px', borderRadius: '8px', cursor: disabled ? 'not-allowed' : 'pointer',
-      border: `1px solid ${'var(--rd-line-strong)'}`,
+      border: '1px solid var(--rd-line-strong)',
       background: 'var(--rd-surface)',
       color: disabled ? ('var(--rd-ink-faint)') : ('var(--rd-ink)'),
       opacity: disabled ? 0.6 : 1,
@@ -45,7 +45,7 @@ const Pagination = ({ page, totalPages, onPageChange, isDark, style }) => {
     pageBtn: (active) => ({
       minWidth: '34px', height: '34px', padding: '0 6px', fontSize: '13px', fontWeight: '600',
       borderRadius: '8px', cursor: 'pointer', fontVariantNumeric: 'tabular-nums',
-      border: active ? 'none' : `1px solid ${'var(--rd-line-strong)'}`,
+      border: active ? 'none' : '1px solid var(--rd-line-strong)',
       background: active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-surface)'),
       color: active ? ON_GOLD : ('var(--rd-ink)'),
     }),

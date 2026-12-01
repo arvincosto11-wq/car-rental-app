@@ -139,7 +139,7 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
     // optional blocks happened to be showing.
     wrap: {
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       borderRadius: '14px', padding: '16px',
       display: 'flex', flexDirection: 'column', gap: '12px',
     },
@@ -149,7 +149,7 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
     // punctuation beside the month rather than as the way to move.
     navBtn: {
       width: '32px', height: '32px', borderRadius: '99px', padding: 0,
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       background: 'transparent', color: 'var(--rd-ink-muted)',
       cursor: 'pointer', display: 'grid', placeItems: 'center',
     },

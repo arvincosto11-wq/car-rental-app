@@ -130,51 +130,51 @@ const ManageDrivers = () => {
 
   const gold = isDark ? GOLD_DARK : GOLD;
   const s = {
-    title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '20px' },
+    title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: 'var(--rd-ink)' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '20px' },
     card: {
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '12px', padding: '18px', marginBottom: '18px',
     },
-    h2: { fontSize: '14px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', margin: '0 0 2px' },
-    sub: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280', margin: '0 0 14px', lineHeight: 1.5 },
+    h2: { fontSize: '14px', fontWeight: '700', color: 'var(--rd-ink)', margin: '0 0 2px' },
+    sub: { fontSize: '12px', color: 'var(--rd-ink-muted)', margin: '0 0 14px', lineHeight: 1.5 },
     row: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '14px', flexWrap: 'wrap',
-      padding: '14px 0', borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`,
+      padding: '14px 0', borderBottom: '1px solid var(--rd-chip)',
     },
-    name: { fontSize: '13.5px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    meta: { fontSize: '12.5px', color: isDark ? '#b0b3b8' : '#4b5563', marginTop: '3px' },
-    note: { fontSize: '11.5px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '3px' },
+    name: { fontSize: '13.5px', fontWeight: '700', color: 'var(--rd-ink)' },
+    meta: { fontSize: '12.5px', color: 'var(--rd-ink-muted)', marginTop: '3px' },
+    note: { fontSize: '11.5px', color: 'var(--rd-ink-faint)', marginTop: '3px' },
     actions: { display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' },
     btn: (tone) => ({
       fontSize: '12px', fontWeight: '700', padding: '6px 12px', borderRadius: '8px', cursor: 'pointer',
-      border: `1px solid ${tone === 'gold' ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${tone === 'gold' ? gold : ('var(--rd-line)')}`,
       background: tone === 'gold' ? gold : 'transparent',
-      color: tone === 'gold' ? ON_GOLD : (isDark ? '#b0b3b8' : '#6b7280'),
+      color: tone === 'gold' ? ON_GOLD : ('var(--rd-ink-muted)'),
     }),
     tag: (working) => ({
       fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '20px',
       background: working
         ? (isDark ? 'rgba(140, 192, 122,0.14)' : 'rgba(63, 111, 58,0.1)')
         : (isDark ? '#3a3b3c33' : '#f3f4f6'),
-      color: working ? goldInk(isDark) : (isDark ? '#8a8d91' : '#6b7280'),
+      color: working ? goldInk(isDark) : ('var(--rd-ink-faint)'),
     }),
-    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: isDark ? '#e4e6eb' : '#374151' },
+    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: 'var(--rd-ink)' },
     grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', marginBottom: '14px' },
     input: {
       width: '100%', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', outline: 'none',
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', outline: 'none',
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
-    hint: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '4px' },
+    hint: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '4px' },
     photoRow: { display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' },
     photoBtn: {
       display: 'inline-block', fontSize: '12px', fontWeight: '700', padding: '6px 12px', borderRadius: '8px',
-      cursor: 'pointer', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
-      color: isDark ? '#b0b3b8' : '#6b7280',
+      cursor: 'pointer', border: '1px solid var(--rd-line)',
+      color: 'var(--rd-ink-muted)',
     },
     fileInput: { position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' },
-    empty: { padding: '28px', textAlign: 'center', color: isDark ? '#b0b3b8' : '#6b7280', fontSize: '13.5px' },
+    empty: { padding: '28px', textAlign: 'center', color: 'var(--rd-ink-muted)', fontSize: '13.5px' },
   };
 
   if (loading) {

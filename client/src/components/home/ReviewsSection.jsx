@@ -20,8 +20,8 @@ const ReviewsSection = ({ testimonials }) => {
     band: {
       padding: 'clamp(56px, 8vw, 96px) clamp(16px, 4vw, 40px)',
       background: 'var(--rd-surface)',
-      borderTop: `1px solid ${'var(--rd-line)'}`,
-      borderBottom: `1px solid ${'var(--rd-line)'}`,
+      borderTop: '1px solid var(--rd-line)',
+      borderBottom: '1px solid var(--rd-line)',
     },
     inner: { maxWidth: '1200px', margin: '0 auto' },
     label: {
@@ -39,7 +39,7 @@ const ReviewsSection = ({ testimonials }) => {
     },
     card: {
       background: isDark ? '#1e1f20' : '#f7f8fa', borderRadius: '16px', padding: '22px',
-      border: `1px solid ${'var(--rd-line)'}`, margin: 0, minWidth: 0,
+      border: '1px solid var(--rd-line)', margin: 0, minWidth: 0,
     },
     head: { display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' },
     thumbWrap: {

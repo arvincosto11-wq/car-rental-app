@@ -1,19 +1,17 @@
 import { useNavigate } from 'react-router-dom';
-import { useTheme } from '../../context/ThemeContext';
 import GpsTrackingView from '../../components/GpsTrackingView';
 import BackButton from '../../components/BackButton';
 import usePageTitle from '../../hooks/usePageTitle';
 
 const ConsignorGpsTracking = () => {
   usePageTitle('GPS Tracking');
-  const { isDark } = useTheme();
   const navigate = useNavigate();
 
   const s = {
-    page: { minHeight: '100vh', background: isDark ? '#18191a' : '#f9fafb' },
+    page: { minHeight: '100vh', background: 'var(--rd-app-bg)' },
     container: { maxWidth: '1100px', margin: '0 auto', padding: '32px 16px' },
-    title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '20px' },
+    title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: 'var(--rd-ink)' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '20px' },
   };
 
   return (

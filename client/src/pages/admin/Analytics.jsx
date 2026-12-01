@@ -97,18 +97,18 @@ const Analytics = () => {
   }, []);
 
   // ── colours ─────────────────────────────────────────────────────────
-  const page = isDark ? '#18191a' : '#f4f5f6';
-  const card = isDark ? '#242526' : '#ffffff';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const line2 = isDark ? '#303132' : '#eef0f2';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const page = 'var(--rd-app-bg)';
+  const card = 'var(--rd-surface)';
+  const inset = 'var(--rd-sunk)';
+  const line = 'var(--rd-line)';
+  const line2 = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
-  const chip = isDark ? '#303132' : '#f1f2f4';
-  const neutral = isDark ? '#6b7280' : '#9ca3af';
+  const chip = 'var(--rd-chip)';
+  const neutral = 'var(--rd-ink-faint)';
   const amber = isDark ? '#fbbf24' : '#92400e';
   const amberBg = isDark ? 'rgba(217,119,6,0.15)' : '#fef3c7';
   // Money promised but not yet in hand is drawn as gold hatching: the same

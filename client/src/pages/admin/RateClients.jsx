@@ -179,13 +179,13 @@ const RateClients = () => {
     return facts;
   };
 
-  const card = isDark ? '#242526' : '#ffffff';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const divider = isDark ? '#303132' : '#eef0f2';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const card = 'var(--rd-surface)';
+  const inset = 'var(--rd-sunk)';
+  const line = 'var(--rd-line)';
+  const divider = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
   const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
@@ -204,7 +204,7 @@ const RateClients = () => {
     },
 
     progressRow: { display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '12px', color: text3 },
-    bar: { height: '6px', borderRadius: '3px', background: isDark ? '#303132' : '#f1f2f4', margin: '7px 0 20px' },
+    bar: { height: '6px', borderRadius: '3px', background: 'var(--rd-chip)', margin: '7px 0 20px' },
     barFill: (pct) => ({ width: `${pct}%`, height: '100%', borderRadius: '3px', background: gold }),
 
     card: {
@@ -262,7 +262,7 @@ const RateClients = () => {
     },
     saveBtn: (ready) => ({
       flex: 1, minHeight: '42px', borderRadius: '10px', border: 'none',
-      background: ready ? gold : (isDark ? '#303132' : '#e5e7eb'),
+      background: ready ? gold : ('var(--rd-line)'),
       color: ready ? ON_GOLD : text3,
       fontSize: '14px', fontWeight: '800', cursor: ready ? 'pointer' : 'not-allowed',
     }),

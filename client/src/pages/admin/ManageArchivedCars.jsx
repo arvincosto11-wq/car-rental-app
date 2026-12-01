@@ -63,15 +63,15 @@ const ManageArchivedCars = () => {
   };
 
   const s = {
-    title: { fontSize: '22px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '24px' },
-    empty: { textAlign: 'center', padding: '48px', color: isDark ? '#b0b3b8' : '#6b7280' },
-    card: { display: 'flex', gap: '14px', alignItems: 'center', background: isDark ? '#242526' : '#fff', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderRadius: '12px', padding: '14px 16px', marginBottom: '12px' },
-    thumb: { width: '70px', height: '52px', borderRadius: '8px', overflow: 'hidden', background: isDark ? '#3a3b3c' : '#f3f4f6', flexShrink: 0 },
+    title: { fontSize: '22px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '4px' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '24px' },
+    empty: { textAlign: 'center', padding: '48px', color: 'var(--rd-ink-muted)' },
+    card: { display: 'flex', gap: '14px', alignItems: 'center', background: 'var(--rd-surface)', border: '1px solid var(--rd-line)', borderRadius: '12px', padding: '14px 16px', marginBottom: '12px' },
+    thumb: { width: '70px', height: '52px', borderRadius: '8px', overflow: 'hidden', background: 'var(--rd-chip)', flexShrink: 0 },
     info: { flex: 1, minWidth: 0 },
-    carName: { fontSize: '14px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    carSub: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#9ca3af', marginTop: '2px' },
-    archivedDate: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '4px' },
+    carName: { fontSize: '14px', fontWeight: '600', color: 'var(--rd-ink)' },
+    carSub: { fontSize: '12px', color: 'var(--rd-ink-faint)', marginTop: '2px' },
+    archivedDate: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '4px' },
     actions: { display: 'flex', gap: '8px', flexShrink: 0 },
     restoreBtn: { padding: '6px 14px', fontSize: '12px', fontWeight: '600', border: 'none', borderRadius: '6px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, cursor: 'pointer' },
     deleteBtn: { padding: '6px 14px', fontSize: '12px', fontWeight: '600', border: `1px solid ${isDark ? '#7f1d1d' : '#fca5a5'}`, borderRadius: '6px', background: isDark ? 'rgba(220,38,38,0.15)' : '#fee2e2', color: isDark ? '#fca5a5' : '#dc2626', cursor: 'pointer' },

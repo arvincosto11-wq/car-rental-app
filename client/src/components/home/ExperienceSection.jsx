@@ -65,7 +65,7 @@ const ExperienceSection = () => {
       gap: '14px', marginBottom: '26px', listStyle: 'none', padding: 0,
     },
     card: {
-      border: `1px solid ${'var(--rd-line)'}`, borderRadius: '16px', padding: '18px',
+      border: '1px solid var(--rd-line)', borderRadius: '16px', padding: '18px',
       background: 'var(--rd-surface)', minWidth: 0,
     },
     cardHead: { display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' },

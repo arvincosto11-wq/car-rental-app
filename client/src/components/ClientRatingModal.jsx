@@ -49,7 +49,7 @@ const ClientRatingModal = ({ booking, isDark, onClose, onSubmitted }) => {
     modalContent: { background: 'var(--rd-surface)', borderRadius: '12px', padding: '24px', maxWidth: '440px', width: '90%' },
     modalTitle: { fontSize: '18px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '14px' },
     modalLabel: { display: 'block', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px', fontWeight: '500' },
-    modalTextarea: { width: '100%', padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', fontSize: '13px', marginBottom: '18px', color: 'var(--rd-ink)', background: 'var(--rd-bg)', fontFamily: 'inherit', resize: 'vertical', boxSizing: 'border-box' },
+    modalTextarea: { width: '100%', padding: '10px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px', fontSize: '13px', marginBottom: '18px', color: 'var(--rd-ink)', background: 'var(--rd-bg)', fontFamily: 'inherit', resize: 'vertical', boxSizing: 'border-box' },
     errorBox: { background: '#fef2f2', color: '#dc2626', fontSize: '13px', padding: '10px 14px', borderRadius: '8px', marginBottom: '14px' },
     modalActions: { display: 'flex', gap: '10px' },
     modalCancelBtn: { flex: 1, padding: '10px', background: 'var(--rd-chip)', color: 'var(--rd-ink)', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500' },

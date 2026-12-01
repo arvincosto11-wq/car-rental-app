@@ -539,8 +539,8 @@ const ManageCars = ({ view = 'active' }) => {
   };
 
   // The two the card styles below lean on most.
-  const card = isDark ? '#242526' : '#ffffff';
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
+  const card = 'var(--rd-surface)';
+  const line = 'var(--rd-line)';
 
   const styles = {
     // isolation keeps the glow orb's negative z-index inside this page, so
@@ -551,8 +551,8 @@ const ManageCars = ({ view = 'active' }) => {
       borderRadius: '50%', pointerEvents: 'none', zIndex: -1, filter: 'blur(70px)',
       background: `radial-gradient(circle, ${isDark ? 'rgba(140, 192, 122,0.16)' : 'rgba(63, 111, 58,0.07)'} 0%, transparent 70%)`,
     },
-    title: { fontSize: '26px', fontWeight: '800', letterSpacing: '-0.01em', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    title: { fontSize: '26px', fontWeight: '800', letterSpacing: '-0.01em', color: 'var(--rd-ink)', marginBottom: '4px' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)' },
 
     // ── Photo cards ────────────────────────────────────────────────────
     // Four columns on a 1440px screen, fewer as it narrows. Admin is a
@@ -578,7 +578,7 @@ const ManageCars = ({ view = 'active' }) => {
     stageImg: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' },
     stageEmpty: {
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
-      fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af',
+      fontSize: '11px', color: 'var(--rd-ink-faint)',
     },
     pill: (state) => ({
       position: 'absolute', top: '10px', left: '10px',
@@ -588,12 +588,12 @@ const ManageCars = ({ view = 'active' }) => {
         ? (isDark ? 'rgba(22,163,74,0.15)' : '#d1fae5')
         : state === 'off-road' || state === 'papers' || state === 'overdue'
           ? (isDark ? 'rgba(248,113,113,0.15)' : '#fef2f2')
-          : (isDark ? '#303132' : '#f1f2f4'),
+          : ('var(--rd-chip)'),
       color: state === 'available'
         ? (isDark ? '#86efac' : '#065f46')
         : state === 'off-road' || state === 'papers' || state === 'overdue'
           ? (isDark ? '#f87171' : '#b91c1c')
-          : (isDark ? '#b0b3b8' : '#4b5563'),
+          : ('var(--rd-ink-muted)'),
       border: `1px solid ${state === 'available'
         ? (isDark ? 'rgba(22,163,74,0.4)' : '#86efac')
         : state === 'off-road' || state === 'papers' || state === 'overdue'
@@ -618,24 +618,24 @@ const ManageCars = ({ view = 'active' }) => {
     },
     cardBody: { padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, minWidth: 0 },
     cardTopRow: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '10px' },
-    cardName: { fontSize: '16px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a', minWidth: 0 },
+    cardName: { fontSize: '16px', fontWeight: '800', color: 'var(--rd-ink)', minWidth: 0 },
     cardPrice: {
       fontSize: '16px', fontWeight: '800', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
     },
-    cardPriceUnit: { fontSize: '11px', fontWeight: '600', color: isDark ? '#8a8d91' : '#6b7280' },
-    cardSpecs: { fontSize: '12.5px', color: isDark ? '#b0b3b8' : '#4b5563' },
+    cardPriceUnit: { fontSize: '11px', fontWeight: '600', color: 'var(--rd-ink-faint)' },
+    cardSpecs: { fontSize: '12.5px', color: 'var(--rd-ink-muted)' },
     cardMetaRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' },
     cardRating: {
       display: 'inline-flex', alignItems: 'center', gap: '6px',
-      fontSize: '12.5px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a',
+      fontSize: '12.5px', fontWeight: '700', color: 'var(--rd-ink)',
     },
-    cardRatingCount: { fontSize: '12.5px', fontWeight: '500', color: isDark ? '#8a8d91' : '#6b7280' },
+    cardRatingCount: { fontSize: '12.5px', fontWeight: '500', color: 'var(--rd-ink-faint)' },
     cardPlate: {
       fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '12px',
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      color: 'var(--rd-ink-muted)',
     },
-    cardPlateMissing: { fontSize: '12px', fontStyle: 'italic', color: isDark ? '#8a8d91' : '#9ca3af' },
+    cardPlateMissing: { fontSize: '12px', fontStyle: 'italic', color: 'var(--rd-ink-faint)' },
     blockedChip: {
       alignSelf: 'flex-start', fontSize: '11.5px', fontWeight: '700',
       padding: '3px 9px', borderRadius: '7px',
@@ -655,7 +655,7 @@ const ManageCars = ({ view = 'active' }) => {
       color: isDark ? '#f87171' : '#b91c1c',
     },
     cardFoot: {
-      borderTop: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      borderTop: '1px solid var(--rd-chip)',
       padding: '12px 14px', display: 'flex', gap: '6px', alignItems: 'center',
     },
     footPrimary: {
@@ -666,7 +666,7 @@ const ManageCars = ({ view = 'active' }) => {
     footGhost: {
       flex: 1, minHeight: '36px', borderRadius: '9px',
       border: `1px solid ${line}`, background: 'transparent',
-      color: isDark ? '#e4e6eb' : '#374151', fontSize: '12.5px', fontWeight: '700', cursor: 'pointer',
+      color: 'var(--rd-ink)', fontSize: '12.5px', fontWeight: '700', cursor: 'pointer',
     },
     footDanger: {
       flex: 1, minHeight: '36px', borderRadius: '9px',
@@ -676,7 +676,7 @@ const ManageCars = ({ view = 'active' }) => {
     menuWrap: { position: 'relative', flexShrink: 0 },
     footMore: {
       width: '36px', height: '36px', borderRadius: '9px', border: `1px solid ${line}`,
-      background: 'transparent', color: isDark ? '#e4e6eb' : '#374151',
+      background: 'transparent', color: 'var(--rd-ink)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
     },
     // Opens upward: these cards sit in a grid and a menu dropping down
@@ -692,12 +692,12 @@ const ManageCars = ({ view = 'active' }) => {
       display: 'flex', alignItems: 'flex-start', gap: '9px', width: '100%',
       minHeight: '38px', padding: '7px 9px', borderRadius: '8px', border: 'none',
       background: 'transparent', textAlign: 'left', cursor: 'pointer',
-      color: tone === 'danger' ? (isDark ? '#f87171' : '#b91c1c') : (isDark ? '#e4e6eb' : '#1a1a1a'),
+      color: tone === 'danger' ? (isDark ? '#f87171' : '#b91c1c') : ('var(--rd-ink)'),
     }),
     menuIcon: { display: 'flex', flexShrink: 0, marginTop: '2px' },
     menuTitle: { display: 'block', fontSize: '12.5px', fontWeight: '700' },
-    menuSub: { display: 'block', fontSize: '11px', color: isDark ? '#8a8d91' : '#6b7280', marginTop: '1px' },
-    menuDivider: { height: '1px', background: isDark ? '#303132' : '#eef0f2', margin: '4px 2px' },
+    menuSub: { display: 'block', fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '1px' },
+    menuDivider: { height: '1px', background: 'var(--rd-chip)', margin: '4px 2px' },
 
     // ── Edit drawer ────────────────────────────────────────────────────
     // A drawer rather than a centred box: the form is long, and a centred
@@ -720,10 +720,10 @@ const ManageCars = ({ view = 'active' }) => {
     drawerThumbEmpty: {
       width: '52px', height: '40px', borderRadius: '8px', flexShrink: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: isDark ? '#1e1f20' : '#f1f2f4', color: isDark ? '#8a8d91' : '#9ca3af',
+      background: 'var(--rd-chip)', color: 'var(--rd-ink-faint)',
     },
-    drawerTitle: { fontSize: '17px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a', margin: 0 },
-    drawerSub: { fontSize: '12.5px', color: isDark ? '#8a8d91' : '#6b7280', margin: '2px 0 0' },
+    drawerTitle: { fontSize: '17px', fontWeight: '800', color: 'var(--rd-ink)', margin: 0 },
+    drawerSub: { fontSize: '12.5px', color: 'var(--rd-ink-faint)', margin: '2px 0 0' },
     strip: {
       display: 'flex', gap: '4px', padding: '10px 20px', overflowX: 'auto',
       borderBottom: `1px solid ${line}`,
@@ -731,29 +731,29 @@ const ManageCars = ({ view = 'active' }) => {
     stripBtn: {
       minHeight: '30px', padding: '0 11px', borderRadius: '8px', whiteSpace: 'nowrap',
       border: `1px solid ${line}`, background: 'transparent',
-      color: isDark ? '#b0b3b8' : '#4b5563', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
+      color: 'var(--rd-ink-muted)', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
     },
     drawerBody: { flex: 1, overflowY: 'auto', padding: '20px', display: 'flex', flexDirection: 'column', gap: '26px' },
     section: { display: 'flex', flexDirection: 'column', gap: '12px', scrollMarginTop: '12px' },
     sectionHead: {
       fontSize: '11px', fontWeight: '800', letterSpacing: '0.12em', textTransform: 'uppercase',
-      color: isDark ? '#8a8d91' : '#6b7280',
+      color: 'var(--rd-ink-faint)',
     },
     typeSeg: {
       display: 'inline-flex', gap: '2px', padding: '3px', borderRadius: '10px',
-      background: isDark ? '#1e1f20' : '#f1f2f4', border: `1px solid ${line}`, alignSelf: 'flex-start',
+      background: 'var(--rd-chip)', border: `1px solid ${line}`, alignSelf: 'flex-start',
     },
     typeSegBtn: (on) => ({
       minHeight: '32px', padding: '0 18px', borderRadius: '8px', border: 'none',
       fontSize: '12.5px', fontWeight: on ? '800' : '600', cursor: 'pointer',
       background: on ? (isDark ? GOLD_DARK : GOLD) : 'transparent',
-      color: on ? ON_GOLD : (isDark ? '#b0b3b8' : '#4b5563'),
+      color: on ? ON_GOLD : ('var(--rd-ink-muted)'),
     }),
     photoGrid4: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' },
     photoCell: (cover) => ({
       position: 'relative', aspectRatio: '4 / 3', borderRadius: '10px', overflow: 'hidden',
       border: cover ? `2px solid ${isDark ? GOLD_DARK : GOLD}` : `1px solid ${line}`,
-      background: isDark ? '#1e1f20' : '#f8f9fa',
+      background: 'var(--rd-sunk)',
     }),
     photoCellImg: { width: '100%', height: '100%', objectFit: 'cover' },
     coverTag: {
@@ -764,9 +764,9 @@ const ManageCars = ({ view = 'active' }) => {
     },
     addTile: {
       aspectRatio: '4 / 3', borderRadius: '10px', cursor: 'pointer',
-      border: `1px dashed ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: '1px dashed var(--rd-line-strong)',
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px',
-      fontSize: '11px', fontWeight: '700', color: isDark ? '#8a8d91' : '#6b7280',
+      fontSize: '11px', fontWeight: '700', color: 'var(--rd-ink-faint)',
     },
     tileRow: { display: 'flex', gap: '10px', flexWrap: 'wrap' },
     tile: (on) => ({
@@ -775,7 +775,7 @@ const ManageCars = ({ view = 'active' }) => {
       fontSize: '13px', fontWeight: '700',
       border: `1px solid ${on ? (isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5') : line}`,
       background: on ? (isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5') : 'transparent',
-      color: on ? goldInk(isDark) : (isDark ? '#e4e6eb' : '#374151'),
+      color: on ? goldInk(isDark) : ('var(--rd-ink)'),
     }),
     drawerFoot: {
       display: 'flex', gap: '10px', justifyContent: 'flex-end',
@@ -783,7 +783,7 @@ const ManageCars = ({ view = 'active' }) => {
     },
     drawerCancel: {
       minHeight: '40px', padding: '0 18px', borderRadius: '10px', border: `1px solid ${line}`,
-      background: 'transparent', color: isDark ? '#e4e6eb' : '#374151',
+      background: 'transparent', color: 'var(--rd-ink)',
       fontSize: '13px', fontWeight: '700', cursor: 'pointer',
     },
     drawerSave: {
@@ -797,19 +797,19 @@ const ManageCars = ({ view = 'active' }) => {
     },
     filterStrip: {
       display: 'inline-flex', gap: '2px', padding: '3px', borderRadius: '10px',
-      background: isDark ? '#1e1f20' : '#f1f2f4', border: `1px solid ${line}`,
+      background: 'var(--rd-chip)', border: `1px solid ${line}`,
     },
     filterChip: (on) => ({
       display: 'inline-flex', alignItems: 'center', gap: '6px',
       minHeight: '32px', padding: '0 12px', borderRadius: '8px', border: 'none',
       fontSize: '12.5px', fontWeight: on ? '800' : '600', cursor: 'pointer',
       background: on ? card : 'transparent',
-      color: on ? (isDark ? '#e4e6eb' : '#1a1a1a') : (isDark ? '#b0b3b8' : '#4b5563'),
+      color: on ? ('var(--rd-ink)') : ('var(--rd-ink-muted)'),
       boxShadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none',
     }),
     filterCount: (on) => ({
       fontSize: '11px', fontWeight: '800', fontVariantNumeric: 'tabular-nums',
-      color: on ? goldInk(isDark) : (isDark ? '#8a8d91' : '#9ca3af'),
+      color: on ? goldInk(isDark) : ('var(--rd-ink-faint)'),
     }),
     modalOverlay: {
       position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'grid',
@@ -825,8 +825,8 @@ const ManageCars = ({ view = 'active' }) => {
     },
     offRoadFacts: {
       margin: '0 0 16px', padding: '11px 14px 11px 28px', borderRadius: '10px',
-      background: isDark ? '#1e1f20' : '#f8f9fa',
-      fontSize: '12.5px', lineHeight: 1.6, color: isDark ? '#b0b3b8' : '#4b5563',
+      background: 'var(--rd-sunk)',
+      fontSize: '12.5px', lineHeight: 1.6, color: 'var(--rd-ink-muted)',
       display: 'flex', flexDirection: 'column', gap: '4px',
     },
     // Cards rather than bare radios: the difference between the two is what
@@ -836,18 +836,18 @@ const ManageCars = ({ view = 'active' }) => {
       padding: '11px 13px', borderRadius: '11px',
       border: on
         ? `1.5px solid ${isDark ? '#f87171' : '#dc2626'}`
-        : `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+        : '1px solid var(--rd-line)',
       background: on ? (isDark ? 'rgba(248,113,113,0.12)' : '#fef2f2') : 'transparent',
     }),
     offRoadOptionTitle: {
-      display: 'block', fontSize: '13px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a',
+      display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--rd-ink)',
     },
     offRoadOptionSub: {
-      display: 'block', fontSize: '11.5px', marginTop: '1px', color: isDark ? '#8a8d91' : '#6b7280',
+      display: 'block', fontSize: '11.5px', marginTop: '1px', color: 'var(--rd-ink-faint)',
     },
     offRoadCard: {
-      width: '100%', maxWidth: '440px', background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderRadius: '16px', padding: '24px',
+      width: '100%', maxWidth: '440px', background: 'var(--rd-surface)',
+      border: '1px solid var(--rd-line)', borderRadius: '16px', padding: '24px',
     },
     offRoadAffected: {
       marginTop: '14px', padding: '12px 14px', borderRadius: '10px',
@@ -859,18 +859,18 @@ const ManageCars = ({ view = 'active' }) => {
       color: isDark ? '#f87171' : '#991b1b',
     },
     offRoadList: { listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '6px' },
-    offRoadItem: { fontSize: '12.5px', lineHeight: 1.5, color: isDark ? '#e4e6eb' : '#374151' },
+    offRoadItem: { fontSize: '12.5px', lineHeight: 1.5, color: 'var(--rd-ink)' },
     offRoadUnderway: {
       fontSize: '12px', lineHeight: 1.5, marginTop: '10px',
-      color: isDark ? '#b0b3b8' : '#6b7280',
+      color: 'var(--rd-ink-muted)',
     },
-    offRoadTitle: { fontSize: '17px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#111827', marginBottom: '8px' },
-    offRoadSub: { fontSize: '13px', lineHeight: 1.55, color: isDark ? '#b0b3b8' : '#6b7280', margin: '0 0 14px' },
+    offRoadTitle: { fontSize: '17px', fontWeight: '800', color: 'var(--rd-ink)', marginBottom: '8px' },
+    offRoadSub: { fontSize: '13px', lineHeight: 1.55, color: 'var(--rd-ink-muted)', margin: '0 0 14px' },
     offRoadChoices: { display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' },
     offRoadInput: {
       width: '100%', padding: '9px 12px', fontSize: '13px', outline: 'none',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px',
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#1a1a1a',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px',
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     offRoadConfirm: {
       flex: 1, padding: '10px', border: 'none', borderRadius: '9px', cursor: 'pointer',
@@ -878,8 +878,8 @@ const ManageCars = ({ view = 'active' }) => {
     },
     offRoadBack: {
       padding: '10px 16px', borderRadius: '9px', cursor: 'pointer', fontSize: '13px', fontWeight: '600',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, background: 'transparent',
-      color: isDark ? '#e4e6eb' : '#374151',
+      border: '1px solid var(--rd-line-strong)', background: 'transparent',
+      color: 'var(--rd-ink)',
     },
     removePhotoBtn: {
       position: 'absolute', top: '2px', right: '2px', width: '20px', height: '20px',
@@ -888,12 +888,12 @@ const ManageCars = ({ view = 'active' }) => {
     },
     editGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', marginBottom: '12px' },
     field: { marginBottom: '8px' },
-    label: { display: 'block', fontSize: '12px', color: isDark ? '#b0b3b8' : '#374151', marginBottom: '4px', fontWeight: '500' },
-    input: { width: '100%', padding: '8px 10px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '6px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', color: isDark ? '#e4e6eb' : '#111827', background: isDark ? '#18191a' : '#fff' },
-    fieldHint: { display: 'block', fontSize: '11px', lineHeight: 1.45, color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '4px' },
-    textarea: { width: '100%', padding: '8px 10px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '6px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', minHeight: '60px', resize: 'vertical', color: isDark ? '#e4e6eb' : '#111827', background: isDark ? '#18191a' : '#fff' },
-    categoryFixed: { padding: '8px 10px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '6px', fontSize: '13px', background: isDark ? '#18191a' : '#f9fafb', color: isDark ? '#b0b3b8' : '#6b7280' },
-    hint: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '4px' },
+    label: { display: 'block', fontSize: '12px', color: 'var(--rd-ink-muted)', marginBottom: '4px', fontWeight: '500' },
+    input: { width: '100%', padding: '8px 10px', border: '1px solid var(--rd-line-strong)', borderRadius: '6px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', color: 'var(--rd-ink)', background: 'var(--rd-bg)' },
+    fieldHint: { display: 'block', fontSize: '11px', lineHeight: 1.45, color: 'var(--rd-ink-faint)', marginTop: '4px' },
+    textarea: { width: '100%', padding: '8px 10px', border: '1px solid var(--rd-line-strong)', borderRadius: '6px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', minHeight: '60px', resize: 'vertical', color: 'var(--rd-ink)', background: 'var(--rd-bg)' },
+    categoryFixed: { padding: '8px 10px', border: '1px solid var(--rd-line-strong)', borderRadius: '6px', fontSize: '13px', background: 'var(--rd-sunk)', color: 'var(--rd-ink-muted)' },
+    hint: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '4px' },
     promoRowTag: {
       display: 'inline-flex', alignItems: 'center', gap: '5px',
       fontSize: '10px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
@@ -909,18 +909,18 @@ const ManageCars = ({ view = 'active' }) => {
     searchWrap: { position: 'relative', flex: '0 1 380px', minWidth: '240px' },
     searchIcon: {
       position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)',
-      display: 'flex', pointerEvents: 'none', color: isDark ? '#8a8d91' : '#9ca3af',
+      display: 'flex', pointerEvents: 'none', color: 'var(--rd-ink-faint)',
     },
     searchInput: {
       width: '100%', height: '40px', padding: '0 34px 0 38px', boxSizing: 'border-box',
       border: `1px solid ${line}`, borderRadius: '10px',
       fontSize: '13px', fontFamily: 'inherit', outline: 'none',
-      background: card, color: isDark ? '#e4e6eb' : '#111827',
+      background: card, color: 'var(--rd-ink)',
     },
     searchClear: {
       position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)',
       width: '22px', height: '22px', borderRadius: '50%', border: 'none', cursor: 'pointer',
-      background: 'transparent', color: isDark ? '#8a8d91' : '#9ca3af',
+      background: 'transparent', color: 'var(--rd-ink-faint)',
       fontSize: '16px', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
     },
     suggestList: {
@@ -932,30 +932,30 @@ const ManageCars = ({ view = 'active' }) => {
     suggestItem: {
       display: 'flex', alignItems: 'center', gap: '10px', width: '100%',
       padding: '7px 8px', borderRadius: '8px', border: 'none', background: 'transparent',
-      textAlign: 'left', cursor: 'pointer', color: isDark ? '#e4e6eb' : '#1a1a1a',
+      textAlign: 'left', cursor: 'pointer', color: 'var(--rd-ink)',
     },
     suggestThumb: { width: '40px', height: '30px', objectFit: 'cover', borderRadius: '6px', flexShrink: 0 },
     suggestThumbEmpty: {
       width: '40px', height: '30px', borderRadius: '6px', flexShrink: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: isDark ? '#1e1f20' : '#f1f2f4', color: isDark ? '#8a8d91' : '#9ca3af',
+      background: 'var(--rd-chip)', color: 'var(--rd-ink-faint)',
     },
     suggestText: { minWidth: 0 },
     suggestName: { display: 'block', fontSize: '12.5px', fontWeight: '700' },
-    suggestSub: { display: 'block', fontSize: '11px', color: isDark ? '#8a8d91' : '#6b7280' },
+    suggestSub: { display: 'block', fontSize: '11px', color: 'var(--rd-ink-faint)' },
     sortWrap: { marginLeft: 'auto' },
     sortSelect: {
       height: '40px', padding: '0 12px', borderRadius: '10px', cursor: 'pointer',
-      border: `1px solid ${line}`, background: card, color: isDark ? '#e4e6eb' : '#374151',
+      border: `1px solid ${line}`, background: card, color: 'var(--rd-ink)',
       fontSize: '12.5px', fontWeight: '700', fontFamily: 'inherit', outline: 'none',
     },
-    emptyText: { color: isDark ? '#b0b3b8' : '#6b7280', fontSize: '13px' },
+    emptyText: { color: 'var(--rd-ink-muted)', fontSize: '13px' },
     listFooter: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap',
-      marginTop: '22px', paddingTop: '18px', borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      marginTop: '22px', paddingTop: '18px', borderTop: '1px solid var(--rd-line)',
     },
-    listCount: { fontSize: '12px', color: isDark ? '#8a8d91' : '#6b7280' },
-    listCountStrong: { color: isDark ? '#e4e6eb' : '#1a1a1a', fontWeight: '700' },
+    listCount: { fontSize: '12px', color: 'var(--rd-ink-faint)' },
+    listCountStrong: { color: 'var(--rd-ink)', fontWeight: '700' },
     headerRow: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap', marginBottom: '22px' },
     headerBtns: { display: 'flex', gap: '10px', flexWrap: 'wrap' },
     // Picks up a gold edge while there are drafts waiting, so unfinished work
@@ -963,9 +963,9 @@ const ManageCars = ({ view = 'active' }) => {
     draftsLinkBtn: (hasDrafts) => ({
       display: 'inline-flex', alignItems: 'center', gap: '8px',
       padding: '10px 18px', borderRadius: '12px', fontSize: '13px', fontWeight: '700', cursor: 'pointer', whiteSpace: 'nowrap',
-      background: isDark ? '#242526' : '#fff',
-      color: hasDrafts ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#e4e6eb' : '#374151'),
-      border: `1px solid ${hasDrafts ? (isDark ? 'rgba(140, 192, 122,0.45)' : 'rgba(63, 111, 58,0.45)') : (isDark ? '#3a3b3c' : '#d1d5db')}`,
+      background: 'var(--rd-surface)',
+      color: hasDrafts ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-ink)'),
+      border: `1px solid ${hasDrafts ? (isDark ? 'rgba(140, 192, 122,0.45)' : 'rgba(63, 111, 58,0.45)') : ('var(--rd-line-strong)')}`,
     }),
     draftsCount: {
       minWidth: '20px', height: '20px', padding: '0 6px', borderRadius: '999px',
@@ -975,8 +975,8 @@ const ManageCars = ({ view = 'active' }) => {
     archivedLinkBtn: {
       display: 'inline-flex', alignItems: 'center', gap: '8px',
       padding: '10px 18px', borderRadius: '12px', fontSize: '13px', fontWeight: '700', cursor: 'pointer', whiteSpace: 'nowrap',
-      background: isDark ? '#242526' : '#fff', color: isDark ? '#e4e6eb' : '#374151',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      background: 'var(--rd-surface)', color: 'var(--rd-ink)',
+      border: '1px solid var(--rd-line-strong)',
     },
   };
 

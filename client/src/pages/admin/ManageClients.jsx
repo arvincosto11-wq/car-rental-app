@@ -357,18 +357,18 @@ const ManageClients = () => {
   };
 
   // ── colours ─────────────────────────────────────────────────────────
-  const card = isDark ? '#242526' : '#ffffff';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const line2 = isDark ? '#303132' : '#eef0f2';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const card = 'var(--rd-surface)';
+  const inset = 'var(--rd-sunk)';
+  const line = 'var(--rd-line)';
+  const line2 = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
   const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
   const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
-  const chip = isDark ? '#303132' : '#f1f2f4';
+  const chip = 'var(--rd-chip)';
   const red = isDark ? '#f87171' : '#b91c1c';
   const redBg = isDark ? 'rgba(248,113,113,0.10)' : '#fef2f2';
   const redLine = isDark ? 'rgba(248,113,113,0.45)' : '#f3b4b4';
@@ -485,7 +485,7 @@ const ManageClients = () => {
     licenceHint: { fontSize: '12.5px', color: text3, marginTop: '2px', textWrap: 'pretty' },
     licenceInput: {
       minHeight: '40px', padding: '0 10px', borderRadius: '8px',
-      border: `1px solid ${line}`, background: isDark ? '#18191a' : '#fff',
+      border: `1px solid ${line}`, background: 'var(--rd-bg)',
       color: text, font: 'inherit', fontSize: '14px',
     },
     fact: { background: inset, border: `1px solid ${line}`, borderRadius: '10px', padding: '14px 16px' },

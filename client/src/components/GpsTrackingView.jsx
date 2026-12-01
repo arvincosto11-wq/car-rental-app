@@ -181,12 +181,12 @@ const GpsTrackingView = () => {
       color: isDark ? '#e8c463' : '#8a6d1a', fontSize: '13px', marginBottom: '16px',
     },
     searchInput: {
-      width: '100%', padding: '9px 12px', marginBottom: '10px', border: `1px solid ${'var(--rd-line-strong)'}`,
+      width: '100%', padding: '9px 12px', marginBottom: '10px', border: '1px solid var(--rd-line-strong)',
       borderRadius: '8px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', flexShrink: 0,
       background: 'var(--rd-surface)', color: 'var(--rd-ink)',
     },
     layout: { display: 'grid', gridTemplateColumns: '1fr 320px', gap: '16px', alignItems: 'start' },
-    mapWrap: { height: '520px', borderRadius: '12px', overflow: 'hidden', border: `1px solid ${'var(--rd-line)'}` },
+    mapWrap: { height: '520px', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--rd-line)' },
     // Search sits inside this panel (above the scrollable card stack)
     // rather than spanning the whole width above the map too, since it's
     // really filtering the list someone is scanning — the map just
@@ -194,7 +194,7 @@ const GpsTrackingView = () => {
     // scrolling region so the input doesn't scroll away with the cards.
     listPanel: {
       display: 'flex', flexDirection: 'column',
-      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '12px', padding: '10px',
     },
     list: {

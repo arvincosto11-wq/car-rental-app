@@ -50,7 +50,7 @@ const RateBookings = () => {
     list: { display: 'flex', flexDirection: 'column', gap: '14px' },
     card: {
       display: 'flex', gap: '14px', alignItems: 'center',
-      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '12px', padding: '14px 16px',
     },
     imgWrap: { width: '90px', height: '64px', borderRadius: '8px', overflow: 'hidden', background: 'var(--rd-chip)', flexShrink: 0 },

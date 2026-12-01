@@ -219,13 +219,13 @@ const ConsignorDashboard = () => {
   const perCarEarnings = Object.values(perCarMap).sort((a, b) => b.total - a.total);
   const maxCarEarning = perCarEarnings[0]?.total || 0;
 
-  const card = isDark ? '#242526' : '#ffffff';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
-  const line = isDark ? '#3a3b3c' : '#e5e7eb';
-  const divider = isDark ? '#303132' : '#eef0f2';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const card = 'var(--rd-surface)';
+  const inset = 'var(--rd-sunk)';
+  const line = 'var(--rd-line)';
+  const divider = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
   const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
@@ -239,11 +239,11 @@ const ConsignorDashboard = () => {
     amber: { bg: isDark ? 'rgba(217,119,6,0.15)' : '#fef3c7', fg: isDark ? '#fbbf24' : '#92400e' },
     blue: { bg: isDark ? 'rgba(37,99,235,0.15)' : '#dbeafe', fg: isDark ? '#93c5fd' : '#1e40af' },
     red: { bg: isDark ? 'rgba(248,113,113,0.12)' : '#fef2f2', fg: isDark ? '#f87171' : '#b91c1c' },
-    neutral: { bg: isDark ? '#303132' : '#f1f2f4', fg: isDark ? '#b0b3b8' : '#4b5563' },
+    neutral: { bg: 'var(--rd-chip)', fg: 'var(--rd-ink-muted)' },
   };
 
   const s = {
-    page: { minHeight: '100vh', background: isDark ? '#18191a' : '#f9fafb' },
+    page: { minHeight: '100vh', background: 'var(--rd-app-bg)' },
     container: { maxWidth: '900px', margin: '0 auto', padding: '32px' },
     holdBox: {
       border: `1px solid ${isDark ? 'rgba(220,38,38,0.35)' : '#fca5a5'}`,
@@ -253,47 +253,47 @@ const ConsignorDashboard = () => {
     holdTitle: { fontSize: '15px', fontWeight: '700', color: isDark ? '#fca5a5' : '#991b1b', marginBottom: '8px' },
     holdReason: {
       fontSize: '14px', lineHeight: 1.6, margin: '0 0 10px',
-      color: isDark ? '#e4e6eb' : '#1a1a1a', fontWeight: '600',
+      color: 'var(--rd-ink)', fontWeight: '600',
     },
-    holdNote: { fontSize: '13px', lineHeight: 1.6, margin: '0 0 8px', color: isDark ? '#b0b3b8' : '#4b5563' },
-    holdStrong: { color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    perCarList: { marginTop: '18px', paddingTop: '16px', borderTop: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}` },
-    perCarEmpty: { fontSize: '12px', color: isDark ? '#8a8d91' : '#9ca3af' },
+    holdNote: { fontSize: '13px', lineHeight: 1.6, margin: '0 0 8px', color: 'var(--rd-ink-muted)' },
+    holdStrong: { color: 'var(--rd-ink)' },
+    perCarList: { marginTop: '18px', paddingTop: '16px', borderTop: '1px solid var(--rd-line)' },
+    perCarEmpty: { fontSize: '12px', color: 'var(--rd-ink-faint)' },
     perCarRow: { marginBottom: '12px' },
     perCarTop: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px', gap: '10px' },
-    perCarName: { fontSize: '13px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    perCarCount: { fontSize: '11px', color: isDark ? '#b0b3b8' : '#6b7280', marginLeft: '6px', fontWeight: '400' },
+    perCarName: { fontSize: '13px', fontWeight: '600', color: 'var(--rd-ink)' },
+    perCarCount: { fontSize: '11px', color: 'var(--rd-ink-muted)', marginLeft: '6px', fontWeight: '400' },
     perCarAmount: { fontSize: '13px', fontWeight: '700', color: goldInk(isDark), whiteSpace: 'nowrap' },
-    perCarBarTrack: { height: '6px', borderRadius: '4px', background: isDark ? '#3a3b3c' : '#f3f4f6', overflow: 'hidden' },
+    perCarBarTrack: { height: '6px', borderRadius: '4px', background: 'var(--rd-chip)', overflow: 'hidden' },
     perCarBarFill: (pct) => ({ height: '100%', width: `${pct}%`, borderRadius: '4px', background: isDark ? GOLD_DARK : GOLD }),
     periodToggleRow: { display: 'flex', gap: '8px' },
     periodBtn: (active) => ({
       padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: '600',
-      border: active ? 'none' : `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: active ? 'none' : '1px solid var(--rd-line-strong)',
       background: active ? (isDark ? GOLD_DARK : GOLD) : 'transparent',
-      color: active ? ON_GOLD : (isDark ? '#b0b3b8' : '#6b7280'),
+      color: active ? ON_GOLD : ('var(--rd-ink-muted)'),
       cursor: 'pointer',
     }),
-    empty: { textAlign: 'center', padding: '48px 16px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    empty: { textAlign: 'center', padding: '48px 16px', color: 'var(--rd-ink-muted)' },
     promoSection: { marginTop: '14px' },
     promoNote: {
       fontSize: '11px', fontWeight: '600', marginTop: '6px',
-      color: isDark ? '#8a8d91' : '#9ca3af',
+      color: 'var(--rd-ink-faint)',
     },
     tripPhotos: { display: 'flex', flexWrap: 'wrap', gap: '5px', marginTop: '6px' },
     tripPhoto: {
       width: '52px', height: '40px', objectFit: 'cover', borderRadius: '6px', cursor: 'zoom-in',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
+      border: '1px solid var(--rd-line)',
     },
     modalOverlay: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '20px' },
-    modalContent: { background: isDark ? '#242526' : '#fff', borderRadius: '12px', padding: '24px', maxWidth: '440px', width: '100%' },
-    modalTitle: { fontSize: '18px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '6px' },
-    modalSub: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '14px', lineHeight: '1.5' },
+    modalContent: { background: 'var(--rd-surface)', borderRadius: '12px', padding: '24px', maxWidth: '440px', width: '100%' },
+    modalTitle: { fontSize: '18px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '6px' },
+    modalSub: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '14px', lineHeight: '1.5' },
     errorBox: { background: isDark ? 'rgba(220,38,38,0.15)' : '#fef2f2', color: isDark ? '#fca5a5' : '#dc2626', fontSize: '13px', padding: '10px 14px', borderRadius: '8px', marginBottom: '14px' },
-    modalLabel: { display: 'block', fontSize: '13px', color: isDark ? '#b0b3b8' : '#374151', marginBottom: '6px', fontWeight: '500' },
-    modalTextarea: { width: '100%', padding: '10px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', fontSize: '13px', marginBottom: '18px', color: isDark ? '#e4e6eb' : '#1a1a1a', background: isDark ? '#18191a' : '#fff', fontFamily: 'inherit', resize: 'vertical', boxSizing: 'border-box' },
+    modalLabel: { display: 'block', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px', fontWeight: '500' },
+    modalTextarea: { width: '100%', padding: '10px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px', fontSize: '13px', marginBottom: '18px', color: 'var(--rd-ink)', background: 'var(--rd-bg)', fontFamily: 'inherit', resize: 'vertical', boxSizing: 'border-box' },
     modalActions: { display: 'flex', gap: '10px' },
-    modalCancelBtn: { flex: 1, padding: '10px', background: isDark ? '#3a3b3c' : '#f3f4f6', color: isDark ? '#e4e6eb' : '#374151', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500' },
+    modalCancelBtn: { flex: 1, padding: '10px', background: 'var(--rd-chip)', color: 'var(--rd-ink)', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500' },
     modalSubmitBtn: { flex: 1, padding: '10px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '600' },
   
     // ── Sidebar and panel (design 2a) ──────────────────────────────────
@@ -353,7 +353,7 @@ const ConsignorDashboard = () => {
     vehicleState: { display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: text3, marginTop: '2px' },
     dot: (ok) => ({
       width: '7px', height: '7px', borderRadius: '50%', flexShrink: 0,
-      background: ok ? (isDark ? '#86efac' : '#16a34a') : (isDark ? '#8a8d91' : '#9ca3af'),
+      background: ok ? (isDark ? '#86efac' : '#16a34a') : ('var(--rd-ink-faint)'),
     }),
 
     sideHelp: { fontSize: '12.5px', lineHeight: 1.5, color: text3, margin: 0 },
@@ -486,7 +486,7 @@ const ConsignorDashboard = () => {
     emptyDashed: {
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
       padding: '34px 20px', borderRadius: '14px', textAlign: 'center',
-      border: `1px dashed ${isDark ? '#3a3b3c' : '#d1d5db'}`,
+      border: '1px dashed var(--rd-line-strong)',
     },
     emptyIcon: { color: text3, display: 'flex' },
     emptyTitle: { fontSize: '14px', fontWeight: '800', color: text },

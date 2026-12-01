@@ -118,7 +118,7 @@ const Navbar = () => {
     color: 'var(--rd-ink-muted)',
     fontSize: '14px',
     padding: '10px 0',
-    borderBottom: `1px solid ${'var(--rd-chip)'}`,
+    borderBottom: '1px solid var(--rd-chip)',
   };
   const navBadgeStyle = {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -264,7 +264,7 @@ const Navbar = () => {
                       textDecoration: 'none',
                       fontSize: '13px',
                       color: 'var(--rd-ink)',
-                      borderBottom: `1px solid ${'var(--rd-chip)'}`,
+                      borderBottom: '1px solid var(--rd-chip)',
                     }}
                   >
                     Profile

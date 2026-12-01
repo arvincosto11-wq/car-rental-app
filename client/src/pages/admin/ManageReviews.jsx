@@ -143,43 +143,43 @@ const ManageReviews = () => {
   });
 
   const s = {
-    title: { fontSize: '22px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '20px' },
+    title: { fontSize: '22px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '4px' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '20px' },
     tabRow: { display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' },
     tab: (on) => ({
       fontSize: '12.5px', fontWeight: '700', padding: '7px 14px', borderRadius: '8px', cursor: 'pointer',
       fontFamily: 'inherit',
-      border: `1px solid ${on ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      border: `1px solid ${on ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-line)')}`,
       background: on ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : 'transparent',
-      color: on ? goldInk(isDark) : (isDark ? '#b0b3b8' : '#6b7280'),
+      color: on ? goldInk(isDark) : ('var(--rd-ink-muted)'),
     }),
     filterRow: { display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '18px' },
     searchInput: {
-      flex: '1 1 220px', padding: '9px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px',
-      fontSize: '13px', outline: 'none', background: isDark ? '#242526' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      flex: '1 1 220px', padding: '9px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px',
+      fontSize: '13px', outline: 'none', background: 'var(--rd-surface)', color: 'var(--rd-ink)',
     },
     select: {
-      padding: '9px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px',
-      fontSize: '13px', background: isDark ? '#242526' : '#fff', color: isDark ? '#e4e6eb' : '#111827', cursor: 'pointer',
+      padding: '9px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px',
+      fontSize: '13px', background: 'var(--rd-surface)', color: 'var(--rd-ink)', cursor: 'pointer',
     },
-    empty: { textAlign: 'center', padding: '48px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    empty: { textAlign: 'center', padding: '48px', color: 'var(--rd-ink-muted)' },
     card: (hidden) => ({
-      display: 'flex', gap: '14px', background: isDark ? '#242526' : '#fff',
-      border: `1px solid ${hidden ? (isDark ? '#7f1d1d' : '#fca5a5') : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
+      display: 'flex', gap: '14px', background: 'var(--rd-surface)',
+      border: `1px solid ${hidden ? (isDark ? '#7f1d1d' : '#fca5a5') : ('var(--rd-line)')}`,
       borderRadius: '12px', padding: '16px', marginBottom: '12px',
       opacity: hidden ? 0.75 : 1,
     }),
-    thumb: { width: '64px', height: '48px', borderRadius: '8px', overflow: 'hidden', background: isDark ? '#3a3b3c' : '#f3f4f6', flexShrink: 0 },
+    thumb: { width: '64px', height: '48px', borderRadius: '8px', overflow: 'hidden', background: 'var(--rd-chip)', flexShrink: 0 },
     info: { flex: 1, minWidth: 0 },
     topRow: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' },
-    carName: { fontSize: '13px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
-    reviewerName: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    carName: { fontSize: '13px', fontWeight: '600', color: 'var(--rd-ink)' },
+    reviewerName: { fontSize: '12px', color: 'var(--rd-ink-muted)' },
     hiddenBadge: {
       fontSize: '10px', fontWeight: '700', padding: '2px 8px', borderRadius: '20px',
       background: isDark ? 'rgba(220,38,38,0.15)' : '#fee2e2', color: isDark ? '#fca5a5' : '#991b1b',
       border: isDark ? '1px solid rgba(220,38,38,0.35)' : 'none',
     },
-    date: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginLeft: 'auto' },
+    date: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginLeft: 'auto' },
     comment: { fontSize: '13px', color: isDark ? '#cbd5e1' : '#374151', lineHeight: '1.5', marginTop: '6px' },
     photoGrid: { display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' },
     photo: { width: '48px', height: '48px', objectFit: 'cover', borderRadius: '6px' },
@@ -264,7 +264,7 @@ const ManageReviews = () => {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <StarRating value={r.rating} size={13} readOnly />
-                <span style={{ fontSize: '12px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' }}>
+                <span style={{ fontSize: '12px', fontWeight: '600', color: 'var(--rd-ink)' }}>
                   {Number(r.rating).toFixed(1)}
                 </span>
                 {r.car && <span style={s.reviewerName}>&middot; {r.car}</span>}
@@ -299,7 +299,7 @@ const ManageReviews = () => {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <StarRating value={r.overall} size={13} readOnly />
-                <span style={{ fontSize: '12px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' }}>{r.overall.toFixed(1)}</span>
+                <span style={{ fontSize: '12px', fontWeight: '600', color: 'var(--rd-ink)' }}>{r.overall.toFixed(1)}</span>
               </div>
               {r.comment && <p style={s.comment}>{r.comment}</p>}
               {r.photos?.length > 0 && (

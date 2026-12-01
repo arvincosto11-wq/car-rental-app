@@ -801,14 +801,14 @@ const CarDetail = () => {
     carName: { fontSize: '28px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '4px' },
     carSub: { fontSize: '15px', color: 'var(--rd-ink-muted)', marginBottom: '20px' },
     metaGrid: { gap: '12px', marginBottom: '20px' },
-    metaItem: { background: 'var(--rd-sunk)', padding: '12px', borderRadius: '8px', textAlign: 'center', border: `1px solid ${'var(--rd-line)'}` },
+    metaItem: { background: 'var(--rd-sunk)', padding: '12px', borderRadius: '8px', textAlign: 'center', border: '1px solid var(--rd-line)' },
     metaLabel: { display: 'block', fontSize: '11px', color: 'var(--rd-ink-muted)', marginBottom: '4px' },
     metaValue: { fontSize: '14px', fontWeight: '600', color: 'var(--rd-ink)' },
     description: { fontSize: '14px', color: 'var(--rd-ink-muted)', lineHeight: '1.6' },
     reviewsSection: { marginTop: '40px', maxWidth: '760px' },
     reviewsTitle: { fontSize: '20px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '4px' },
     reviewsSubtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '18px' },
-    reviewCard: { background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`, borderRadius: '12px', padding: '16px', marginBottom: '12px' },
+    reviewCard: { background: 'var(--rd-surface)', border: '1px solid var(--rd-line)', borderRadius: '12px', padding: '16px', marginBottom: '12px' },
     reviewHeader: { display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' },
     reviewAvatar: { width: '30px', height: '30px', borderRadius: '50%', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, fontSize: '13px', fontWeight: '700', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
     reviewerName: { fontSize: '13px', fontWeight: '600', color: 'var(--rd-ink)' },
@@ -828,7 +828,7 @@ const CarDetail = () => {
     vehicleHead: {
       display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'flex-end',
       paddingBottom: '20px', marginBottom: '20px',
-      borderBottom: `1px solid ${'var(--rd-line)'}`,
+      borderBottom: '1px solid var(--rd-line)',
     },
     carNameMeta: { fontWeight: '500', fontSize: '21px', color: 'var(--rd-ink-muted)' },
     headFacts: {
@@ -858,7 +858,7 @@ const CarDetail = () => {
       display: 'none', position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40,
       alignItems: 'center', gap: '12px', padding: '10px 16px',
       background: 'var(--rd-surface)',
-      borderTop: `1px solid ${'var(--rd-line)'}`,
+      borderTop: '1px solid var(--rd-line)',
       boxShadow: '0 -6px 20px rgba(0,0,0,0.12)',
     },
     pinnedPrice: { fontSize: '20px', fontWeight: '800', color: 'var(--rd-ink)' },
@@ -881,7 +881,7 @@ const CarDetail = () => {
     quote: {
       margin: 0, padding: '22px', borderRadius: '16px',
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       display: 'flex', flexDirection: 'column', gap: '14px',
     },
     quoteText: {
@@ -900,18 +900,18 @@ const CarDetail = () => {
     reviewFilterRow: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' },
     reviewFilterBtn: (active) => ({
       padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: '600',
-      border: active ? 'none' : `1px solid ${'var(--rd-line-strong)'}`,
+      border: active ? 'none' : '1px solid var(--rd-line-strong)',
       background: active ? (isDark ? GOLD_DARK : GOLD) : 'transparent',
       color: active ? ON_GOLD : ('var(--rd-ink-muted)'),
       cursor: 'pointer', whiteSpace: 'nowrap',
     }),
     reviewPhotoGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(72px, 1fr))', gap: '8px', marginTop: '10px', maxWidth: '360px' },
     reviewPhoto: { width: '100%', height: '64px', objectFit: 'cover', borderRadius: '8px' },
-    bookingCard: { background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`, borderRadius: '12px', padding: '20px', height: 'fit-content' },
+    bookingCard: { background: 'var(--rd-surface)', border: '1px solid var(--rd-line)', borderRadius: '12px', padding: '20px', height: 'fit-content' },
     priceRow: { display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '16px' },
     price: { fontSize: '28px', fontWeight: '700', color: 'var(--rd-ink)' },
     perDay: { fontSize: '14px', color: 'var(--rd-ink-muted)' },
-    priceBreakdown: { background: 'var(--rd-sunk)', borderRadius: '8px', padding: '12px', marginBottom: '14px', border: `1px solid ${'var(--rd-line)'}` },
+    priceBreakdown: { background: 'var(--rd-sunk)', borderRadius: '8px', padding: '12px', marginBottom: '14px', border: '1px solid var(--rd-line)' },
     offRoadBox: {
       background: isDark ? 'rgba(248,113,113,0.12)' : '#fef2f2',
       border: `1px solid ${isDark ? 'rgba(248,113,113,0.35)' : '#fecaca'}`,
@@ -974,7 +974,7 @@ const CarDetail = () => {
       color: goldInk(isDark),
     },
     breakdownRow: { display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px' },
-    breakdownTotal: { display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: '700', color: 'var(--rd-ink)', borderTop: `1px solid ${'var(--rd-line)'}`, paddingTop: '8px', marginTop: '8px' },
+    breakdownTotal: { display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: '700', color: 'var(--rd-ink)', borderTop: '1px solid var(--rd-line)', paddingTop: '8px', marginTop: '8px' },
     termsRow: { display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '14px', fontSize: '12px', color: 'var(--rd-ink-muted)' },
     termsLink: { color: goldInk(isDark), cursor: 'pointer', textDecoration: 'underline' },
     error: { background: isDark ? 'rgba(220,38,38,0.15)' : '#fef2f2', color: isDark ? '#fca5a5' : '#dc2626', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '14px' },
@@ -995,13 +995,13 @@ const CarDetail = () => {
       // shell instead, which is what hands the overflow to bookBody.
       gridTemplateRows: 'minmax(0, 1fr)',
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       borderRadius: '24px', overflow: 'hidden',
       boxShadow: '0 30px 70px rgba(0,0,0,0.28)',
     },
     bookSide: {
       background: 'var(--rd-sunk)',
-      borderLeft: `1px solid ${'var(--rd-line)'}`,
+      borderLeft: '1px solid var(--rd-line)',
       padding: '22px 18px', overflowY: 'auto',
       display: 'flex', flexDirection: 'column', gap: '16px',
     },
@@ -1020,7 +1020,7 @@ const CarDetail = () => {
     bookMain: { display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 },
     bookHead: {
       display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px',
-      padding: '24px 26px 18px', borderBottom: `1px solid ${'var(--rd-chip)'}`,
+      padding: '24px 26px 18px', borderBottom: '1px solid var(--rd-chip)',
     },
     bookHeadTitle: { margin: 0, fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em', color: 'var(--rd-ink)' },
     bookHeadSub: { margin: '3px 0 0', fontSize: '12.5px', color: 'var(--rd-ink-faint)' },
@@ -1029,7 +1029,7 @@ const CarDetail = () => {
     bookBody: { padding: '22px 26px', overflowY: 'auto', flex: 1, minHeight: 0 },
     bookFoot: {
       display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap',
-      padding: '16px 26px', borderTop: `1px solid ${'var(--rd-chip)'}`,
+      padding: '16px 26px', borderTop: '1px solid var(--rd-chip)',
       background: 'var(--rd-sunk)',
     },
     footKey: { display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)' },
@@ -1055,7 +1055,7 @@ const CarDetail = () => {
     },
     moneySheet: {
       display: 'none',
-      padding: '14px 26px', borderTop: `1px solid ${'var(--rd-chip)'}`,
+      padding: '14px 26px', borderTop: '1px solid var(--rd-chip)',
       background: 'var(--rd-sunk)',
     },
     // ---- pieces shared by the steps ----
@@ -1063,7 +1063,7 @@ const CarDetail = () => {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       padding: '12px 14px', borderRadius: '14px', marginBottom: '18px',
       background: 'var(--rd-sunk)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     pillLeft: { display: 'flex', alignItems: 'center', gap: '11px', minWidth: 0 },
     pillIcon: {
@@ -1097,7 +1097,7 @@ const CarDetail = () => {
     driverSwitch: {
       display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', padding: '4px',
       borderRadius: '12px', marginBottom: '12px',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       background: 'var(--rd-sunk)',
     },
     driverSwitchBtn: (on, off) => ({
@@ -1111,7 +1111,7 @@ const CarDetail = () => {
     driverAnyRow: {
       display: 'flex', gap: '14px', alignItems: 'center', padding: '14px 16px',
       borderRadius: '12px', marginBottom: '14px',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     faceStack: { display: 'flex', flexShrink: 0 },
     // Overlapped, so a row of faces reads as "these people" rather than as
@@ -1119,7 +1119,7 @@ const CarDetail = () => {
     faceWrap: (i) => ({
       display: 'flex', borderRadius: '50%',
       marginLeft: i === 0 ? 0 : '-9px',
-      boxShadow: `0 0 0 2px ${'var(--rd-surface)'}`,
+      boxShadow: '0 0 0 2px var(--rd-surface)',
     }),
     faceSkeleton: {
       width: '34px', height: '34px', borderRadius: '50%', display: 'block',
@@ -1173,7 +1173,7 @@ const CarDetail = () => {
     cardBadge: {
       display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', borderRadius: '999px',
       background: 'var(--rd-sunk)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       fontSize: '11px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase',
       color: 'var(--rd-ink-muted)',
     },
@@ -1184,7 +1184,7 @@ const CarDetail = () => {
     summaryBox: {
       padding: '14px', borderRadius: '14px',
       background: 'var(--rd-sunk)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     summaryKey: { display: 'block', fontSize: '10px', fontWeight: '800', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--rd-ink-faint)' },
     summaryValue: { display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px' },
@@ -1194,7 +1194,7 @@ const CarDetail = () => {
     payPanel: {
       marginTop: '14px', padding: '16px', borderRadius: '16px', textAlign: 'center',
       background: 'var(--rd-sunk)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     payPanelText: { margin: '10px 0 0', fontSize: '12.5px', lineHeight: 1.55, color: 'var(--rd-ink-muted)' },
     nextBtn: {
@@ -1207,7 +1207,7 @@ const CarDetail = () => {
     backStepBtn: {
       padding: '12px 20px', borderRadius: '14px', cursor: 'pointer', fontSize: '13.5px', fontWeight: '800',
       background: isDark ? '#2f3031' : '#fff', color: 'var(--rd-ink)',
-      border: `1px solid ${'var(--rd-line-strong)'}`,
+      border: '1px solid var(--rd-line-strong)',
     },
     modal: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 },
     modalContent: { background: 'var(--rd-surface)', borderRadius: '12px', padding: '24px', maxWidth: '500px', width: '90%', maxHeight: '80vh', overflow: 'auto' },
@@ -2212,7 +2212,7 @@ const CarDetail = () => {
             isFavorite={isFavorite(car._id)}
             onToggle={toggleFavorite}
             size={44}
-            style={{ background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`, borderRadius: '12px', color: isFavorite(car._id) ? '#ef4444' : ('var(--rd-ink-muted)'), flexShrink: 0 }}
+            style={{ background: 'var(--rd-surface)', border: '1px solid var(--rd-line)', borderRadius: '12px', color: isFavorite(car._id) ? '#ef4444' : ('var(--rd-ink-muted)'), flexShrink: 0 }}
           />
 
           {car.isAvailable !== false && !overdueBooking && (

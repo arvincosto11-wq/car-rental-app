@@ -26,7 +26,7 @@ const AddVehicle = () => {
 
   if (!stage) {
     return (
-      <div style={{ minHeight: '100vh', background: isDark ? '#18191a' : '#f9fafb', padding: '32px 16px' }}>
+      <div style={{ minHeight: '100vh', background: 'var(--rd-app-bg)', padding: '32px 16px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
           <Skeleton height="420px" radius="14px" isDark={isDark} />
         </div>

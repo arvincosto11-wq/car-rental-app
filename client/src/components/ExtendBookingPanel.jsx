@@ -133,7 +133,7 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
     stepper: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' },
     stepBtn: (on) => ({
       width: '44px', height: '44px', borderRadius: '12px', flexShrink: 0,
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       background: 'var(--rd-surface)',
       color: on ? ('var(--rd-ink)') : (isDark ? '#5a5b5d' : '#c4c0b8'),
       fontSize: '20px', fontFamily: 'inherit', cursor: on ? 'pointer' : 'not-allowed',
@@ -144,7 +144,7 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
     current: {
       padding: '10px 12px', borderRadius: '9px', marginBottom: '14px',
       background: 'var(--rd-sunk)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       fontSize: '12.5px', color: 'var(--rd-ink)',
     },
     label: {
@@ -165,7 +165,7 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
     breakdown: {
       marginTop: '16px', padding: '14px 16px', borderRadius: '11px',
       background: 'var(--rd-sunk)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     row: {
       display: 'flex', justifyContent: 'space-between', gap: '14px',
@@ -186,12 +186,12 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
     rowStrong: {
       display: 'flex', justifyContent: 'space-between', gap: '14px',
       fontSize: '13.5px', fontWeight: '800', color: 'var(--rd-ink)',
-      borderTop: `1px solid ${'var(--rd-line)'}`, paddingTop: '9px', marginTop: '9px',
+      borderTop: '1px solid var(--rd-line)', paddingTop: '9px', marginTop: '9px',
     },
     rowDue: {
       display: 'flex', justifyContent: 'space-between', gap: '14px',
       fontSize: '15px', fontWeight: '800', color: gold,
-      borderTop: `1px solid ${'var(--rd-line)'}`, paddingTop: '9px', marginTop: '9px',
+      borderTop: '1px solid var(--rd-line)', paddingTop: '9px', marginTop: '9px',
     },
     discount: { color: gold, fontWeight: '700' },
     note: {

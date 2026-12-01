@@ -112,7 +112,7 @@ const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
         <div style={{ position: 'relative', width: '100%', maxWidth: '600px', height: '460px', margin: '0 auto' }}>
           <div style={{ position: 'absolute', top: 0, left: '13%', width: '74%' }}>
             <Skeleton height="210px" radius="16px 16px 0 0" isDark={isDark} />
-            <div style={{ padding: '20px 22px', border: `1px solid ${'var(--rd-line)'}`, borderTop: 'none', borderRadius: '0 0 16px 16px' }}>
+            <div style={{ padding: '20px 22px', border: '1px solid var(--rd-line)', borderTop: 'none', borderRadius: '0 0 16px 16px' }}>
               <Skeleton width="70%" height="19px" isDark={isDark} style={{ marginBottom: '11px' }} />
               <Skeleton width="45%" height="12px" isDark={isDark} style={{ marginBottom: '16px' }} />
               <Skeleton height="38px" radius="8px" isDark={isDark} />
@@ -166,7 +166,7 @@ const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
     card: {
       position: 'absolute', top: 0, left: '13%', width: '74%',
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       borderRadius: '16px', overflow: 'hidden',
       boxShadow: isDark ? '0 16px 40px rgba(0,0,0,0.5)' : '0 16px 40px rgba(0,0,0,0.12)',
       cursor: 'pointer',

@@ -164,12 +164,12 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     },
     vehicleThumb: {
       width: '54px', height: '40px', objectFit: 'cover', borderRadius: '8px', flexShrink: 0,
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     option: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       flexWrap: 'wrap', padding: '10px 12px', borderRadius: '9px',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       background: 'var(--rd-surface)',
       marginBottom: '8px',
     },
@@ -214,7 +214,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     refundRow: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       flexWrap: 'wrap', marginTop: '12px',
-      paddingTop: '12px', borderTop: `1px solid ${'var(--rd-line)'}`,
+      paddingTop: '12px', borderTop: '1px solid var(--rd-line)',
     },
     refundBtn: {
       padding: '8px 16px', borderRadius: '8px', cursor: busy ? 'default' : 'pointer',
@@ -241,7 +241,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     },
     backBtn: {
       padding: '8px 14px', borderRadius: '8px', cursor: 'pointer',
-      border: `1px solid ${'var(--rd-line)'}`, background: 'transparent',
+      border: '1px solid var(--rd-line)', background: 'transparent',
       color: 'var(--rd-ink-muted)', fontSize: '12px', fontWeight: '700', fontFamily: 'inherit',
     },
   };

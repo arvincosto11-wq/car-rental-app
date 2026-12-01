@@ -58,7 +58,7 @@ const DriverAssign = ({ booking, isDark, onAssigned }) => {
     row: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' },
     select: {
       flex: 1, minWidth: '160px', padding: '8px 10px', fontSize: '13px', borderRadius: '8px', outline: 'none',
-      border: `1px solid ${'var(--rd-line-strong)'}`,
+      border: '1px solid var(--rd-line-strong)',
       background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     btn: {

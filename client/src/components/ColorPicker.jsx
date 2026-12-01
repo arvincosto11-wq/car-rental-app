@@ -146,7 +146,7 @@ const ColorPicker = ({ id, value, onChange, isDark }) => {
             onChange={(e) => onChange(sanitize(e.target.value))}
             style={{
               width: '100%', marginTop: '8px', padding: '8px 10px',
-              border: `1px solid ${'var(--rd-line-strong)'}`,
+              border: '1px solid var(--rd-line-strong)',
               borderRadius: '6px', fontSize: '13px', outline: 'none', boxSizing: 'border-box',
               color: 'var(--rd-ink)', background: 'var(--rd-bg)',
             }}

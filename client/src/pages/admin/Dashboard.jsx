@@ -133,12 +133,12 @@ const Dashboard = () => {
     : 0;
   const trendHasValues = monthlyTrend.some((m) => m.value > 0);
 
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const rowLine = isDark ? '#303132' : '#eef0f2';
-  const thumbBg = isDark ? '#3a3b3c' : '#f1f2f4';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const line = 'var(--rd-line)';
+  const rowLine = 'var(--rd-chip)';
+  const thumbBg = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
 
   const badgeTone = {
     pending: [isDark ? 'rgba(217,119,6,0.15)' : '#fef3c7', isDark ? '#fbbf24' : '#92400e', isDark ? 'rgba(217,119,6,0.35)' : '#fde68a'],
@@ -155,14 +155,14 @@ const Dashboard = () => {
     title: { fontSize: '22px', fontWeight: '700', color: text, marginBottom: '4px' },
     subtitle: { fontSize: '13px', color: text2, margin: 0 },
     stack: { display: 'flex', flexDirection: 'column', gap: '16px' },
-    card: { background: isDark ? '#242526' : '#fff', border: `1px solid ${line}`, borderRadius: '12px' },
+    card: { background: 'var(--rd-surface)', border: `1px solid ${line}`, borderRadius: '12px' },
 
     revenueCard: { padding: '22px', display: 'grid', gridTemplateColumns: '280px minmax(0, 1fr)', gap: '36px' },
     boxTitle: { fontSize: '15px', fontWeight: '600', color: text, marginBottom: '4px' },
     boxSubtitle: { fontSize: '12px', color: text2 },
     periodToggleRow: {
       display: 'flex', gap: '4px', padding: '3px', borderRadius: '20px',
-      border: `1px solid ${line}`, background: isDark ? '#1e1f20' : '#f8f9fa',
+      border: `1px solid ${line}`, background: 'var(--rd-sunk)',
       marginTop: '18px', alignSelf: 'flex-start',
     },
     periodBtn: (active) => ({
@@ -201,8 +201,8 @@ const Dashboard = () => {
       alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '6px',
       marginTop: '10px', padding: '4px 10px', borderRadius: '20px',
       fontSize: '12px', fontWeight: '700',
-      background: isDark ? '#303132' : '#f1f2f4',
-      color: isDark ? '#b0b3b8' : '#4b5563',
+      background: 'var(--rd-chip)',
+      color: 'var(--rd-ink-muted)',
     },
     bookingRow: (last) => ({
       display: 'grid', gridTemplateColumns: '30px minmax(0, 1fr) auto 86px',
@@ -248,13 +248,13 @@ const Dashboard = () => {
       display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
       gap: '14px', marginBottom: '14px',
     },
-    h2: { fontSize: '16.5px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a', margin: 0 },
-    cardSub: { fontSize: '12.5px', color: isDark ? '#8a8d91' : '#6b7280', margin: '3px 0 0' },
+    h2: { fontSize: '16.5px', fontWeight: '800', color: 'var(--rd-ink)', margin: 0 },
+    cardSub: { fontSize: '12.5px', color: 'var(--rd-ink-faint)', margin: '3px 0 0' },
     headBtn: {
       display: 'inline-flex', alignItems: 'center', gap: '7px', whiteSpace: 'nowrap',
       minHeight: '36px', padding: '0 14px', borderRadius: '10px', textDecoration: 'none',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#e3e5e8'}`,
-      color: isDark ? '#e4e6eb' : '#374151', fontSize: '12.5px', fontWeight: '700',
+      border: '1px solid var(--rd-line)',
+      color: 'var(--rd-ink)', fontSize: '12.5px', fontWeight: '700',
     },
     todayCard: { padding: '22px 24px' },
     moneyCard: { padding: '22px 24px' },
@@ -278,20 +278,20 @@ const Dashboard = () => {
 
     axisRow: { display: 'grid', gridTemplateColumns: '120px 1fr', gap: '14px', marginTop: '6px' },
     axis: { display: 'flex', justifyContent: 'space-between' },
-    axisTick: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af' },
+    axisTick: { fontSize: '11px', color: 'var(--rd-ink-faint)' },
     laneRow: { display: 'grid', gridTemplateColumns: '120px 1fr', gap: '14px', alignItems: 'start', marginTop: '6px' },
     laneLabel: {
       display: 'flex', alignItems: 'center', gap: '7px', paddingTop: '10px',
-      fontSize: '12.5px', fontWeight: '700', color: isDark ? '#b0b3b8' : '#4b5563',
+      fontSize: '12.5px', fontWeight: '700', color: 'var(--rd-ink-muted)',
     },
     laneTrack: {
       position: 'relative', height: '96px', borderRadius: '10px',
-      background: isDark ? '#1e1f20' : '#f8f9fa',
-      border: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      background: 'var(--rd-sunk)',
+      border: '1px solid var(--rd-chip)',
     },
     hourLine: (left) => ({
       position: 'absolute', top: 0, bottom: 0, left: `${left}%`, width: '1px',
-      background: isDark ? '#303132' : '#eef0f2',
+      background: 'var(--rd-chip)',
     }),
     nowLine: (left) => ({
       position: 'absolute', top: 0, bottom: 0, left: `${left}%`, width: '2px',
@@ -316,9 +316,9 @@ const Dashboard = () => {
           fg: isDark ? '#86efac' : '#065f46',
         },
         neutral: {
-          bg: isDark ? '#303132' : '#f1f2f4',
-          line: isDark ? '#3a3b3c' : '#e3e5e8',
-          fg: isDark ? '#b0b3b8' : '#4b5563',
+          bg: 'var(--rd-chip)',
+          line: 'var(--rd-line)',
+          fg: 'var(--rd-ink-muted)',
         },
       };
       const t = tones[tone];
@@ -335,84 +335,84 @@ const Dashboard = () => {
     chipTime: { fontSize: '11px', fontWeight: '800' },
     chipWho: {
       fontSize: '12.5px', fontWeight: '700', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-      color: isDark ? '#e4e6eb' : '#1a1a1a',
+      color: 'var(--rd-ink)',
     },
     chipDetail: {
       fontSize: '11px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-      color: isDark ? '#8a8d91' : '#6b7280',
+      color: 'var(--rd-ink-faint)',
     },
-    emptyLine: { fontSize: '13px', color: isDark ? '#8a8d91' : '#6b7280', margin: '6px 0 0' },
+    emptyLine: { fontSize: '13px', color: 'var(--rd-ink-faint)', margin: '6px 0 0' },
 
     moneyGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '14px' },
     moneyBlock: {
       padding: '16px', borderRadius: '13px',
-      background: isDark ? '#1e1f20' : '#f8f9fa',
-      border: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      background: 'var(--rd-sunk)',
+      border: '1px solid var(--rd-chip)',
     },
     moneyLabel: {
       fontSize: '10.5px', fontWeight: '800', letterSpacing: '0.1em', textTransform: 'uppercase',
-      color: isDark ? '#8a8d91' : '#6b7280',
+      color: 'var(--rd-ink-faint)',
     },
     moneyNum: {
       fontSize: '24px', fontWeight: '800', marginTop: '6px',
-      color: isDark ? '#e4e6eb' : '#1a1a1a', fontVariantNumeric: 'tabular-nums',
+      color: 'var(--rd-ink)', fontVariantNumeric: 'tabular-nums',
     },
-    moneyCount: { fontSize: '11.5px', color: isDark ? '#8a8d91' : '#6b7280', marginTop: '2px' },
+    moneyCount: { fontSize: '11.5px', color: 'var(--rd-ink-faint)', marginTop: '2px' },
     moneyRow: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px',
-      paddingTop: '9px', marginTop: '9px', borderTop: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      paddingTop: '9px', marginTop: '9px', borderTop: '1px solid var(--rd-chip)',
     },
     moneyRowMain: { minWidth: 0 },
     moneyRowTop: {
       display: 'block', fontSize: '12.5px', fontWeight: '700',
-      color: isDark ? '#e4e6eb' : '#1a1a1a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+      color: 'var(--rd-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
     },
-    moneyRowSub: { display: 'block', fontSize: '11px', color: isDark ? '#8a8d91' : '#6b7280' },
+    moneyRowSub: { display: 'block', fontSize: '11px', color: 'var(--rd-ink-faint)' },
     moneyRowAmount: {
       fontSize: '13px', fontWeight: '800', whiteSpace: 'nowrap',
-      color: isDark ? '#e4e6eb' : '#1a1a1a', fontVariantNumeric: 'tabular-nums',
+      color: 'var(--rd-ink)', fontVariantNumeric: 'tabular-nums',
     },
     moreLink: {
       display: 'inline-block', marginTop: '10px', fontSize: '12px', fontWeight: '700',
       textDecoration: 'none', color: goldInk(isDark),
     },
-    moneyNote: { fontSize: '11px', lineHeight: 1.5, color: isDark ? '#8a8d91' : '#9ca3af', margin: '10px 0 0' },
+    moneyNote: { fontSize: '11px', lineHeight: 1.5, color: 'var(--rd-ink-faint)', margin: '10px 0 0' },
 
     twoColWide: { display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '18px' },
     vehicleBar: { display: 'flex', gap: '3px', margin: '4px 0 14px' },
     barSeg: (fill, n) => ({ flex: n, height: '14px', borderRadius: '4px', background: fill }),
     legendRow: {
       display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 0', textDecoration: 'none',
-      borderTop: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      borderTop: '1px solid var(--rd-chip)',
     },
     legendSwatch: (fill) => ({ width: '11px', height: '11px', borderRadius: '3px', background: fill, flexShrink: 0 }),
     legendText: { minWidth: 0, flex: 1 },
-    legendLabel: { display: 'block', fontSize: '13.5px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    legendLabel: { display: 'block', fontSize: '13.5px', fontWeight: '700', color: 'var(--rd-ink)' },
     legendNames: {
-      display: 'block', fontSize: '12px', color: isDark ? '#8a8d91' : '#6b7280',
+      display: 'block', fontSize: '12px', color: 'var(--rd-ink-faint)',
       whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
     },
     legendCount: {
-      fontSize: '17px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a', fontVariantNumeric: 'tabular-nums',
+      fontSize: '17px', fontWeight: '800', color: 'var(--rd-ink)', fontVariantNumeric: 'tabular-nums',
     },
 
     waitGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: '0 18px' },
     waitRow: {
       display: 'flex', alignItems: 'center', gap: '10px', minHeight: '42px', textDecoration: 'none',
-      borderTop: `1px solid ${isDark ? '#303132' : '#eef0f2'}`,
+      borderTop: '1px solid var(--rd-chip)',
     },
     waitLabel: (any) => ({
       flex: 1, minWidth: 0, fontSize: '12.5px', fontWeight: any ? '700' : '500',
-      color: any ? (isDark ? '#e4e6eb' : '#1a1a1a') : (isDark ? '#8a8d91' : '#6b7280'),
+      color: any ? ('var(--rd-ink)') : ('var(--rd-ink-faint)'),
     }),
     // Zero is calm: no fill, no colour, nothing asking to be looked at.
     waitPill: (any) => ({
       minWidth: '22px', padding: '2px 8px', borderRadius: '20px', textAlign: 'center',
       fontSize: '11.5px', fontWeight: '800',
       background: any ? (isDark ? GOLD_DARK : GOLD) : 'transparent',
-      color: any ? ON_GOLD : (isDark ? '#8a8d91' : '#9ca3af'),
+      color: any ? ON_GOLD : ('var(--rd-ink-faint)'),
     }),
-    waitChevron: { fontSize: '14px', color: isDark ? '#8a8d91' : '#9ca3af' },
+    waitChevron: { fontSize: '14px', color: 'var(--rd-ink-faint)' },
   };
 
   const thumb = (src) => (src
@@ -521,7 +521,7 @@ const Dashboard = () => {
   const vehicleGroups = [
     { key: 'out', label: 'Out on rent', items: v.out, fill: isDark ? GOLD_DARK : GOLD, to: '/admin/manage-cars' },
     { key: 'free', label: 'Free to book', items: v.free, fill: isDark ? '#22c55e' : '#16a34a', to: '/admin/manage-cars?status=available' },
-    { key: 'hidden', label: 'Hidden', items: v.hidden, fill: isDark ? '#6b7280' : '#9ca3af', to: '/admin/manage-cars?status=hidden' },
+    { key: 'hidden', label: 'Hidden', items: v.hidden, fill: 'var(--rd-ink-faint)', to: '/admin/manage-cars?status=hidden' },
     { key: 'offRoad', label: 'Off the road', items: v.offRoad, fill: isDark ? '#f59e0b' : '#d97706', to: '/admin/manage-cars?status=off-road' },
     { key: 'expired', label: 'Registration expired', items: v.expired, fill: isDark ? '#ef4444' : '#dc2626', to: '/admin/manage-cars?status=papers' },
   ];

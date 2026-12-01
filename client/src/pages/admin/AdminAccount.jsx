@@ -301,23 +301,23 @@ const AdminAccount = () => {
   };
 
   // ── colours ─────────────────────────────────────────────────────────
-  const card = isDark ? '#242526' : '#ffffff';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
+  const card = 'var(--rd-surface)';
+  const inset = 'var(--rd-sunk)';
   const field = isDark ? '#1e1f20' : '#ffffff';
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const line2 = isDark ? '#303132' : '#eef0f2';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const line = 'var(--rd-line)';
+  const line2 = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
   const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
   const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
-  const chip = isDark ? '#303132' : '#f1f2f4';
+  const chip = 'var(--rd-chip)';
   const green = isDark ? '#4ade80' : '#15803d';
   const greenBg = isDark ? 'rgba(34,197,94,0.14)' : '#dcfce7';
-  const disabled = isDark ? '#303132' : '#e5e7eb';
-  const disabledInk = isDark ? '#6b6e72' : '#9ca3af';
+  const disabled = 'var(--rd-line)';
+  const disabledInk = 'var(--rd-ink-faint)';
 
   const s = {
     main: { maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '20px' },

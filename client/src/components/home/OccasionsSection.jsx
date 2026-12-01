@@ -148,7 +148,7 @@ const OccasionsSection = ({ cars }) => {
     foot: {
       marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       gap: '10px', flexWrap: 'wrap', paddingTop: '12px',
-      borderTop: `1px solid ${'var(--rd-chip)'}`,
+      borderTop: '1px solid var(--rd-chip)',
     },
     price: (on) => ({
       fontSize: '14px', fontWeight: '800',

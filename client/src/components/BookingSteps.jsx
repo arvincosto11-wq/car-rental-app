@@ -19,7 +19,7 @@ const BookingSteps = ({ steps, currentStep, onStepClick, isDark }) => {
       fontSize: '12px', fontWeight: '800',
       background: state === 'upcoming' ? 'transparent' : gold,
       color: state === 'upcoming' ? ('var(--rd-ink-faint)') : ON_GOLD,
-      border: state === 'upcoming' ? `2px solid ${'var(--rd-line-strong)'}` : 'none',
+      border: state === 'upcoming' ? '2px solid var(--rd-line-strong)' : 'none',
       // A soft ring marks where you are now, without a second colour.
       boxShadow: state === 'active' ? `0 0 0 4px ${isDark ? GOLD_TINT_DARK : GOLD_TINT}` : 'none',
     }),

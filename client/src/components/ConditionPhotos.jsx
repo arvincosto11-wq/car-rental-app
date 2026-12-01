@@ -64,7 +64,7 @@ const ConditionPhotos = ({ id, label, photos, onChange, isDark, disabled }) => {
     drop: {
       position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
       padding: '12px', borderRadius: '10px', cursor: disabled || busy ? 'default' : 'pointer',
-      border: `1px dashed ${'var(--rd-line-strong)'}`,
+      border: '1px dashed var(--rd-line-strong)',
       color: 'var(--rd-ink-muted)', fontSize: '12px',
       opacity: disabled ? 0.5 : 1,
     },
@@ -76,7 +76,7 @@ const ConditionPhotos = ({ id, label, photos, onChange, isDark, disabled }) => {
     thumbWrap: { position: 'relative', width: '86px', height: '64px' },
     thumb: {
       width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px',
-      border: `1px solid ${'var(--rd-line)'}`, cursor: 'zoom-in',
+      border: '1px solid var(--rd-line)', cursor: 'zoom-in',
     },
     remove: {
       position: 'absolute', top: '-6px', right: '-6px', width: '20px', height: '20px',

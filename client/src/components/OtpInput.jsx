@@ -64,7 +64,7 @@ const OtpInput = ({ length = 6, value, onChange, isDark, autoFocus = true }) => 
             borderRadius: '8px', outline: 'none', boxSizing: 'border-box',
             border: focusedIndex === i
               ? `2px solid ${isDark ? GOLD_DARK : GOLD}`
-              : `1px solid ${'var(--rd-line-strong)'}`,
+              : '1px solid var(--rd-line-strong)',
             background: 'var(--rd-bg)',
             color: 'var(--rd-ink)',
           }}

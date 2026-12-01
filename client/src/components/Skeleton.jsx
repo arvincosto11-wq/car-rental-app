@@ -25,7 +25,7 @@ export const SkeletonListCard = ({ isDark, count = 3 }) => (
         key={i}
         style={{
           display: 'flex', gap: '16px', alignItems: 'center', padding: '16px',
-          border: `1px solid ${'var(--rd-line)'}`, borderRadius: '12px',
+          border: '1px solid var(--rd-line)', borderRadius: '12px',
           background: 'var(--rd-surface)',
         }}
       >

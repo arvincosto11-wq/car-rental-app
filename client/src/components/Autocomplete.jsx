@@ -87,14 +87,14 @@ const Autocomplete = ({
     wrap: { position: 'relative' },
     input: {
       width: '100%', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', outline: 'none',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', outline: 'none',
       background: disabled ? (isDark ? '#242526' : '#f3f4f6') : ('var(--rd-bg)'),
       color: 'var(--rd-ink)',
     },
     list: {
       position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 1200,
       margin: 0, padding: '4px', listStyle: 'none', maxHeight: '240px', overflowY: 'auto',
-      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '8px', boxShadow: '0 6px 20px rgba(0,0,0,0.18)',
     },
     option: (on) => ({

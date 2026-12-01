@@ -1105,7 +1105,7 @@ const MyBookings = () => {
     statsRow: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', marginBottom: '28px' },
     statCard: {
       display: 'flex', alignItems: 'center', gap: '14px',
-      background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`, borderRadius: '14px', padding: '18px',
+      background: 'var(--rd-surface)', border: '1px solid var(--rd-line)', borderRadius: '14px', padding: '18px',
     },
     statIconBadge: (bg, color) => ({
       width: '38px', height: '38px', borderRadius: '10px', flexShrink: 0,
@@ -1117,7 +1117,7 @@ const MyBookings = () => {
     statusTab: (active) => ({
       display: 'flex', alignItems: 'center', gap: '6px',
       padding: '8px 16px', borderRadius: '999px', fontSize: '13px', fontWeight: '600',
-      border: active ? 'none' : `1px solid ${'var(--rd-line-strong)'}`,
+      border: active ? 'none' : '1px solid var(--rd-line-strong)',
       background: active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-surface)'),
       color: active ? ON_GOLD : ('var(--rd-ink)'),
       cursor: 'pointer', whiteSpace: 'nowrap',
@@ -1146,7 +1146,7 @@ const MyBookings = () => {
       display: 'flex', alignItems: 'center', gap: '14px', width: '100%', textAlign: 'left',
       padding: '13px 16px', borderRadius: '14px', cursor: 'pointer',
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       color: 'var(--rd-ink)',
       opacity: faded ? 0.72 : 1,
     }),
@@ -1155,7 +1155,7 @@ const MyBookings = () => {
       background: isDark
         ? 'radial-gradient(120% 82% at 50% 10%, #2c2d30 0%, #141517 100%)'
         : 'radial-gradient(120% 82% at 50% 10%, var(--rd-photo) 0%, var(--rd-photo-floor) 100%)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       display: 'grid', placeItems: 'center',
     },
     rowThumbImg: { width: '100%', height: '100%', objectFit: 'contain' },
@@ -1251,7 +1251,7 @@ const MyBookings = () => {
       width: 'min(620px, 100vw)', overflowY: 'auto',
       display: 'flex', flexDirection: 'column', gap: '18px',
       background: 'var(--rd-surface)',
-      borderLeft: `1px solid ${'var(--rd-line)'}`,
+      borderLeft: '1px solid var(--rd-line)',
       padding: '28px',
       boxSizing: 'border-box',
     },
@@ -1260,7 +1260,7 @@ const MyBookings = () => {
       flexDirection: 'column',
       gap: '20px',
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       borderRadius: '32px',
       padding: '40px',
     },
@@ -1336,7 +1336,7 @@ const MyBookings = () => {
       background: isDark
         ? 'radial-gradient(120% 82% at 50% 10%, var(--rd-photo) 0%, var(--rd-photo-floor) 100%)'
         : 'radial-gradient(120% 82% at 50% 10%, #eef0f2 0%, #e5e7eb 100%)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       flexShrink: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
     },
@@ -1481,7 +1481,7 @@ const MyBookings = () => {
       gap: '10px 24px',
       fontSize: '12px', lineHeight: '1.5', padding: '16px 18px', borderRadius: '14px',
       background: 'var(--rd-sunk)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     pickupLine: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', color: isDark ? '#86efac' : '#166534', fontWeight: '700' },
     returnLine: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', color: 'var(--rd-ink-muted)', fontWeight: '700', marginTop: '6px' },
@@ -1492,7 +1492,7 @@ const MyBookings = () => {
     // grid, no guessed indent number.
     actionsIndent: {
       display: 'flex', gap: '10px', flexWrap: 'wrap',
-      paddingTop: '14px', borderTop: `1px solid ${'var(--rd-chip)'}`,
+      paddingTop: '14px', borderTop: '1px solid var(--rd-chip)',
     },
     // Same shape as the card's own actions, so the strip does not introduce
     // a third kind of button to the page.
@@ -1508,7 +1508,7 @@ const MyBookings = () => {
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '10px 16px',
       fontSize: '13px', fontWeight: '700',
       background: 'transparent', color: 'var(--rd-ink)',
-      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '10px', cursor: 'pointer', whiteSpace: 'nowrap',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '10px', cursor: 'pointer', whiteSpace: 'nowrap',
     },
     rescheduleBtn: {
       display: 'inline-flex',
@@ -1570,12 +1570,12 @@ const MyBookings = () => {
       fontSize: '12px', lineHeight: 1.5,
       background: isDark ? 'rgba(255,255,255,0.04)' : '#f9fafb',
       color: 'var(--rd-ink-muted)',
-      border: `1px solid ${'var(--rd-chip)'}`,
+      border: '1px solid var(--rd-chip)',
     },
     tripPhotosRow: { display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '4px' },
     tripPhoto: {
       width: '58px', height: '44px', objectFit: 'cover', borderRadius: '6px', cursor: 'zoom-in',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
     },
     dueSoonBanner: {
       margin: '10px 0 0', padding: '11px 13px', borderRadius: '10px',
@@ -1715,7 +1715,7 @@ const MyBookings = () => {
     },
     modalLabel: { display: 'block', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px', fontWeight: '500' },
     modalSelect: {
-      width: '100%', padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`,
+      width: '100%', padding: '10px 12px', border: '1px solid var(--rd-line-strong)',
       borderRadius: '8px', fontSize: '13px', marginBottom: '18px', color: 'var(--rd-ink)',
       background: 'var(--rd-bg)',
     },

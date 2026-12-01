@@ -60,7 +60,7 @@ export const UIFeedbackProvider = ({ children }) => {
     },
     toast: (type) => ({
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       borderLeft: `4px solid ${typeStyles[type].border}`,
       borderRadius: '8px',
       padding: '12px 14px',

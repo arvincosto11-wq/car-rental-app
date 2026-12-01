@@ -248,44 +248,44 @@ const AddCar = () => {
     }
   };
 
-  const card = isDark ? '#242526' : '#ffffff';
-  const inset = isDark ? '#1e1f20' : '#f8f9fa';
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const divider = isDark ? '#303132' : '#eef0f2';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const card = 'var(--rd-surface)';
+  const inset = 'var(--rd-sunk)';
+  const line = 'var(--rd-line)';
+  const divider = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
   const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
   const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
-  const chipBg = isDark ? '#303132' : '#f1f2f4';
+  const chipBg = 'var(--rd-chip)';
 
   const s = {
-    title: { fontSize: '22px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '24px' },
+    title: { fontSize: '22px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '4px' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '24px' },
     error: { background: isDark ? 'rgba(220,38,38,0.15)' : '#fef2f2', color: isDark ? '#fca5a5' : '#dc2626', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px' },
     success: { background: isDark ? 'rgba(22,163,74,0.15)' : '#f0fdf4', color: isDark ? '#86efac' : '#16a34a', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '16px' },
     form: { display: 'flex', flexDirection: 'column', gap: '20px' },
     field: { marginBottom: '16px' },
-    label: { display: 'block', fontSize: '13px', color: isDark ? '#b0b3b8' : '#374151', marginBottom: '6px', fontWeight: '500' },
-    input: { width: '100%', padding: '9px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827' },
-    textarea: { width: '100%', padding: '9px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', minHeight: '80px', resize: 'vertical', background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827' },
+    label: { display: 'block', fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '6px', fontWeight: '500' },
+    input: { width: '100%', padding: '9px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', background: 'var(--rd-bg)', color: 'var(--rd-ink)' },
+    textarea: { width: '100%', padding: '9px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px', fontSize: '13px', outline: 'none', boxSizing: 'border-box', minHeight: '80px', resize: 'vertical', background: 'var(--rd-bg)', color: 'var(--rd-ink)' },
     removePhotoBtn: {
       position: 'absolute', top: '2px', right: '2px', width: '20px', height: '20px',
       borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,0.6)', color: '#fff',
       fontSize: '13px', lineHeight: '20px', cursor: 'pointer', padding: 0,
     },
-    hint: { fontSize: '11px', color: isDark ? '#8a8d91' : '#9ca3af', marginTop: '4px' },
+    hint: { fontSize: '11px', color: 'var(--rd-ink-faint)', marginTop: '4px' },
     checkRow: {
       display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '13px', cursor: 'pointer',
-      padding: '9px 0', borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`,
-      color: isDark ? '#e4e6eb' : '#374151', lineHeight: 1.45,
+      padding: '9px 0', borderBottom: '1px solid var(--rd-chip)',
+      color: 'var(--rd-ink)', lineHeight: 1.45,
     },
     who: {
-      fontSize: '13px', color: isDark ? '#b0b3b8' : '#4b5563', marginBottom: '14px', lineHeight: 1.5,
+      fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '14px', lineHeight: 1.5,
     },
-    categoryFixed: { padding: '9px 12px', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', fontSize: '13px', background: isDark ? '#18191a' : '#f9fafb', color: isDark ? '#b0b3b8' : '#6b7280' },
+    categoryFixed: { padding: '9px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px', fontSize: '13px', background: 'var(--rd-sunk)', color: 'var(--rd-ink-muted)' },
   
     // ── Form + live preview (design 2a) ───────────────────────────────
     layout: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px', gap: '24px', alignItems: 'start' },

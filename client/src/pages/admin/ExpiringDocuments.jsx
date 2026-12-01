@@ -84,16 +84,16 @@ const ExpiringDocuments = () => {
     fetchData();
   }, []);
 
-  const page = isDark ? '#18191a' : '#f4f5f6';
-  const card = isDark ? '#242526' : '#ffffff';
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const page = 'var(--rd-app-bg)';
+  const card = 'var(--rd-surface)';
+  const line = 'var(--rd-line)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
   const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
-  const chip = isDark ? '#303132' : '#f1f2f4';
+  const chip = 'var(--rd-chip)';
   const amber = isDark ? '#fbbf24' : '#92400e';
   const amberBg = isDark ? 'rgba(217,119,6,0.16)' : '#fef3c7';
   const amberF = isDark ? '#f59e0b' : '#d97706';

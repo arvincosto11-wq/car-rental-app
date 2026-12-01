@@ -218,7 +218,7 @@ const Register = () => {
       minHeight: '560px',
       borderRadius: '20px',
       overflow: 'hidden',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 20px 60px rgba(0,0,0,0.08)',
     },
     panel: {
@@ -233,7 +233,7 @@ const Register = () => {
       background: isDark
         ? 'linear-gradient(160deg, #242526 0%, #18191a 100%)'
         : 'linear-gradient(160deg, #e3efe0 0%, #fff 100%)',
-      borderRight: `1px solid ${'var(--rd-line)'}`,
+      borderRight: '1px solid var(--rd-line)',
     },
     formSide: {
       flex: 1,
@@ -293,7 +293,7 @@ const Register = () => {
     input: {
       width: '100%',
       padding: '10px 12px',
-      border: `1px solid ${'var(--rd-line-strong)'}`,
+      border: '1px solid var(--rd-line-strong)',
       borderRadius: '8px',
       fontSize: '14px',
       outline: 'none',
@@ -305,7 +305,7 @@ const Register = () => {
       position: 'relative',
       width: '100%',
       height: '140px',
-      border: `2px dashed ${'var(--rd-line-strong)'}`,
+      border: '2px dashed var(--rd-line-strong)',
       borderRadius: '12px',
       overflow: 'hidden',
       cursor: 'pointer',
@@ -344,7 +344,7 @@ const Register = () => {
       padding: '11px 20px',
       background: 'var(--rd-sunk)',
       color: 'var(--rd-ink)',
-      border: `1px solid ${'var(--rd-line-strong)'}`,
+      border: '1px solid var(--rd-line-strong)',
       borderRadius: '8px',
       fontSize: '14px',
       fontWeight: '500',

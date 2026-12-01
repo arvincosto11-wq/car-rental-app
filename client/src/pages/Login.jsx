@@ -55,7 +55,7 @@ const Login = () => {
       maxWidth: '900px',
       borderRadius: '20px',
       overflow: 'hidden',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 20px 60px rgba(0,0,0,0.08)',
     },
     panel: {
@@ -69,7 +69,7 @@ const Login = () => {
       background: isDark
         ? 'linear-gradient(160deg, #242526 0%, #18191a 100%)'
         : `linear-gradient(160deg, #e3efe0 0%, #fff 100%)`,
-      borderRight: `1px solid ${'var(--rd-line)'}`,
+      borderRight: '1px solid var(--rd-line)',
     },
     formSide: {
       flex: 1, minWidth: 0, padding: '48px 40px', display: 'flex', flexDirection: 'column', justifyContent: 'center',
@@ -105,7 +105,7 @@ const Login = () => {
     input: {
       width: '100%',
       padding: '10px 12px',
-      border: `1px solid ${'var(--rd-line-strong)'}`,
+      border: '1px solid var(--rd-line-strong)',
       borderRadius: '8px',
       fontSize: '14px',
       outline: 'none',

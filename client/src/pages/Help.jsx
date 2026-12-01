@@ -54,7 +54,7 @@ const Help = () => {
     subtitle: { fontSize: '14px', color: 'var(--rd-ink-muted)', marginBottom: '32px', textAlign: 'center' },
     item: {
       background: 'var(--rd-surface)',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       borderRadius: '10px',
       padding: '14px 18px',
       marginBottom: '10px',

@@ -135,7 +135,7 @@ const DriverCalendarPanel = ({ driver, isDark, onClose, onChanged }) => {
     },
     row: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
-      padding: '10px 0', fontSize: '13px', borderBottom: `1px solid ${'var(--rd-chip)'}`,
+      padding: '10px 0', fontSize: '13px', borderBottom: '1px solid var(--rd-chip)',
       color: 'var(--rd-ink)',
     },
     rowSub: { fontSize: '11.5px', color: 'var(--rd-ink-faint)', marginTop: '2px' },
@@ -160,7 +160,7 @@ const DriverCalendarPanel = ({ driver, isDark, onClose, onChanged }) => {
     label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: 'var(--rd-ink)' },
     input: {
       width: '100%', padding: '8px 10px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', outline: 'none',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', outline: 'none',
       background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     btn: {
@@ -171,7 +171,7 @@ const DriverCalendarPanel = ({ driver, isDark, onClose, onChanged }) => {
     putBack: {
       flexShrink: 0, padding: '5px 12px', borderRadius: '999px', fontSize: '12px', fontWeight: '700',
       cursor: 'pointer', background: 'transparent',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       color: 'var(--rd-ink-muted)',
     },
   };

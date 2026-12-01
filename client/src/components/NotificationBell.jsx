@@ -67,18 +67,18 @@ const NotificationBell = ({ isDark, iconColor, btnBg, btnBorder }) => {
     },
     panel: {
       position: 'absolute', top: 'calc(100% + 8px)', right: 0, width: '320px', maxHeight: '400px',
-      overflowY: 'auto', background: 'var(--rd-surface)', border: `1px solid ${'var(--rd-line)'}`,
+      overflowY: 'auto', background: 'var(--rd-surface)', border: '1px solid var(--rd-line)',
       borderRadius: '10px', boxShadow: '0 8px 24px rgba(0,0,0,0.16)', zIndex: 300,
     },
     header: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px',
-      borderBottom: `1px solid ${'var(--rd-chip)'}`,
+      borderBottom: '1px solid var(--rd-chip)',
     },
     headerTitle: { fontSize: '13px', fontWeight: '700', color: 'var(--rd-ink)' },
     markAllBtn: { background: 'none', border: 'none', color: goldInk(isDark), fontSize: '11px', cursor: 'pointer', fontWeight: '600' },
     item: (read) => ({
       display: 'block', width: '100%', textAlign: 'left', padding: '10px 14px', border: 'none',
-      borderBottom: `1px solid ${'var(--rd-chip)'}`, cursor: 'pointer',
+      borderBottom: '1px solid var(--rd-chip)', cursor: 'pointer',
       background: read ? 'transparent' : (isDark ? 'rgba(140, 192, 122,0.08)' : 'rgba(63, 111, 58,0.06)'),
     }),
     itemTitleRow: { display: 'flex', alignItems: 'center', gap: '6px' },

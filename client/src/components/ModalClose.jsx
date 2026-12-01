@@ -27,7 +27,7 @@ const ModalClose = ({ onClose, isDark, floating = true, label = 'Close', extraSt
     borderRadius: '50%',
     cursor: 'pointer',
     padding: 0,
-    border: `1px solid ${'var(--rd-line-strong)'}`,
+    border: '1px solid var(--rd-line-strong)',
     background: 'var(--rd-line)',
     color: 'var(--rd-ink)',
     fontSize: '15px',

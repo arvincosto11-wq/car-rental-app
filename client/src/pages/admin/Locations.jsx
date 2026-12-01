@@ -147,16 +147,16 @@ const Locations = () => {
   };
 
   const gold = isDark ? GOLD_DARK : GOLD;
-  const line = isDark ? '#3a3b3c' : '#e5e7eb';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#6b7280';
-  const text3 = isDark ? '#8a8d91' : '#9ca3af';
+  const line = 'var(--rd-line)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const s = {
     title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: text },
     subtitle: { fontSize: '13px', color: text2, marginBottom: '20px', maxWidth: '640px', lineHeight: 1.6 },
     grid: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px', gap: '20px', alignItems: 'start' },
     card: {
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${line}`,
+      background: 'var(--rd-surface)', border: `1px solid ${line}`,
       borderRadius: '12px', padding: '18px', marginBottom: '20px',
     },
     cardHead: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px', marginBottom: '2px' },
@@ -172,19 +172,19 @@ const Locations = () => {
     chip: {
       display: 'inline-block', padding: '2px 7px', borderRadius: '6px', marginLeft: '8px',
       fontSize: '11px', fontWeight: '700', border: `1px solid ${line}`, color: text3,
-      background: isDark ? '#18191a' : '#f8f9fa',
+      background: 'var(--rd-sunk)',
     },
     field: { marginBottom: '14px' },
     twoUp: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' },
-    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: isDark ? '#e4e6eb' : '#374151' },
+    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: 'var(--rd-ink)' },
     hint: { fontSize: '11px', color: text3, marginTop: '4px', lineHeight: 1.5 },
     input: {
       width: '100%', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', outline: 'none',
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', outline: 'none',
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     map: { height: '280px', borderRadius: '10px', overflow: 'hidden', border: `1px solid ${line}`, marginBottom: '14px' },
-    toggleRow: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: isDark ? '#e4e6eb' : '#374151', marginBottom: '14px', cursor: 'pointer' },
+    toggleRow: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--rd-ink)', marginBottom: '14px', cursor: 'pointer' },
     gold: {
       padding: '10px 22px', borderRadius: '8px', border: 'none', cursor: working ? 'default' : 'pointer',
       background: gold, color: ON_GOLD, fontSize: '13px', fontWeight: '700', opacity: working ? 0.6 : 1,
@@ -201,7 +201,7 @@ const Locations = () => {
     },
     note: {
       marginTop: '14px', padding: '12px 14px', borderRadius: '10px',
-      background: isDark ? '#18191a' : '#f9fafb', border: `1px solid ${line}`,
+      background: 'var(--rd-sunk)', border: `1px solid ${line}`,
       fontSize: '12px', color: text2, lineHeight: 1.7,
     },
     noteFigure: { fontWeight: '700', color: goldInk(isDark) },

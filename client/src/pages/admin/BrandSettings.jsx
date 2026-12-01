@@ -70,28 +70,28 @@ const BrandSettings = () => {
   };
 
   const gold = isDark ? GOLD_DARK : GOLD;
-  const line = isDark ? '#3a3b3c' : '#e5e7eb';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#6b7280';
-  const text3 = isDark ? '#8a8d91' : '#9ca3af';
+  const line = 'var(--rd-line)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const s = {
     title: { fontSize: '22px', fontWeight: '700', marginBottom: '4px', color: text },
     subtitle: { fontSize: '13px', color: text2, marginBottom: '20px', maxWidth: '660px', lineHeight: 1.6 },
     grid: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 360px', gap: '20px', alignItems: 'start' },
     card: {
-      background: isDark ? '#242526' : '#fff', border: `1px solid ${line}`,
+      background: 'var(--rd-surface)', border: `1px solid ${line}`,
       borderRadius: '12px', padding: '18px', marginBottom: '20px',
     },
     cardTitle: { fontSize: '14px', fontWeight: '700', color: text, marginBottom: '2px' },
     cardSub: { fontSize: '12px', color: text2, marginBottom: '14px', lineHeight: 1.6 },
     twoUp: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' },
     field: { marginBottom: '14px', minWidth: 0 },
-    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: isDark ? '#e4e6eb' : '#374151' },
+    label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: 'var(--rd-ink)' },
     hint: { fontSize: '11px', color: text3, marginTop: '4px', lineHeight: 1.5 },
     input: {
       width: '100%', padding: '9px 12px', fontSize: '13px', boxSizing: 'border-box',
-      border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', outline: 'none',
-      background: isDark ? '#18191a' : '#fff', color: isDark ? '#e4e6eb' : '#111827',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', outline: 'none',
+      background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     gold: {
       padding: '10px 22px', borderRadius: '8px', border: 'none', cursor: saving ? 'default' : 'pointer',
@@ -99,7 +99,7 @@ const BrandSettings = () => {
     },
     preview: {
       padding: '14px 16px', borderRadius: '10px', marginBottom: '14px',
-      background: isDark ? '#18191a' : '#f9fafb', border: `1px solid ${line}`,
+      background: 'var(--rd-sunk)', border: `1px solid ${line}`,
     },
     previewLabel: { fontSize: '11px', fontWeight: '800', letterSpacing: '0.1em', textTransform: 'uppercase', color: text3, marginBottom: '8px' },
     wordmark: { fontSize: '22px', fontWeight: '800', color: text, letterSpacing: '-0.01em' },

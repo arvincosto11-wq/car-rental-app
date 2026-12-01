@@ -162,7 +162,7 @@ const ConsignmentRegister = () => {
       maxWidth: '1040px',
       borderRadius: '20px',
       overflow: 'hidden',
-      border: `1px solid ${'var(--rd-line)'}`,
+      border: '1px solid var(--rd-line)',
       boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 20px 60px rgba(0,0,0,0.08)',
     },
     panel: {
@@ -177,7 +177,7 @@ const ConsignmentRegister = () => {
       background: isDark
         ? 'linear-gradient(160deg, #242526 0%, #18191a 100%)'
         : 'linear-gradient(160deg, #e3efe0 0%, #fff 100%)',
-      borderRight: `1px solid ${'var(--rd-line)'}`,
+      borderRight: '1px solid var(--rd-line)',
     },
     formSide: {
       flex: 1,
@@ -205,22 +205,22 @@ const ConsignmentRegister = () => {
     typeToggleRow: { display: 'flex', gap: '10px', marginBottom: '16px' },
     typeToggleBtn: (active) => ({
       flex: 1, padding: '12px', borderRadius: '10px', fontSize: '14px', fontWeight: '600',
-      border: active ? `2px solid ${isDark ? GOLD_DARK : GOLD}` : `1px solid ${'var(--rd-ink-faint)'}`,
+      border: active ? `2px solid ${isDark ? GOLD_DARK : GOLD}` : '1px solid var(--rd-ink-faint)',
       background: active ? (isDark ? GOLD_TINT_DARK : GOLD_TINT) : ('var(--rd-sunk)'),
       color: active ? (isDark ? GOLD_DARK : GOLD) : ('var(--rd-ink-muted)'),
       cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
     }),
-    categoryFixed: { padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', fontSize: '14px', background: 'var(--rd-sunk)', color: 'var(--rd-ink-muted)' },
+    categoryFixed: { padding: '10px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px', fontSize: '14px', background: 'var(--rd-sunk)', color: 'var(--rd-ink-muted)' },
     input: {
-      width: '100%', padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px',
+      width: '100%', padding: '10px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px',
       fontSize: '14px', outline: 'none', boxSizing: 'border-box', color: 'var(--rd-ink)', background: 'var(--rd-bg)',
     },
     textarea: {
-      width: '100%', padding: '10px 12px', border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px',
+      width: '100%', padding: '10px 12px', border: '1px solid var(--rd-line-strong)', borderRadius: '8px',
       fontSize: '14px', outline: 'none', boxSizing: 'border-box', minHeight: '80px', resize: 'vertical', color: 'var(--rd-ink)', background: 'var(--rd-bg)',
     },
     upload: {
-      position: 'relative', width: '100%', height: '130px', border: `2px dashed ${'var(--rd-line-strong)'}`,
+      position: 'relative', width: '100%', height: '130px', border: '2px dashed var(--rd-line-strong)',
       borderRadius: '12px', overflow: 'hidden', cursor: 'pointer',
       display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--rd-bg)',
     },
@@ -243,7 +243,7 @@ const ConsignmentRegister = () => {
     stepActions: { display: 'flex', gap: '10px', marginTop: '8px' },
     backBtn: {
       flex: '0 0 auto', padding: '11px 20px', background: 'var(--rd-sunk)', color: 'var(--rd-ink)',
-      border: `1px solid ${'var(--rd-line-strong)'}`, borderRadius: '8px', fontSize: '14px', fontWeight: '500', cursor: 'pointer',
+      border: '1px solid var(--rd-line-strong)', borderRadius: '8px', fontSize: '14px', fontWeight: '500', cursor: 'pointer',
     },
     nextBtn: {
       flex: 1, padding: '11px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, border: 'none',

@@ -119,12 +119,12 @@ const BookingsCalendar = () => {
     setCursor(monthSquare(new Date()));
   };
 
-  const card = isDark ? '#242526' : '#ffffff';
-  const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const divider = isDark ? '#303132' : '#eef0f2';
-  const text = isDark ? '#e4e6eb' : '#1a1a1a';
-  const text2 = isDark ? '#b0b3b8' : '#4b5563';
-  const text3 = isDark ? '#8a8d91' : '#6b7280';
+  const card = 'var(--rd-surface)';
+  const line = 'var(--rd-line)';
+  const divider = 'var(--rd-chip)';
+  const text = 'var(--rd-ink)';
+  const text2 = 'var(--rd-ink-muted)';
+  const text3 = 'var(--rd-ink-faint)';
   const ink = goldInk(isDark);
   const gold = isDark ? GOLD_DARK : GOLD;
   const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
@@ -132,17 +132,17 @@ const BookingsCalendar = () => {
 
   const s = {
     headerRow: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' },
-    title: { fontSize: '22px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginTop: '10px', marginBottom: '4px' },
-    subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '18px' },
+    title: { fontSize: '22px', fontWeight: '700', color: 'var(--rd-ink)', marginTop: '10px', marginBottom: '4px' },
+    subtitle: { fontSize: '13px', color: 'var(--rd-ink-muted)', marginBottom: '18px' },
     navRow: { display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' },
-    navBtn: { padding: '7px 12px', fontSize: '13px', fontWeight: '600', border: `1px solid ${isDark ? '#3a3b3c' : '#d1d5db'}`, borderRadius: '8px', background: isDark ? '#242526' : '#fff', color: isDark ? '#e4e6eb' : '#1a1a1a', cursor: 'pointer' },
+    navBtn: { padding: '7px 12px', fontSize: '13px', fontWeight: '600', border: '1px solid var(--rd-line-strong)', borderRadius: '8px', background: 'var(--rd-surface)', color: 'var(--rd-ink)', cursor: 'pointer' },
     todayBtn: { padding: '7px 14px', fontSize: '12px', fontWeight: '700', border: 'none', borderRadius: '8px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, cursor: 'pointer' },
-    monthLabel: { fontSize: '17px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', minWidth: '160px' },
+    monthLabel: { fontSize: '17px', fontWeight: '700', color: 'var(--rd-ink)', minWidth: '160px' },
     legendRow: { display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '14px' },
-    legendItem: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280' },
+    legendItem: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--rd-ink-muted)' },
     legendDot: (color) => ({ width: '8px', height: '8px', borderRadius: '50%', background: color, flexShrink: 0 }),
-    grid: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '1px', background: isDark ? '#3a3b3c' : '#e5e7eb', border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`, borderRadius: '10px', overflow: 'hidden' },
-    weekdayCell: { background: isDark ? '#242526' : '#f9fafb', padding: '8px', textAlign: 'center', fontSize: '11px', fontWeight: '700', color: isDark ? '#b0b3b8' : '#6b7280', textTransform: 'uppercase' },
+    grid: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '1px', background: 'var(--rd-line)', border: '1px solid var(--rd-line)', borderRadius: '10px', overflow: 'hidden' },
+    weekdayCell: { background: 'var(--rd-sunk)', padding: '8px', textAlign: 'center', fontSize: '11px', fontWeight: '700', color: 'var(--rd-ink-muted)', textTransform: 'uppercase' },
     // The third argument is the one the cells have been passing all along
     // and this did not take, so picking a day changed nothing on the grid —
     // the only ring on screen was today's.
@@ -175,14 +175,14 @@ const BookingsCalendar = () => {
     }),
     moreBtn: { fontSize: '10px', background: 'none', border: 'none', color: goldInk(isDark), cursor: 'pointer', fontWeight: '700', textAlign: 'left', padding: 0 },
     modalOverlay: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '20px' },
-    modalContent: { background: isDark ? '#242526' : '#fff', borderRadius: '12px', padding: '24px', maxWidth: '480px', width: '100%', maxHeight: '80vh', overflow: 'auto' },
-    modalTitle: { fontSize: '17px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '14px' },
-    bookingRow: { padding: '10px 0', borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}` },
+    modalContent: { background: 'var(--rd-surface)', borderRadius: '12px', padding: '24px', maxWidth: '480px', width: '100%', maxHeight: '80vh', overflow: 'auto' },
+    modalTitle: { fontSize: '17px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '14px' },
+    bookingRow: { padding: '10px 0', borderBottom: '1px solid var(--rd-chip)' },
     bookingTop: { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px' },
-    bookingCar: { fontSize: '13px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },
+    bookingCar: { fontSize: '13px', fontWeight: '600', color: 'var(--rd-ink)' },
     statusBadge: (color) => ({ fontSize: '10px', fontWeight: '700', color: '#fff', background: color, padding: '2px 8px', borderRadius: '20px', textTransform: 'capitalize' }),
-    bookingMeta: { fontSize: '12px', color: isDark ? '#b0b3b8' : '#6b7280' },
-    closeBtn: { marginTop: '16px', width: '100%', padding: '10px', background: isDark ? '#3a3b3c' : '#f3f4f6', color: isDark ? '#e4e6eb' : '#374151', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer' },
+    bookingMeta: { fontSize: '12px', color: 'var(--rd-ink-muted)' },
+    closeBtn: { marginTop: '16px', width: '100%', padding: '10px', background: 'var(--rd-chip)', color: 'var(--rd-ink)', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer' },
   
     // ── Month beside a day (design 1a) ────────────────────────────────
     split: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px', gap: '18px', alignItems: 'start' },
@@ -192,8 +192,8 @@ const BookingsCalendar = () => {
       pending: { bg: isDark ? 'rgba(217,119,6,0.15)' : '#fef3c7', fg: isDark ? '#fbbf24' : '#92400e', edge: isDark ? '#f59e0b' : '#d97706' },
       confirmed: { bg: isDark ? 'rgba(22,163,74,0.15)' : '#d1fae5', fg: isDark ? '#86efac' : '#065f46', edge: isDark ? '#22c55e' : '#16a34a' },
       completed: { bg: isDark ? 'rgba(37,99,235,0.15)' : '#dbeafe', fg: isDark ? '#93c5fd' : '#1e40af', edge: isDark ? '#3b82f6' : '#2563eb' },
-      cancelled: { bg: isDark ? '#303132' : '#f1f2f4', fg: text2, edge: isDark ? '#6b7280' : '#9ca3af' },
-    }[status] || { bg: isDark ? '#303132' : '#f1f2f4', fg: text2, edge: '#9ca3af' }),
+      cancelled: { bg: 'var(--rd-chip)', fg: text2, edge: 'var(--rd-ink-faint)' },
+    }[status] || { bg: 'var(--rd-chip)', fg: text2, edge: '#9ca3af' }),
     legendSwatch: (status) => ({
       width: '12px', height: '12px', borderRadius: '3px', display: 'inline-block',
       background: s.tone(status).bg,

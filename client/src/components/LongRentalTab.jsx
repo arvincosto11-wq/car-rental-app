@@ -171,7 +171,7 @@ const LongRentalTab = ({ cars, isDark, onRulesChanged }) => {
     rule: (active) => ({
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       padding: '11px 13px', borderRadius: '12px', opacity: active ? 1 : 0.55,
-      background: 'var(--rd-sunk)', border: `1px solid ${'var(--rd-line)'}`,
+      background: 'var(--rd-sunk)', border: '1px solid var(--rd-line)',
     }),
     ruleMain: { fontSize: '14px', fontWeight: '800', color: 'var(--rd-ink)' },
     ruleOff: { color: gold },
@@ -191,19 +191,19 @@ const LongRentalTab = ({ cars, isDark, onRulesChanged }) => {
     fieldLabel: { display: 'block', fontSize: '12px', fontWeight: '600', color: 'var(--rd-ink-muted)', marginBottom: '5px' },
     input: {
       width: '100%', padding: '9px 11px', boxSizing: 'border-box', borderRadius: '8px', fontSize: '13px',
-      fontFamily: 'inherit', outline: 'none', border: `1px solid ${'var(--rd-line-strong)'}`,
+      fontFamily: 'inherit', outline: 'none', border: '1px solid var(--rd-line-strong)',
       background: 'var(--rd-bg)', color: 'var(--rd-ink)',
     },
     scopeRow: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '14px' },
     scopeBtn: (active) => ({
       padding: '10px', borderRadius: '8px', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
-      border: active ? `2px solid ${gold}` : `1px solid ${'var(--rd-line-strong)'}`,
+      border: active ? `2px solid ${gold}` : '1px solid var(--rd-line-strong)',
       background: active ? (isDark ? GOLD_TINT_DARK : GOLD_TINT) : ('var(--rd-bg)'),
       color: active ? gold : ('var(--rd-ink-muted)'),
     }),
     carList: {
       marginTop: '10px', maxHeight: '200px', overflowY: 'auto', padding: '6px',
-      borderRadius: '10px', border: `1px solid ${'var(--rd-line)'}`,
+      borderRadius: '10px', border: '1px solid var(--rd-line)',
     },
     carOption: {
       display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 8px', borderRadius: '8px',
@@ -213,7 +213,7 @@ const LongRentalTab = ({ cars, isDark, onRulesChanged }) => {
     hint: { fontSize: '11px', lineHeight: 1.5, color: 'var(--rd-ink-faint)', marginTop: '6px' },
     preview: {
       marginTop: '14px', padding: '11px 13px', borderRadius: '10px', fontSize: '12px',
-      background: 'var(--rd-sunk)', border: `1px dashed ${'var(--rd-line-strong)'}`,
+      background: 'var(--rd-sunk)', border: '1px dashed var(--rd-line-strong)',
       color: 'var(--rd-ink-muted)',
     },
     clashNote: { display: 'block', fontSize: '11px', fontWeight: '700', marginTop: '4px', color: isDark ? '#f87171' : '#dc2626' },
@@ -229,7 +229,7 @@ const LongRentalTab = ({ cars, isDark, onRulesChanged }) => {
     },
     secondaryBtn: {
       padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '13px',
-      border: `1px solid ${'var(--rd-line-strong)'}`,
+      border: '1px solid var(--rd-line-strong)',
       background: 'var(--rd-sunk)', color: 'var(--rd-ink)',
     },
     costBox: {
