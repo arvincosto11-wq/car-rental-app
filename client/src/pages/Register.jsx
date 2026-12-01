@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk} from '../theme';
 import api from '../api';
 import LocationAddressFields from '../components/LocationAddressFields';
+import { formatUsPhone } from '../utils/inputMasks';
 import PasswordInput from '../components/PasswordInput';
 import OtpInput from '../components/OtpInput';
 import BookingSteps from '../components/BookingSteps';
@@ -509,7 +510,7 @@ const Register = () => {
                         type="tel"
                         placeholder="(602) 555-0142"
                         value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        onChange={(e) => setForm({ ...form, phone: formatUsPhone(e.target.value) })}
                         onBlur={(e) => handleBlur('phone', e.target.value)}
                         aria-invalid={!!fieldErrors.phone}
                         aria-describedby={fieldErrors.phone ? 'reg-phone-error' : undefined}
@@ -570,7 +571,7 @@ const Register = () => {
                           type="tel"
                           placeholder="(602) 555-0142"
                           value={form.emergencyContactNumber}
-                          onChange={(e) => setForm({ ...form, emergencyContactNumber: e.target.value })}
+                          onChange={(e) => setForm({ ...form, emergencyContactNumber: formatUsPhone(e.target.value) })}
                           onBlur={(e) => handleBlur('emergencyContactNumber', e.target.value)}
                           aria-invalid={!!fieldErrors.emergencyContactNumber}
                           aria-describedby={fieldErrors.emergencyContactNumber ? 'reg-emergency-number-error' : undefined}

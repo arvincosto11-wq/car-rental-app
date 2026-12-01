@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { US_STATES } from '../utils/usStates';
+import { titleCaseCity } from '../utils/inputMasks';
 import { BRAND } from '../brand';
 import { formatZip, isZip } from '../utils/inputMasks';
 
@@ -55,6 +56,10 @@ const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onCh
           placeholder={`e.g. ${BRAND.city}`}
           value={city}
           onChange={(e) => setCity(e.target.value)}
+          // On blur, not on change: capitalising mid-word fights the
+          // person typing, and a caret that jumps is worse than a
+          // lowercase c.
+          onBlur={(e) => setCity(titleCaseCity(e.target.value))}
           required
         />
       </div>

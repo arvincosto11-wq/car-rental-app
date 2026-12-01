@@ -53,3 +53,49 @@ export const toE164 = (value) => {
   const digits = String(value || '').replace(/[^0-9]/g, '').replace(/^1(?=\d{10})/, '');
   return digits.length === 10 ? `+1${digits}` : '';
 };
+
+// A city as people write it, not as they type it in a hurry.
+//
+// ONLY TOUCHES A NAME THAT HAS NO CASE OF ITS OWN — one typed entirely
+// in lower case or entirely in capitals. "phoenix" and "PHOENIX" both
+// become "Phoenix"; "McAllen", "Coeur d'Alene" and "LaGrange" are left
+// exactly as typed, because somebody who capitalised a name that way
+// meant it, and no rule short of a gazetteer gets those right. Guessing
+// at them is how a correct entry gets mangled by a helper.
+//
+// Applied on blur rather than on every keystroke: capitalising while
+// somebody is still typing fights them, and a caret that jumps is worse
+// than a lowercase c.
+//
+// Within a name it has no case of its own, hyphens split (Winston-Salem)
+// and the small words stay small (Truth or Consequences, a real place in
+// New Mexico). A one-letter word before an apostrophe follows the two
+// conventions American placenames actually use: French d' and l' stay
+// down (Coeur d'Alene, L'Anse keeps its own case anyway), everything
+// else goes up (O'Fallon, O'Neill).
+const SMALL_WORDS = new Set(['of', 'or', 'the', 'and', 'in', 'on', 'at', 'by', 'de', 'del', 'la', 'las', 'los']);
+const LOWER_PREFIX = new Set(['d', 'l']);
+
+const capitalise = (part) => part.charAt(0).toUpperCase() + part.slice(1);
+
+export function titleCaseCity(raw) {
+  const trimmed = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!trimmed) return '';
+
+  // Mixed case means a deliberate spelling. Tidy the spacing, nothing else.
+  const letters = trimmed.replace(/[^A-Za-z]/g, '');
+  const hasOwnCase = /[a-z]/.test(letters) && /[A-Z]/.test(letters);
+  if (hasOwnCase) return trimmed;
+
+  return trimmed.toLowerCase().split(' ').map((word, wordIndex) => {
+    if (wordIndex > 0 && SMALL_WORDS.has(word)) return word;
+    return word
+      .split(/([-'])/)
+      .map((part, i, parts) => {
+        if (part === '-' || part === "'") return part;
+        if (i === 0 && parts[1] === "'" && LOWER_PREFIX.has(part)) return part;
+        return capitalise(part);
+      })
+      .join('');
+  }).join(' ');
+}

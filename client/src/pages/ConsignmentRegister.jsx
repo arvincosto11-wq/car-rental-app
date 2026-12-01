@@ -16,6 +16,7 @@ import useResendCooldown from '../hooks/useResendCooldown';
 import OtpInput from '../components/OtpInput';
 import { US_PHONE, PHONE_ERROR as DRIVER_PHONE_ERROR } from '../utils/drivers';
 import { ageOn, MIN_ACCOUNT_AGE } from '../utils/renterAge';
+import { formatUsPhone } from '../utils/inputMasks';
 
 const PHONE_REGEX = US_PHONE;
 const PHONE_ERROR = DRIVER_PHONE_ERROR;
@@ -320,7 +321,7 @@ const ConsignmentRegister = () => {
                     <div style={styles.field}>
                       <label style={styles.label} htmlFor="cr-phone">Phone Number</label>
                       <input id="cr-phone" style={inputStyle('phone')} type="tel" placeholder="(602) 555-0142"
-                        value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        value={form.phone} onChange={(e) => setForm({ ...form, phone: formatUsPhone(e.target.value) })}
                         onBlur={(e) => setFieldErrors((prev) => ({ ...prev, phone: !e.target.value.trim() ? '' : (PHONE_REGEX.test(e.target.value) ? '' : PHONE_ERROR) }))}
                         aria-invalid={!!fieldErrors.phone}
                         aria-describedby={fieldErrors.phone ? 'cr-phone-error' : undefined}

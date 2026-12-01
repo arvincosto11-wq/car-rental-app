@@ -12,6 +12,7 @@ import api from '../api';
 import { BRAND } from '../brand';
 import { stateName } from '../utils/usStates';
 import { MIN_ACCOUNT_AGE } from '../utils/renterAge';
+import { formatUsPhone } from '../utils/inputMasks';
 
 // My Profile, as a settings page: a sidebar saying who you are and what
 // there is to change, and one panel at a time beside it. The three things
@@ -566,7 +567,8 @@ const Profile = () => {
               profile.phone || '—',
               <input
                 style={s.input} type="tel" aria-label="Phone" value={form.phone}
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                placeholder="(602) 555-0142"
+                onChange={(e) => setForm({ ...form, phone: formatUsPhone(e.target.value) })}
               />,
             )}
             {detailRow(
@@ -594,7 +596,8 @@ const Profile = () => {
               profile.emergencyContactNumber || '—',
               <input
                 style={s.input} type="tel" aria-label="Emergency contact number" value={form.emergencyContactNumber}
-                onChange={(e) => setForm({ ...form, emergencyContactNumber: e.target.value })}
+                placeholder="(602) 555-0142"
+                onChange={(e) => setForm({ ...form, emergencyContactNumber: formatUsPhone(e.target.value) })}
               />,
             )}
           </div>
