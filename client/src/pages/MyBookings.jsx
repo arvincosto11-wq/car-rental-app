@@ -58,7 +58,8 @@ const amountKind = (b) => {
   if (b.money.back > 0) return 'back';
   return b.status === 'cancelled' && !b.money.paid ? 'none' : 'spent';
 };
-const OFFICE_PHONE = BRAND.phone;
+// Read where it is used rather than copied here: this file loads before
+// the operator's own number arrives. See brandRuntime.js.
 // Something short a client can quote on the phone, rather than the
 // twenty-four characters the database knows it by.
 const refOf = (b) => String(b._id || '').slice(-6).toUpperCase();
@@ -826,7 +827,7 @@ const MyBookings = () => {
     }
     if (key === 'longer') return openPanel(booking._id, 'longer');
     if (key === 'pay') return handleRetryPayment(booking._id);
-    if (key === 'call') return window.open(`tel:${OFFICE_PHONE}`);
+    if (key === 'call') return window.open(`tel:${BRAND.phone}`);
     if (key === 'withdrawRefund') return withdrawRequest(booking, 'refund');
     if (key === 'withdrawDates') return withdrawRequest(booking, 'reschedule');
     // An offer is answered in the panel the booking already carries.

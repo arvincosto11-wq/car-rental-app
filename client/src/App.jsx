@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useBrandVersion } from './context/brandVersion';
 import { MotionConfig } from 'motion/react';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -42,6 +43,7 @@ const ManageReviews = lazy(() => import('./pages/admin/ManageReviews'));
 const GpsTracking = lazy(() => import('./pages/admin/GpsTracking'));
 const DeliverySettings = lazy(() => import('./pages/admin/DeliverySettings'));
 const Locations = lazy(() => import('./pages/admin/Locations'));
+const BrandSettings = lazy(() => import('./pages/admin/BrandSettings'));
 const Appointments = lazy(() => import('./pages/admin/Appointments'));
 const ExpiringDocuments = lazy(() => import('./pages/admin/ExpiringDocuments'));
 const AdminAccount = lazy(() => import('./pages/admin/AdminAccount'));
@@ -56,6 +58,16 @@ const PageLoading = () => (
 );
 
 function App() {
+  // Read, not used. This is the line that makes the operator's own name
+  // appear: the brand values live on a module object that BrandProvider
+  // mutates, and mutating an object tells React nothing. Consuming the
+  // version here re-renders this component, which recreates every element
+  // below it, which is what finally puts the new name on the screen.
+  //
+  // Deleting it looks safe and is not: everything keeps working except
+  // that a renamed business shows the built-in name until a page reload.
+  useBrandVersion();
+
   return (
     <MotionConfig reducedMotion="user">
     <ThemeProvider>
@@ -214,6 +226,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={['admin']}>
                   <Locations />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/brand"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <BrandSettings />
                 </ProtectedRoute>
               }
             />

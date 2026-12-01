@@ -36,6 +36,7 @@ const ClientsIcon = () => <NavIcon><circle cx="9" cy="8" r="3" /><path d="M3 20c
 const ConsignmentsIcon = () => <NavIcon><path d="M3 12l3-7h12l3 7" /><path d="M3 12v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6" /><path d="M3 12h5l1 3h6l1-3h5" /></NavIcon>;
 const AvailabilityIcon = () => <NavIcon><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></NavIcon>;
 const AppointmentIcon = () => <NavIcon><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /><path d="m9 15 2 2 4-4" /></NavIcon>;
+const BrandIcon = () => <NavIcon><path d="M4 7h16" /><path d="M7 7v12" /><path d="M12 7v12" /><path d="M17 7v12" /><path d="M4 4h16" /></NavIcon>;
 const LocationIcon = () => <NavIcon><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z" /><circle cx="12" cy="11" r="2.4" /></NavIcon>;
 const DeliveryIcon = () => <NavIcon><path d="M3 16V7h11v9" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></NavIcon>;
 const ReviewsIcon = () => <NavIcon><polygon points="12 2 15 9 22 9.5 16.5 14.3 18.3 21 12 17.2 5.7 21 7.5 14.3 2 9.5 9 9" /></NavIcon>;
@@ -117,6 +118,7 @@ const AdminLayout = ({ children, activePage }) => {
     },
     {
       label: 'You', links: [
+        { to: '/admin/brand', label: 'Brand', Icon: BrandIcon },
         { to: '/admin/account', label: 'Account Settings', Icon: AccountIcon },
       ],
     },

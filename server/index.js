@@ -86,6 +86,17 @@ mongoose.connect(process.env.MONGO_URI, {
 })
   .then(async () => {
     console.log('✅ MongoDB connected');
+    // Who this deployment belongs to, before it answers anything. An
+    // operator's own name and currency live in the settings document and
+    // override the ones compiled in — see config/brand.js. A failure here
+    // is not fatal: the compiled-in defaults are a working brand.
+    try {
+      const { default: Settings } = await import('./models/Settings.js');
+      const { applyBrandOverrides } = await import('./config/brand.js');
+      applyBrandOverrides(await Settings.current());
+    } catch (err) {
+      console.error('Could not read the brand from settings; using the built-in one:', err.message);
+    }
     await backfillCollected();
     app.listen(process.env.PORT, () => {
       console.log(`🚀 Server running on port ${process.env.PORT}`);

@@ -47,6 +47,50 @@ const settingsSchema = new mongoose.Schema({
     roadFactor: { type: Number, default: 1.3 },
   },
 
+  // Who this deployment belongs to, when it is not who the code says.
+  //
+  // EVERY FIELD DEFAULTS TO BLANK, AND BLANK MEANS "NO CHANGE". The name,
+  // phone, locale and the rest are compiled into both halves — see
+  // config/brand.js — because the browser needs a name before it can draw
+  // a page and the server can take thirty seconds to wake up on a free
+  // instance. These override them once the answer lands.
+  //
+  // This is what makes the system sellable without a developer: a buyer
+  // types their own name, number and currency here, and every screen,
+  // every email and every price follows. See utils/brandOverrides.js.
+  brand: {
+    name: { type: String, default: '', trim: true, maxlength: 60 },
+    short: { type: String, default: '', trim: true, maxlength: 30 },
+    adminTitle: { type: String, default: '', trim: true, maxlength: 60 },
+    tagline: { type: String, default: '', trim: true, maxlength: 120 },
+    strapline: { type: String, default: '', trim: true, maxlength: 240 },
+    phone: { type: String, default: '', trim: true, maxlength: 40 },
+    email: { type: String, default: '', trim: true, maxlength: 120 },
+    address: { type: String, default: '', trim: true, maxlength: 160 },
+    city: { type: String, default: '', trim: true, maxlength: 80 },
+    state: { type: String, default: '', trim: true, maxlength: 80 },
+    stateCode: { type: String, default: '', uppercase: true, trim: true, maxlength: 2 },
+    hours: { type: String, default: '', trim: true, maxlength: 120 },
+    logo: { type: String, default: '', trim: true, maxlength: 400 },
+    // A year, or nothing. A business that does not want to claim one
+    // leaves it empty rather than having a screen say "since null".
+    since: { type: Number, default: null },
+  },
+
+  // Where this deployment operates, and in what units.
+  //
+  // The sharp end of the same idea: every date in the system is read in
+  // this timezone and every price formatted in this currency. A typo here
+  // moves bookings between days, which is why the route checks each value
+  // against the platform rather than against a list.
+  locale: {
+    currency: { type: String, default: '', uppercase: true, trim: true, maxlength: 3 },
+    currencySymbol: { type: String, default: '', trim: true, maxlength: 4 },
+    locale: { type: String, default: '', trim: true, maxlength: 20 },
+    timezone: { type: String, default: '', trim: true, maxlength: 60 },
+    distanceUnit: { type: String, default: '', trim: true, maxlength: 2 },
+  },
+
   // What the government takes on top — see utils/tax.js, where the rates
   // are also defaulted. THE DEFAULTS ARE PLACEHOLDERS: Arizona's
   // transaction privilege tax varies by city and the rental surcharge by

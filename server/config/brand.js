@@ -13,6 +13,12 @@
 // models/Settings.js instead, not here. This is the deployment's identity:
 // what it is called and where it lives.
 
+import { mergeBrand, mergeLocale } from '../utils/brandOverrides.js';
+import { setCurrency } from '../utils/money.js';
+import { setTimezone, setTimeLocale } from '../utils/phTime.js';
+import { setDistanceUnit } from '../utils/distance.js';
+import { setOfficePhone } from '../utils/documents.js';
+
 export const BRAND = {
   name: 'RentDrive',
   short: 'RentDrive',
@@ -60,6 +66,37 @@ export const LOCALE = {
   timezone: 'America/Phoenix',
   distanceUnit: 'mi',
 };
+
+// The operator's own name, number and locale, once the database has had
+// its say.
+//
+// Called at boot and again whenever the settings are saved. The objects
+// above are mutated IN PLACE rather than replaced, because every module
+// that reads them imported the object itself — replacing the binding would
+// leave forty files holding the old one. This is the only place in the
+// system that mutates a module's own export, and the reason it is allowed
+// here is that there is exactly one process and exactly one brand.
+//
+// Blank fields in the database mean "no change", so a deployment nobody
+// has configured behaves exactly as it did before this existed.
+export function applyBrandOverrides(saved) {
+  const brand = mergeBrand(BRAND, saved?.brand);
+  for (const key of Object.keys(brand)) BRAND[key] = brand[key];
+
+  const locale = mergeLocale(LOCALE, saved?.locale);
+  for (const key of Object.keys(locale)) LOCALE[key] = locale[key];
+
+  // The shared rule files take their configuration through setters so they
+  // can be copied to the client unchanged, and they were handed it once at
+  // startup. Handed it again, because the answer has changed.
+  setCurrency(LOCALE);
+  setTimezone(LOCALE.timezone);
+  setTimeLocale(LOCALE.locale);
+  setDistanceUnit(LOCALE.distanceUnit);
+  setOfficePhone(BRAND.phone);
+
+  return { BRAND, LOCALE };
+}
 
 // The brand accent, for the one place the server draws anything: email.
 //

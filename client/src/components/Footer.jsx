@@ -14,9 +14,9 @@ import api from '../api';
 //
 // Always dark, in both themes, as it already was. It is the end of the
 // page rather than part of its surface, so it does not follow the theme.
-const PHONE = BRAND.phone;
-const TEL = `tel:${BRAND.phone.replace(/\D/g, '')}`;
-const FACEBOOK = BRAND.social.facebookUrl;
+// Read inside the component, not here. A const at module level is a copy
+// taken when the file loaded, which is before the operator's own number
+// arrived from the settings document — see brandRuntime.js.
 
 const GOLD = ACCENT.dark;
 const INK = '#e4e6eb';
@@ -25,6 +25,9 @@ const MUTED = '#8a8d91';
 
 const Footer = () => {
   const year = new Date().getFullYear();
+  const PHONE = BRAND.phone;
+  const TEL = `tel:${BRAND.phone.replace(/\D/g, '')}`;
+  const FACEBOOK = BRAND.social.facebookUrl;
   // The cities, from the database rather than the brand file, so opening or
   // closing one shows at the bottom of every page without a deploy. A
   // failure here is not worth showing: the brand file's list stands in.

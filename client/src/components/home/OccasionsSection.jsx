@@ -20,12 +20,19 @@ import { money } from '../../utils/money';
 // tel: link there only gets somebody the operating system's own
 // "pick an app" dialog; reading the number off the card instead is the
 // whole point. A tap on a phone still dials, as it always did.
-const PHONE = BRAND.phone;
-const TEL = 'tel:09506510479';
+// The number was hardcoded here — and not merely hardcoded, but a
+// Philippine mobile, left behind by the sweep that moved every other
+// mention into brand.js. A tap on this card dialled the previous
+// business.
+//
+// Read inside the component now, like the rest: a const at module level is
+// a copy taken before the operator's own number has arrived.
 // The same page the footer links to. m.me opens the Messenger app on a
 // phone and the web version on a laptop, which is the half of this the
 // phone number cannot do.
-const MESSENGER = BRAND.social.messengerUrl;
+// The same page the footer links to. m.me opens the Messenger app on a
+// phone and the web version on a laptop, which is the half of this the
+// phone number cannot do.
 
 const OCCASIONS = [
   {
@@ -79,6 +86,13 @@ const OccasionsSection = ({ cars }) => {
   const { isDark } = useTheme();
   const root = useRef(null);
   useReveal(root);
+
+  const PHONE = BRAND.phone;
+  // Built from the brand's own number rather than written out. The dialled
+  // string keeps only the digits, because a tel: link with brackets and
+  // spaces in it is a link some phones refuse.
+  const TEL = `tel:${BRAND.phone.replace(/\D/g, '')}`;
+  const MESSENGER = BRAND.social.messengerUrl;
 
   const gold = isDark ? GOLD_DARK : GOLD;
   const s = {

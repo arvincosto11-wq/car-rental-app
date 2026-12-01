@@ -425,9 +425,58 @@ in one query.
 breaks without it, the first-run order, the pre-launch checklist, and the
 decisions already made with a pointer to the file that argues each one.
 
-### Item 4: the answer is NO, and this is the honest version
+### Item 4 — BUILT, 2026-12-01
 
-The brand and the locale **cannot** be changed from the admin screens. Phase 0
+The brand and locale **can** now be changed from the admin screens. A **Brand**
+screen under "You" edits the name, short name, admin title, tagline, strapline,
+phone, support email, address, city, state, hours, logo and founding year, plus
+the currency, symbol, language tag, timezone and distance unit. Saving applies it
+to the admin's own browser immediately, to the server in the same request, and to
+every visitor on their next page load.
+
+How it works, and why not the obvious way:
+
+- **The code keeps the defaults; the database keeps the changes.** A blank field
+  means "no change", so a deployment nobody has configured behaves exactly as it
+  did before any of this existed. That is what `utils/brandOverrides.js` is, and
+  it is shared verbatim so both halves agree on which fields are editable.
+- **The page draws with the built-in name and swaps when the answer lands.** The
+  browser needs a name before it can render and a free Render instance can take
+  thirty seconds to wake up, so asking the server first would mean a blank screen
+  for that long. The cost is honest: on a cold start somebody may see the default
+  name for a moment.
+- **`BRAND` is mutated in place, not replaced.** A hundred files imported the
+  object itself; rebinding the export would leave every one of them holding the
+  old copy. One line in `App.jsx` consumes a version counter, which is what
+  actually re-renders the tree — a provider wrapping `<App />` cannot do it alone,
+  because App's element is created once and React skips an identical subtree.
+- **The locale is checked against the platform, not a list.** A timezone typo
+  moves every booking between days, so `Intl` is asked whether it is real before
+  it is stored.
+- **The public endpoint answers with the overrides only.** Answering with the
+  merged object put the server's fallback mail sender address on a public
+  endpoint. Each half merges against its own defaults.
+
+Still not reachable from a screen, both on purpose and both documented there: the
+accent colour (a hundred files read it once at import, so a late change repaints
+half the page) and `index.html`, which is served before any JavaScript runs.
+
+Three bugs found while wiring it up, all pre-existing:
+
+- `OccasionsSection.jsx` had a **hardcoded Philippine mobile number** in a `tel:`
+  link — missed by the Phase 1 sweep that moved every other mention into
+  `brand.js`. Tapping "Call" on the home page dialled the previous business.
+- `Footer.jsx` and `MyBookings.jsx` read the phone number into module-level
+  constants, which are copies taken at import — before any override could arrive.
+- The same pattern would have silently defeated this whole feature, which is why
+  the test suite now covers the merge rather than the screen.
+
+### The pre-build audit, kept because it is still the shape of the problem
+
+(Written before the screen above existed. Kept because the reasoning is why it
+was built the way it was.)
+
+The brand and the locale could **not** be changed from the admin screens. Phase 0
 listed extending the `Settings` singleton with the business name, phone, email,
 hours, currency, timezone and distance unit. That part was not built. What was
 built is the single source of truth — `client/src/brand.js` and
@@ -446,14 +495,14 @@ revenue split, long-rental discounts, and the inspection calendar.
 What is not: the name, wordmark, tagline, phone, support email, address, hours,
 logo, accent colour, currency, timezone and distance unit.
 
-Moving them into `Settings` is a real piece of work rather than a config change,
+Moving them into `Settings` was a real piece of work rather than a config change,
 because of one specific problem: the browser needs the brand before it renders,
 and the server cold-starts in up to thirty seconds on a free Render instance.
 Fetching the brand before first paint would mean a blank page for that long. The
-options are a flash of the compiled-in default name followed by a swap, a build
--time injection that still needs a redeploy (so no better than today), or
-accepting the delay. That is a decision about what a buyer sees in the first
-second, not a technical detail, so it is left open rather than guessed at.
+options were a flash of the compiled-in default name followed by a swap, a
+build-time injection that still needs a redeploy (so no better than before), or
+accepting the delay. **The flash-then-swap was chosen**, because the alternative
+is a buyer's customers staring at nothing.
 
 ### Still open
 
