@@ -18,6 +18,7 @@ import Consignment from '../models/Consignment.js';
 import { INSPECTION_CHECKS, isInspectionCheck } from '../utils/appointments.js';
 import { fail } from '../utils/respond.js';
 import { plateClash, plateClashMessage } from '../utils/plates.js';
+import Location from '../models/Location.js';
 import { isOverdue } from '../utils/overdue.js';
 import { money } from '../utils/money.js';
 
@@ -44,6 +45,35 @@ function hidePlateNumber(car) {
   return obj;
 }
 
+// Which city a vehicle is being put in.
+//
+// Three answers, and the difference matters. A location that was asked for
+// and does not exist is a refusal, because silently filing the vehicle
+// somewhere else is worse than saying no. Nothing asked for means the
+// default location, which is how a form that has not been updated — or a
+// vehicle created before locations existed — still produces a rentable
+// vehicle rather than one that belongs nowhere and falls out of every
+// filter.
+//
+// A closed location is refused too. Its whole point is that nothing new
+// arrives there.
+async function resolveLocation(sent) {
+  if (sent === undefined || sent === null || sent === '') {
+    const fallback = await Location.defaultLocation();
+    return { id: fallback?._id || null };
+  }
+  const found = await Location.findById(String(sent)).catch(() => null);
+  if (!found) return { error: 'That location no longer exists. Please choose another.' };
+  if (found.retiredAt) {
+    return { error: `${found.name} is closed, so no new vehicles can be kept there. Please choose another location.` };
+  }
+  return { id: found._id };
+}
+
+// What a vehicle card and a quote need to know about where it lives. Never
+// the tax rates: those are read on the server, from the location itself.
+const LOCATION_FIELDS = 'name label stateCode retiredAt lat lng';
+
 // Get all cars (public) — archived cars are excluded everywhere they'd
 // normally show up, including the admin's own Manage Cars list, which uses
 // this same endpoint. See /archived below for the admin-only archived view.
@@ -53,7 +83,7 @@ router.get('/', async (req, res) => {
   try {
     const { startDate, endDate } = req.query;
     const role = getRequestRole(req);
-    let cars = await Car.find({ archived: { $ne: true } });
+    let cars = await Car.find({ archived: { $ne: true } }).populate('location', LOCATION_FIELDS);
 
     if (role !== 'admin') {
       cars = cars.filter((c) => c.status !== 'draft');
@@ -773,7 +803,10 @@ router.get('/gps-fleet', protect, adminOrConsignor, async (req, res) => {
 // Get single car (public)
 router.get('/:id', async (req, res) => {
   try {
-    const car = await Car.findById(req.params.id);
+    // The city travels with the vehicle: the booking form measures
+    // delivery from its pin and quotes its tax, so the page cannot show a
+    // price without it.
+    const car = await Car.findById(req.params.id).populate('location', LOCATION_FIELDS);
     if (!car || car.archived) return res.status(404).json({ message: 'Car not found' });
     const role = getRequestRole(req);
     if (car.status === 'draft' && role !== 'admin') return res.status(404).json({ message: 'Car not found' });
@@ -826,6 +859,12 @@ router.post('/', protect, adminOnly, async (req, res) => {
     // system used to let two carry the same one.
     const taken = plateClash(fields.plateNumber, await Car.find().select('brand model plateNumber archived').lean());
     if (taken) return res.status(400).json({ message: plateClashMessage(taken) });
+
+    // Where it lives. Asked for, defaulted, or refused — see
+    // resolveLocation above.
+    const where = await resolveLocation(fields.location);
+    if (where.error) return res.status(400).json({ message: where.error });
+    fields.location = where.id;
 
     // An ordinary vehicle of our own: nothing else to do.
     if (!appointmentId) {
@@ -987,6 +1026,19 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
       // Listed again: the clock stops and the vehicle keeps no date saying
       // it is hidden.
       if (req.body.isAvailable === true) req.body.unlistedSince = null;
+    }
+
+    // Moving a vehicle to another city.
+    //
+    // Allowed, and the only way a vehicle ever changes location: there are
+    // no transfers, so this is somebody recording that the vehicle is
+    // physically somewhere else now. Bookings already made keep the
+    // distance and fee they were quoted, like every other repricing in
+    // this system.
+    if ('location' in req.body) {
+      const where = await resolveLocation(req.body.location);
+      if (where.error) return res.status(400).json({ message: where.error });
+      req.body.location = where.id;
     }
 
     if ('plateNumber' in req.body) {

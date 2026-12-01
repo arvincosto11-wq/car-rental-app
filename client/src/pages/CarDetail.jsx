@@ -40,6 +40,7 @@ import { BRAND } from '../brand';
 import { money } from '../utils/money';
 import { formatDistance } from '../utils/distance';
 import { selfDriveAgeProblem } from '../utils/renterAge';
+import { locationPoint, locationName } from '../utils/locations';
 
 // Booking-modal icons — hand-drawn inline SVG, like the rest of the site.
 const ModalIcon = ({ children, size = 17 }) => (
@@ -309,6 +310,10 @@ const CarDetail = () => {
   // the server will charge. It used to be written out again in this file —
   // two homes for every money rule, and tests on only one of them.
   const effectiveReturnPlace = returnSame ? pickupPlace : returnPlace;
+  // Null for a vehicle with no city or no pin, which falls the whole screen
+  // back to the single base in Settings — exactly what it did before
+  // locations existed.
+  const carOrigin = locationPoint(car?.location);
   const quote = quoteBooking({
     car,
     start: startDate,
@@ -323,6 +328,10 @@ const CarDetail = () => {
     bookingType,
     driverBirthDate: user?.birthDate || null,
     damageWaiver,
+    // Where this vehicle lives: delivery is measured from its pin, and its
+    // city's tax rates win over the business-wide ones. The server works
+    // both out again from the vehicle rather than believing this.
+    location: car?.location || null,
   });
   const {
     totalDays, subtotal, discountAmount,
@@ -1843,6 +1852,7 @@ const CarDetail = () => {
                           value={pickupPlace}
                           onChange={setPickupPlace}
                           settings={deliverySettings}
+                          origin={carOrigin}
                           isDark={isDark}
                         />
 
@@ -1862,6 +1872,7 @@ const CarDetail = () => {
                             value={returnPlace}
                             onChange={setReturnPlace}
                             settings={deliverySettings}
+                            origin={carOrigin}
                             isDark={isDark}
                           />
                         )}
@@ -2167,6 +2178,12 @@ const CarDetail = () => {
                 <span>No reviews yet</span>
               )}
               <span>{car.seats} seats · {car.fuelType} · {car.transmission}</span>
+              {/* Which city this one is in. Said up here beside the specs
+                  rather than buried in the booking form, because it is the
+                  fact most likely to rule a vehicle out for somebody —
+                  and finding that out after choosing dates is a waste of
+                  their afternoon. */}
+              {locationName(car.location) && <span>Kept in {locationName(car.location)}</span>}
             </div>
           </div>
 

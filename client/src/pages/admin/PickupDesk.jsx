@@ -370,6 +370,10 @@ const PickupDesk = () => {
               {booking.car?.brand} {booking.car?.model}
               {booking.car?.plateNumber ? ` · ${booking.car.plateNumber}` : ''}
               {' · '}{selfDrive ? 'Self-drive' : 'With driver'}
+              {/* Which city this one goes out from. Read off the booking
+                  rather than the vehicle, so a vehicle that has since been
+                  moved does not rewrite where this trip started. */}
+              {booking.locationName ? ` · ${booking.locationName}` : ''}
               {/* Whoever works this desk is the person who finds out at
                   nine in the morning that nobody was assigned. Better they
                   see it on the card than discover it with the client

@@ -64,6 +64,16 @@ const carSchema = new mongoose.Schema({
   // match an equality query, only a $ne one).
   status: { type: String, enum: ['draft', 'published'], default: 'published' },
   owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+  // Which city this vehicle lives in, and stays in.
+  //
+  // Null is every vehicle added before locations existed. They are read as
+  // belonging to the default location — the first one, which is the city
+  // the business is based in — rather than as belonging nowhere, because a
+  // vehicle that belongs nowhere falls out of every city filter and
+  // quietly stops being rentable. See routes/cars.js, which fills this in
+  // on the way past, and server/models/Location.js for why a vehicle does
+  // not move between them.
+  location: { type: mongoose.Schema.Types.ObjectId, ref: 'Location', default: null },
   avgRating: { type: Number, default: 0 },
   ratingCount: { type: Number, default: 0 },
   archived: { type: Boolean, default: false },

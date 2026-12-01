@@ -17,6 +17,7 @@ import { GOLD, GOLD_DARK, goldInk} from '../theme';
 import { isPromoVisible } from '../utils/promo';
 import { CalendarGlyph } from '../components/Glyphs';
 import { money, currencySymbol } from '../utils/money';
+import { matchesLocation, locationName } from '../utils/locations';
 
 // Small feature-row icons — same hand-drawn inline-SVG approach used
 // elsewhere on the site.
@@ -50,6 +51,12 @@ const Cars = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState(searchParams.get('category') || '');
+  // Which city, from the link if somebody arrived on one. Empty means all
+  // of them, which is deliberate: somebody who does not yet know the
+  // business has three cities should see all of it rather than be asked to
+  // choose before they have seen anything.
+  const [locationId, setLocationId] = useState(searchParams.get('location') || '');
+  const [locations, setLocations] = useState([]);
   const [transmission, setTransmission] = useState('');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
@@ -103,6 +110,15 @@ const Cars = () => {
     };
     fetchCars();
   }, [pickupDate, returnDate]);
+
+  // The cities, once. A failure here is not worth showing: the filter
+  // simply does not appear, and every vehicle is listed — which is what
+  // the page did before there were cities at all.
+  useEffect(() => {
+    api.get('/locations')
+      .then((res) => setLocations(Array.isArray(res.data) ? res.data : []))
+      .catch(() => setLocations([]));
+  }, []);
 
   // Promo notifications link to /cars/<id>, so they badge the Vehicles nav
   // item. Landing here is itself "seeing it" — same reasoning as My Bookings
@@ -168,11 +184,12 @@ const Cars = () => {
         car.brand.toLowerCase().includes(search.toLowerCase()) ||
         car.model.toLowerCase().includes(search.toLowerCase());
       const matchCategory = category ? car.category === category : true;
+      const matchLocation = matchesLocation(car, locationId);
       const matchTransmission = transmission ? car.transmission === transmission : true;
       const matchMin = minPrice ? car.pricePerDay >= Number(minPrice) : true;
       const matchMax = maxPrice ? car.pricePerDay <= Number(maxPrice) : true;
       const matchAvailable = availableOnly ? !unbookable(car) : true;
-      return matchSearch && matchCategory && matchTransmission && matchMin && matchMax && matchAvailable;
+      return matchSearch && matchCategory && matchLocation && matchTransmission && matchMin && matchMax && matchAvailable;
     })
     .sort((a, b) => {
       // Whatever the chosen sort, a vehicle that cannot go out sinks to the
@@ -550,6 +567,28 @@ const Cars = () => {
               />
             </div>
           </div>
+          {/* Only shown where there is a choice to make. A business
+              running out of one city should not be asked which one. */}
+          {locations.length > 1 && (
+            <div style={styles.filterGroup}>
+              <label style={styles.filterLabel} htmlFor="cars-location">City</label>
+              <div style={styles.selectWrap}>
+                <select
+                  id="cars-location"
+                  className="filter-control"
+                  style={selectStyle}
+                  value={locationId}
+                  onChange={(e) => setLocationId(e.target.value)}
+                >
+                  <option value="">All cities</option>
+                  {locations.map((l) => (
+                    <option key={l._id} value={l._id}>{l.name}</option>
+                  ))}
+                </select>
+                <ChevronDownIcon style={styles.selectArrow} />
+              </div>
+            </div>
+          )}
           <div style={styles.filterGroup}>
             <label style={styles.filterLabel} htmlFor="cars-category">Category</label>
             <div style={styles.selectWrap}>
@@ -743,7 +782,14 @@ const Cars = () => {
                 <div style={styles.nameRow}>
                   <div style={{ minWidth: 0 }}>
                     <h3 style={styles.carName}>{car.brand} {car.model}</h3>
-                    <p style={styles.carSub}>{car.category} · {car.year}</p>
+                    {/* The city on the card, so somebody scanning the
+                        grid can tell a Phoenix vehicle from a Flagstaff
+                        one without opening either. Only when there is more
+                        than one city to tell apart. */}
+                    <p style={styles.carSub}>
+                      {car.category} · {car.year}
+                      {locations.length > 1 && locationName(car.location) ? ` · ${locationName(car.location)}` : ''}
+                    </p>
                   </div>
                   {car.ratingCount > 0 ? (
                     <div style={styles.ratingRow}>

@@ -95,6 +95,18 @@ const bookingSchema = new mongoose.Schema({
     taxableAmount: { type: Number, default: 0 },
     total: { type: Number, default: 0 },
   },
+  // Which location this rental went out from.
+  //
+  // The id so a report can group by city, and the name beside it so a
+  // receipt still reads correctly after the city has been renamed or
+  // retired. The same reasoning as the promo label and the tax rates
+  // above: this receipt cannot change.
+  //
+  // Absent on every booking made before locations existed, which is
+  // correct — those really went out from the one base.
+  location: { type: mongoose.Schema.Types.ObjectId, ref: 'Location', default: null },
+  locationName: { type: String, default: '' },
+
   // Whether they took the damage waiver, and what they were told it cost.
   //
   // THE DECISION IS THE POINT, not the money. A waiver is us agreeing not

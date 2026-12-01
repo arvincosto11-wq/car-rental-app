@@ -41,6 +41,7 @@ const RateClients = lazy(() => import('./pages/admin/RateClients'));
 const ManageReviews = lazy(() => import('./pages/admin/ManageReviews'));
 const GpsTracking = lazy(() => import('./pages/admin/GpsTracking'));
 const DeliverySettings = lazy(() => import('./pages/admin/DeliverySettings'));
+const Locations = lazy(() => import('./pages/admin/Locations'));
 const Appointments = lazy(() => import('./pages/admin/Appointments'));
 const ExpiringDocuments = lazy(() => import('./pages/admin/ExpiringDocuments'));
 const AdminAccount = lazy(() => import('./pages/admin/AdminAccount'));
@@ -190,6 +191,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={['admin']}>
                   <DeliverySettings />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/locations"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <Locations />
                 </ProtectedRoute>
               }
             />

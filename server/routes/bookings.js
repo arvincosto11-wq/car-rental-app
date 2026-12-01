@@ -34,6 +34,7 @@ import { handoverBlock, handoverBlockMessage } from '../utils/handoverGuard.js';
 import { money } from '../utils/money.js';
 import { selfDriveAgeProblem } from '../utils/renterAge.js';
 import { waiverProblem } from '../utils/damageWaiver.js';
+import { locationPoint } from '../utils/locations.js';
 
 const router = express.Router();
 
@@ -242,7 +243,10 @@ router.post('/', protect, async (req, res) => {
       });
     }
 
-    const car = await Car.findById(carId);
+    // The city comes with it. Delivery is measured from this vehicle's own
+    // pin and the tax is this city's, so the quote cannot be worked out
+    // without it — see utils/locations.js.
+    const car = await Car.findById(carId).populate('location');
     if (!car) return res.status(404).json({ message: 'Car not found' });
 
     if (!car.isAvailable) {
@@ -403,9 +407,16 @@ router.post('/', protect, async (req, res) => {
       bookingType: bookingType || 'with-driver',
       driverBirthDate: currentUser?.birthDate || null,
       damageWaiver: waiverAnswer,
+      location: car.location || null,
     });
     if (!quote.ok) {
-      return res.status(400).json({ reason: 'range', message: deliveryRefusal(quote.reason, settings) });
+      // Named from the vehicle's own city: telling somebody renting a
+      // Flagstaff car that we go 25 miles from Phoenix is both wrong and
+      // baffling.
+      return res.status(400).json({
+        reason: 'range',
+        message: deliveryRefusal(quote.reason, settings, locationPoint(car.location)),
+      });
     }
 
     // A label is the client's own words for where they are; it is shown
@@ -460,6 +471,10 @@ router.post('/', protect, async (req, res) => {
       pickupPlace: place(pickupPlace, pickupPoint, quote.pickup),
       returnPlace: place(returnPlace, returnPoint, quote.return),
       deliveryFee: quote.fee,
+      // Where it went out from, with the name beside the id so a receipt
+      // still reads correctly after the city is renamed or closed.
+      location: car.location?._id || null,
+      locationName: car.location?.name || '',
       youngDriverFee: computedYoungDriverFee,
       // The rates this receipt was worked out at, fixed now. Settings can
       // move afterwards; this booking's tax cannot.

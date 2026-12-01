@@ -86,6 +86,7 @@ const ManageCars = ({ view = 'active' }) => {
   const { toast, confirm } = useUIFeedback();
   const navigate = useNavigate();
   const [cars, setCars] = useState([]);
+  const [locations, setLocations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editingCar, setEditingCar] = useState(null);
   const [editForm, setEditForm] = useState({});
@@ -144,6 +145,11 @@ const ManageCars = ({ view = 'active' }) => {
     }
   };
   useEffect(() => { loadRuleCount(); }, []);
+  useEffect(() => {
+    api.get('/locations')
+      .then(({ data }) => setLocations(Array.isArray(data) ? data : []))
+      .catch(() => setLocations([]));
+  }, []);
 
   // The suggestion list closes the same way the ⋯ menu does. Its own
   // pointer events are stopped on the search wrapper, so picking one still
@@ -408,6 +414,10 @@ const ManageCars = ({ view = 'active' }) => {
       plateNumber: car.plateNumber || '',
       registrationExpiry: car.registrationExpiry ? car.registrationExpiry.split('T')[0] : '',
       insuranceExpiry: car.insuranceExpiry ? car.insuranceExpiry.split('T')[0] : '',
+      // The id, not the populated object: this field is what gets sent
+      // back, and sending the whole city would be sending the tax rates
+      // back with it.
+      location: car.location?._id || car.location || '',
       gpsDeviceId: car.gpsDeviceId || '',
       color: car.color || '',
       mileage: car.mileage ?? '',
@@ -1605,6 +1615,17 @@ const ManageCars = ({ view = 'active' }) => {
                     <label style={styles.label} htmlFor="mc-edit-ins-expiry">Insurance expiry</label>
                     <input id="mc-edit-ins-expiry" style={styles.input} type="date" value={editForm.insuranceExpiry}
                       onChange={(e) => setEditForm({...editForm, insuranceExpiry: e.target.value})} />
+                  </div>
+                  {/* Moving a vehicle to another city. There are no
+                      transfers in this system — this is somebody recording
+                      that the vehicle is physically somewhere else now.
+                      Bookings already made keep the fee they were quoted. */}
+                  <div style={styles.field}>
+                    <label style={styles.label} htmlFor="mc-edit-location">Kept in</label>
+                    <select id="mc-edit-location" style={styles.input} value={editForm.location || ''}
+                      onChange={(e) => setEditForm({...editForm, location: e.target.value})}>
+                      {locations.map((l) => <option key={l._id} value={l._id}>{l.name}</option>)}
+                    </select>
                   </div>
                   <div style={styles.field}>
                     <label style={styles.label} htmlFor="mc-edit-gps-device">GPS Tracker Device ID</label>

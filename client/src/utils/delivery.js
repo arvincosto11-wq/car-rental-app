@@ -94,12 +94,18 @@ export function deliverySettings(saved) {
 // A null point means "the default place", which is the base itself: no
 // distance, no fee, always allowed. That is the common case and it must
 // never be an error.
-export function legQuote(point, settings) {
+export function legQuote(point, settings, origin = null) {
   const s = deliverySettings(settings);
   if (!point) return { distance: 0, chargeable: 0, fee: 0, ok: true, atBase: true };
   if (!isPoint(point)) return { distance: 0, chargeable: 0, fee: 0, ok: false, atBase: false, reason: 'invalid' };
 
-  const straight = haversine(s.base, point);
+  // Measured from where THIS vehicle lives, not from the business's one
+  // pin. A Tucson car dropped off in Tucson is a two-mile drive; against
+  // the Phoenix pin it is a hundred and ten and would be refused outright.
+  // Null origin means the business-wide base, which is every quote made
+  // before locations existed — see utils/locations.js.
+  const from = isPoint(origin) ? origin : s.base;
+  const straight = haversine(from, point);
   const distance = Math.round(straight * s.roadFactor * 10) / 10;
   if (!s.enabled) return { distance, chargeable: 0, fee: 0, ok: false, atBase: false, reason: 'disabled' };
   if (distance > s.maxDistance) return { distance, chargeable: 0, fee: 0, ok: false, atBase: false, reason: 'too_far' };
@@ -118,9 +124,9 @@ export function legQuote(point, settings) {
 // separately because they are two separate trips: somebody delivering to
 // Mesa and collecting from Scottsdale drives both, and charging once would
 // be charging for the shorter of the two.
-export function deliveryQuote(pickupPoint, returnPoint, settings) {
-  const pickup = legQuote(pickupPoint, settings);
-  const ret = legQuote(returnPoint, settings);
+export function deliveryQuote(pickupPoint, returnPoint, settings, origin = null) {
+  const pickup = legQuote(pickupPoint, settings, origin);
+  const ret = legQuote(returnPoint, settings, origin);
   return {
     pickup,
     return: ret,
@@ -133,13 +139,17 @@ export function deliveryQuote(pickupPoint, returnPoint, settings) {
 // The sentence to show when a place can't be served. Said here so the
 // booking form, the server's rejection and the admin screen all give the
 // same reason.
-export function deliveryRefusal(reason, settings) {
+export function deliveryRefusal(reason, settings, origin = null) {
   const s = deliverySettings(settings);
+  // The place somebody is actually being turned away from. Saying "we go
+  // up to 25 miles from Phoenix" to somebody renting a Flagstaff vehicle
+  // is both wrong and confusing.
+  const place = (isPoint(origin) && origin.label) || s.base.label;
   if (reason === 'too_far') {
-    return `That's further than we deliver — we go up to ${formatDistance(s.maxDistance)} from ${s.base.label}. Please call us to arrange it.`;
+    return `That's further than we deliver — we go up to ${formatDistance(s.maxDistance)} from ${place}. Please call us to arrange it.`;
   }
   if (reason === 'disabled') {
-    return `We're only handing over at ${s.base.label} at the moment.`;
+    return `We're only handing over at ${place} at the moment.`;
   }
   if (reason === 'invalid') return 'Please pick a place on the map.';
   return '';

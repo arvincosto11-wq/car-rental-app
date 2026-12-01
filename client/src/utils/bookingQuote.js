@@ -22,6 +22,7 @@ import { money, roundMoney } from './money.js';
 import { youngDriverFee } from './renterAge.js';
 import { waiverFee } from './damageWaiver.js';
 import { taxOn } from './tax.js';
+import { locationPoint, taxFor } from './locations.js';
 import { formatDistance } from './distance.js';
 
 // A rental is paid for when it is booked.
@@ -59,6 +60,12 @@ export const quoteBooking = ({
   returnPoint = null,
   settings = null,
   longRentalRules = [],
+  // Where this vehicle lives. Two things turn on it: deliveries are
+  // measured from its pin, and its own tax rates win over the
+  // business-wide ones where it has them. Null is every quote made before
+  // locations existed, and falls back to the single base in Settings —
+  // see utils/locations.js.
+  location = null,
   // Who is driving, and how. Only self-drive by somebody between 21 and 24
   // carries a surcharge — see utils/renterAge.js.
   bookingType = 'with-driver',
@@ -84,7 +91,7 @@ export const quoteBooking = ({
   // The fee sits OUTSIDE the discount. A promo is the owner discounting
   // their own vehicle; it is not them paying for somebody's petrol to
   // Tabaco, and a percentage promo would quietly do exactly that.
-  const delivery = deliveryQuote(pickupPoint, returnPoint, settings);
+  const delivery = deliveryQuote(pickupPoint, returnPoint, settings, locationPoint(location));
 
   // Charged per day, like every rental company in the country quotes it,
   // and outside the discount: a promo is the owner discounting their own
@@ -106,7 +113,7 @@ export const quoteBooking = ({
   // the rental, the drive out, and the surcharge. A refundable hold is not
   // a sale and is never in here.
   const taxable = vehiclePrice + delivery.fee + youngDriver.amount + waiver.amount;
-  const tax = taxOn(taxable, settings);
+  const tax = taxOn(taxable, taxFor(location, settings));
 
   const totalPrice = roundMoney(taxable + tax.total);
 

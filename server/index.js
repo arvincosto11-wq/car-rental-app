@@ -14,6 +14,7 @@ import adminStatsRoutes from './routes/adminStats.js';
 import longRentalRoutes from './routes/longRental.js';
 import driverRoutes from './routes/drivers.js';
 import settingsRoutes from './routes/settings.js';
+import locationRoutes from './routes/locations.js';
 import appointmentRoutes from './routes/appointments.js';
 import payoutRoutes from './routes/payouts.js';
 import { normaliseEmail } from './middleware/email.js';
@@ -71,6 +72,7 @@ app.use('/api/admin', adminStatsRoutes);
 app.use('/api/long-rental-discounts', longRentalRoutes);
 app.use('/api/drivers', driverRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/locations', locationRoutes);
 app.use('/api/appointments', appointmentRoutes);
 app.use('/api/payouts', payoutRoutes);
 

@@ -54,7 +54,11 @@ const AddCar = () => {
     seats: '', description: '', plateNumber: '', color: '', mileage: '',
     registrationExpiry: '',
     insuranceExpiry: '',
+    // Which city it will be kept in. Blank is filled in by the server with
+    // the default location rather than refused — see routes/cars.js.
+    location: '',
   });
+  const [locations, setLocations] = useState([]);
   const [bookingTypes, setBookingTypes] = useState({ 'self-drive': true, 'with-driver': true });
   const [photos, setPhotos] = useState([]);
   const [photoPreviews, setPhotoPreviews] = useState([]);
@@ -82,6 +86,14 @@ const AddCar = () => {
       })
       .catch(() => setError('Could not load that appointment. You can still add the vehicle from Manage Cars.'));
   }, [appointmentId]);
+
+  // The cities. One city means no question to ask, so the field hides
+  // itself and the server files the vehicle there anyway.
+  useEffect(() => {
+    api.get('/locations')
+      .then(({ data }) => setLocations(Array.isArray(data) ? data : []))
+      .catch(() => setLocations([]));
+  }, []);
 
   const toggleCheck = (key) => setChecked(
     (prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]),
@@ -617,6 +629,19 @@ const AddCar = () => {
                   where the papers are. One of ours can have it entered here
                   or left for later, which is what Manage Cars has always
                   done. */}
+              {/* Where it lives. Shown for both kinds of vehicle: a
+                  consigned car sits in a city too, and the delivery
+                  quoted on it is measured from that city's pin. */}
+              {locations.length > 1 && (
+                <div style={s.field}>
+                  <label style={s.label} htmlFor="ac-location">Kept in</label>
+                  <select id="ac-location" style={s.input} value={form.location}
+                    onChange={(e) => setForm({ ...form, location: e.target.value })}>
+                    <option value="">{locations[0]?.name} (default)</option>
+                    {locations.map((l) => <option key={l._id} value={l._id}>{l.name}</option>)}
+                  </select>
+                </div>
+              )}
               {!appointmentId && (
                 <>
                   <div style={s.field}>

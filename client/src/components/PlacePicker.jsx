@@ -52,7 +52,7 @@ const Recenter = ({ point }) => {
 // The quote shown here is the client's copy of the rule. The server
 // recomputes it from the coordinates at booking time and its answer is the
 // one charged — see routes/bookings.js.
-const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) => {
+const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy, origin = null }) => {
   const [open, setOpen] = useState(!!value);
   const [query, setQuery] = useState('');
   // Results carry the query they belong to. Comparing the two is what says
@@ -60,8 +60,13 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) 
   // text changes — and a slow answer to an old query can never be shown
   // against a newer one.
   const [found, setFound] = useState({ q: '', list: [] });
-  const base = settings?.base;
-  const quote = legQuote(value, settings);
+  // Where this handover is measured from: the vehicle's own city, or the
+  // business-wide base for a vehicle that has none. The map centres on it,
+  // the grey marker is it, and every distance on this screen is from it —
+  // so a Tucson vehicle shows a Tucson map rather than a Phoenix one with
+  // a hundred-mile line drawn across it.
+  const base = origin || settings?.base;
+  const quote = legQuote(value, settings, origin);
   const gold = isDark ? GOLD_DARK : GOLD;
 
   // Typed, not pressed: people expect a list while they type. Debounced so
@@ -238,7 +243,7 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy }) 
                   <span style={s.fee}>{quote.fee > 0 ? `${money(quote.fee)}` : 'Free'}</span>
                 </div>
               ) : (
-                <div style={s.refusal} id={describedBy}>{deliveryRefusal(quote.reason, settings)}</div>
+                <div style={s.refusal} id={describedBy}>{deliveryRefusal(quote.reason, settings, origin)}</div>
               )}
             </>
           )}

@@ -1,6 +1,8 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import HomeIcon from './home/HomeIcons';
 import { BRAND, ACCENT } from '../brand';
+import api from '../api';
 
 // One footer, at the bottom of every page that shows one.
 //
@@ -23,6 +25,15 @@ const MUTED = '#8a8d91';
 
 const Footer = () => {
   const year = new Date().getFullYear();
+  // The cities, from the database rather than the brand file, so opening or
+  // closing one shows at the bottom of every page without a deploy. A
+  // failure here is not worth showing: the brand file's list stands in.
+  const [cities, setCities] = useState([]);
+  useEffect(() => {
+    api.get('/locations')
+      .then(({ data }) => setCities(Array.isArray(data) ? data.map((l) => l.name) : []))
+      .catch(() => setCities([]));
+  }, []);
 
   const s = {
     footer: { background: '#16120d', color: SOFT },
@@ -105,7 +116,11 @@ const Footer = () => {
             </a>
             <div style={s.contactRow}>
               <span style={s.iconGold}><HomeIcon name="pin" size={15} /></span>
-              {BRAND.locations.join(' · ')}
+              {/* The real cities, from the database, so closing one or
+                  opening another shows here without a deploy. The brand
+                  file's list is the fallback for the moment before the
+                  request lands, and for a visitor whose request fails. */}
+              {cities.length ? cities.join(' · ') : BRAND.locations.join(' · ')}
             </div>
             <div style={s.contactRow}>
               <span style={s.iconGold}><HomeIcon name="clock" size={15} /></span>
