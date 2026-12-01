@@ -93,6 +93,27 @@ const userSchema = new mongoose.Schema({
   // wiser until the real owner asks where their money went. They see what
   // we hold and are told to ring if it is wrong, the same way a licence
   // expiry is set by whoever had the card in their hand.
+  // Where a host's money is sent.
+  //
+  // DELIBERATELY NOT THE WHOLE ACCOUNT. A routing number and a full
+  // account number are all anybody needs to pull money out of a US bank
+  // account, and this system never sends a payment — admin does that in
+  // their own bank, where they already have the details. Holding them here
+  // would add nothing except a reason to steal this database. So we keep
+  // only enough to tell one account from another and to check the name
+  // before pressing send: the bank, the name on the account, and the last
+  // four digits.
+  payoutAccount: {
+    bankName: { type: String, default: '' },
+    accountName: { type: String, default: '' },
+    last4: { type: String, default: '', maxlength: 4 },
+  },
+
+  // The Philippine deployment's GCash details, left where they are.
+  //
+  // Nothing writes this any more and no screen offers it. It stays because
+  // the rows it belongs to are real history, and because deleting a field
+  // is how you find out six months later what it was for.
   gcash: {
     number: { type: String, default: '' },
     name: { type: String, default: '' },

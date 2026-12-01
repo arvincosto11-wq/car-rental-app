@@ -126,7 +126,7 @@ export default function run() {
 
   group('nothing comes back from a booking that never paid');
   check('never paid', refundAmountFor(paid({ payment: 'offline' }), 'vehicle_unavailable', now), 0);
-  check('abandoned at GCash', refundAmountFor(paid({ payment: 'awaiting_payment' }), 'vehicle_unavailable', now), 0);
+  check('abandoned at the checkout', refundAmountFor(paid({ payment: 'awaiting_payment' }), 'vehicle_unavailable', now), 0);
   check('paid nothing', refundAmountFor(paid({ amountPaid: 0 }), 'vehicle_unavailable', now), 0);
 
   group('a booking already underway is left alone');

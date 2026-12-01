@@ -730,7 +730,6 @@ const CarDetail = () => {
         // arrived from a browser is a request to be charged less.
         pickupPlace,
         returnPlace: effectiveReturnPlace,
-        paymentMethod: 'gcash',
       });
 
       const { data } = await api.post('/payments/card/checkout-session', { bookingId: res.data._id });
@@ -1289,7 +1288,7 @@ const CarDetail = () => {
               <p>The renter is liable for any damage to the vehicle during the rental period. {BRAND.name} reserves the right to charge for repairs.</p>
               <br/>
               <p><strong>7. Payment</strong></p>
-              <p>Your downpayment or full payment is collected online via GCash (through PayMongo) at the time of booking. If you chose the 20% downpayment option, the remaining balance must be settled in cash or GCash upon vehicle pickup.</p>
+              <p>The rental is paid in full by card at the time of booking, through our payment processor. At pickup we place a temporary hold on the same card for fuel and damage; it is released when the vehicle comes back as it left.</p>
               <br/>
               <p><strong>8. Late Returns</strong></p>
               <p>Late returns will be charged an additional fee equivalent to one day's rental rate per day of delay.</p>
@@ -2120,7 +2119,7 @@ const CarDetail = () => {
                         disabled={booking || !agreedToTerms || car.isAvailable === false}
                       >
                         <CardIcon />
-                        {booking ? 'Redirecting to GCash...' : `Continue to GCash — Pay ${money(amountToPay)}`}
+                        {booking ? 'Opening the payment page…' : `Continue to payment — ${money(amountToPay)}`}
                       </button>
                     </span>
                   </>

@@ -160,7 +160,7 @@ router.get('/income', protect, adminOnly, async (req, res) => {
       // it needs what a card shows: what kind of vehicle, what it rents for,
       // and whether it is on the platform at all.
       .select('brand model plateNumber category pricePerDay isAvailable owner archived')
-      .populate('owner', 'name email phone gcash')
+      .populate('owner', 'name email phone payoutAccount')
       .lean();
     if (!cars.length) return res.json([]);
 
@@ -214,10 +214,13 @@ router.get('/income', protect, adminOnly, async (req, res) => {
             phone: car.owner?.phone || '',
           },
           // Where their share is sent, so the admin recording a payment
-          // is not hunting through chat for the number.
-          gcash: {
-            number: car.owner?.gcash?.number || '',
-            name: car.owner?.gcash?.name || '',
+          // is not hunting through chat for the account. Only ever the
+          // bank, the name and the last four digits — see the field in
+          // models/User.js for why the rest is not held at all.
+          payoutAccount: {
+            bankName: car.owner?.payoutAccount?.bankName || '',
+            accountName: car.owner?.payoutAccount?.accountName || '',
+            last4: car.owner?.payoutAccount?.last4 || '',
           },
           rental: 0,
           ownerEarned: 0,

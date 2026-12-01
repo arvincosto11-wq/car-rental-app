@@ -116,7 +116,7 @@ export default function run() {
 
   group('what a bumped client pays to take a dearer vehicle');
   // Being bumped is something that happened to them; choosing to upgrade is
-  // not — so the difference is paid before the booking moves, by GCash.
+  // not — so the difference is paid before the booking moves, by card.
   const onDeposit = { payment: 'paid', amountPaid: 300, totalPrice: 1500 };
   const paidInFull = { payment: 'paid', amountPaid: 1500, totalPrice: 1500 };
 

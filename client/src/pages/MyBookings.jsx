@@ -145,7 +145,7 @@ const MyBookings = () => {
   // would make the output depend on exactly when the render happened. The
   // modal is never open long enough for the difference to matter.
   const [rescheduleOpenedAt, setRescheduleOpenedAt] = useState(0);
-  // Which booking came back from GCash, and how it went. Replaces the toast
+  // Which booking came back from the checkout, and how it went. Replaces the toast
   // that used to carry this — see BookingConfirmationModal.
   const [confirmation, setConfirmation] = useState(null);
   const [offerBusyId, setOfferBusyId] = useState('');
@@ -195,7 +195,7 @@ const MyBookings = () => {
     markReadByLinkPrefix('/my-bookings');
   }, [notifications]);
 
-  // Landed back here from the PayMongo GCash redirect — check the real
+  // Landed back here from the Stripe redirect — check the real
   // payment status right away instead of waiting on the webhook, then drop
   // the query params so a page refresh doesn't re-trigger this.
   // Asks the server what actually happened, rather than trusting the
@@ -357,7 +357,7 @@ const MyBookings = () => {
   }, [user, searchParams]);
 
   // A top-up can finish without the client ever landing back here — they
-  // close the GCash tab, or the redirect drops. Anything still marked as
+  // close the checkout tab, or the redirect drops. Anything still marked as
   // paying gets reconciled on the next visit instead, so money that was
   // taken can't sit unrecorded against a booking that never moved. The
   // seen-set stops it retrying in a loop when the answer doesn't change.
@@ -396,7 +396,7 @@ const MyBookings = () => {
       const { data } = await api.post('/payments/card/checkout-session', { bookingId });
       window.location.assign(data.checkoutUrl);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Could not start the GCash payment. Please try again.');
+      toast.error(err.response?.data?.message || 'Could not start the card payment. Please try again.');
       setRetryingPaymentId(null);
     }
   };

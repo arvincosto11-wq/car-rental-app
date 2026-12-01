@@ -220,7 +220,7 @@ const BeforeYouConfirm = ({
   const steps = [
     {
       key: 'now', when: 'Now', state: 'now', icon: ICON.pay,
-      title: `Pay ${money(amountNow)} by GCash`,
+      title: `Pay ${money(amountNow)} by card`,
       text: payingInFull
         ? `You pay the whole ${money(amountNow)} now. Nothing is due at pickup.`
         : `That reserves it. The other ${money(balance)} is paid at pickup.`,
@@ -354,10 +354,10 @@ const BeforeYouConfirm = ({
         </button>
         <button type="button" style={pay} onClick={onConfirm} disabled={busy}>
           {busy
-            ? 'Redirecting to GCash…'
+            ? 'Opening the payment page…'
             : failed
               ? (fix || 'Try again')
-              : `Continue to GCash — Pay ${money(amountNow)}`}
+              : `Continue to payment — ${money(amountNow)}`}
         </button>
       </div>
     </div>

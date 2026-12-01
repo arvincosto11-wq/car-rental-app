@@ -110,12 +110,12 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
 
   // Asked before the booking changes hands. Taking another vehicle closes
   // the offer, so the dates, the refund and the other vehicles all go with
-  // it — and an upgrade sends them to GCash for real money.
+  // it — and an upgrade sends them to the card checkout for real money.
   const takeVehicle = async (v, i) => {
     const upgrade = v.extraDue > 0;
     const ok = await confirm(
       upgrade
-        ? `Move this booking to the ${v.brand} ${v.model}? You'll be sent to GCash to pay ${money(v.extraDue)} now, `
+        ? `Move this booking to the ${v.brand} ${v.model}? You'll be asked to pay ${money(v.extraDue)} by card now, `
           + 'and nothing changes until that payment goes through.'
         : `Move this booking to the ${v.brand} ${v.model}, keeping your dates? This closes the other choices on this offer.`,
       { confirmLabel: upgrade ? `Pay ${money(v.extraDue)}` : 'Take this vehicle', cancelLabel: 'Go back' }
@@ -263,11 +263,11 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
             <strong>{money(priceCheck.newTotal)}</strong>.
             {priceCheck.payUpfront
               ? ` You have already paid this booking in full, so there is no balance at pickup for the
-                  ${money(priceCheck.extra)} to join. Settle it now by GCash, or bring it with you when
+                  ${money(priceCheck.extra)} to join. Settle it now by card, or bring it with you when
                   you collect the vehicle — whichever suits you. Paying now only moves your dates once the money
-                  lands, so backing out of GCash leaves everything exactly as it is.`
+                  lands, so closing the payment page leaves everything exactly as it is.`
               : ` The extra ${money(priceCheck.extra)} is added to what you bring at pickup — nothing
-                  more is taken from your GCash now.`}
+                  more is charged to your card now.`}
             {' '}If you would rather not, take the full refund instead.
           </p>
           <div style={s.checkRow}>
@@ -279,7 +279,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
                   disabled={busy}
                   onClick={() => decide('topup', priceCheck.payload)}
                 >
-                  Pay {money(priceCheck.extra)} now with GCash
+                  Pay {money(priceCheck.extra)} now by card
                 </button>
                 <button
                   type="button"
@@ -349,7 +349,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
                   <div style={s.optionDates}>{v.brand} {v.model}</div>
                   <div style={s.optionPrice}>
                     {v.extraDue > 0
-                      ? `${money(v.totalPrice)} — ${money(v.extraDue)} to pay now by GCash`
+                      ? `${money(v.totalPrice)} — ${money(v.extraDue)} to pay now by card`
                       : v.refundDifference > 0
                         ? `${money(v.totalPrice)} — ${money(v.refundDifference)} refunded to you`
                         : v.lowerBy > 0
@@ -363,9 +363,9 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
                   )}
                 </div>
               </div>
-              {/* A dearer vehicle goes straight to GCash rather than being
-                  offered and then refused: the booking only moves once the
-                  difference has landed. */}
+              {/* A dearer vehicle goes straight to the card checkout
+                  rather than being offered and then refused: the booking
+                  only moves once the difference has landed. */}
               <button
                 type="button"
                 style={s.takeBtn}

@@ -67,7 +67,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
       headline: 'Payment was not completed',
       blurb: 'You left the payment page before paying, so nothing was charged. Your booking is still saved and holds these '
         + 'dates for now.',
-      primary: `Pay ${money(dueNow)} with GCash`,
+      primary: `Pay ${money(dueNow)} by card`,
       secondary: 'Not now',
     },
   }[status] || {};

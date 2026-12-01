@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useUIFeedback } from '../context/UIFeedbackContext';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../theme';
-import { PAYOUT_METHODS, methodLabel, referenceRequired, payoutProblem } from '../utils/payouts';
+import { PAYOUT_METHODS, methodLabel, referenceLabel, referenceRequired, payoutProblem } from '../utils/payouts';
 import { TickIcon } from './adminConsignIcons';
 import api from '../api';
 import { money } from '../utils/money';
@@ -13,7 +13,7 @@ import { money } from '../utils/money';
 // save. The trouble with that shape is that it let somebody record a
 // payment they had not sent — every field was available from the first
 // moment, and the one step that matters happens outside the system, in
-// the admin's own GCash app.
+// the admin's own bank.
 //
 // So the three steps sit side by side and unlock in sequence. Picking
 // trips wakes the send panel; pressing "I've sent it" wakes the writing
@@ -61,7 +61,7 @@ const PayoutConsole = ({ rows, onPaid }) => {
   const owed = rows.filter((r) => r.owed > 0);
   const [ownerId, setOwnerId] = useState('');
   const [unticked, setUnticked] = useState(() => new Set());
-  const [method, setMethod] = useState('gcash');
+  const [method, setMethod] = useState('ach');
   const [sent, setSent] = useState(false);
   const [reference, setReference] = useState('');
   const [note, setNote] = useState('');
@@ -70,9 +70,9 @@ const PayoutConsole = ({ rows, onPaid }) => {
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(null);
 
-  const [gcashDraft, setGcashDraft] = useState({ number: '', name: '' });
-  const [editingGcash, setEditingGcash] = useState(false);
-  const [savingGcash, setSavingGcash] = useState(false);
+  const [accountDraft, setAccountDraft] = useState({ bankName: '', accountName: '', last4: '' });
+  const [editingAccount, setEditingAccount] = useState(false);
+  const [savingAccount, setSavingAccount] = useState(false);
 
   // Whoever is owed the most, unless somebody has been picked. The page is
   // sorted that way already, so the first row is the obvious one to open on.
@@ -82,13 +82,15 @@ const PayoutConsole = ({ rows, onPaid }) => {
   const total = picked.reduce((sum, t) => sum + t.amount, 0);
   const allOn = picked.length === payable.length && payable.length > 0;
 
-  const gcash = row?.gcash || { number: '', name: '' };
-  const needsGcash = method === 'gcash' && !gcash.number;
+  const account = row?.payoutAccount || { bankName: '', accountName: '', last4: '' };
+  // Only a direct deposit needs an account on file. A check is written to a
+  // name, and a cash handover needs nothing at all.
+  const needsAccount = method === 'ach' && !account.last4;
   const problem = payoutProblem({ method, reference, bookingIds: picked.map((t) => t.id) });
 
   const reset = () => {
     setUnticked(new Set());
-    setMethod('gcash');
+    setMethod('ach');
     setSent(false);
     setReference('');
     setNote('');
@@ -115,18 +117,18 @@ const PayoutConsole = ({ rows, onPaid }) => {
     setUnticked(allOn ? new Set(payable.map((t) => t.id)) : new Set());
   };
 
-  const saveGcash = async () => {
-    setSavingGcash(true);
+  const saveAccount = async () => {
+    setSavingAccount(true);
     try {
-      await api.put(`/payouts/details/${row.consignor.id}`, gcashDraft);
-      setEditingGcash(false);
-      // The number lives on the income rows, so the page has to refetch
+      await api.put(`/payouts/details/${row.consignor.id}`, accountDraft);
+      setEditingAccount(false);
+      // The account lives on the income rows, so the page has to refetch
       // for the send panel to show it.
-      onPaid('GCash details saved.');
+      onPaid('Deposit details saved.');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not save those details.');
     } finally {
-      setSavingGcash(false);
+      setSavingAccount(false);
     }
   };
 
@@ -321,28 +323,33 @@ const PayoutConsole = ({ rows, onPaid }) => {
     hint: { fontSize: '12px', color: text3, textWrap: 'pretty' },
 
     empty: { padding: '14px', borderRadius: '12px', background: inset, color: text2, fontSize: '13px', textWrap: 'pretty' },
-    gcashRow: { display: 'grid', gap: '8px' },
+    accountRow: { display: 'grid', gap: '8px' },
   };
 
   if (!rows.length) return null;
 
-  const sendDest = method === 'gcash'
-    ? (gcash.number || 'No GCash number on file')
+  const sendDest = method === 'ach'
+    ? (account.last4
+      ? `${account.bankName || 'Their bank'} ····${account.last4}`
+      : 'No deposit details on file')
     : row?.consignor.name;
-  const sendVerb = method === 'gcash'
-    ? 'Open your GCash app and send exactly'
-    : method === 'cash' ? 'Hand over exactly, in person' : 'Transfer exactly';
+  const sendVerb = method === 'ach'
+    ? 'Send a deposit from your bank for exactly'
+    : method === 'check' ? 'Write a check for exactly'
+      : 'Hand over exactly, in person';
   // An em dash rather than a full stop: plenty of account names are
   // written "Arvin C." and a sentence after one read "Arvin C.. Check".
-  const sendCheck = method === 'gcash'
-    ? (gcash.name ? `Registered to ${gcash.name} — check the name before you send.` : 'No account name on file. Check it with them before you send.')
-    : method === 'cash' ? 'Ask them to count it in front of you.'
-      : 'Use the bank details they gave you — we do not keep them on file.';
+  const sendCheck = method === 'ach'
+    ? (account.accountName
+      ? `In the name of ${account.accountName} — check it matches before you send.`
+      : 'No account name on file. Check it with them before you send.')
+    : method === 'check' ? 'Write it to the name on their account, and keep the check number.'
+      : 'Ask them to count it in front of you.';
 
   const hint = !picked.length
     ? 'Tick at least one trip.'
     : !sent ? 'Send the money first, then mark it as sent.'
-      : problem ? `Add the ${methodLabel(method)} reference to record it.`
+      : problem ? `Add the ${referenceLabel(method).toLowerCase()} to record it.`
         : `${row.consignor.name} sees this on their dashboard straight away.`;
 
   return (
@@ -458,40 +465,54 @@ const PayoutConsole = ({ rows, onPaid }) => {
             </div>
           </div>
 
-          {editingGcash ? (
-            <div style={s.gcashRow}>
+          {editingAccount ? (
+            <div style={s.accountRow}>
               <input
                 style={s.input}
-                value={gcashDraft.number}
-                placeholder="GCash number"
-                aria-label="GCash number"
-                onChange={(e) => setGcashDraft({ ...gcashDraft, number: e.target.value })}
+                value={accountDraft.bankName}
+                placeholder="Bank"
+                aria-label="Bank"
+                onChange={(e) => setAccountDraft({ ...accountDraft, bankName: e.target.value })}
               />
               <input
                 style={s.input}
-                value={gcashDraft.name}
-                placeholder="Name the account is registered to"
-                aria-label="GCash account name"
-                onChange={(e) => setGcashDraft({ ...gcashDraft, name: e.target.value })}
+                value={accountDraft.accountName}
+                placeholder="Name on the account"
+                aria-label="Name on the account"
+                onChange={(e) => setAccountDraft({ ...accountDraft, accountName: e.target.value })}
+              />
+              <input
+                style={s.input}
+                value={accountDraft.last4}
+                inputMode="numeric"
+                maxLength={4}
+                placeholder="Last 4 digits"
+                aria-label="Last four digits of the account number"
+                onChange={(e) => setAccountDraft({ ...accountDraft, last4: e.target.value.replace(/[^0-9]/g, '').slice(0, 4) })}
               />
               <div style={{ display: 'flex', gap: '8px' }}>
-                <button type="button" style={s.primary} disabled={savingGcash} onClick={saveGcash}>
-                  {savingGcash ? 'Saving…' : 'Save details'}
+                <button type="button" style={s.primary} disabled={savingAccount} onClick={saveAccount}>
+                  {savingAccount ? 'Saving…' : 'Save details'}
                 </button>
-                <button type="button" style={s.ghost} onClick={() => setEditingGcash(false)}>Cancel</button>
+                <button type="button" style={s.ghost} onClick={() => setEditingAccount(false)}>Cancel</button>
               </div>
+              {/* The whole account number is deliberately not asked for.
+                  This system never sends the payment — admin does, in
+                  their own bank, where they already have the number.
+                  Holding it here would add nothing but a reason to steal
+                  this database. */}
               <span style={s.hint}>
-                Take these from the owner, not from a message — this is the field that decides
-                where their money goes.
+                Take these from the host, not from a message — this is what decides where their
+                money goes. Only the last four digits: never type the whole account number.
               </span>
             </div>
-          ) : needsGcash ? (
+          ) : needsAccount ? (
             <button
               type="button"
               style={s.primary}
-              onClick={() => { setGcashDraft(gcash); setEditingGcash(true); }}
+              onClick={() => { setAccountDraft(account); setEditingAccount(true); }}
             >
-              Add their GCash details
+              Add their deposit details
             </button>
           ) : sent ? (
             <div style={s.sentLine}>
@@ -504,13 +525,13 @@ const PayoutConsole = ({ rows, onPaid }) => {
               <button type="button" style={s.primary} onClick={() => { setSent(true); setDone(null); }}>
                 I&rsquo;ve sent it
               </button>
-              {method === 'gcash' && (
+              {method === 'ach' && (
                 <button
                   type="button"
                   style={s.ghost}
-                  onClick={() => { setGcashDraft(gcash); setEditingGcash(true); }}
+                  onClick={() => { setAccountDraft(account); setEditingAccount(true); }}
                 >
-                  Change their GCash details
+                  Change their deposit details
                 </button>
               )}
             </>
@@ -530,15 +551,18 @@ const PayoutConsole = ({ rows, onPaid }) => {
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {/* Asked for in the words of the thing being asked about.
+                  A check has a check number and nobody calls it a
+                  reference. */}
               <label style={s.label} htmlFor="payout-ref">
-                {methodLabel(method)} reference number
+                {referenceLabel(method)}
                 {referenceRequired(method) ? '' : ' (optional)'}
               </label>
               <input
                 id="payout-ref"
                 style={s.input}
                 value={reference}
-                placeholder="e.g. 0031 7720 1194"
+                placeholder={method === 'check' ? 'e.g. 1042' : 'e.g. 021000021-4471'}
                 onChange={(e) => setReference(e.target.value)}
               />
             </div>

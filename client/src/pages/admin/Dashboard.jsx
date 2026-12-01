@@ -484,7 +484,7 @@ const Dashboard = () => {
 
   // ── money ───────────────────────────────────────────────────────────
   const takings = today?.money || {
-    dueAtCollection: { rows: [], total: 0 }, charges: { rows: [], total: 0 }, gcash: { rows: [], total: 0 },
+    dueAtCollection: { rows: [], total: 0 }, charges: { rows: [], total: 0 }, awaitingPayment: { rows: [], total: 0 },
   };
   const moneyBlocks = [
     {
@@ -500,10 +500,15 @@ const Dashboard = () => {
       note: 'Late fees are one day\'s rental per day late.',
     },
     {
-      label: 'GCash to confirm',
-      ...takings.gcash,
+      label: 'Card payments to confirm',
+      // awaitingPayment, which is what the server has always called it.
+      // This block read takings.gcash, a key the server never sent, so
+      // once the real figures arrived it was spreading undefined — and
+      // block.rows.length below is not guarded, which takes the whole
+      // dashboard down with it.
+      ...takings.awaitingPayment,
       sub: (r) => `Deposit · ${r.vehicle}`,
-      note: 'Paid through GCash and not yet confirmed at our end.',
+      note: 'Paid by card and not yet confirmed at our end.',
     },
   ];
 
@@ -694,10 +699,13 @@ const Dashboard = () => {
                 <div key={block.label} style={s.moneyBlock}>
                   <div style={s.moneyLabel}>{block.label}</div>
                   <div style={s.moneyNum}>{money(block.total)}</div>
+                  {/* Guarded, because the shape of this comes from the
+                      server and a missing key should not be able to take
+                      a whole page down. */}
                   <div style={s.moneyCount}>
-                    {block.rows.length === 0 ? 'Nothing outstanding' : `${block.rows.length} ${block.rows.length === 1 ? 'booking' : 'bookings'}`}
+                    {(block.rows || []).length === 0 ? 'Nothing outstanding' : `${block.rows.length} ${block.rows.length === 1 ? 'booking' : 'bookings'}`}
                   </div>
-                  {block.rows.slice(0, 3).map((r) => (
+                  {(block.rows || []).slice(0, 3).map((r) => (
                     <div key={`${r.id}-${r.kind || ''}`} style={s.moneyRow}>
                       <span style={s.moneyRowMain}>
                         <span style={s.moneyRowTop}>{r.kind ? `${r.kind} · ${r.vehicle}` : r.client}</span>
@@ -706,7 +714,7 @@ const Dashboard = () => {
                       <span style={s.moneyRowAmount}>{money(r.amount)}</span>
                     </div>
                   ))}
-                  {block.rows.length > 3 && (
+                  {(block.rows || []).length > 3 && (
                     <Link to="/admin/manage-bookings" style={s.moreLink}>+{block.rows.length - 3} more →</Link>
                   )}
                   <p style={s.moneyNote}>{block.note}</p>

@@ -38,7 +38,7 @@ const HOUR = 1000 * 60 * 60;
 const MAX_SHIFT_DAYS = 21;
 const MAX_OPTIONS = 3;
 // How long a started top-up payment holds off the expiry sweep. Long enough
-// to finish paying on GCash, short enough that an abandoned one still
+// to finish paying by card, short enough that an abandoned one still
 // refunds itself rather than sitting on a client's money indefinitely.
 const TOP_UP_GRACE_MINUTES = 30;
 
@@ -134,7 +134,7 @@ async function priceOptions(car, booking, ranges) {
 // more: the same-price and cheaper vehicles are offered first and cost them
 // nothing. A dearer one is offered too, because being bumped onto a scooter
 // when they wanted a car is a poor answer when the Corolla is sitting free
-// — but it is theirs to choose and theirs to pay for, by GCash, before the
+// — but it is theirs to choose and theirs to pay for, by card, before the
 // booking moves. Being bumped is something that happened to them; choosing
 // to upgrade is not.
 export async function alternativeVehicles(booking, { limit = 3 } = {}) {
@@ -291,7 +291,7 @@ async function applyOption(booking, option, { confirmPrice = false, paidUpfront 
     // and confirming the figure is the whole of it.
     //
     // One who has already settled has no balance for it to join, so they
-    // are asked how they would rather handle it: pay now by GCash, which
+    // are asked how they would rather handle it: pay now by card, which
     // arrives here as paidUpfront once the money has actually landed, or
     // bring it at pickup, which arrives as payAtPickup and simply opens a
     // balance on a booking that had none. Either is an explicit answer —
@@ -430,14 +430,14 @@ async function acceptVehicleOffer(booking, index) {
   }
 
   // A dearer vehicle is theirs once the difference is in, and not before.
-  // The client is sent to GCash by startTopUp; this is the guard that stops
+  // The client is sent to the card checkout by startTopUp; this is the guard that stops
   // the swap happening any other way.
   if (choice.extraDue > 0) {
     return {
       ok: false,
       needsTopUp: true,
       extraDue: choice.extraDue,
-      message: `That vehicle costs more than your booking. Pay ${money(choice.extraDue)} by GCash to take it.`,
+      message: `That vehicle costs more than your booking. Pay ${money(choice.extraDue)} by card to take it.`,
     };
   }
 
@@ -516,9 +516,9 @@ async function acceptVehicleOffer(booking, index) {
 
 // The client had already settled this booking in full, and the dates they
 // want cost more. There is no pickup balance for the difference to join, so
-// it is collected first: this hands back a GCash checkout and parks the
+// it is collected first: this hands back a card checkout and parks the
 // chosen dates on the booking. They do not move until confirmTopUp sees the
-// payment land, so backing out of GCash changes nothing.
+// payment land, so backing out of the checkout changes nothing.
 export async function startTopUp(booking, choice) {
   // A vehicle upgrade rather than dates that cost more. Same machinery —
   // money first, booking afterwards — but what is parked on the booking is
@@ -556,7 +556,7 @@ export async function startTopUp(booking, choice) {
 
 // The same as above for a dearer replacement vehicle. Nothing about the
 // booking moves until confirmTopUp sees the money land, so backing out of
-// GCash leaves them exactly where they were, with the offer still open.
+// Closing the checkout leaves them exactly where they were, with the offer still open.
 async function startVehicleTopUp(booking, index) {
   const choice = booking.adjustOffer?.vehicleOptions?.[index];
   if (!choice) return { ok: false, message: 'That vehicle is no longer available. Please refresh and try again.' };
@@ -643,13 +643,13 @@ async function applyVehicleTopUp(booking, option) {
   await notifyAdmins(
     'A client upgraded to another vehicle',
     `${to ? `${to.brand} ${to.model}` : 'Another vehicle'} now covers a booking that was on `
-      + `${from ? `${from.brand} ${from.model}` : 'a vehicle taken off the road'}. The difference was paid by GCash.`,
+      + `${from ? `${from.brand} ${from.model}` : 'a vehicle taken off the road'}. The difference was paid by card.`,
     '/admin/manage-bookings'
   );
   return { ok: true, booking };
 }
 
-// Back from GCash. PayMongo is asked what actually happened rather than the
+// Back from the checkout. Stripe is asked what actually happened rather than the
 // redirect being trusted — someone can land on the success URL having
 // abandoned the payment.
 export async function confirmTopUp(booking) {
@@ -736,7 +736,7 @@ export async function expireAdjustOffers() {
     });
     for (const booking of due) {
       // Someone mid-payment for new dates is not ignoring us. Refunding them
-      // while GCash is open would take the booking out from under a client
+      // while the checkout is open would take the booking out from under a client
       // who is in the middle of keeping it.
       const startedAt = booking.adjustOffer?.topUp?.startedAt;
       if (startedAt && Date.now() - new Date(startedAt).getTime() < TOP_UP_GRACE_MINUTES * 60 * 1000) continue;

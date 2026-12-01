@@ -1,7 +1,9 @@
 import { suite, group, check, checkRefused } from './harness.mjs';
 import {
   PAYOUT_METHODS,
+  isPayoutMethod,
   methodLabel,
+  referenceLabel,
   referenceRequired,
   cleanReference,
   isPayable,
@@ -132,22 +134,41 @@ export default function run() {
     payoutProblem({ method: 'bitcoin', bookingIds: ['t1'] }), 'how the money was sent');
   checkRefused('no trips is refused',
     payoutProblem({ method: 'cash', bookingIds: [] }), 'at least one trip');
-  checkRefused('GCash without a reference is refused',
-    payoutProblem({ method: 'gcash', bookingIds: ['t1'] }), 'reference');
-  checkRefused('and whitespace is not a reference',
-    payoutProblem({ method: 'gcash', reference: '   ', bookingIds: ['t1'] }), 'reference');
-  check('GCash with one is allowed',
-    payoutProblem({ method: 'gcash', reference: '0031 7720 1194', bookingIds: ['t1'] }), '');
+  checkRefused('a deposit without a trace number is refused',
+    payoutProblem({ method: 'ach', bookingIds: ['t1'] }), 'trace');
+  checkRefused('and whitespace is not a trace number',
+    payoutProblem({ method: 'ach', reference: '   ', bookingIds: ['t1'] }), 'trace');
+  check('a deposit with one is allowed',
+    payoutProblem({ method: 'ach', reference: '021000021-4471', bookingIds: ['t1'] }), '');
+  checkRefused('a check without its number is refused',
+    payoutProblem({ method: 'check', bookingIds: ['t1'] }), 'check number');
+  check('a check with its number is allowed',
+    payoutProblem({ method: 'check', reference: '1042', bookingIds: ['t1'] }), '');
   check('cash needs no reference',
     payoutProblem({ method: 'cash', bookingIds: ['t1'] }), '');
-  check('nor does a bank transfer',
-    payoutProblem({ method: 'bank', bookingIds: ['t1'] }), '');
 
-  check('only GCash insists on one', referenceRequired('gcash'), true);
+  // The two methods this deployment used before it moved to the United
+  // States. Their rows still have to read correctly, and a void has to be
+  // able to re-save one — but neither may be chosen for a new payment.
+  checkRefused('a legacy method cannot be used for a new payment',
+    payoutProblem({ method: 'gcash', reference: '0031 7720 1194', bookingIds: ['t1'] }),
+    'how the money was sent');
+  check('but the model still accepts it', isPayoutMethod('gcash'), true);
+  check('and it is still labelled', methodLabel('gcash'), 'GCash');
+  check('as is the old bank transfer', methodLabel('bank'), 'Bank transfer');
+  check('an invented one is neither', isPayoutMethod('bitcoin'), false);
+
+  check('a deposit insists on a reference', referenceRequired('ach'), true);
+  check('so does a check', referenceRequired('check'), true);
   check('cash does not', referenceRequired('cash'), false);
-  check('the three ways money travels', PAYOUT_METHODS.join(), 'gcash,cash,bank');
-  check('GCash is written the way the app writes it', methodLabel('gcash'), 'GCash');
-  check('and an unknown method says so rather than guessing', methodLabel('cheque'), 'Unknown');
+  check('the three ways money travels', PAYOUT_METHODS.join(), 'ach,check,cash');
+  // Asked for in the words of the thing being asked about: a check has a
+  // check number and nobody calls it a reference.
+  check('a deposit asks for a trace number',
+    referenceLabel('ach'), 'Trace or confirmation number');
+  check('a check asks for a check number', referenceLabel('check'), 'Check number');
+  check('a deposit is written the way a bank writes it', methodLabel('ach'), 'Direct deposit');
+  check('and an unknown method says so rather than guessing', methodLabel('wire'), 'Unknown');
   check('a reference keeps its grouping but loses the slop',
     cleanReference('  0031   7720 1194  '), '0031 7720 1194');
   check('and a missing one is empty, not "undefined"', cleanReference(undefined), '');

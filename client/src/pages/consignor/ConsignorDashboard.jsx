@@ -60,7 +60,7 @@ const groupByMonth = (list) => {
 };
 
 const formatPayment = (payment) => {
-  if (payment === 'awaiting_payment') return 'GCash pending';
+  if (payment === 'awaiting_payment') return 'Card payment pending';
   if (payment === 'paid') return 'Paid';
   return 'Unpaid';
 };

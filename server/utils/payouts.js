@@ -1,19 +1,19 @@
-// Paying a vehicle's owner what they have earned.
+// Paying a vehicle's host what they have earned.
 //
-// The system does not move the money. There is no way for it to: sending
-// pesos to somebody else's GCash needs a licensed disbursement facility the
-// business would have to be approved for, and a refund — the one payment we
-// do send automatically — only works because it travels back down a payment
-// somebody already made to us. A consignor never paid us anything, so there
-// is nothing to reverse.
+// The system does not move the money. There is no way for it to: putting
+// money into somebody else's bank account needs a licensed disbursement
+// facility the business would have to be approved for, and a refund — the
+// one payment we do send automatically — only works because it travels
+// back down a payment somebody already made to us. A host never paid us
+// anything, so there is nothing to reverse.
 //
-// So this is a ledger, not a payment rail. Admin sends the money in their
-// own GCash app and then writes down what they sent. Four things make a
+// So this is a ledger, not a payment rail. Admin sends the money from
+// their own bank and then writes down what they sent. Four things make a
 // written-down payment hold up:
 //
-//   the GCash reference number, which both sides can look up afterwards;
-//   the receipt screenshot, kept privately like every other document here;
-//   the owner seeing it the moment it is recorded, and confirming receipt;
+//   the trace or check number, which both sides can look up afterwards;
+//   the receipt, kept privately like every other document here;
+//   the host seeing it the moment it is recorded, and confirming receipt;
 //   and a void that leaves a reason behind rather than deleting the row.
 //
 // WHAT IS PAYABLE. A finished trip, and nothing else. A booking is earned
@@ -25,26 +25,51 @@
 // questions on purpose, and the pages say both.
 //
 // This file has no imports so the client keeps an identical copy (see
-// client/src/utils/payouts.js). The admin page, the owner's dashboard and
-// the server all have to reach the same peso.
+// client/src/utils/payouts.js). The admin page, the host's dashboard and
+// the server all have to reach the same cent.
 
-// How the money actually travelled. GCash is the normal one; cash is for
-// an owner paid at the counter, which happens and must not go unrecorded;
-// a bank transfer is rarer but real.
-export const PAYOUT_METHODS = ['gcash', 'cash', 'bank'];
+// How the money actually travelled.
+//
+// A direct deposit is the normal one — an ACH transfer into the host's
+// bank, which is how everybody in the country is paid. A check is still
+// ordinary in American business and is the one a small operator reaches
+// for when they do not want to hold bank details at all. Cash is for a
+// host paid at the counter, which happens and must not go unrecorded.
+export const PAYOUT_METHODS = ['ach', 'check', 'cash'];
+
+// What this deployment used before it moved to the United States.
+//
+// Not offered for a new payment, and still labelled, because the payments
+// already recorded this way are real and their rows have to keep reading
+// correctly. Deleting the words would turn history into 'Unknown'.
+export const LEGACY_PAYOUT_METHODS = ['gcash', 'bank'];
+
+export const isPayoutMethod = (method) => PAYOUT_METHODS.includes(method)
+  || LEGACY_PAYOUT_METHODS.includes(method);
 
 export const methodLabel = (method) => (
-  method === 'gcash' ? 'GCash'
-    : method === 'cash' ? 'Cash'
-      : method === 'bank' ? 'Bank transfer'
-        : 'Unknown'
+  method === 'ach' ? 'Direct deposit'
+    : method === 'check' ? 'Check'
+      : method === 'cash' ? 'Cash'
+        : method === 'gcash' ? 'GCash'
+          : method === 'bank' ? 'Bank transfer'
+            : 'Unknown'
 );
 
-// Only a GCash transfer is refused without one. Every GCash send produces a
-// reference, it costs nothing to copy across, and it is the single piece of
-// evidence that settles an argument months later. A bank transfer has one
-// too but it is not always to hand, and cash has none by definition.
-export const referenceRequired = (method) => method === 'gcash';
+// A deposit and a check are both refused without one. An ACH transfer
+// produces a trace number, a check has a number printed on it, and either
+// is the single piece of evidence that settles an argument months later.
+// Cash has none by definition.
+export const referenceRequired = (method) => method === 'ach' || method === 'check';
+
+// What to ask for, in the words of the thing being asked about. "Reference
+// number" is bank jargon; a check has a check number and nobody calls it
+// anything else.
+export const referenceLabel = (method) => (
+  method === 'ach' ? 'Trace or confirmation number'
+    : method === 'check' ? 'Check number'
+      : 'Reference'
+);
 
 export const cleanReference = (value) => String(value ?? '').trim().replace(/\s+/g, ' ');
 
@@ -125,6 +150,8 @@ export const owedSummary = ({ bookings = [], share, paidIds = new Set() }) => {
 // from the trips being settled, because an amount posted by a browser is a
 // claim about money and the trips are the record of it.
 export const payoutProblem = ({ method, reference, bookingIds = [] } = {}) => {
+  // Only the methods on offer. A legacy one arriving in a new payment is
+  // a stale browser or a tampered request, not a choice somebody made.
   if (!PAYOUT_METHODS.includes(method)) {
     return 'Say how the money was sent.';
   }
@@ -132,7 +159,7 @@ export const payoutProblem = ({ method, reference, bookingIds = [] } = {}) => {
     return 'Choose at least one trip this payment settles.';
   }
   if (referenceRequired(method) && !cleanReference(reference)) {
-    return 'Enter the GCash reference number — it is the proof the money moved.';
+    return `Enter the ${referenceLabel(method).toLowerCase()} — it is the proof the money moved.`;
   }
   return '';
 };

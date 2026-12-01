@@ -47,7 +47,7 @@ const MAX_LOOKAHEAD_DAYS = 120;
 
 // Why this booking can't be made longer, or null when it can. Lives here
 // rather than in the route because confirmExtension has to ask the same
-// question again when the client comes back from GCash — a booking can be
+// question again when the client comes back from the checkout — a booking can be
 // cancelled, completed or rescheduled in the minutes somebody spends at a
 // payment page, and the answer that let them start is no longer the answer.
 export const extendBlocker = (booking, now = new Date()) => {
@@ -261,7 +261,7 @@ export async function quoteExtension(booking, newEndYmd, now = new Date()) {
   };
 }
 
-// Hands back a GCash checkout and parks the extension on the booking. The
+// Hands back a card checkout and parks the extension on the booking. The
 // dates do not move until confirmExtension sees the payment land, so
 // backing out on PayMongo's page costs the client nothing.
 export async function startExtension(booking, newEndYmd, mode = 'full') {
@@ -309,7 +309,7 @@ const clearPending = (booking) => {
   };
 };
 
-// Back from GCash. PayMongo is asked what really happened rather than the
+// Back from the checkout. Stripe is asked what really happened rather than the
 // redirect being trusted — somebody can land on the success URL having
 // abandoned the payment.
 export async function confirmExtension(booking) {
@@ -336,7 +336,7 @@ export async function confirmExtension(booking) {
     return { ok: true, booking };
   }
 
-  // The booking closed while they were at GCash. Admin can mark a trip
+  // The booking closed while they were at the checkout. Admin can mark a trip
   // returned or cancel it at any moment, and none of that reaches the
   // client standing at a payment page. Without this the money lands and the
   // days get added to a booking that is already over, which is a trip that

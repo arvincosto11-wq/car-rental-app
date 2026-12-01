@@ -72,7 +72,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
     const problem = payoutProblem({ method, reference, bookingIds });
     if (problem) return res.status(400).json({ message: problem });
 
-    const consignor = await User.findById(consignorId).select('name role gcash');
+    const consignor = await User.findById(consignorId).select('name role payoutAccount');
     if (!consignor || consignor.role !== 'consignor') {
       return res.status(400).json({ message: 'That owner no longer has a consignor account.' });
     }
@@ -208,30 +208,38 @@ router.put('/:id/confirm', protect, consignorOnly, async (req, res) => {
   }
 });
 
-// Where an owner's money is sent.
+// Where a host's money is sent.
 //
-// Admin writes it, not the owner — see the comment on the field in
-// models/User.js. Stored as typed apart from trimming: GCash numbers get
-// written with and without spaces and neither is wrong.
+// Admin writes it, not the host — see the comment on the field in
+// models/User.js. And only three things are written: the bank, the name on
+// the account, and the last four digits. The routing and account numbers
+// are deliberately never asked for, because this system does not send the
+// payment and holding them would only make the database worth stealing.
 router.put('/details/:consignorId', protect, adminOnly, async (req, res) => {
   try {
-    const { number, name } = req.body;
-    const consignor = await User.findById(req.params.consignorId).select('name role gcash');
+    const { bankName, accountName, last4 } = req.body;
+    const consignor = await User.findById(req.params.consignorId).select('name role payoutAccount');
     if (!consignor || consignor.role !== 'consignor') {
-      return res.status(404).json({ message: 'No consignor with that account.' });
+      return res.status(404).json({ message: 'No host with that account.' });
     }
 
-    const digits = String(number ?? '').replace(/\D/g, '');
-    if (digits && digits.length < 10) {
-      return res.status(400).json({ message: 'That does not look like a mobile number.' });
+    // Four digits or nothing. Anything longer is somebody pasting the whole
+    // account number into the box, which is exactly what this field exists
+    // to avoid holding — so it is refused rather than quietly truncated.
+    const digits = String(last4 ?? '').replace(/\D/g, '');
+    if (digits && digits.length !== 4) {
+      return res.status(400).json({
+        message: 'Enter only the last four digits of the account — never the whole number.',
+      });
     }
 
-    consignor.gcash = {
-      number: String(number ?? '').trim(),
-      name: String(name ?? '').trim(),
+    consignor.payoutAccount = {
+      bankName: String(bankName ?? '').trim().slice(0, 80),
+      accountName: String(accountName ?? '').trim().slice(0, 80),
+      last4: digits,
     };
     await consignor.save();
-    res.json({ gcash: consignor.gcash });
+    res.json({ payoutAccount: consignor.payoutAccount });
   } catch (err) {
     fail(res, err);
   }

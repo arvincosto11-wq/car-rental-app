@@ -18,15 +18,19 @@ const payoutSchema = new mongoose.Schema({
   // trips are the record of it.
   amount: { type: Number, required: true },
 
-  method: { type: String, enum: ['gcash', 'cash', 'bank'], required: true },
+  // Including the two this deployment used before it moved to the United
+  // States. Payments already recorded that way are real, and a row that
+  // cannot be re-saved is a row that cannot be voided — see
+  // LEGACY_PAYOUT_METHODS in utils/payouts.js.
+  method: { type: String, enum: ['ach', 'check', 'cash', 'gcash', 'bank'], required: true },
 
-  // The GCash or bank reference. Required for GCash (see payoutProblem),
+  // The ACH trace number or the check number. Required for both (see payoutProblem),
   // empty for cash, which has no such thing.
   reference: { type: String, default: '' },
 
   note: { type: String, default: '' },
 
-  // The GCash confirmation screenshot, optional. Signed-link only, like
+  // The receipt for the payment, optional. Signed-link only, like
   // every other document in the system — see the ImageKit routes.
   receipt: {
     url: { type: String, default: '' },

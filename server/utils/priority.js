@@ -93,7 +93,7 @@ const moneyWasTaken = (booking) => (
 
 // A refund the office said yes to and the client never received.
 //
-// Approving a refund tries to send it back through GCash straight away,
+// Approving a refund tries to send it back to the card straight away,
 // and a success writes stripeRefundId onto the booking. A failure wrote
 // nothing at all: one notification went out and the booking carried on
 // saying "approved", indistinguishable from the ones that worked. Miss

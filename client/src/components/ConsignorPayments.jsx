@@ -11,7 +11,7 @@ import { money } from '../utils/money';
 //
 // The other half of the admin ledger. Until this existed an owner could
 // see what their vehicles had earned and had no way at all to check it
-// against what had actually reached their GCash — which made the earnings
+// against what had actually reached their bank — which made the earnings
 // figure something to take on trust rather than something to agree with.
 //
 // Confirming receipt is the point of the screen. Admin's record says the
@@ -179,7 +179,7 @@ const ConsignorPayments = ({ bookings }) => {
       <p style={s.explain}>
         A trip is paid once it has finished and your vehicle is back — a booking that has not
         travelled yet can still be cancelled, so it is shown as coming rather than owed. Payments
-        are sent to your GCash by hand and recorded here. If one is marked sent and never reached
+        are sent to your bank by hand and recorded here. If one is marked sent and never reached
         you, say so before confirming it.
       </p>
 
@@ -193,7 +193,7 @@ const ConsignorPayments = ({ bookings }) => {
         ) : payouts.length === 0 ? (
           <p style={s.empty}>
             No payment has been recorded yet. Each one appears here with the reference number, so
-            you can check it against your own GCash.
+            you can check it against your own bank statement.
           </p>
         ) : payouts.map((p, i) => {
           const dead = p.status === 'void';

@@ -232,7 +232,7 @@ export async function cancelBookingWithRefund(booking, { reason, cause = 'unfore
   booking.cancelReason = reason;
   booking.cancelNote = clientNote;
   // Never actually paid — nothing to refund, and it shouldn't keep showing
-  // as "GCash Pending" once the booking is dead.
+  // as "card payment pending" once the booking is dead.
   if (booking.payment === 'awaiting_payment') booking.payment = 'offline';
 
   if (amount > 0) {

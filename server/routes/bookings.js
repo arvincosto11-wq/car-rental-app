@@ -214,7 +214,7 @@ async function findConflict(carId, start, end, statuses = ['confirmed'], exclude
 // Create booking
 router.post('/', protect, async (req, res) => {
     try {
-    const { carId, startDate, endDate, bookingType, paymentMethod, pickupPlace, returnPlace } = req.body;
+    const { carId, startDate, endDate, bookingType, pickupPlace, returnPlace } = req.body;
 
     const currentUser = await User.findById(req.user.id);
     if (currentUser?.isBlocked) {
@@ -496,7 +496,15 @@ router.post('/', protect, async (req, res) => {
         amount: waiver.amount,
         decidedAt: waiver.offered ? new Date() : null,
       },
-      payment: paymentMethod === 'card' ? 'awaiting_payment' : 'offline'
+      // Every booking made here is on its way to the card checkout: the
+      // rental is paid in full when it is booked, and there is no other
+      // way to make one. The browser used to say which method, which was
+      // a leftover from the Philippine deployment — it still sent 'gcash',
+      // nothing matched 'card', and so every new booking was written down
+      // as 'offline', meaning money already in hand. The checkout request
+      // that follows a second later corrected it, and if that request
+      // failed the booking sat there looking paid.
+      payment: 'awaiting_payment',
     });
 
     // Admin isn't notified yet here — Manage Bookings only shows paid

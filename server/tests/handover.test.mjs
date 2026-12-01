@@ -43,7 +43,7 @@ export default function run() {
 
   group('a booking that closed while the client was paying takes nothing more');
   // Admin can complete or cancel a trip at any moment, and none of that
-  // reaches somebody standing at a GCash page. The rule that let them start
+  // reaches somebody standing at a payment page. The rule that let them start
   // has to be asked again when they come back — otherwise the money lands
   // and the extra days get added to a trip that is already over.
   const live = {

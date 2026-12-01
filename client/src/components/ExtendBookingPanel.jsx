@@ -412,7 +412,7 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
           onClick={pay}
           disabled={busy || !quote || quote.forDate !== newEnd}
         >
-          {busy ? 'Opening GCash…' : (quote && quote.forDate === newEnd) ? `Pay ${money(due?.dueNow)} with GCash` : 'Pick a day'}
+          {busy ? 'Opening the payment page…' : (quote && quote.forDate === newEnd) ? `Pay ${money(due?.dueNow)} by card` : 'Pick a day'}
         </button>
       </div>
     </div>

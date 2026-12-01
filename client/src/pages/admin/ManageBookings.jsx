@@ -366,7 +366,7 @@ const ManageBookings = () => {
 
   const handleCollectLateFee = async (booking) => {
     const ok = await confirm(
-      `Confirm you have received the ${money(booking.lateFee.amount)} late fee from this client, in cash or by GCash. `
+      `Confirm you have received the ${money(booking.lateFee.amount)} late fee from this client, in cash or by card at the counter. `
       + `It covers ${booking.lateFee.days} day${booking.lateFee.days === 1 ? '' : 's'} at the vehicle's daily rate, `
       + 'as set out in the booking terms.',
       { confirmLabel: 'Received', cancelLabel: 'Not yet' }
@@ -385,7 +385,7 @@ const ManageBookings = () => {
   const handleCollectBalance = async (booking) => {
     const remaining = booking.totalPrice - booking.amountPaid;
     const ok = await confirm(
-      `Confirm you've received the remaining ${money(remaining)} from this client (cash or GCash at pickup).`,
+      `Confirm you've received the remaining ${money(remaining)} from this client (cash or card at the counter).`,
       { confirmLabel: 'Yes, mark as received', cancelLabel: 'Cancel' }
     );
     if (!ok) return;
@@ -399,7 +399,7 @@ const ManageBookings = () => {
   };
 
   const handleMarkReturned = async (booking) => {
-    // Closing a booking the client is at GCash paying to extend. Their
+    // Closing a booking the client is at the payment page paying to extend. Their
     // payment is refunded rather than applied, which is right, but it is
     // better not to take their money and give it back inside a minute.
     if (booking.pendingExtension?.checkoutSessionId) {
@@ -485,7 +485,7 @@ const ManageBookings = () => {
 
   const handleCollectDamageCharge = async (booking) => {
     const ok = await confirm(
-      `Confirm you have received the ${money(booking.condition.damageCharge)} damage charge from this client, in cash or by GCash.`,
+      `Confirm you have received the ${money(booking.condition.damageCharge)} damage charge from this client, in cash or by card at the counter.`,
       { confirmLabel: 'Received', cancelLabel: 'Not yet' }
     );
     if (!ok) return;
@@ -501,7 +501,7 @@ const ManageBookings = () => {
 
   const handleCollectFuelCharge = async (booking) => {
     const ok = await confirm(
-      `Confirm you have received the ${money(booking.fuel.charge)} refuelling charge from this client, in cash or by GCash.`,
+      `Confirm you have received the ${money(booking.fuel.charge)} refuelling charge from this client, in cash or by card at the counter.`,
       { confirmLabel: 'Received', cancelLabel: 'Not yet' }
     );
     if (!ok) return;
@@ -551,7 +551,7 @@ const ManageBookings = () => {
     const ok = await confirm(
       `Record that ${money((booking.refundAmount || 0))} has been sent to `
       + `${booking.user?.name || 'the client'} by hand? `
-      + 'The automatic GCash refund did not go through, so only do this once you have actually sent it.',
+      + 'The automatic refund to their card did not go through, so only do this once you have actually sent it.',
       { confirmLabel: 'Yes, it has been sent', cancelLabel: 'Not yet' },
     );
     if (!ok) return;
@@ -628,13 +628,13 @@ const ManageBookings = () => {
 
   // What has been paid, in pesos rather than as a share of the total. A
   // percentage describes the arrangement; the amount describes what is
-  // actually in hand. GCash is named only when PayMongo gave us a payment
+  // actually in hand. A card is named only when Stripe gave us a payment
   // to name — anything else was settled at the counter.
   const paidLine = (b) => {
     const paid = b.amountPaid || 0;
-    const how = b.stripePaymentIntentId ? ' by GCash' : '';
+    const how = b.stripePaymentIntentId ? ' by card' : '';
     if (paid >= (b.totalPrice || 0)) {
-      return `paid in full${how}${b.payment === 'awaiting_payment' ? ', GCash pending' : ''}`;
+      return `paid in full${how}${b.payment === 'awaiting_payment' ? ', card payment pending' : ''}`;
     }
     return `${money(paid)} deposit paid${how}`;
   };
@@ -764,7 +764,7 @@ const ManageBookings = () => {
   // It used to test `payment !== 'paid'`, which is a different question.
   // The model keeps THREE values — 'paid' is a verified online payment,
   // 'awaiting_payment' is a checkout in flight, and 'offline' means paid in
-  // person, cash or GCash, which is an ordinary way to pay. Reading them
+  // person, cash or card at the counter, which is an ordinary way to pay. Reading them
   // as paid-or-not hid 54 finished bookings, every one of them with money
   // against it: 38 completed trips and 16 cancellations, all invisible
   // here while the calendar listed them. Clicking one there led to a page
@@ -1743,7 +1743,7 @@ const ManageBookings = () => {
             </button>
           </div>
           {booking.payment !== 'paid' && (
-            <div style={s.awaitPay}>Awaiting GCash payment</div>
+            <div style={s.awaitPay}>Awaiting card payment</div>
           )}
         </div>
       ) : (
@@ -1761,7 +1761,7 @@ const ManageBookings = () => {
             ]}
           />
           {booking.payment !== 'paid' && (
-            <div style={s.awaitPay}>Awaiting GCash payment</div>
+            <div style={s.awaitPay}>Awaiting card payment</div>
           )}
         </div>
       )}
@@ -2098,7 +2098,7 @@ const ManageBookings = () => {
                       {money((selected.refundAmount || 0))} owed to {selected.user?.name || 'the client'}
                     </div>
                     <p style={s.requestWords}>
-                      This refund was approved, but the automatic GCash payout did not go through.
+                      This refund was approved, but the automatic refund to their card did not go through.
                       The client has not been paid. Send it by hand, then record it here.
                     </p>
                     <div style={s.requestBtns}>

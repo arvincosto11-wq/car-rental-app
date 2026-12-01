@@ -199,7 +199,7 @@ export function sentenceFor(b, now = new Date()) {
     return `Out with you — due back ${sameDay(b.endDate, now) ? `today at ${timeOf(b.endDate)}` : dayOf(b.endDate)}`;
   }
 
-  if (b.payment === 'awaiting_payment') return 'Your GCash payment didn’t finish';
+  if (b.payment === 'awaiting_payment') return 'Your card payment didn’t finish';
   if (b.rescheduleRequest?.status === 'pending') return 'You asked for new dates — waiting for the office';
   if (b.refundStatus === 'requested') return 'You asked for a refund — the office is deciding';
   if (b.status === 'pending') return 'Waiting for the office to confirm';
@@ -227,7 +227,7 @@ export function actionKeysFor(b, now = new Date()) {
 
   if (b.status === 'completed') {
     // No 'pay' here, however much is outstanding. The only online payment
-    // this system has is finishing an abandoned GCash checkout — handled
+    // this system has is finishing an abandoned card checkout — handled
     // by the awaiting_payment branch above — and that endpoint refuses a
     // booking already marked paid, which every finished trip is. Offering
     // "Finish payment" on a trip that is over put a button on the page

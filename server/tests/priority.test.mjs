@@ -55,7 +55,7 @@ export default function run() {
   check('and it is still going out on its original dates',
     dueOutAndAsking.startDate, '2026-10-18T12:00:00Z');
 
-  // Approving a refund sends it back through GCash and records the payout
+  // Approving a refund sends it back to the card and records the payout
   // on the booking. A failure recorded nothing — one notification, and a
   // booking still reading "approved" exactly like the ones that worked.
   group('a refund the client never received');
