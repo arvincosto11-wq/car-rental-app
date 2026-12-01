@@ -80,7 +80,7 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
   const saveSplit = async () => {
     const asked = asPercent(draft);
     if (!Number.isFinite(asked)) {
-      return toast.error("Enter the owner's share as a number between 0 and 100.");
+      return toast.error("Enter the host's share as a number between 0 and 100.");
     }
     setSaving(true);
     try {
@@ -441,7 +441,7 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
               <>
                 <span style={s.splitNow}>
                   New agreements split{' '}
-                  <span style={s.splitStrong}>{ownerPercent}% owner / {100 - ownerPercent}% us</span>
+                  <span style={s.splitStrong}>{ownerPercent}% host / {100 - ownerPercent}% us</span>
                 </span>
                 <button
                   type="button"

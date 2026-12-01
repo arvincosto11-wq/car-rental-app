@@ -77,7 +77,7 @@ router.put('/', protect, adminOnly, async (req, res) => {
     if (revenueShare && revenueShare.ownerPercent !== undefined) {
       const asked = Number(revenueShare.ownerPercent);
       if (!Number.isFinite(asked) || asked < 0 || asked > 100) {
-        return res.status(400).json({ message: "The owner's share has to be between 0 and 100 per cent." });
+        return res.status(400).json({ message: "The host's share has to be between 0 and 100 per cent." });
       }
       current.revenueShare.ownerPercent = clampPercent(asked);
     }

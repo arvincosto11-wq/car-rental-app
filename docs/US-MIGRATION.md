@@ -351,6 +351,37 @@ survives intact. What changes is vocabulary and paperwork.
 
 **Risk:** low. Mostly renaming, over code that is already tested.
 
+### BUILT, 2026-12-01
+
+Every screen, notification and URL says host. The **stored role stays
+`consignor`**, along with the identifiers, routes and the Consignment model, and
+that is a boundary rather than an unfinished job — it is written down on the
+field itself. Renaming a role value is a migration across live accounts with a
+window where every guard has to accept both, and no reader ever sees it.
+
+Payouts are direct deposit, check or cash. Both the deposit and the check insist
+on their number; cash has none. The two old methods stay accepted and labelled so
+existing rows still read and can still be voided, but neither can be chosen for a
+new payment.
+
+**What we hold is deliberately not an account number** — the bank, the name on
+the account, and the last four digits. A routing number plus a full account number
+is all anybody needs to pull money out of a US account, and this system never
+sends the payment. Pasting a whole number into the box is refused.
+
+Two bugs found while sweeping, both pre-existing:
+
+- The booking form posted `paymentMethod: 'gcash'` and the server checked for
+  `'card'`, so every new booking was written down as `offline` — money already in
+  hand — and only corrected by the checkout request a second later.
+- The admin dashboard's third money block read `takings.gcash`, a key the server
+  has never sent (it is `awaitingPayment`), and `block.rows.length` was unguarded.
+
+**Still open, and deliberately:** insurance. Peer-to-peer car sharing is regulated
+state by state and a personal auto policy normally excludes commercial use. The
+damage waiver built in Phase 6 is a waiver, not insurance, and nothing in the
+system claims otherwise. This has to be answered before any real launch.
+
 ---
 
 ## Phase 9 — Ready to sell
