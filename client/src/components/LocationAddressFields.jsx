@@ -29,21 +29,6 @@ const hintStyle = {
   color: 'var(--rd-ink-faint)',
 };
 
-// The way back to the dropdown. Deliberately a line of text rather than
-// a second control: it is an escape hatch, not a field, and it should
-// not look like something that has to be answered.
-const backToListStyle = {
-  display: 'block',
-  margin: '6px 0 0',
-  padding: 0,
-  border: 'none',
-  background: 'none',
-  fontSize: '12px',
-  color: 'var(--rd-accent-text)',
-  textDecoration: 'underline',
-  cursor: 'pointer',
-};
-
 const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onChange, idPrefix = 'loc' }) => {
   const [street, setStreet] = useState('');
   const [city, setCity] = useState('');
@@ -104,10 +89,17 @@ const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onCh
           underneath — a form that grows an extra box when you touch it
           reads as a mistake, and the label above already says City.
 
-          Because the dropdown is then gone, there has to be a way back,
-          or somebody who picked Other by accident is typing free text
-          forever. Two ways: clear the box and leave it, or the small
-          line underneath. */}
+          Because the dropdown is then gone, there has to be a way
+          back. It is the blur handler below and nothing visible: an
+          empty box, left alone, returns to the list.
+
+          That carries the whole job because of WHEN somebody needs it.
+          Picking Other by mistake leaves the box empty — nobody has
+          typed anything yet — so clicking away is already the way out,
+          and it is the thing a person does next anyway. Somebody who
+          typed a real city and changed their mind clears it, which is
+          the same gesture. A visible control earned a line of its own
+          under the field for a case that mostly cannot happen. */}
       <div style={styles.field}>
         <label style={styles.label} htmlFor={`${idPrefix}-city`}>City</label>
 
@@ -136,13 +128,6 @@ const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onCh
               }}
               required
             />
-            <button
-              type="button"
-              style={backToListStyle}
-              onClick={() => pickCity('')}
-            >
-              Pick from the list instead
-            </button>
           </>
         ) : (
           <select
