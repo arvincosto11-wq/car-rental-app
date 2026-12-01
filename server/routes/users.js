@@ -5,6 +5,7 @@ import { protect, adminOnly } from '../middleware/auth.js';
 import { notifyUser } from '../utils/notify.js';
 import { fail } from '../utils/respond.js';
 import { isStateCode } from '../utils/usStates.js';
+import { BRAND } from '../config/brand.js';
 
 const router = express.Router();
 
@@ -79,7 +80,7 @@ router.put('/:id/suspend', protect, adminOnly, async (req, res) => {
         user._id,
         'Your contract is on hold',
         `${reason} Your vehicles have been taken off the site while this is sorted out. `
-        + 'Bookings already made will go ahead as normal. Please call us on 0950-651-0479.',
+        + `Bookings already made will go ahead as normal. Please call us on ${BRAND.phone}.`,
         '/host',
         { email: true },
       );

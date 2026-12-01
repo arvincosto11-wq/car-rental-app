@@ -7,7 +7,7 @@ import { legQuote, deliveryRefusal } from '../utils/delivery';
 import { lookupPlaces, MIN_QUERY } from '../utils/geocode';
 import { BRAND } from '../brand';
 import { money } from '../utils/money';
-import { formatDistance } from '../utils/distance';
+import { formatDistance, distanceWord } from '../utils/distance';
 
 // Same divIcon approach as the GPS map: Leaflet's default marker images
 // don't resolve under Vite.
@@ -205,7 +205,7 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy, or
               <ClickCatcher onPick={(point) => onChange({ ...point, label: value?.label || '' })} />
               <Recenter point={value} />
               {/* The free allowance drawn as a ring, so "the first few
-                  kilometres cost nothing" is something you can see rather
+                  miles cost nothing" is something you can see rather
                   than a sentence to take on trust. */}
               {settings.freeDistance > 0 && (
                 <Circle
@@ -220,7 +220,7 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy, or
           </div>
           <p style={s.hint}>
             Search above, or tap the map where you want the vehicle. The shaded ring is free;
-            past it we charge {money(settings.ratePerUnit)} per kilometre.
+            past it we charge {money(settings.ratePerUnit)} per {distanceWord(1)}.
           </p>
 
           {value && (

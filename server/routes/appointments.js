@@ -11,6 +11,7 @@ import {
 } from '../utils/appointments.js';
 import { fail } from '../utils/respond.js';
 import { formatDateInZone } from '../utils/phTime.js';
+import { BRAND } from '../config/brand.js';
 
 const router = express.Router();
 
@@ -103,8 +104,9 @@ router.post('/', protect, consignorOnly, activeAccount, async (req, res) => {
       'Inspection requested',
       `We have your request to bring a ${appointment.vehicle.brand} ${appointment.vehicle.model} in on `
       + `${whenLabel(appointment.at)}. We will confirm it shortly — please wait for that before you travel. `
-      + 'When you come, bring the vehicle, its OR and CR (the originals), and one valid ID. Our place is in '
-      + 'Salugan, Camalig. If you need to change it, you can cancel from your dashboard and book another time.',
+      + 'When you come, bring the vehicle, its registration and proof of insurance (the originals), and '
+      + `one valid ID. Our place is in ${BRAND.address}. If you need to change it, you can cancel from `
+      + 'your dashboard and book another time.',
       '/host',
       { email: true },
     );
@@ -152,7 +154,7 @@ router.delete('/:id', protect, async (req, res) => {
         appointment.owner,
         'Inspection cancelled',
         `Your inspection on ${whenLabel(appointment.at)} has been cancelled by our team. Please book another time that suits you, `
-        + 'or call us on 0950-651-0479.',
+        + `or call us on ${BRAND.phone}.`,
         '/host',
         { email: true },
       );
@@ -199,9 +201,10 @@ router.put('/:id/accept', protect, adminOnly, async (req, res) => {
     await notifyUser(
       appointment.owner,
       'Inspection confirmed',
-      `Your inspection on ${whenLabel(appointment.at)} is confirmed. Please bring the vehicle, its OR and CR `
-      + '(the originals), and one valid ID to our place in Salugan, Camalig. If something changes, you can '
-      + 'cancel from your dashboard or call us on 0950-651-0479.',
+      `Your inspection on ${whenLabel(appointment.at)} is confirmed. Please bring the vehicle, its `
+      + 'registration and proof of insurance (the originals), and one valid ID to our place in '
+      + `${BRAND.address}. If something changes, you can cancel from your dashboard or call us on `
+      + `${BRAND.phone}.`,
       '/host',
       { email: true },
     );

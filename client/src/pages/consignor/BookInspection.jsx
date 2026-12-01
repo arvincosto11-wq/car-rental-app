@@ -261,8 +261,8 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
       <h2 style={s.h2}>What to bring</h2>
       <p style={s.bring}>
         <strong>The vehicle itself</strong> — we check it over and photograph it for the listing.<br />
-        <strong>The OR and CR</strong> — the originals, not copies. We check the plate and chassis number against
-        the vehicle and hand them straight back.<br />
+        <strong>The registration and proof of insurance</strong> — the originals, not copies. We check the
+        plate and VIN against the vehicle and hand them straight back.<br />
         <strong>One valid ID</strong> — so we know the papers and the person match. We keep no copy of it.
       </p>
     </div>

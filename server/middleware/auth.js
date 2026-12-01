@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import { BRAND } from '../config/brand.js';
 
 export const protect = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
@@ -47,7 +48,7 @@ export const activeAccount = async (req, res, next) => {
     if (!user) return res.status(401).json({ message: 'Not authorized' });
     if (user.suspension?.at) {
       return res.status(403).json({
-        message: 'Your contract is on hold, so this cannot be done at the moment. Please call us on 0950-651-0479.',
+        message: `Your contract is on hold, so this cannot be done at the moment. Please call us on ${BRAND.phone}.`,
       });
     }
     if (user.isBlocked) {

@@ -38,7 +38,7 @@ import ModalClose from '../components/ModalClose';
 import { FuelGlyph } from '../components/Glyphs';
 import { BRAND } from '../brand';
 import { money } from '../utils/money';
-import { formatDistance } from '../utils/distance';
+import { formatDistance, distanceWord } from '../utils/distance';
 import { selfDriveAgeProblem } from '../utils/renterAge';
 import { locationPoint, locationName } from '../utils/locations';
 
@@ -2301,8 +2301,8 @@ const CarDetail = () => {
           <div style={s.note}>
             <div style={s.noteHead}>Pickup or delivery</div>
             <p style={s.noteBody}>
-              Collect at our {deliverySettings?.base?.label || 'Salugan'} office, or have it brought to
-              you{deliverySettings?.enabled ? ` for ${money(deliverySettings.ratePerUnit || 25)} a kilometre by road` : ''}.
+              Collect at our {deliverySettings?.base?.label || BRAND.city} office, or have it brought to
+              you{deliverySettings?.enabled ? ` for ${money(deliverySettings.ratePerUnit || 25)} a ${distanceWord(1)} by road` : ''}.
             </p>
           </div>
           <div style={s.note}>

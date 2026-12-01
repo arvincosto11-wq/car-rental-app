@@ -311,8 +311,8 @@ const ConsignmentDrawer = ({ application: a, ownerPercent, onClose, onDecided })
           <div style={s.info}>
             <span style={s.infoIcon}><InfoIcon size={18} /></span>
             <div>
-              <b style={s.infoStrong}>Papers checked in person.</b> The OR and CR are checked at the
-              counter, not uploaded here.
+              <b style={s.infoStrong}>Papers checked in person.</b> The registration and proof of
+              insurance are checked at the counter, not uploaded here.
             </div>
           </div>
 
