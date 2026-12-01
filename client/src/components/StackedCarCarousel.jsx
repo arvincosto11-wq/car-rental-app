@@ -24,7 +24,12 @@ const slotStyle = (slot) => {
   return { opacity: 0.5, scale: 0.87, x: '-46%', zIndex: 1, filter: 'blur(4px) grayscale(0.3)' };
 };
 
-const StackedCarCarousel = ({ isDark }) => {
+// accent, onAccent and accentText let whoever renders this hand it a
+// palette. All three default to the gold the rest of the site uses, so
+// every existing caller is unchanged — the homepage passes its own green,
+// because a gold Book Now button on a green page is the one thing on that
+// page that looks like a mistake.
+const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
   const navigate = useNavigate();
   const [cars, setCars] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -32,6 +37,14 @@ const StackedCarCarousel = ({ isDark }) => {
   const [paused, setPaused] = useState(false);
   const wrapRef = useRef(null);
   const wheelCooldownRef = useRef(false);
+
+  // The accent, as a fill, as what reads on that fill, and as lettering.
+  // The price is the one that needs the third: the accent as text is a
+  // different colour from the accent as a button, at both ends of the
+  // site — gold needed a darker ink to clear 4.5:1 and so does the green.
+  const fill = accent || (isDark ? GOLD_DARK : GOLD);
+  const onFill = onAccent || ON_GOLD;
+  const ink = accentText || accent || (isDark ? GOLD_DARK : GOLD);
 
   useEffect(() => {
     api.get('/cars/featured')
@@ -169,7 +182,7 @@ const StackedCarCarousel = ({ isDark }) => {
     },
     categoryBadge: {
       position: 'absolute', top: '14px', right: '14px',
-      background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD,
+      background: fill, color: onFill,
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.02em',
       padding: '5px 12px', borderRadius: '20px',
     },
@@ -183,17 +196,17 @@ const StackedCarCarousel = ({ isDark }) => {
       fontSize: '11.5px', fontWeight: '600', letterSpacing: '0.03em', textTransform: 'uppercase',
       color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '14px',
     },
-    price: { fontSize: '26px', fontWeight: '900', letterSpacing: '-0.01em', color: isDark ? GOLD_DARK : GOLD, textAlign: 'right' },
+    price: { fontSize: '26px', fontWeight: '900', letterSpacing: '-0.01em', color: ink, textAlign: 'right' },
     priceUnit: { fontSize: '11.5px', fontWeight: '500', color: isDark ? '#b0b3b8' : '#6b7280' },
     reserveBtn: {
       display: 'block', width: '100%', padding: '12px', marginTop: '2px',
-      background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD,
+      background: fill, color: onFill,
       border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: '600', cursor: 'pointer',
     },
     dots: { display: 'flex', justifyContent: 'center', gap: '7px', marginTop: '16px' },
     dot: (active) => ({
       width: active ? '30px' : '8px', height: '8px', borderRadius: '4px',
-      background: active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#d1d5db'),
+      background: active ? fill : (isDark ? '#3a3b3c' : '#d1d5db'),
       transition: 'width 0.3s, background 0.3s',
     }),
   };

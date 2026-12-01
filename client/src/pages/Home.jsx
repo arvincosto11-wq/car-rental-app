@@ -5,6 +5,7 @@ import { useUIFeedback } from '../context/UIFeedbackContext';
 import StackedCarCarousel from '../components/StackedCarCarousel';
 import HomeFooter from '../components/home/HomeFooter';
 import HOME_ICONS from '../components/home/desertIcons';
+import DesertReviews from '../components/home/DesertReviews';
 import usePageTitle from '../hooks/usePageTitle';
 import api from '../api';
 import { BRAND } from '../brand';
@@ -37,6 +38,7 @@ const CATEGORIES = ['Sedan', 'SUV', 'Hatchback', 'Van', 'Truck', 'Coupe', 'Motor
 
 const Home = () => {
   const [rating, setRating] = useState(null);
+  const [testimonials, setTestimonials] = useState([]);
   const [pickupDate, setPickupDate] = useState('');
   const [returnDate, setReturnDate] = useState('');
   const [searchCategory, setSearchCategory] = useState('');
@@ -62,6 +64,15 @@ const Home = () => {
         setRating({ average: weighted / count, count });
       })
       .catch(() => setRating(null));
+  }, []);
+
+  // Real quotes from finished rentals. A failure here leaves the section
+  // unrendered, which is the same thing that happens when there are no
+  // reviews yet — and the right outcome either way.
+  useEffect(() => {
+    api.get('/cars/reviews/featured')
+      .then(({ data }) => setTestimonials(Array.isArray(data) ? data : []))
+      .catch(() => setTestimonials([]));
   }, []);
 
   const handleSearch = () => {
@@ -202,7 +213,12 @@ const Home = () => {
               priced and clickable, is a better hero than a drawing of two
               cars we do not own. */}
           <div className="rd-hero-stack">
-            <StackedCarCarousel isDark={isDark} />
+            <StackedCarCarousel
+              isDark={isDark}
+              accent="var(--rd-accent)"
+              onAccent="var(--rd-on-accent)"
+              accentText="var(--rd-accent-text)"
+            />
           </div>
         </div>
 
@@ -308,6 +324,10 @@ const Home = () => {
           ))}
         </div>
       </section>
+
+      {/* After the steps, not before: somebody who has just read how it
+          works is the person a review is for. */}
+      <DesertReviews testimonials={testimonials} />
 
       <HomeFooter />
     </div>

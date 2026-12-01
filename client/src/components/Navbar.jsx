@@ -85,6 +85,20 @@ const Navbar = () => {
   const textColor = isDark ? '#e4e6eb' : '#1a1a1a';
   const mutedColor = isDark ? '#b0b3b8' : '#4b5563';
   const btnBg = isDark ? '#242526' : '#f9fafb';
+  // The accent, which follows the page the bar is standing on.
+  //
+  // The homepage has been redesigned and the rest of the site has not, so
+  // on that one route the bar takes the homepage's green instead of the
+  // site's gold. Read as CSS variables rather than imported constants
+  // because the tokens are defined on :root in index.css and this
+  // component sits outside the .rd-home wrapper — see the note there.
+  //
+  // When the rest of the site lands in that direction these become
+  // unconditional and the gold imports go.
+  const accent = isHome ? 'var(--rd-accent)' : (isDark ? GOLD_DARK : GOLD);
+  const onAccent = isHome ? 'var(--rd-on-accent)' : ON_GOLD;
+  const accentInk = isHome ? 'var(--rd-accent-text)' : (isDark ? GOLD_DARK : GOLD);
+
   const btnBorder = isDark ? '#3a3b3c' : '#d1d5db';
   const menuBg = isDark ? '#242526' : '#fff';
   const menuBorder = isDark ? '#3a3b3c' : '#e5e7eb';
@@ -94,7 +108,7 @@ const Navbar = () => {
     color: mutedColor,
     fontSize: '14px',
     paddingBottom: '2px',
-    '--nav-hover-color': isDark ? GOLD_DARK : GOLD,
+    '--nav-hover-color': accent,
   };
   const mobileLinkStyle = {
     textDecoration: 'none',
@@ -162,7 +176,7 @@ const Navbar = () => {
           }}>
             <span style={{ color: textColor }}>{BRAND.wordmark.lead}</span>
             {BRAND.wordmark.gap ? ' ' : ''}
-            <span style={{ color: isDark ? GOLD_DARK : GOLD }}>{BRAND.wordmark.accent}</span>
+            <span style={{ color: accentInk }}>{BRAND.wordmark.accent}</span>
           </Link>
 
           <div className="navbar-nav-links" style={{ gap: '52px', alignItems: 'center' }}>
@@ -213,7 +227,7 @@ const Navbar = () => {
               }}>
                 <span style={{
                   width: '22px', height: '22px', borderRadius: '50%',
-                  background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, fontSize: '11px',
+                  background: accent, color: onAccent, fontSize: '11px',
                   fontWeight: '700', display: 'flex', alignItems: 'center',
                   justifyContent: 'center', flexShrink: 0, overflow: 'hidden',
                 }}>
@@ -291,13 +305,13 @@ const Navbar = () => {
                 fontSize: '13.5px',
                 color: textColor,
                 whiteSpace: 'nowrap',
-                '--nav-hover-color': isDark ? GOLD_DARK : GOLD,
+                '--nav-hover-color': accent,
               }}>Log In</Link>
               <Link className="btn-like" to="/cars" style={{
                 padding: '12px 28px',
                 borderRadius: '999px',
-                background: isDark ? GOLD_DARK : GOLD,
-                color: ON_GOLD,
+                background: accent,
+                color: onAccent,
                 textDecoration: 'none',
                 fontSize: '13.5px',
                 fontWeight: '500',

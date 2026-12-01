@@ -1729,10 +1729,16 @@ body.dark .doc-dot:not(:disabled):focus-visible {
 }
 
 /* ── The homepage: Desert Neighbour ───────────────────────────────────────
-   Scoped to .rd-home rather than :root, and that is the whole point. The
-   redesign starts with the homepage; every other page keeps the gold-on-
-   grey design until its own turn. Putting these on :root would have
-   repainted thirty pages that were laid out for a different palette.
+   DEFINED on :root, USED in two places. Defining a custom property costs
+   nothing until something reads it, and the navbar has to be able to: it
+   sits outside .rd-home, as a sibling, so a token scoped to that wrapper
+   would not resolve there and the bar would have kept its gold while the
+   page under it went green.
+
+   What keeps the redesign to the homepage is therefore the READING, not
+   the scoping. These are read by .rd-home, by the navbar when it is on
+   the homepage, and by nothing else. Every other page keeps the
+   gold-on-grey design until its own turn.
 
    Dark follows body.dark, which is how this app has always done dark — a
    class on the body set by ThemeContext, not a prefers-color-scheme query
@@ -1740,7 +1746,7 @@ body.dark .doc-dot:not(:disabled):focus-visible {
 
    When the rest of the site lands in this direction these move to :root
    and the .rd-home wrapper goes away. */
-.rd-home {
+:root {
   --rd-bg: #faf3e6;
   --rd-surface: #f0e4cc;
   --rd-ink: #2a2118;
@@ -1761,7 +1767,7 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   --rd-font-body: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-body.dark .rd-home {
+body.dark {
   --rd-bg: #1b1711;
   --rd-surface: #27211a;
   --rd-ink: #f3e9d6;
@@ -1799,11 +1805,16 @@ body.dark .rd-home {
 .rd-h2 { font-size: 46px; }
 .rd-search-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 14px; align-items: end; }
 .rd-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+/* Three across rather than four: a review is read, not scanned, and four
+   columns makes each quote a narrow strip. auto-fit so one or two reviews
+   fill the row instead of huddling at the left edge. */
+.rd-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
 .rd-footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
 
 @media (max-width: 1040px) {
   .rd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rd-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rd-h1 { font-size: 54px; }
 }
 
@@ -1839,5 +1850,6 @@ body.dark .rd-home {
   .rd-search-row > button { grid-column: 1 / -1; }
   .rd-search-row > button { height: 56px; }
   .rd-steps,
+  .rd-reviews,
   .rd-footer-cols { grid-template-columns: minmax(0, 1fr); }
 }
