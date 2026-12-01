@@ -279,8 +279,8 @@ const Profile = () => {
 
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
-  const goldTint = isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6';
-  const goldLine = isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a';
+  const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
+  const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
   const red = isDark ? '#fca5a5' : '#b91c1c';
   const redTint = isDark ? 'rgba(220,38,38,0.12)' : '#fef2f2';
   const redLine = isDark ? 'rgba(220,38,38,0.4)' : '#fecaca';

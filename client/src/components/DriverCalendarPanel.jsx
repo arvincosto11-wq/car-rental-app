@@ -147,7 +147,7 @@ const DriverCalendarPanel = ({ driver, isDark, onClose, onChanged }) => {
       display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '4px',
       padding: '6px 6px 6px 12px', borderRadius: '999px',
       border: `1px solid ${gold}`,
-      background: isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)',
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)',
     },
     chosenDates: { fontSize: '13px', fontWeight: '700', color: isDark ? '#e4e6eb' : '#1a1a1a' },
     clearBtn: {

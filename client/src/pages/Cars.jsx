@@ -14,6 +14,11 @@ import { unbookable, availabilityLabel } from '../utils/vehicleAvailability';
 import usePageTitle from '../hooks/usePageTitle';
 import useFavorites from '../hooks/useFavorites';
 import { GOLD, GOLD_DARK, goldInk} from '../theme';
+import { ACCENT_RAW } from '../brand';
+// The pale green, always, regardless of theme. The three badges that use
+// it sit on dark glass over a photograph, which is dark in light mode
+// too, so they cannot follow the page — see brand.js.
+const ON_GLASS = ACCENT_RAW.dark;
 import { isPromoVisible } from '../utils/promo';
 import { CalendarGlyph } from '../components/Glyphs';
 import { money, currencySymbol } from '../utils/money';
@@ -369,13 +374,13 @@ const Cars = () => {
       WebkitBackdropFilter: 'blur(10px)',
     },
     // Dark glass like the availability badge — it sits on a photo too — with
-    // gold text, since it's an offer rather than a status.
+    // accent text, since it's an offer rather than a status.
     longRentalBadge: {
       display: 'inline-flex', alignItems: 'center',
       fontSize: '10px', fontWeight: '700', letterSpacing: '0.06em', textTransform: 'uppercase',
       padding: '5px 11px', borderRadius: '999px',
-      background: 'rgba(0,0,0,0.65)', color: GOLD_DARK,
-      border: '1px solid rgba(232,161,0,0.4)',
+      background: 'rgba(0,0,0,0.65)', color: ON_GLASS,
+      border: '1px solid rgba(140, 192, 122,0.4)',
       backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
     },
     availDot: { width: '5px', height: '5px', borderRadius: '50%', background: 'currentColor', flexShrink: 0 },
@@ -406,9 +411,9 @@ const Cars = () => {
       fontSize: '17px',
       fontWeight: '800',
       letterSpacing: '-0.02em',
-      // Always the brighter gold, in both themes — this pill sits on a dark
-      // glass base, where the light-theme gold is too dark to read.
-      color: GOLD_DARK,
+      // Always the brighter green, in both themes — this pill sits on a
+      // dark glass base, where the light-theme accent is too dark to read.
+      color: ON_GLASS,
       padding: '7px 14px',
       borderRadius: '12px',
     },
@@ -719,7 +724,7 @@ const Cars = () => {
               key={car._id}
               className="car-card-hover"
               style={isPromoVisible(car.promo)
-                ? { ...styles.card, border: `1px solid ${isDark ? 'rgba(232,161,0,0.55)' : 'rgba(184,121,10,0.55)'}`, boxShadow: `0 0 0 1px ${isDark ? 'rgba(232,161,0,0.18)' : 'rgba(184,121,10,0.14)'}` }
+                ? { ...styles.card, border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.55)' : 'rgba(63, 111, 58,0.55)'}`, boxShadow: `0 0 0 1px ${isDark ? 'rgba(140, 192, 122,0.18)' : 'rgba(63, 111, 58,0.14)'}` }
                 : styles.card}
               onClick={() => navigate(carDetailUrl(car._id))}
               role="link"

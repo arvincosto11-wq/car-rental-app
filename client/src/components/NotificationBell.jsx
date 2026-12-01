@@ -79,7 +79,7 @@ const NotificationBell = ({ isDark, iconColor, btnBg, btnBorder }) => {
     item: (read) => ({
       display: 'block', width: '100%', textAlign: 'left', padding: '10px 14px', border: 'none',
       borderBottom: `1px solid ${isDark ? '#3a3b3c' : '#f3f4f6'}`, cursor: 'pointer',
-      background: read ? 'transparent' : (isDark ? 'rgba(232,161,0,0.08)' : 'rgba(184,121,10,0.06)'),
+      background: read ? 'transparent' : (isDark ? 'rgba(140, 192, 122,0.08)' : 'rgba(63, 111, 58,0.06)'),
     }),
     itemTitleRow: { display: 'flex', alignItems: 'center', gap: '6px' },
     dot: { width: '6px', height: '6px', borderRadius: '50%', background: isDark ? GOLD_DARK : GOLD, flexShrink: 0 },

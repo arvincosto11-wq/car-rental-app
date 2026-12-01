@@ -115,7 +115,7 @@ const Analytics = () => {
   // colour as money collected, visibly not solid.
   // A bar that is not the tallest is still a filled bar, in a lighter
   // gold. Drawing it as an outline turned the charts into empty boxes.
-  const goldLine = isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a';
+  const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
   const green = isDark ? '#22c55e' : '#16a34a';
   const neutral2 = isDark ? '#4b4f54' : '#d1d5db';
   // Grey hatching, for the part of something cancelled that never came
@@ -130,8 +130,8 @@ const Analytics = () => {
     ? 'repeating-linear-gradient(135deg, #f59e0b 0 4px, rgba(217,119,6,0.15) 4px 8px)'
     : 'repeating-linear-gradient(135deg, #d97706 0 4px, #fef3c7 4px 8px)';
   const hatch = isDark
-    ? 'repeating-linear-gradient(135deg, rgba(232,161,0,0.38) 0 4px, rgba(232,161,0,0.1) 4px 8px)'
-    : 'repeating-linear-gradient(135deg, #f3dfa8 0 4px, #fbf1d6 4px 8px)';
+    ? 'repeating-linear-gradient(135deg, rgba(140, 192, 122,0.38) 0 4px, rgba(140, 192, 122,0.1) 4px 8px)'
+    : 'repeating-linear-gradient(135deg, #f3dfa8 0 4px, #e8f1e5 4px 8px)';
 
   // ── the figures ─────────────────────────────────────────────────────
   const earliest = useMemo(() => bookings.reduce(
@@ -209,8 +209,8 @@ const Analytics = () => {
     },
     railBtn: (on) => ({
       textAlign: 'left', cursor: 'pointer', font: 'inherit', padding: '12px 14px', borderRadius: '8px',
-      border: `1px solid ${on ? (isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a') : 'transparent'}`,
-      background: on ? (isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6') : 'transparent',
+      border: `1px solid ${on ? (isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5') : 'transparent'}`,
+      background: on ? (isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5') : 'transparent',
       display: 'flex', flexDirection: 'column', gap: '4px',
     }),
     railQ: { fontSize: '14px', fontWeight: '600', color: text },

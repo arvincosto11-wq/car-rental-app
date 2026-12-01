@@ -155,7 +155,7 @@ const ManageDrivers = () => {
     tag: (working) => ({
       fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '20px',
       background: working
-        ? (isDark ? 'rgba(232,161,0,0.14)' : 'rgba(184,121,10,0.1)')
+        ? (isDark ? 'rgba(140, 192, 122,0.14)' : 'rgba(63, 111, 58,0.1)')
         : (isDark ? '#3a3b3c33' : '#f3f4f6'),
       color: working ? goldInk(isDark) : (isDark ? '#8a8d91' : '#6b7280'),
     }),

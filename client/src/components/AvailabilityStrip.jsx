@@ -79,7 +79,7 @@ const AvailabilityStrip = ({
         background: end
           ? gold
           : picked
-            ? (isDark ? 'rgba(232,161,0,0.26)' : 'rgba(184,121,10,0.18)')
+            ? (isDark ? 'rgba(140, 192, 122,0.26)' : 'rgba(63, 111, 58,0.18)')
             : busy
               ? (isDark ? 'rgba(220,38,38,0.25)' : '#fee2e2')
               : c.state === 'part'

@@ -100,7 +100,7 @@ const Autocomplete = ({
     option: (on) => ({
       // Comfortably tappable: a 13px line of text is not a touch target.
       padding: '10px 10px', borderRadius: '6px', cursor: 'pointer', fontSize: '13px',
-      background: on ? (isDark ? 'rgba(232,161,0,0.14)' : 'rgba(184,121,10,0.10)') : 'transparent',
+      background: on ? (isDark ? 'rgba(140, 192, 122,0.14)' : 'rgba(63, 111, 58,0.10)') : 'transparent',
       color: on ? goldInk(isDark) : (isDark ? '#e4e6eb' : '#1a1a1a'),
       fontWeight: on ? '700' : '500',
     }),

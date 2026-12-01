@@ -105,7 +105,7 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
   const text3 = isDark ? '#8a8d91' : '#6b7280';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
-  const goldSoft = isDark ? 'rgba(232,161,0,0.12)' : '#fbf3e2';
+  const goldSoft = isDark ? 'rgba(140, 192, 122,0.12)' : '#ecf3ea';
   const green = isDark ? '#6fcf8f' : '#15803d';
   const greenSoft = isDark ? 'rgba(111,207,143,0.12)' : '#eaf6ee';
 
@@ -157,7 +157,7 @@ const ConsignmentIncome = ({ rows, range, onRange, loading, failed }) => {
     },
     avatar: {
       width: '38px', height: '38px', borderRadius: '999px',
-      background: goldSoft, border: `1px solid ${isDark ? '#5a4415' : '#edd693'}`, color: ink,
+      background: goldSoft, border: `1px solid ${isDark ? '#2f4a2a' : '#bcd9b5'}`, color: ink,
       display: 'grid', placeItems: 'center', fontWeight: '750', fontSize: '15px',
     },
     name: { fontSize: '14.5px', fontWeight: '700', color: text },

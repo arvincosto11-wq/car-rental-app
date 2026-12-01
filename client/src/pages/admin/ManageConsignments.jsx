@@ -142,7 +142,7 @@ const ManageConsignments = () => {
   const text3 = isDark ? '#8a8d91' : '#6b7280';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
-  const goldSoft = isDark ? 'rgba(232,161,0,0.12)' : '#fbf3e2';
+  const goldSoft = isDark ? 'rgba(140, 192, 122,0.12)' : '#ecf3ea';
   const green = isDark ? '#6fcf8f' : '#15803d';
   const greenSoft = isDark ? 'rgba(111,207,143,0.12)' : '#eaf6ee';
 

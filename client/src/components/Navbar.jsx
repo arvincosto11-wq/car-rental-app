@@ -85,19 +85,22 @@ const Navbar = () => {
   const textColor = isDark ? '#e4e6eb' : '#1a1a1a';
   const mutedColor = isDark ? '#b0b3b8' : '#4b5563';
   const btnBg = isDark ? '#242526' : '#f9fafb';
-  // The accent, which follows the page the bar is standing on.
+  // The accent. One value per role, no longer one per route.
   //
-  // The homepage has been redesigned and the rest of the site has not, so
-  // on that one route the bar takes the homepage's green instead of the
-  // site's gold. Read as CSS variables rather than imported constants
-  // because the tokens are defined on :root in index.css and this
-  // component sits outside the .rd-home wrapper — see the note there.
+  // These were conditional on isHome for a few hours, while the homepage
+  // was the only page in the new palette and the bar had to be gold the
+  // moment it left. That condition is gone: theme.js now hands back the
+  // palette tokens, so the three imports below ARE the green and the bar
+  // matches whatever it is standing on without being told which page that
+  // is. isHome still decides whether the bar is fixed and transparent,
+  // which is a layout question and genuinely does belong to that route.
   //
-  // When the rest of the site lands in that direction these become
-  // unconditional and the gold imports go.
-  const accent = isHome ? 'var(--rd-accent)' : (isDark ? GOLD_DARK : GOLD);
-  const onAccent = isHome ? 'var(--rd-on-accent)' : ON_GOLD;
-  const accentInk = isHome ? 'var(--rd-accent-text)' : (isDark ? GOLD_DARK : GOLD);
+  // accentInk rather than the fill for the wordmark: the accent as small
+  // lettering is a darker green than the accent as a button, because 4.5:1
+  // is the bar for text and 3:1 is the bar for a fill.
+  const accent = isDark ? GOLD_DARK : GOLD;
+  const onAccent = ON_GOLD;
+  const accentInk = goldInk(isDark);
 
   const btnBorder = isDark ? '#3a3b3c' : '#d1d5db';
   const menuBg = isDark ? '#242526' : '#fff';

@@ -47,7 +47,7 @@ const PromoConfetti = ({ fireKey, isDark, mode = 'fan', delayMs = 0 }) => {
 
   if (!burst) return null;
 
-  const colors = [isDark ? GOLD_DARK : GOLD, '#ffd479', isDark ? '#e4e6eb' : '#ffffff'];
+  const colors = [isDark ? GOLD_DARK : GOLD, '#b9dcab', isDark ? '#e4e6eb' : '#ffffff'];
   const originTop = mode === 'burst' ? '50%' : '0';
 
   return (

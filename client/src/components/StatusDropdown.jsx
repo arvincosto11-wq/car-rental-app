@@ -86,7 +86,7 @@ const StatusDropdown = ({ value, options, onChange, isDark }) => {
     },
     item: (disabled, highlighted, color) => ({
       display: 'block', width: '100%', textAlign: 'left', padding: '7px 10px', border: 'none', borderRadius: '6px',
-      background: highlighted ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : 'transparent',
+      background: highlighted ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : 'transparent',
       color: disabled ? (isDark ? '#4e4f50' : '#9ca3af') : (color || (isDark ? '#e4e6eb' : '#1a1a1a')),
       fontWeight: color ? '600' : '400',
       fontSize: '12px', cursor: disabled ? 'not-allowed' : 'pointer',

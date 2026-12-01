@@ -943,7 +943,7 @@ const CarDetail = () => {
       display: 'flex', alignItems: 'center', gap: '8px',
       marginTop: '10px', padding: '10px 12px', borderRadius: '8px',
       fontSize: '12.5px', fontWeight: '600',
-      background: isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.09)',
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.09)',
       color: goldInk(isDark),
     },
     timeBlock: { marginTop: '18px' },
@@ -962,8 +962,8 @@ const CarDetail = () => {
     timeWarn: {
       marginTop: '10px', padding: '9px 12px', borderRadius: '9px',
       fontSize: '11.5px', lineHeight: 1.45, fontWeight: '600',
-      background: isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.09)',
-      border: `1px solid ${isDark ? 'rgba(232,161,0,0.38)' : 'rgba(184,121,10,0.32)'}`,
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.09)',
+      border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.38)' : 'rgba(63, 111, 58,0.32)'}`,
       color: goldInk(isDark),
     },
     breakdownRow: { display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '6px' },
@@ -1195,7 +1195,7 @@ const CarDetail = () => {
       padding: '12px 20px', border: 'none', borderRadius: '14px', cursor: 'pointer',
       fontSize: '13.5px', fontWeight: '800',
       background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD,
-      boxShadow: `0 6px 18px ${isDark ? 'rgba(232,161,0,0.30)' : 'rgba(184,121,10,0.28)'}`,
+      boxShadow: `0 6px 18px ${isDark ? 'rgba(140, 192, 122,0.30)' : 'rgba(63, 111, 58,0.28)'}`,
     },
     backStepBtn: {
       padding: '12px 20px', borderRadius: '14px', cursor: 'pointer', fontSize: '13.5px', fontWeight: '800',
@@ -1713,7 +1713,7 @@ const CarDetail = () => {
                                 >
                                   {driverId === d._id && (
                                     <span style={s.driverCheck}>
-                                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={ON_GOLD} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style={{ stroke: ON_GOLD }} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                         <polyline points="20 6 9 17 4 12" />
                                       </svg>
                                     </span>
@@ -1722,7 +1722,7 @@ const CarDetail = () => {
                                   <span style={s.driverCardName}>{d.name}</span>
                                   {d.ratingCount > 0 ? (
                                     <span style={s.driverCardRating}>
-                                      <svg width="11" height="11" viewBox="0 0 24 24" fill={isDark ? GOLD_DARK : GOLD} aria-hidden="true">
+                                      <svg width="11" height="11" viewBox="0 0 24 24" style={{ fill: isDark ? GOLD_DARK : GOLD }} aria-hidden="true">
                                         <polygon points="12 2 15.1 8.6 22 9.5 17 14.4 18.3 21.5 12 18.1 5.7 21.5 7 14.4 2 9.5 8.9 8.6" />
                                       </svg>
                                       <strong style={s.driverCardScore}>{(d.avgRating || 0).toFixed(1)}</strong>

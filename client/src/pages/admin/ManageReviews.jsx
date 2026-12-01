@@ -150,7 +150,7 @@ const ManageReviews = () => {
       fontSize: '12.5px', fontWeight: '700', padding: '7px 14px', borderRadius: '8px', cursor: 'pointer',
       fontFamily: 'inherit',
       border: `1px solid ${on ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
-      background: on ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : 'transparent',
+      background: on ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : 'transparent',
       color: on ? goldInk(isDark) : (isDark ? '#b0b3b8' : '#6b7280'),
     }),
     filterRow: { display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '18px' },

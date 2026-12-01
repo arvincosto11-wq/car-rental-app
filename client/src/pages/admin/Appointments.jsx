@@ -128,7 +128,7 @@ const Appointments = () => {
     day: (on) => ({
       padding: '7px 12px', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: '600',
       border: `1px solid ${on ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
-      background: on ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : 'transparent',
+      background: on ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : 'transparent',
       color: on ? goldInk(isDark) : (isDark ? '#b0b3b8' : '#6b7280'),
     }),
     save: {

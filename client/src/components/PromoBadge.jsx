@@ -5,9 +5,9 @@ import { isPromoVisible, promoOffer, promoDateRange } from '../utils/promo';
 // carousel and the car page — one definition rather than four near-identical
 // copies drifting apart.
 //
-// Solid gold on dark text, not the dark glass the status badges use: those
-// report a fact about the vehicle, this is trying to catch an eye. Two lines
-// so the offer can be large while the dates stay legible underneath.
+// Solid accent, not the dark glass the status badges use: those report a
+// fact about the vehicle, this is trying to catch an eye. Two lines so the
+// offer can be large while the dates stay legible underneath.
 const SparkIcon = ({ size = 12 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }} aria-hidden="true">
     <path d="M12 2l2.2 6.2L20.5 10l-6.3 1.8L12 18l-2.2-6.2L3.5 10l6.3-1.8z" />
@@ -29,9 +29,14 @@ const PromoBadge = ({ promo, isDark, style, compact = false }) => {
         borderRadius: compact ? '999px' : '12px',
         // A gradient rather than flat gold so the sheen has something to
         // travel across, and the whole thing reads as a physical tag.
+        // Both stops written out rather than one taken from the token.
+        // A gradient needs two related greens and only one of them is a
+        // palette colour; the second is a shade of it that exists for
+        // this badge alone. Light runs mid-to-deep under white text,
+        // dark runs pale-to-mid under near-black.
         background: isDark
-          ? `linear-gradient(135deg, ${GOLD_DARK} 0%, #c98700 100%)`
-          : `linear-gradient(135deg, #e8a100 0%, ${GOLD} 100%)`,
+          ? 'linear-gradient(135deg, #8cc07a 0%, #6aa557 100%)'
+          : 'linear-gradient(135deg, #4e8a46 0%, #3f6f3a 100%)',
         color: ON_GOLD,
         border: '1px solid rgba(255,255,255,0.28)',
         lineHeight: 1.15,

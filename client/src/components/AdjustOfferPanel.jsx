@@ -187,7 +187,7 @@ const AdjustOfferPanel = ({ booking, isDark, onDecide, busy }) => {
     ownRow: {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
       width: '100%', padding: '11px 12px', borderRadius: '9px',
-      border: `1px dashed ${isDark ? 'rgba(232,161,0,0.55)' : 'rgba(184,121,10,0.5)'}`,
+      border: `1px dashed ${isDark ? 'rgba(140, 192, 122,0.55)' : 'rgba(63, 111, 58,0.5)'}`,
       background: 'transparent', color: gold,
       fontSize: '12.5px', fontWeight: '700', fontFamily: 'inherit',
       cursor: 'pointer', textAlign: 'left',

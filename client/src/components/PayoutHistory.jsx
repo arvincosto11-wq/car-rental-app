@@ -34,7 +34,7 @@ const PayoutHistory = ({ payouts, onChanged }) => {
   const text = isDark ? '#e4e6eb' : '#1a1a1a';
   const text2 = isDark ? '#b0b3b8' : '#4b5563';
   const text3 = isDark ? '#8a8d91' : '#6b7280';
-  const ink = isDark ? '#e8a100' : '#7c4a03';
+  const ink = isDark ? '#8cc07a' : '#2f5b2b';
   const green = isDark ? '#6fcf8f' : '#15803d';
   const greenSoft = isDark ? 'rgba(111,207,143,0.12)' : '#eaf6ee';
   const blue = isDark ? '#8ab4f8' : '#1d4ed8';

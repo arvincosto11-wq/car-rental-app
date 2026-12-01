@@ -182,12 +182,12 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
             ? 'linear-gradient(135deg, rgba(220,38,38,0.25) 0 48%, rgba(22,163,74,0.18) 52% 100%)'
             : 'linear-gradient(135deg, #fee2e2 0 48%, #dcfce7 52% 100%)')
           : onPromo
-            ? (isDark ? 'rgba(232,161,0,0.26)' : '#fdf0cf')
+            ? (isDark ? 'rgba(140, 192, 122,0.26)' : '#e8f1e5')
             : (isDark ? 'rgba(22,163,74,0.18)' : '#dcfce7'),
       color: booked
         ? (isDark ? '#fca5a5' : '#991b1b')
         : onPromo && !part
-          ? (isDark ? '#ffcf63' : '#8a5a06')
+          ? (isDark ? '#a8d199' : '#8a5a06')
           : (isDark ? '#86efac' : '#166534'),
       // Tints, not full saturation, so the gold selection ring still reads
       // on top of a gold cell.
@@ -214,14 +214,14 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
       borderRadius: '2px',
       background: isDark
         ? `linear-gradient(90deg, ${GOLD_DARK}, #ffc44d, ${GOLD_DARK})`
-        : `linear-gradient(90deg, ${GOLD}, #e8a100, ${GOLD})`,
-      boxShadow: `0 0 7px ${isDark ? 'rgba(232,161,0,0.75)' : 'rgba(184,121,10,0.55)'}`,
+        : `linear-gradient(90deg, ${GOLD}, #8cc07a, ${GOLD})`,
+      boxShadow: `0 0 7px ${isDark ? 'rgba(140, 192, 122,0.75)' : 'rgba(63, 111, 58,0.55)'}`,
       pointerEvents: 'none',
     },
     promoSpark: {
       position: 'absolute', top: '2px', right: '2px',
       width: '8px', height: '8px', opacity: 0.9, pointerEvents: 'none',
-      color: isDark ? '#ffcf63' : '#b8790a',
+      color: isDark ? '#a8d199' : '#3f6f3a',
     },
     legendPart: {
       width: '10px', height: '10px', borderRadius: '3px', flexShrink: 0,
@@ -233,21 +233,21 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
       display: 'flex', alignItems: 'center', gap: '8px',
       padding: '9px 12px', borderRadius: '10px',
       fontSize: '11.5px', fontWeight: '700', lineHeight: 1.4,
-      background: isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.09)',
-      border: `1px solid ${isDark ? 'rgba(232,161,0,0.38)' : 'rgba(184,121,10,0.32)'}`,
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.09)',
+      border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.38)' : 'rgba(63, 111, 58,0.32)'}`,
       color: goldInk(isDark),
     },
     legendBar: {
       width: '10px', height: '10px', borderRadius: '3px', flexShrink: 0,
-      background: isDark ? 'rgba(232,161,0,0.45)' : '#fdf0cf',
-      boxShadow: `inset 0 0 0 1px ${isDark ? 'rgba(232,161,0,0.7)' : 'rgba(184,121,10,0.45)'}`,
+      background: isDark ? 'rgba(140, 192, 122,0.45)' : '#e8f1e5',
+      boxShadow: `inset 0 0 0 1px ${isDark ? 'rgba(140, 192, 122,0.7)' : 'rgba(63, 111, 58,0.45)'}`,
     },
     promoNote: {
       display: 'flex', alignItems: 'center', gap: '8px',
       padding: '9px 12px', borderRadius: '10px',
       fontSize: '11.5px', fontWeight: '700', lineHeight: 1.4,
-      background: isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.09)',
-      border: `1px solid ${isDark ? 'rgba(232,161,0,0.38)' : 'rgba(184,121,10,0.32)'}`,
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.09)',
+      border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.38)' : 'rgba(63, 111, 58,0.32)'}`,
       color: goldInk(isDark),
     },
     promoNoteIcon: { flexShrink: 0 },

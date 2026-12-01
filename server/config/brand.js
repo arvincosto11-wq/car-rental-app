@@ -98,9 +98,12 @@ export function applyBrandOverrides(saved) {
 // The same two values as the client's brand.js. Mail clients strip
 // stylesheets and ignore CSS variables, so an email paints with literal
 // hex and these have to be spelt out rather than inherited.
+// The light-mode pair, because an email has no theme to follow: it is
+// read on whatever ground the mail client paints, and a white-card
+// assumption is the safe one.
 export const ACCENT = {
-  base: '#b8790a',
-  on: '#17130e',
+  base: '#3f6f3a',
+  on: '#ffffff',
 };
 
 // How this system identifies itself to other people's APIs — the geocoder

@@ -199,8 +199,8 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
       fontSize: '11.5px', lineHeight: 1.5, fontWeight: '600',
     },
     noteGood: {
-      background: isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.09)',
-      border: `1px solid ${isDark ? 'rgba(232,161,0,0.38)' : 'rgba(184,121,10,0.32)'}`,
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.09)',
+      border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.38)' : 'rgba(63, 111, 58,0.32)'}`,
       color: gold,
     },
     noteBad: {
@@ -216,7 +216,7 @@ const ExtendBookingPanel = ({ booking, isDark, mb, onClose, onStarted }) => {
       display: 'flex', flexDirection: 'column', gap: '3px', textAlign: 'left',
       padding: '10px 12px', borderRadius: '10px', cursor: 'pointer',
       border: `1px solid ${active ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
-      background: active ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : 'transparent',
+      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : 'transparent',
       color: isDark ? '#b0b3b8' : '#4b5563',
       fontSize: '11.5px', fontWeight: '600', fontFamily: 'inherit', lineHeight: 1.35,
     }),

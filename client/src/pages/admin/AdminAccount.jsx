@@ -311,8 +311,8 @@ const AdminAccount = () => {
   const text3 = isDark ? '#8a8d91' : '#6b7280';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
-  const goldTint = isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6';
-  const goldLine = isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a';
+  const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
+  const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
   const chip = isDark ? '#303132' : '#f1f2f4';
   const green = isDark ? '#4ade80' : '#15803d';
   const greenBg = isDark ? 'rgba(34,197,94,0.14)' : '#dcfce7';

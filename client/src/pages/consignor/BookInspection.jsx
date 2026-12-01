@@ -114,7 +114,7 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
     steps: { margin: 0, paddingLeft: '20px', fontSize: '13.5px', lineHeight: 1.9, color: isDark ? '#b0b3b8' : '#4b5563' },
     bring: {
       margin: '0', padding: '14px 16px', borderRadius: '10px', fontSize: '13.5px', lineHeight: 1.9,
-      background: isDark ? 'rgba(232,161,0,0.10)' : 'rgba(184,121,10,0.07)',
+      background: isDark ? 'rgba(140, 192, 122,0.10)' : 'rgba(63, 111, 58,0.07)',
       border: `1px solid ${isDark ? '#5a4a1a' : '#f3d98b'}`, color: isDark ? '#e4e6eb' : '#1a1a1a',
     },
     label: { display: 'block', fontSize: '12px', fontWeight: '600', marginBottom: '5px', color: isDark ? '#e4e6eb' : '#374151' },
@@ -129,13 +129,13 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
     typeBtn: (on) => ({
       flex: 1, padding: '10px', borderRadius: '10px', cursor: 'pointer', fontSize: '13px', fontWeight: '700',
       border: `1px solid ${on ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
-      background: on ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : (isDark ? '#18191a' : '#fff'),
+      background: on ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : (isDark ? '#18191a' : '#fff'),
       color: on ? goldInk(isDark) : (isDark ? '#b0b3b8' : '#6b7280'),
     }),
     chip: (active) => ({
       padding: '9px 14px', borderRadius: '10px', cursor: 'pointer', fontSize: '12.5px', fontWeight: '600',
       border: `1px solid ${active ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
-      background: active ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : (isDark ? '#18191a' : '#fff'),
+      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : (isDark ? '#18191a' : '#fff'),
       color: active ? goldInk(isDark) : (isDark ? '#e4e6eb' : '#1a1a1a'),
     }),
     hint: { fontSize: '12px', color: isDark ? '#8a8d91' : '#9ca3af', margin: '0 0 12px', lineHeight: 1.6 },

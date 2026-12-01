@@ -78,8 +78,8 @@ const ColorPicker = ({ id, value, onChange, isDark }) => {
   }, [value]);
 
   const line = isDark ? '#3a3b3c' : '#e3e5e8';
-  const goldTint = isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6';
-  const goldLine = isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a';
+  const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
+  const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
 
   const chipGrid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))', gap: '8px' };
   const chip = (on) => ({

@@ -143,23 +143,59 @@ export const LOCALE = {
 //
 // Red is deliberately not here. It is not a brand colour and never changes
 // with one: it means something has gone wrong, in any livery.
+// The accent's real values, in one place.
+//
+// Almost nothing should read these. They are here for the handful of
+// places a CSS custom property cannot reach — see ACCENT below — and so
+// that somebody changing the brand colour has one list to change. The
+// same values are declared as tokens in index.css; if you edit one, edit
+// both, and there is a test that checks you did.
+export const ACCENT_RAW = {
+  base: '#3f6f3a',
+  dark: '#8cc07a',
+  tint: '#e3efe0',
+  tintDark: 'rgba(140, 192, 122, 0.15)',
+  tintBorder: '#bcd9b5',
+  tintBorderDark: '#2f4a2a',
+  ink: '#2f5b2b',
+  inkDark: '#9fd08c',
+  on: '#ffffff',
+  onDark: '#122010',
+};
+
+// How the accent is named, as opposed to what it is.
+//
+// EVERY VALUE HERE IS A CSS VARIABLE, NOT A COLOUR, and that is
+// deliberate. About seventy-five files import these through theme.js, and
+// most of them write `isDark ? GOLD_DARK : GOLD` — JavaScript deciding a
+// colour it has no business deciding, since the browser already knows
+// which theme it is in. Naming the token instead means both branches of
+// that ternary resolve correctly and nothing had to be swept.
+//
+// It also fixed something the old shape could not express. Gold was
+// bright in both themes, so one ink read on top of it either way and
+// `on` could be a single value. Green is not: light mode's accent is a
+// dark green wanting white on it, dark mode's is a pale green wanting
+// near-black. --rd-on-accent says both; a constant cannot.
+//
+// The ternaries are now redundant rather than wrong, and are being
+// removed as each page is repainted. Leave them until then — a half-swept
+// file is harder to read than an untouched one.
 export const ACCENT = {
-  base: '#b8790a',
-  dark: '#e8a100',
-  tint: '#faedc7',
-  tintDark: 'rgba(232,161,0,0.15)',
-  tintBorder: '#edd693',
-  tintBorderDark: '#5a4415',
+  base: 'var(--rd-accent)',
+  dark: 'var(--rd-accent)',
+  tint: 'var(--rd-accent-tint)',
+  tintDark: 'var(--rd-accent-tint)',
+  tintBorder: 'var(--rd-accent-tint-border)',
+  tintBorderDark: 'var(--rd-accent-tint-border)',
 
-  // Gold as TEXT, which is a different colour from gold as a fill.
-  //
-  // #b8790a is a fine button or border, but as small text on a white card it
-  // measures about 3.5:1 — under the 4.5:1 small text needs to stay legible.
-  // The darker ink reads at about 7:1 and still looks like the same gold.
-  // Dark mode never had the problem: #e8a100 on #242526 is already 7:1.
-  ink: '#7c4a03',
-  inkDark: '#e8a100',
+  // The accent as TEXT, which is a different colour from the accent as a
+  // fill. #3f6f3a on a light card measures about 4.1:1 — under the 4.5:1
+  // small text needs. --rd-accent-text reads at about 6.3:1 in light mode
+  // and 8:1 in dark, and still looks like the same green.
+  ink: 'var(--rd-accent-text)',
+  inkDark: 'var(--rd-accent-text)',
 
-  // What reads on top of a gold fill.
-  on: '#17130e',
+  // What reads on top of an accent fill.
+  on: 'var(--rd-on-accent)',
 };

@@ -196,8 +196,8 @@ const BlockDatesPanel = ({ car, role, isDark, onClose, onCarUpdated }) => {
     // What this range will actually do, in words, before it is done.
     summary: {
       margin: '14px 0 2px', padding: '12px 14px', borderRadius: '10px',
-      background: isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6',
-      border: `1px solid ${isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a'}`,
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5',
+      border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5'}`,
     },
     summaryLabel: {
       fontSize: '10px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase',

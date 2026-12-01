@@ -232,7 +232,7 @@ const Register = () => {
       padding: '40px',
       background: isDark
         ? 'linear-gradient(160deg, #242526 0%, #18191a 100%)'
-        : 'linear-gradient(160deg, #faedc7 0%, #fff 100%)',
+        : 'linear-gradient(160deg, #e3efe0 0%, #fff 100%)',
       borderRight: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
     },
     formSide: {

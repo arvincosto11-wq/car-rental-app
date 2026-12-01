@@ -301,8 +301,8 @@ const Dashboard = () => {
     chip: (tone, left, dropped) => {
       const tones = {
         gold: {
-          bg: isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6',
-          line: isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a',
+          bg: isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5',
+          line: isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5',
           fg: isDark ? GOLD_DARK : goldInk(isDark),
         },
         blue: {

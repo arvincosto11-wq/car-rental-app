@@ -228,8 +228,8 @@ const ConsignorDashboard = () => {
   const text3 = isDark ? '#8a8d91' : '#6b7280';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
-  const goldTint = isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6';
-  const goldLine = isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a';
+  const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
+  const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
 
   // One pill for every state on the page. Cancelled is deliberately neutral:
   // red means a warning everywhere else here, and a booking somebody called

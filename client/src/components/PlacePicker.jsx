@@ -109,7 +109,7 @@ const PlacePicker = ({ value, onChange, settings, isDark, label, describedBy, or
     choice: (active) => ({
       flex: '1 1 160px', textAlign: 'left', padding: '10px 12px', borderRadius: '10px', cursor: 'pointer',
       border: `1px solid ${active ? gold : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
-      background: active ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : (isDark ? '#242526' : '#fff'),
+      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : (isDark ? '#242526' : '#fff'),
       color: isDark ? '#e4e6eb' : '#1a1a1a', fontSize: '13px', fontWeight: '600',
     }),
     choiceSub: { display: 'block', fontSize: '11px', fontWeight: '500', marginTop: '2px', color: isDark ? '#b0b3b8' : '#6b7280' },

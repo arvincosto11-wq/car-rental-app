@@ -93,8 +93,8 @@ const ConsignorPayments = ({ bookings }) => {
   const text3 = isDark ? '#8a8d91' : '#6b7280';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
-  const goldSoft = isDark ? 'rgba(232,161,0,0.14)' : '#fbf3e2';
-  const goldLine = isDark ? '#5a4415' : '#edd693';
+  const goldSoft = isDark ? 'rgba(140, 192, 122,0.14)' : '#ecf3ea';
+  const goldLine = isDark ? '#2f4a2a' : '#bcd9b5';
   const green = isDark ? '#6fcf8f' : '#15803d';
   const greenSoft = isDark ? 'rgba(111,207,143,0.12)' : '#eaf6ee';
 

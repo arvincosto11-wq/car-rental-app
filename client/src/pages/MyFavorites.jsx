@@ -43,7 +43,7 @@ const MyFavorites = () => {
     subtitle: { fontSize: '14px', color: isDark ? '#b0b3b8' : '#6b7280', marginBottom: '24px' },
     empty: { textAlign: 'center', padding: '48px', color: isDark ? '#b0b3b8' : '#6b7280' },
     browseBtn: {
-      marginTop: '16px', padding: '10px 24px', background: isDark ? '#e8a100' : '#b8790a', color: '#17130e',
+      marginTop: '16px', padding: '10px 24px', background: isDark ? '#8cc07a' : '#3f6f3a', color: '#17130e',
       border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer',
     },
     grid: { gap: '20px' },

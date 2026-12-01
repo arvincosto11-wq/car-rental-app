@@ -549,7 +549,7 @@ const ManageCars = ({ view = 'active' }) => {
     glowOrb: {
       position: 'absolute', top: '-140px', right: 0, width: '460px', height: '460px',
       borderRadius: '50%', pointerEvents: 'none', zIndex: -1, filter: 'blur(70px)',
-      background: `radial-gradient(circle, ${isDark ? 'rgba(232,161,0,0.16)' : 'rgba(184,121,10,0.07)'} 0%, transparent 70%)`,
+      background: `radial-gradient(circle, ${isDark ? 'rgba(140, 192, 122,0.16)' : 'rgba(63, 111, 58,0.07)'} 0%, transparent 70%)`,
     },
     title: { fontSize: '26px', fontWeight: '800', letterSpacing: '-0.01em', color: isDark ? '#e4e6eb' : '#1a1a1a', marginBottom: '4px' },
     subtitle: { fontSize: '13px', color: isDark ? '#b0b3b8' : '#6b7280' },
@@ -773,8 +773,8 @@ const ManageCars = ({ view = 'active' }) => {
       display: 'inline-flex', alignItems: 'center', gap: '9px', cursor: 'pointer',
       minHeight: '42px', padding: '0 16px', borderRadius: '10px',
       fontSize: '13px', fontWeight: '700',
-      border: `1px solid ${on ? (isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a') : line}`,
-      background: on ? (isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6') : 'transparent',
+      border: `1px solid ${on ? (isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5') : line}`,
+      background: on ? (isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5') : 'transparent',
       color: on ? goldInk(isDark) : (isDark ? '#e4e6eb' : '#374151'),
     }),
     drawerFoot: {
@@ -899,7 +899,7 @@ const ManageCars = ({ view = 'active' }) => {
       fontSize: '10px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
       padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', alignSelf: 'flex-start',
       background: isDark ? GOLD_TINT_DARK : GOLD_TINT,
-      border: `1px solid ${isDark ? 'rgba(232,161,0,0.35)' : 'rgba(184,121,10,0.35)'}`,
+      border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.35)' : 'rgba(63, 111, 58,0.35)'}`,
       color: goldInk(isDark),
     },
     // 40px and a 10px radius, the same as the filter chips beside it. It
@@ -965,7 +965,7 @@ const ManageCars = ({ view = 'active' }) => {
       padding: '10px 18px', borderRadius: '12px', fontSize: '13px', fontWeight: '700', cursor: 'pointer', whiteSpace: 'nowrap',
       background: isDark ? '#242526' : '#fff',
       color: hasDrafts ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#e4e6eb' : '#374151'),
-      border: `1px solid ${hasDrafts ? (isDark ? 'rgba(232,161,0,0.45)' : 'rgba(184,121,10,0.45)') : (isDark ? '#3a3b3c' : '#d1d5db')}`,
+      border: `1px solid ${hasDrafts ? (isDark ? 'rgba(140, 192, 122,0.45)' : 'rgba(63, 111, 58,0.45)') : (isDark ? '#3a3b3c' : '#d1d5db')}`,
     }),
     draftsCount: {
       minWidth: '20px', height: '20px', padding: '0 6px', borderRadius: '999px',

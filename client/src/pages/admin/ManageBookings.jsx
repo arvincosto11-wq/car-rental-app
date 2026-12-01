@@ -899,8 +899,8 @@ const ManageBookings = () => {
   const text2 = isDark ? '#b0b3b8' : '#4b5563';
   const text3 = isDark ? '#8a8d91' : '#6b7280';
   const ink = goldInk(isDark);
-  const goldTint = isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6';
-  const goldLine = isDark ? 'rgba(232,161,0,0.45)' : '#e6c77a';
+  const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
+  const goldLine = isDark ? 'rgba(140, 192, 122,0.45)' : '#bcd9b5';
 
   // The three shapes an action can take, from the handoff: a primary that
   // fills the row, outline secondaries beside it, and destructive ones in
@@ -984,7 +984,7 @@ const ManageBookings = () => {
     // later request is tinted more faintly, which is the whole hierarchy.
     clashTd: (first) => ({
       background: isDark
-        ? (first ? GOLD_TINT_DARK : 'rgba(232,161,0,0.07)')
+        ? (first ? GOLD_TINT_DARK : 'rgba(140, 192, 122,0.07)')
         : (first ? GOLD_TINT : '#fdf6e3'),
     }),
     clashEdge: { boxShadow: `inset 4px 0 0 ${isDark ? GOLD_DARK : GOLD}` },
@@ -1121,7 +1121,7 @@ const ManageBookings = () => {
       marginBottom: '14px', padding: '12px 16px', borderRadius: '12px', fontSize: '13px',
       border: `1px solid ${isDark ? '#3a3b3c' : '#e5e7eb'}`,
       background: isDark ? GOLD_TINT_DARK : GOLD_TINT,
-      color: isDark ? '#e4e6eb' : '#7c4a03',
+      color: isDark ? '#e4e6eb' : '#2f5b2b',
     },
     deskBtn: {
       padding: '7px 14px', fontSize: '12px', fontWeight: '700', border: 'none', borderRadius: '8px',
@@ -1199,8 +1199,8 @@ const ManageBookings = () => {
     awaitingBox: {
       display: 'inline-flex', flexDirection: 'column', gap: '3px', maxWidth: '200px',
       padding: '7px 10px', borderRadius: '8px',
-      border: `1px solid ${isDark ? 'rgba(232,161,0,0.45)' : '#fcd34d'}`,
-      background: isDark ? 'rgba(232,161,0,0.12)' : '#fffbeb',
+      border: `1px solid ${isDark ? 'rgba(140, 192, 122,0.45)' : '#fcd34d'}`,
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : '#fffbeb',
     },
     awaitingTitle: { fontSize: '11px', fontWeight: '800', color: isDark ? GOLD_DARK : '#92400e' },
     awaitingSub: { fontSize: '10px', lineHeight: 1.4, color: isDark ? '#b0b3b8' : '#6b7280' },
@@ -1411,7 +1411,7 @@ const ManageBookings = () => {
     // fourth equal number.
     moneyCell: (owing) => ({
       padding: '11px 12px', borderLeft: `1px solid ${divider}`,
-      background: owing ? (isDark ? 'rgba(232,161,0,0.10)' : 'rgba(184,121,10,0.07)') : 'transparent',
+      background: owing ? (isDark ? 'rgba(140, 192, 122,0.10)' : 'rgba(63, 111, 58,0.07)') : 'transparent',
     }),
     moneyCellLabel: { fontSize: '10px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: text3 },
     // A figure of nothing is not news: it goes quiet rather than shouting a

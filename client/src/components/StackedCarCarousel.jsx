@@ -153,8 +153,8 @@ const StackedCarCarousel = ({ isDark, accent, onAccent, accentText }) => {
       position: 'absolute', top: '-60px', left: '50%', transform: 'translateX(-50%)',
       width: '600px', height: '460px', borderRadius: '50%', pointerEvents: 'none',
       background: isDark
-        ? 'radial-gradient(circle, rgba(232,161,0,0.28) 0%, rgba(232,161,0,0) 70%)'
-        : 'radial-gradient(circle, rgba(184,121,10,0.22) 0%, rgba(184,121,10,0) 70%)',
+        ? 'radial-gradient(circle, rgba(140, 192, 122,0.28) 0%, rgba(140, 192, 122,0) 70%)'
+        : 'radial-gradient(circle, rgba(63, 111, 58,0.22) 0%, rgba(63, 111, 58,0) 70%)',
       filter: 'blur(40px)',
     },
     // Sized as a percentage of `wrap` (13% + 74% + 13% = 100%, so the card

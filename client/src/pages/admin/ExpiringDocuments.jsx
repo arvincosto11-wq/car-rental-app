@@ -92,7 +92,7 @@ const ExpiringDocuments = () => {
   const text3 = isDark ? '#8a8d91' : '#6b7280';
   const gold = isDark ? GOLD_DARK : GOLD;
   const ink = goldInk(isDark);
-  const goldTint = isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6';
+  const goldTint = isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5';
   const chip = isDark ? '#303132' : '#f1f2f4';
   const amber = isDark ? '#fbbf24' : '#92400e';
   const amberBg = isDark ? 'rgba(217,119,6,0.16)' : '#fef3c7';

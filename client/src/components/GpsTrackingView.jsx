@@ -171,7 +171,7 @@ const GpsTrackingView = () => {
     chip: (active) => ({
       fontSize: '12px', fontWeight: '600', padding: '7px 14px', borderRadius: '20px', cursor: 'pointer',
       border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : (isDark ? '#3a3b3c' : '#e5e7eb')}`,
-      background: active ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : (isDark ? '#242526' : '#fff'),
+      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : (isDark ? '#242526' : '#fff'),
       color: active ? goldInk(isDark) : (isDark ? '#b0b3b8' : '#6b7280'),
     }),
     chipCount: { marginLeft: '5px', opacity: 0.75, fontVariantNumeric: 'tabular-nums' },
@@ -203,7 +203,7 @@ const GpsTrackingView = () => {
     card: (active) => ({
       textAlign: 'left', padding: '10px 12px', borderRadius: '10px', cursor: 'pointer',
       border: `1px solid ${active ? (isDark ? GOLD_DARK : GOLD) : 'transparent'}`,
-      background: active ? (isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)') : (isDark ? '#18191a' : '#f9fafb'),
+      background: active ? (isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)') : (isDark ? '#18191a' : '#f9fafb'),
     }),
     cardTop: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px' },
     cardName: { fontSize: '13px', fontWeight: '600', color: isDark ? '#e4e6eb' : '#1a1a1a' },

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import HomeIcon from './home/HomeIcons';
-import { BRAND, ACCENT } from '../brand';
+import { BRAND, ACCENT_RAW } from '../brand';
 import api from '../api';
 
 // One footer, at the bottom of every page that shows one.
@@ -18,7 +18,11 @@ import api from '../api';
 // taken when the file loaded, which is before the operator's own number
 // arrived from the settings document — see brandRuntime.js.
 
-const GOLD = ACCENT.dark;
+// ACCENT_RAW, and the dark-mode value specifically. This footer is dark
+// in BOTH themes, so it cannot use var(--rd-accent) — in light mode that
+// resolves to the dark green meant for light cards, which on this dark
+// band measures about 1.7:1. The pale green is the one that reads here.
+const GOLD = ACCENT_RAW.dark;
 const INK = '#e4e6eb';
 const SOFT = '#b0b3b8';
 const MUTED = '#8a8d91';

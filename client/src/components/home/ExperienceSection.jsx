@@ -72,7 +72,7 @@ const ExperienceSection = () => {
     well: {
       width: '40px', height: '40px', borderRadius: '12px', flexShrink: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: isDark ? 'rgba(232,161,0,0.12)' : '#fbf1d6', color: goldInk(isDark),
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : '#e8f1e5', color: goldInk(isDark),
     },
     cardTitle: { fontSize: '14.5px', fontWeight: '800', color: isDark ? '#e4e6eb' : '#1a1a1a' },
     cardText: { fontSize: '13.5px', lineHeight: 1.55, color: isDark ? '#b0b3b8' : '#4b5563', margin: 0 },

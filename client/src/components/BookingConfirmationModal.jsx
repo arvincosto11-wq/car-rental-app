@@ -103,7 +103,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
     },
     spinner: {
       width: '28px', height: '28px', borderRadius: '50%',
-      border: `3px solid ${isDark ? 'rgba(232,161,0,0.45)' : 'rgba(184,121,10,0.45)'}`,
+      border: `3px solid ${isDark ? 'rgba(140, 192, 122,0.45)' : 'rgba(63, 111, 58,0.45)'}`,
       borderTopColor: gold,
     },
     headline: { margin: 0, fontSize: '21px', fontWeight: '800', letterSpacing: '-0.01em', lineHeight: 1.25, maxWidth: '15ch', color: isDark ? '#e4e6eb' : '#1a1a1a' },
@@ -112,7 +112,7 @@ const BookingConfirmationModal = ({ booking, status, isDark, onClose, onCheckAga
     primaryBtn: {
       padding: '12px 18px', borderRadius: '14px', border: 'none', cursor: 'pointer',
       fontSize: '13.5px', fontWeight: '800', background: gold, color: ON_GOLD,
-      boxShadow: `0 6px 18px ${isDark ? 'rgba(232,161,0,0.3)' : 'rgba(184,121,10,0.28)'}`,
+      boxShadow: `0 6px 18px ${isDark ? 'rgba(140, 192, 122,0.3)' : 'rgba(63, 111, 58,0.28)'}`,
     },
     ghostBtn: {
       padding: '12px 18px', borderRadius: '14px', border: '1px solid transparent', cursor: 'pointer',

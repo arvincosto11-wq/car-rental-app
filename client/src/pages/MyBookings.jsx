@@ -840,7 +840,10 @@ const MyBookings = () => {
       ? {
         page: '#18191a', card: '#242526', sunk: '#1f2021', border: '#3a3b3c',
         text: '#e4e6eb', muted: '#b0b3b8', faint: '#8d9095',
-        gold: '#e8a100', goldText: '#17130e', goldSoft: '#3a2f17', goldInk: '#f2b93b',
+        accent: '#8cc07a', accentText: '#122010', accentSoft: '#22321e', accentInk: '#a8d199',
+        // Amber, still. Not the brand any more — the middle of the three
+        // tones below, for a booking that is waiting on the renter.
+        amber: '#e8a100', amberSoft: '#3a2f17', amberInk: '#f2b93b',
         red: '#f07067', redSoft: '#3d2321', redInk: '#ff8f86',
         green: '#5cc58a', greenSoft: '#1e3227',
         wait: '#a9b4c2', waitSoft: '#2c2f33', bar: '#333436',
@@ -852,7 +855,8 @@ const MyBookings = () => {
         // showed up as a grey crescent instead of a bite out of the card.
         page: '#ffffff', card: '#ffffff', sunk: '#f6f5f2', border: '#e3e1dc',
         text: '#1c1b19', muted: '#5f5c55', faint: '#8a867e',
-        gold: '#b8790a', goldText: '#17130e', goldSoft: '#fbf1dc', goldInk: '#875800',
+        accent: '#3f6f3a', accentText: '#ffffff', accentSoft: '#e8f1e5', accentInk: '#27501f',
+        amber: '#b8790a', amberSoft: '#fbf1dc', amberInk: '#875800',
         red: '#c0352b', redSoft: '#fdecea', redInk: '#a12a21',
         green: '#2f7d4f', greenSoft: '#e6f3eb',
         wait: '#5b6676', waitSoft: '#eef0f3', bar: '#ebe9e4',
@@ -860,7 +864,7 @@ const MyBookings = () => {
 
     const tone = {
       red: { c: c.red, bg: c.redSoft, ink: c.redInk },
-      amber: { c: c.gold, bg: c.goldSoft, ink: c.goldInk },
+      amber: { c: c.amber, bg: c.amberSoft, ink: c.amberInk },
       ok: { c: c.green, bg: c.greenSoft, ink: c.green },
       wait: { c: c.wait, bg: c.waitSoft, ink: c.text },
       done: { c: c.faint, bg: c.sunk, ink: c.muted },
@@ -938,31 +942,31 @@ const MyBookings = () => {
       spacer: { flex: 1 },
       receiptAmount: (kind) => ({
         fontWeight: '650', whiteSpace: 'nowrap',
-        color: kind === 'off' ? c.green : kind === 'fee' ? c.goldInk : c.text,
+        color: kind === 'off' ? c.green : kind === 'fee' ? c.amberInk : c.text,
       }),
       // Set a little wider than the lines above it, so the one figure that
       // still wants money reads as the end of the receipt.
       owedRow: {
         display: 'flex', alignItems: 'baseline', gap: '10px',
-        background: c.goldSoft, borderRadius: '10px', padding: '8px 10px', margin: '2px -10px 0',
+        background: c.amberSoft, borderRadius: '10px', padding: '8px 10px', margin: '2px -10px 0',
       },
-      owedLabel: { flex: 1, fontSize: '14px', fontWeight: '700', color: c.goldInk },
-      owedAmount: { fontSize: '16px', fontWeight: '800', color: c.goldInk },
+      owedLabel: { flex: 1, fontSize: '14px', fontWeight: '700', color: c.amberInk },
+      owedAmount: { fontSize: '16px', fontWeight: '800', color: c.amberInk },
 
       actions: { display: 'flex', gap: '8px', flexWrap: 'wrap', padding: '0 16px 16px' },
       actionBtn: (primary) => ({
         flex: '1 1 auto', minHeight: '48px', padding: '0 16px', borderRadius: '12px',
-        border: `1px solid ${primary ? c.gold : c.border}`,
-        background: primary ? c.gold : 'transparent',
-        color: primary ? c.goldText : c.text,
+        border: `1px solid ${primary ? c.accent : c.border}`,
+        background: primary ? c.accent : 'transparent',
+        color: primary ? c.accentText : c.text,
         fontSize: '15px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit',
       }),
       // A tap target on a phone, not a mouse target.
       smallBtn: (primary) => ({
         minHeight: '44px', padding: '0 16px', borderRadius: '12px',
-        border: `1px solid ${primary ? c.gold : c.border}`,
-        background: primary ? c.gold : 'transparent',
-        color: primary ? c.goldText : c.text,
+        border: `1px solid ${primary ? c.accent : c.border}`,
+        background: primary ? c.accent : 'transparent',
+        color: primary ? c.accentText : c.text,
         fontSize: '14px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit',
       }),
 
@@ -1046,9 +1050,9 @@ const MyBookings = () => {
       chipRow: { display: 'flex', flexWrap: 'wrap', gap: '8px' },
       reasonChip: (on) => ({
         minHeight: '40px', padding: '0 14px', borderRadius: '999px',
-        border: `1px solid ${on ? c.gold : c.border}`,
-        background: on ? c.goldSoft : 'transparent',
-        color: on ? c.goldInk : c.text,
+        border: `1px solid ${on ? c.accent : c.border}`,
+        background: on ? c.accentSoft : 'transparent',
+        color: on ? c.accentInk : c.text,
         fontSize: '13px', fontWeight: '600', cursor: 'pointer', fontFamily: 'inherit',
         textAlign: 'left',
       }),
@@ -1063,7 +1067,7 @@ const MyBookings = () => {
       },
       panelSubmit: (ready) => ({
         minHeight: '48px', padding: '0 18px', borderRadius: '12px', border: 'none',
-        background: ready ? c.gold : c.bar, color: ready ? c.goldText : c.faint,
+        background: ready ? c.accent : c.bar, color: ready ? c.accentText : c.faint,
         fontSize: '14px', fontWeight: '700', fontFamily: 'inherit',
         cursor: ready ? 'pointer' : 'not-allowed',
       }),
@@ -1078,6 +1082,18 @@ const MyBookings = () => {
       }),
     };
   })();
+
+  // Amber, and only amber: the middle of the three tones in
+  // utils/myBookings.js — red is something gone wrong, amber something to
+  // do, green something in order. It is NOT the brand accent and must not
+  // follow it; green here would say "in order" about a booking that is
+  // waiting on the renter.
+  const ATTN = isDark ? '#e8a100' : '#b8790a';
+  const ATTN_INK = isDark ? '#e8a100' : '#7c4a03';
+  const ATTN_SOFT = isDark ? 'rgba(232,161,0,0.18)' : '#faedc7';
+  const ATTN_TINT = isDark ? 'rgba(232,161,0,0.12)' : '#fbf1dc';
+  const ATTN_LINE = isDark ? 'rgba(232,161,0,0.45)' : '#edd693';
+  const ON_ATTN = '#17130e';
 
   const styles = {
     container: { maxWidth: '1320px', margin: '0 auto' },
@@ -1150,7 +1166,7 @@ const MyBookings = () => {
     rowBadge: (status) => {
       const [bg, fg, bd] = {
         pending: [isDark ? '#303132' : '#f1f2f4', isDark ? '#b0b3b8' : '#4b5563', isDark ? '#3a3b3c' : '#e3e5e8'],
-        confirmed: [isDark ? GOLD_TINT_DARK : GOLD_TINT, isDark ? GOLD_DARK : '#7c4a03', isDark ? 'rgba(232,161,0,0.42)' : '#edd693'],
+        confirmed: [isDark ? GOLD_TINT_DARK : GOLD_TINT, goldInk(isDark), isDark ? 'rgba(140, 192, 122,0.42)' : '#bcd9b5'],
         completed: [isDark ? 'rgba(37,99,235,0.15)' : '#dbeafe', isDark ? '#93c5fd' : '#1e40af', isDark ? 'rgba(37,99,235,0.4)' : '#bfdbfe'],
         cancelled: [isDark ? 'rgba(248,113,113,0.12)' : '#fef2f2', isDark ? '#f87171' : '#b91c1c', isDark ? 'rgba(248,113,113,0.38)' : '#fecaca'],
       }[status] || [isDark ? '#303132' : '#f1f2f4', isDark ? '#b0b3b8' : '#4b5563', isDark ? '#3a3b3c' : '#e3e5e8'];
@@ -1161,20 +1177,22 @@ const MyBookings = () => {
     },
     rowDates: { fontSize: '12px', color: isDark ? '#8a8d91' : '#6b7280', fontVariantNumeric: 'tabular-nums' },
     // The one line saying why this booking wants them. Colour carries the
-    // same meaning it does everywhere else: red owes or is late, gold needs
-    // a decision, blue is only telling them something.
+    // same meaning it does everywhere else: red owes or is late, amber
+    // needs a decision, blue is only telling them something. The tone is
+    // still called 'gold' by the code that sets it; renaming that is a
+    // separate change and not one to make halfway through a repaint.
     rowNote: (tone) => ({
       display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px',
       fontSize: '12px', fontWeight: '700',
       color: tone === 'red' ? (isDark ? '#f87171' : '#b91c1c')
-        : tone === 'gold' ? (isDark ? GOLD_DARK : '#7c4a03')
+        : tone === 'gold' ? ATTN_INK
           : tone === 'blue' ? (isDark ? '#93c5fd' : '#1e40af')
             : (isDark ? '#b0b3b8' : '#4b5563'),
     }),
     rowDot: (tone) => ({
       width: '6px', height: '6px', borderRadius: '50%', flexShrink: 0,
       background: tone === 'red' ? (isDark ? '#f87171' : '#b91c1c')
-        : tone === 'gold' ? (isDark ? GOLD_DARK : GOLD)
+        : tone === 'gold' ? ATTN
           : tone === 'blue' ? (isDark ? '#93c5fd' : '#1e40af')
             : (isDark ? '#8a8d91' : '#9ca3af'),
     }),
@@ -1192,10 +1210,10 @@ const MyBookings = () => {
       display: 'flex', flexDirection: 'column', gap: '10px', padding: '18px', borderRadius: '18px',
       background: tone === 'red' ? (isDark ? 'rgba(248,113,113,0.10)' : '#fef2f2')
         : tone === 'muted' ? (isDark ? '#242526' : '#fff')
-          : (isDark ? GOLD_TINT_DARK : GOLD_TINT),
+          : ATTN_TINT,
       border: `1px solid ${tone === 'red' ? (isDark ? 'rgba(248,113,113,0.45)' : '#fecaca')
         : tone === 'muted' ? (isDark ? '#3a3b3c' : '#e3e5e8')
-          : (isDark ? 'rgba(232,161,0,0.45)' : '#edd693')}`,
+          : ATTN_LINE}`,
     }),
     attnTop: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' },
     // A pill rather than bare text: it is the first thing read on the card
@@ -1203,14 +1221,14 @@ const MyBookings = () => {
     attnKicker: (tone) => ({
       display: 'inline-block', padding: '4px 11px', borderRadius: '999px',
       fontSize: '10px', fontWeight: '800', letterSpacing: '0.1em', textTransform: 'uppercase',
-      background: tone === 'solid' ? (isDark ? GOLD_DARK : GOLD)
+      background: tone === 'solid' ? ATTN
         : tone === 'red' ? (isDark ? 'rgba(248,113,113,0.16)' : '#fee2e2')
           : tone === 'muted' ? (isDark ? '#3a3b3c' : '#f1f2f4')
-            : (isDark ? 'rgba(232,161,0,0.18)' : '#faedc7'),
-      color: tone === 'solid' ? ON_GOLD
+            : ATTN_SOFT,
+      color: tone === 'solid' ? ON_ATTN
         : tone === 'red' ? (isDark ? '#f87171' : '#b91c1c')
           : tone === 'muted' ? (isDark ? '#b0b3b8' : '#4b5563')
-            : (isDark ? GOLD_DARK : '#7c4a03'),
+            : ATTN_INK,
       border: tone === 'red' ? `1px solid ${isDark ? 'rgba(248,113,113,0.4)' : '#fecaca'}` : 'none',
     }),
     attnNum: { fontSize: '12px', fontWeight: '700', color: isDark ? '#8a8d91' : '#9ca3af' },

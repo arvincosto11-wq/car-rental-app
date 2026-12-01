@@ -246,7 +246,7 @@ const PickupDesk = () => {
     },
     deliveryNote: {
       margin: '0 0 12px', padding: '10px 12px', borderRadius: '8px', fontSize: '12px', lineHeight: 1.7,
-      background: isDark ? 'rgba(232,161,0,0.12)' : 'rgba(184,121,10,0.08)',
+      background: isDark ? 'rgba(140, 192, 122,0.12)' : 'rgba(63, 111, 58,0.08)',
       border: `1px solid ${isDark ? '#5a4a1a' : '#f3d98b'}`,
       color: isDark ? '#e4e6eb' : '#1a1a1a',
     },
@@ -311,7 +311,7 @@ const PickupDesk = () => {
     },
     balance: {
       marginTop: '10px', padding: '10px 12px', borderRadius: '10px', fontSize: '13px', lineHeight: 1.5,
-      background: isDark ? GOLD_TINT_DARK : GOLD_TINT, color: isDark ? '#e4e6eb' : '#7c4a03',
+      background: isDark ? GOLD_TINT_DARK : GOLD_TINT, color: isDark ? '#e4e6eb' : '#2f5b2b',
     },
     actions: {
       display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center',
