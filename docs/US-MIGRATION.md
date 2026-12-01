@@ -395,21 +395,88 @@ system claims otherwise. This has to be answered before any real launch.
 - Confirm the whole brand and locale can be changed from the admin screens
   without a developer — the promise Phase 0 made.
 
+### BUILT, 2026-12-01
+
+**`server/scripts/seedDemo.mjs`** fills an empty database with a business that is
+already trading: three cities, eight vehicles (four of them hosted), two hosts,
+eleven clients and thirteen bookings spread from six weeks back to two weeks
+ahead, with one vehicle out on the road today and two bookings waiting on the
+office. Every figure is priced through the real `quoteBooking`, so the receipts
+add up and Flagstaff's own tax override is visible in the data rather than only
+described.
+
+Two things make it safe to leave in the repository:
+
+- **It refuses to run against a database with anything in it.** Not "it skips
+  existing collections" — it counts users, cars, bookings and consignments
+  before touching anything and stops if any is non-zero. There is not one
+  `deleteMany` in the file and there must never be: a seed script is the file
+  somebody runs without reading, against whatever connection string is in their
+  environment. It reads `MONGO_URI` and deliberately not `MONGO_URI_LIVE`.
+- **The admin password is generated, not written down.** A fixed password in a
+  repository is a published password, and the one database this script will
+  happily fill is a brand-new deployment's — the one that then gets pointed at
+  the internet. It is printed once and stored nowhere.
+
+Every record carries `demoSeed: true`, so the whole demo can be found and removed
+in one query.
+
+**`docs/SETUP.md`** is the setup document: every environment variable and what
+breaks without it, the first-run order, the pre-launch checklist, and the
+decisions already made with a pointer to the file that argues each one.
+
+### Item 4: the answer is NO, and this is the honest version
+
+The brand and the locale **cannot** be changed from the admin screens. Phase 0
+listed extending the `Settings` singleton with the business name, phone, email,
+hours, currency, timezone and distance unit. That part was not built. What was
+built is the single source of truth — `client/src/brand.js` and
+`server/config/brand.js` — which satisfies Phase 0's stated "done when" (nothing
+needs touching in a component) but not the task above it.
+
+So renaming this system for a buyer today means: edit two files, one commit, two
+deploys. Fifteen minutes for somebody with the repository; impossible for
+somebody without it.
+
+What IS admin-editable, with no developer: locations and their pins and tax
+rates, the business-wide tax rates, the young-driver surcharge, the damage
+waiver, the card hold, the delivery base and distances and rates, the host
+revenue split, long-rental discounts, and the inspection calendar.
+
+What is not: the name, wordmark, tagline, phone, support email, address, hours,
+logo, accent colour, currency, timezone and distance unit.
+
+Moving them into `Settings` is a real piece of work rather than a config change,
+because of one specific problem: the browser needs the brand before it renders,
+and the server cold-starts in up to thirty seconds on a free Render instance.
+Fetching the brand before first paint would mean a blank page for that long. The
+options are a flash of the compiled-in default name followed by a swap, a build
+-time injection that still needs a redeploy (so no better than today), or
+accepting the delay. That is a decision about what a buyer sees in the first
+second, not a technical detail, so it is left open rather than guessed at.
+
+### Still open
+
+- The production database still holds the old data. Not touched from here: it has
+  live test accounts that must survive, and deciding what goes is the operator's
+  call, not a script's. The checklist is in `docs/SETUP.md`.
+- The wrongly-seeded `Main office` location on production, from the brand-config
+  bug in Phase 7. The Locations screen fixes it in three minutes.
+
 ---
 
-## Known defects to fix along the way
+## Known defects from the calendar audit — BOTH FIXED
 
-Both found in the calendar audit of 2026-11-10, neither fixed yet:
+Found 2026-11-10, both fixed during Phase 3 and verified here on 2026-12-01.
 
-1. **`BookingsCalendar.jsx` reads the browser clock.** The only screen that never
-   imports `phTime`. Verified: on a machine set to UTC or US Eastern, a 7:00 AM
-   pickup lands on the previous day's square and the chip shows the wrong hour.
-   Fixed by Phase 3.
-2. **"Today" does not go to today.** Once any day is clicked, the side panel is
-   pinned to it permanently — nothing ever clears the selection. Verified live:
-   click 11 November, page forward to January, press Today, and the grid returns
-   to November while the panel still reads 11 November. Independent of this
-   migration and worth fixing whenever.
+1. **`BookingsCalendar.jsx` read the browser clock.** The only screen that never
+   imported `phTime`: on a machine set to UTC or US Eastern, a 7:00 AM pickup
+   landed on the previous day's square. Fixed by the timezone work in Phase 3,
+   and proved across five machine timezones.
+2. **"Today" did not go to today.** Clicking any day pinned the side panel to it
+   permanently. `goToToday` and `goToMonth` both clear the selection now, so
+   paging away from a chosen day drops it rather than describing a date the grid
+   is no longer showing.
 
 ---
 

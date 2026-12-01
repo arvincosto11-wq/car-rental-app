@@ -181,6 +181,12 @@ const carSchema = new mongoose.Schema({
     requestedAt: { type: Date },
     adminNotes: { type: String, default: '' },
   }],
+
+  // Created by scripts/seedDemo.mjs, which fills an empty database so a
+  // buyer sees a working business rather than empty screens. Marked so the
+  // whole demo can be found and removed in one query before trading for
+  // real. Nothing in the system reads it.
+  demoSeed: { type: Boolean, default: false },
 }, { timestamps: true });
 
 export default mongoose.model('Car', carSchema);

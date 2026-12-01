@@ -444,6 +444,12 @@ const bookingSchema = new mongoose.Schema({
     ratedAt: { type: Date },
     updatedAt: { type: Date },
   },
+
+  // Created by scripts/seedDemo.mjs, which fills an empty database so a
+  // buyer sees a working business rather than empty screens. Marked so the
+  // whole demo can be found and removed in one query before trading for
+  // real. Nothing in the system reads it.
+  demoSeed: { type: Boolean, default: false },
 }, { timestamps: true });
 
 // Every path that changes a booking's status goes through save(), so this

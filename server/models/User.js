@@ -131,7 +131,12 @@ const userSchema = new mongoose.Schema({
   },
   avgRating: { type: Number, default: 0 },
   ratingCount: { type: Number, default: 0 },
-  favorites: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Car' }]
+  favorites: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Car' }],
+  // Created by scripts/seedDemo.mjs, which fills an empty database so a
+  // buyer sees a working business rather than empty screens. Marked so the
+  // whole demo can be found and removed in one query before trading for
+  // real. Nothing in the system reads it.
+  demoSeed: { type: Boolean, default: false },
 }, { timestamps: true });
 
 export default mongoose.model('User', userSchema);
