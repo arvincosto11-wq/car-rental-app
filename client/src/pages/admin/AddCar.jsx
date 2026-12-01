@@ -561,7 +561,7 @@ const AddCar = () => {
                 ) : (
                   <>
                     <select id="ac-category" style={s.input} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} required>
-                      <option value="">Select category</option>
+                      <option value="" disabled hidden>Select category</option>
                       {CAR_CATEGORIES_ORDERED.map((c) => <option key={c}>{c}</option>)}
                     </select>
                     <p style={s.hint}>
@@ -599,14 +599,14 @@ const AddCar = () => {
               <div style={s.field}>
                 <label style={s.label} htmlFor="ac-transmission">Transmission</label>
                 <select id="ac-transmission" style={s.input} value={form.transmission} onChange={(e) => setForm({...form, transmission: e.target.value})} required>
-                  <option value="">Select transmission</option>
+                  <option value="" disabled hidden>Select transmission</option>
                   <option>Automatic</option><option>Manual</option><option>Semi-Automatic</option>
                 </select>
               </div>
               <div style={s.field}>
                 <label style={s.label} htmlFor="ac-fuel">Fuel type</label>
                 <select id="ac-fuel" style={s.input} value={form.fuelType} onChange={(e) => setForm({...form, fuelType: e.target.value})} required>
-                  <option value="">Select fuel type</option>
+                  <option value="" disabled hidden>Select fuel type</option>
                   <option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option>
                 </select>
               </div>

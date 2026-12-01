@@ -160,7 +160,7 @@ const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onCh
             onChange={(e) => setState(e.target.value)}
             required
           >
-            <option value="">Select state</option>
+            <option value="" disabled hidden>Select state</option>
             {US_STATES.map(([code, name]) => (
               <option key={code} value={code}>{name}</option>
             ))}
