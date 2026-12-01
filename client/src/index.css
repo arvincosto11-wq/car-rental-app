@@ -9,7 +9,7 @@
 }
 
 :root {
-  --bg: var(--rd-bg);
+  --bg: var(--rd-app-bg);
   --bg-secondary: var(--rd-sunk);
   --text: var(--rd-ink);
   --text-secondary: var(--rd-ink-muted);
@@ -17,7 +17,7 @@
   --card-bg: var(--rd-surface);
   --input-bg: var(--rd-surface);
   --input-text: var(--rd-ink);
-  --navbar-bg: var(--rd-bg);
+  --navbar-bg: var(--rd-app-bg);
   --sidebar-bg: var(--rd-surface);
   --gold: var(--rd-accent);
   --on-gold: var(--rd-on-accent);
@@ -44,7 +44,7 @@ body.dark {
      now name tokens, and the tokens are what differ by theme. The whole
      block stays rather than being deleted because body.dark must still
      flip color-scheme for the browser's own widgets. */
-  --bg: var(--rd-bg);
+  --bg: var(--rd-app-bg);
   --bg-secondary: var(--rd-sunk);
   --text: var(--rd-ink);
   --text-secondary: var(--rd-ink-muted);
@@ -52,7 +52,7 @@ body.dark {
   --card-bg: var(--rd-surface);
   --input-bg: var(--rd-surface);
   --input-text: var(--rd-ink);
-  --navbar-bg: var(--rd-bg);
+  --navbar-bg: var(--rd-app-bg);
   --sidebar-bg: var(--rd-surface);
   --gold: var(--rd-accent);
   --on-gold: var(--rd-on-accent);
@@ -1759,6 +1759,11 @@ body.dark .doc-dot:not(:disabled):focus-visible {
    and not a data-theme attribute. */
 :root {
   --rd-bg: #faf3e6;
+  /* What every page outside the homepage stands on. White, so the cream
+     cards on it read as cards; the homepage keeps --rd-bg, which it was
+     drawn on. Dark mode has no such split — there is only one dark
+     ground and both names point at it. */
+  --rd-app-bg: #ffffff;
   --rd-surface: #f0e4cc;
   --rd-ink: #2a2118;
   --rd-ink-muted: #5b4e3d;
@@ -1781,13 +1786,16 @@ body.dark .doc-dot:not(:disabled):focus-visible {
      token cannot be given one, so the colour is restated here. Light
      needs noticeably more opacity than dark: at dark's 0.72 the page
      shows straight through and the bar stops reading as a surface. */
-  --rd-bar: rgba(250, 243, 230, 0.82);
+  --rd-bar: rgba(255, 255, 255, 0.82);
   /* A chip: a filter that is off, a category tag, a count bubble. */
   --rd-chip: #e6d8bb;
   /* The stage a vehicle photograph sits on, and the floor it stands on.
-     Deliberately outside the palette — see the vehicles list for why. */
-  --rd-photo: #ffffff;
-  --rd-photo-floor: #eef0f2;
+     Cream, inside a cream card, on a white page: the stage and the card
+     read as one object, and the card reads as lifted off the ground. It
+     was briefly white, which worked for the photographs and made every
+     card look like it had a hole in it. */
+  --rd-photo: #f3ead7;
+  --rd-photo-floor: #e4d6b9;
   --rd-accent: #3f6f3a;
   /* The accent as TEXT is a different colour from the accent as a fill,
      for the same reason the gold was: #3f6f3a on sand measures under 4.5:1
@@ -1811,6 +1819,7 @@ body.dark .doc-dot:not(:disabled):focus-visible {
 
 body.dark {
   --rd-bg: #1b1711;
+  --rd-app-bg: #1b1711;
   --rd-surface: #27211a;
   --rd-ink: #f3e9d6;
   --rd-ink-muted: #bdae97;
@@ -1823,8 +1832,8 @@ body.dark {
   --rd-sunk: #211b15;
   --rd-bar: rgba(27, 23, 17, 0.72);
   --rd-chip: #332b21;
-  --rd-photo: #2a2b2f;
-  --rd-photo-floor: #101215;
+  --rd-photo: #2b2419;
+  --rd-photo-floor: #15110c;
   --rd-accent: #8cc07a;
   --rd-accent-text: #9fd08c;
   --rd-on-accent: #122010;

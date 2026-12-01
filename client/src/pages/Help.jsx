@@ -48,7 +48,7 @@ const Help = () => {
   usePageTitle('Help & FAQ');
 
   const s = {
-    page: { minHeight: '100vh', background: 'var(--rd-bg)' },
+    page: { minHeight: '100vh', background: 'var(--rd-app-bg)' },
     container: { maxWidth: '760px', margin: '0 auto', padding: '48px 32px' },
     title: { fontSize: '28px', fontWeight: '700', color: 'var(--rd-ink)', marginBottom: '8px', textAlign: 'center' },
     subtitle: { fontSize: '14px', color: 'var(--rd-ink-muted)', marginBottom: '32px', textAlign: 'center' },

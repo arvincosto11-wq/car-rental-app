@@ -291,7 +291,7 @@ const Profile = () => {
   const text2 = 'var(--rd-ink-muted)';
   const text3 = 'var(--rd-ink-faint)';
   const inset = 'var(--rd-sunk)';
-  const page = 'var(--rd-bg)';
+  const page = 'var(--rd-app-bg)';
 
   // Has anything actually been typed since Edit profile was pressed?
   // Compared field by field against what the form opened with, so leaving

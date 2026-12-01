@@ -768,7 +768,7 @@ const CarDetail = () => {
     // right for a well INSIDE a card and wrong for the ground beneath one:
     // --rd-sunk and --rd-surface are a shade apart, so the cards vanished
     // into the page. The ground is the lightest of the three.
-    page: { minHeight: '100vh', background: 'var(--rd-bg)' },
+    page: { minHeight: '100vh', background: 'var(--rd-app-bg)' },
     // 1160 with 40px sides, which is what the page was drawn to. At 1100
     // and 32 the content ran 1036px wide and the whole thing read as
     // squeezed into the middle of the screen.
