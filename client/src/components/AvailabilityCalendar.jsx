@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GOLD, GOLD_DARK, goldInk } from '../theme';
 import { busySpansFrom, dayState } from '../utils/bookingWindow';
+import { businessToday } from '../utils/phTime';
 import { money } from '../utils/money';
 
 // Drawn rather than typed, so they sit where they are put at the size they
@@ -76,10 +77,15 @@ const AvailabilityCalendar = ({ bookedRanges, selectedStart, selectedEnd, onSele
     if (Number.isNaN(d.getTime())) return null;
     return new Date(d.getFullYear(), d.getMonth(), 1);
   };
-  const thisMonth = () => { const d = new Date(); d.setDate(1); return d; };
+  const thisMonth = () => { const d = businessToday(); d.setDate(1); return d; };
   const shown = cursor || monthOf(selectedStart) || thisMonth();
 
-  const today = normalize(new Date());
+  // The business's today, not the viewer's — what counts as past has to
+  // be the same question the server answers. Two places need it: this,
+  // which greys out the days gone, and thisMonth above, which decides
+  // which month opens. On New Year's Eve those disagreeing would open
+  // the calendar on the wrong YEAR.
+  const today = normalize(businessToday());
 
   // What each day has left. Both answers live in utils/bookingWindow.js,
   // shared verbatim with the server and with the booking form, which used to

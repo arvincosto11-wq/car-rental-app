@@ -2,7 +2,7 @@ import { suite, group, check } from './harness.mjs';
 import {
   instantFrom, phYmd, phHour, phDayStart, dayAlignedSpan, daysBetween, addDays,
   formatPhDateTime, formatMoment, formatHour, pickupHours, isTradingHour,
-  isClockHour, turnaroundHoursFor, earliestPickupAfter,
+  isClockHour, turnaroundHoursFor, earliestPickupAfter, businessToday,
   setTimezone, timezone,
 } from '../utils/phTime.js';
 
@@ -160,4 +160,47 @@ export default function run() {
   // own zone always reads 7:00 AM on the 12th.
   check('five zones give five readings', new Set(readings).size > 1, true);
   check('and the business zone still reads 7:00 AM on the 12th', `${phYmd(pickup)}@${phHour(pickup)}`, '2026-11-12@7');
+
+  group('which day a calendar should open on');
+
+  // The bug this was written for: a vehicle page said "Next free: Tue,
+  // Dec 1" — the server's answer, in the business's timezone — above a
+  // grid that started on Dec 2, because the machine looking at it had
+  // already turned over and Phoenix had not. The two calendars on that
+  // page were building their grids from new Date() in the VIEWER's zone.
+  //
+  // businessToday answers the question those grids are actually asking:
+  // what calendar day is it where the business is. It hands back a plain
+  // local date for that day, because a grid cell is a day and not an
+  // instant — the cell has to print the right number through getDate(),
+  // which an instant converted into another zone would not.
+
+  // Phoenix is UTC-7 all year — no daylight saving — so 05:00 UTC on
+  // 2 December is still 10:00 PM on the 1st there. That is the gap the
+  // bug lived in, and it is exactly what the machine that found it was
+  // looking at: Manila had turned over, Arizona had not.
+  const overnight = new Date('2026-12-02T05:00:00.000Z');
+  check('the business is still on the 1st', phYmd(overnight), '2026-12-01');
+
+  const grid = businessToday(overnight);
+  check('so the grid opens on the 1st', grid.getDate(), 1);
+  check('in the right month', grid.getMonth(), 11);
+  check('and the right year', grid.getFullYear(), 2026);
+  // Midnight local, so a grid can compare cells to it without the hours
+  // of the instant it came from leaking in.
+  check('at local midnight', `${grid.getHours()}:${grid.getMinutes()}`, '0:0');
+
+  // Once Phoenix turns over, so does the grid.
+  const after = new Date('2026-12-02T18:00:00.000Z');
+  check('after the business turns over', phYmd(after), '2026-12-02');
+  check('the grid follows', businessToday(after).getDate(), 2);
+
+  // New Year's Eve is the one that matters most: the calendar picks which
+  // MONTH to open from this, so a day out at the turn of the year opens
+  // the wrong year, not just the wrong row.
+  const nye = new Date('2027-01-01T04:00:00.000Z');
+  check('still the old year where the business is', phYmd(nye), '2026-12-31');
+  const eve = businessToday(nye);
+  check('so the calendar stays in December', eve.getMonth(), 11);
+  check('and in the old year', eve.getFullYear(), 2026);
 }

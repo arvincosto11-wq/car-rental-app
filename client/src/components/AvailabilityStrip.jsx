@@ -1,5 +1,6 @@
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../theme';
 import { busySpansFrom, dayState } from '../utils/bookingWindow';
+import { businessToday } from '../utils/phTime';
 import { money } from '../utils/money';
 
 // The fortnight beside the photo on a vehicle page: what is free, and a
@@ -31,7 +32,11 @@ const AvailabilityStrip = ({
   const text = 'var(--rd-ink)';
   const text2 = 'var(--rd-ink-muted)';
 
-  const today = midnight(new Date());
+  // The business's today, not the viewer's. The "next free" line under
+  // this grid is computed on the server in the business's timezone; a
+  // grid that started on the viewer's day contradicted it by one for
+  // anybody outside Arizona.
+  const today = midnight(businessToday());
   const spans = busySpansFrom(bookedRanges);
   const cells = Array.from({ length: DAYS_SHOWN }, (_, i) => {
     const date = addDays(today, i);

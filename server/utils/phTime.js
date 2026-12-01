@@ -138,6 +138,24 @@ export const instantFrom = (ymd, hour = 0) => {
 // Midnight, on the day this instant falls on.
 export const phDayStart = (d) => instantFrom(phYmd(d), 0);
 
+// Today, where the business is — as a plain local date for that calendar
+// day, not as an instant.
+//
+// For a grid of days this is the thing you want, and the distinction
+// matters. phDayStart gives the INSTANT the business's day began, which
+// in another timezone lands on a different local date and prints the
+// wrong number. This gives a Date whose getDate(), getMonth() and
+// getDay() are the business's, so a calendar built from it is labelled
+// and compared in one consistent world.
+//
+// Only for drawing calendars. Anything that stores, prices or compares a
+// booking wants a real instant, which is what everything else here
+// returns.
+export const businessToday = (now = new Date()) => {
+  const [y, m, d] = phYmd(now).split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
+
 // The same wall-clock time, n calendar days later.
 //
 // NOT n × 24 hours. On the day a clock goes forward, 24 hours after 7:00 AM
