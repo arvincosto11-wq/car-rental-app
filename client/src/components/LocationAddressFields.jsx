@@ -29,6 +29,21 @@ const hintStyle = {
   color: 'var(--rd-ink-faint)',
 };
 
+// The way back to the dropdown. Deliberately a line of text rather than
+// a second control: it is an escape hatch, not a field, and it should
+// not look like something that has to be answered.
+const backToListStyle = {
+  display: 'block',
+  margin: '6px 0 0',
+  padding: 0,
+  border: 'none',
+  background: 'none',
+  fontSize: '12px',
+  color: 'var(--rd-accent-text)',
+  textDecoration: 'underline',
+  cursor: 'pointer',
+};
+
 const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onChange, idPrefix = 'loc' }) => {
   const [street, setStreet] = useState('');
   const [city, setCity] = useState('');
@@ -84,42 +99,68 @@ const LocationAddressFields = ({ styles, rowClassName = 'responsive-row-2', onCh
         />
       </div>
 
+      {/* ONE FIELD, NOT TWO. Choosing "Other city…" turns this control
+          into a text box in place rather than revealing a second one
+          underneath — a form that grows an extra box when you touch it
+          reads as a mistake, and the label above already says City.
+
+          Because the dropdown is then gone, there has to be a way back,
+          or somebody who picked Other by accident is typing free text
+          forever. Two ways: clear the box and leave it, or the small
+          line underneath. */}
       <div style={styles.field}>
         <label style={styles.label} htmlFor={`${idPrefix}-city`}>City</label>
-        <select
-          id={`${idPrefix}-city`}
-          style={styles.input}
-          value={choice}
-          onChange={(e) => pickCity(e.target.value)}
-          required
-        >
-          <option value="">Select city</option>
-          {BRAND.locations.map((name) => (
-            <option key={name} value={name}>{name}</option>
-          ))}
-          <option value={OTHER}>Other city…</option>
-        </select>
 
-        {/* Only once they have said they live somewhere else. autoFocus
-            is safe here precisely because this input does not exist until
-            that moment — it is never stealing focus from a page load. */}
-        {choice === OTHER && (
-          <input
-            id={`${idPrefix}-city-other`}
-            style={{ ...styles.input, marginTop: '8px' }}
-            type="text"
-            autoComplete="address-level2"
-            autoFocus
-            aria-label="City"
-            placeholder="Type your city"
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-            // On blur, not on change: capitalising mid-word fights the
-            // person typing, and a caret that jumps is worse than a
-            // lowercase c.
-            onBlur={(e) => setCity(titleCaseCity(e.target.value))}
+        {choice === OTHER ? (
+          <>
+            <input
+              id={`${idPrefix}-city`}
+              style={styles.input}
+              type="text"
+              autoComplete="address-level2"
+              // Safe here precisely because this input does not exist
+              // until the moment it is asked for, so it can never steal
+              // focus on a page load.
+              autoFocus
+              placeholder="Type your city"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              onBlur={(e) => {
+                // Empty and left alone means they did not mean it. Back
+                // to the list rather than leaving them stranded.
+                if (!e.target.value.trim()) { pickCity(''); return; }
+                // Capitalised on blur, not on change: tidying mid-word
+                // fights the person typing, and a caret that jumps is
+                // worse than a lowercase c.
+                setCity(titleCaseCity(e.target.value));
+              }}
+              required
+            />
+            <button
+              type="button"
+              style={backToListStyle}
+              onClick={() => pickCity('')}
+            >
+              Pick from the list instead
+            </button>
+          </>
+        ) : (
+          <select
+            id={`${idPrefix}-city`}
+            style={styles.input}
+            value={choice}
+            onChange={(e) => pickCity(e.target.value)}
             required
-          />
+          >
+            {/* disabled AND hidden: it is a prompt, not an answer. It
+                shows while nothing is chosen and never appears in the
+                open list, so it cannot be picked back. */}
+            <option value="" disabled hidden>Select city</option>
+            {BRAND.locations.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+            <option value={OTHER}>Other city…</option>
+          </select>
         )}
       </div>
 
