@@ -1977,9 +1977,10 @@ body.dark .rd-home {
    in at a container boundary. The mask fades both ends for the same
    reason.
 
-   Opposite directions and different durations, rather than one speed:
-   with six reviews a single row comes back around quickly enough to
-   notice, and two rows drifting apart hide the repeat. */
+   One row, not two. Two rows of three left each track too short to
+   cover the screen, which is what put a moving band of empty page
+   through it; and six quotes stacked two deep took most of a screen to
+   say one thing. */
 .rd-marquee {
   display: flex;
   flex-direction: column;
@@ -1999,8 +2000,6 @@ body.dark .rd-home {
      than as motion. */
   animation: rd-marquee-left 64s linear infinite;
 }
-.rd-marquee-row.is-reverse { animation-name: rd-marquee-right; }
-.rd-marquee-row.is-slow { animation-duration: 82s; }
 
 /* Pause while somebody is reading it, which is the whole point of a
    review. :focus-within as well as :hover so a keyboard can stop it. */
@@ -2014,15 +2013,13 @@ body.dark .rd-home {
 
 .rd-marquee-card { width: 340px; flex: 0 0 340px; }
 
+/* The distance is ONE SET, not half the track, and the component works
+   it out: with three copies it is -33.333%, with five it is -20%. Half
+   is only right when there are exactly two copies, and two copies are
+   only enough when the set is already wider than the screen. */
 @keyframes rd-marquee-left {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-/* Starts at -50% and ends at 0, so the right-hand row travels the other
-   way across exactly the same distance. */
-@keyframes rd-marquee-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  to { transform: translateX(var(--rd-marquee-shift, -50%)); }
 }
 
 /* Nobody should have to chase a moving quote to read it. With reduced
@@ -2030,14 +2027,9 @@ body.dark .rd-home {
    grid and sit still, and the mask goes so nothing is faded out at an
    edge that no longer exists.
 
-   TWO THINGS HERE ARE EASY TO GET WRONG, and both were, first time.
+   ONE THING HERE IS EASY TO GET WRONG, and it was, first time.
 
-   The selectors repeat .is-reverse and .is-slow. Turning the animation
-   off with a bare .rd-marquee-row loses to .rd-marquee-row.is-reverse
-   above on specificity, so the second row carried on moving while the
-   first stopped — worse than not having tried.
-
-   And the duplicate set has to go. It exists only to make the loop
+   The duplicate sets have to go. It exists only to make the loop
    seamless; left in a static layout it is every review printed twice.
    It is the aria-hidden child, which is exactly the right handle: the
    copy that is decorative to a screen reader is the copy that is
@@ -2048,9 +2040,7 @@ body.dark .rd-home {
     mask-image: none;
     -webkit-mask-image: none;
   }
-  .rd-marquee-row,
-  .rd-marquee-row.is-reverse,
-  .rd-marquee-row.is-slow {
+  .rd-marquee-row {
     animation: none;
     transform: none;
     width: auto;
@@ -2058,6 +2048,7 @@ body.dark .rd-home {
     justify-content: center;
   }
   .rd-marquee-copy[aria-hidden="true"] { display: none; }
+  .rd-marquee-row { --rd-marquee-shift: 0; }
   .rd-marquee-card { flex: 1 1 300px; width: auto; max-width: 420px; }
 }
 

@@ -17,20 +17,34 @@ import { BRAND } from '../../brand';
 // NOTHING HERE IS WRITTEN BY US. Every quote comes from a finished
 // rental. If there are none, the section does not render — a reviews
 // heading over an empty grid is worse than no reviews heading.
+// These two have to match .rd-marquee-card and the row's gap in
+// index.css. They are here because the copy count below is arithmetic on
+// them, and there is no way to ask CSS a question like that before the
+// first paint.
+const CARD_WIDTH = 340;
+const CARD_GAP = 18;
+
+// The widest screen this is expected to loop seamlessly on.
+const WIDEST = 2600;
+
 const DesertReviews = ({ testimonials }) => {
   if (!testimonials?.length) return null;
 
-  // Two rows, dealt alternately rather than cut down the middle.
+  // HOW MANY TIMES THE SET IS REPEATED, and why it is not simply twice.
   //
-  // Dealing matters: the endpoint returns them best-rated first, so
-  // splitting the list in half would put every five-star review in the
-  // top row and the weaker ones in the bottom. Alternating mixes them.
+  // A marquee loops without a seam when the track still covers the
+  // screen at the instant it jumps back. It jumps back by exactly one
+  // set, so the track has to be at least one screen PLUS one set wide.
+  // Two copies of three cards is about 2,100px; on a 1,920px screen
+  // that left roughly 850px of empty page sweeping across once a cycle,
+  // which is what the glitch was.
   //
-  // Four or fewer and one row is enough — two rows of two is not a
-  // stream, it is a gap with cards in it.
-  const rows = testimonials.length > 4
-    ? [testimonials.filter((_, i) => i % 2 === 0), testimonials.filter((_, i) => i % 2 === 1)]
-    : [testimonials];
+  // So the count comes from the content. WIDEST is the biggest screen
+  // this is expected to look right on — past it the gap returns, and
+  // 2,600 covers every laptop and most desktops without stacking up
+  // pointless copies for the common case.
+  const setWidth = testimonials.length * CARD_WIDTH + (testimonials.length - 1) * CARD_GAP;
+  const copies = Math.max(2, Math.ceil(WIDEST / setWidth) + 1);
 
   const s = {
     // Full width, unlike every other section on this page. A marquee
@@ -101,26 +115,25 @@ const DesertReviews = ({ testimonials }) => {
       </div>
 
       <div className="rd-marquee">
-        {rows.map((row, rowIndex) => (
-          <div
-            key={`row-${rowIndex}`}
-            className={`rd-marquee-row${rowIndex % 2 ? ' is-reverse is-slow' : ''}`}
-          >
-            {/* Twice, and the second copy is what makes the loop
-                seamless — see index.css. It is aria-hidden because it is
-                the same six reviews again, and a screen reader reading
-                them twice would be reporting twelve. */}
-            {[0, 1].map((copy) => (
-              <div
-                key={`copy-${copy}`}
-                className="rd-marquee-copy"
-                aria-hidden={copy === 1 ? 'true' : undefined}
-              >
-                {row.map((t) => card(t, copy))}
-              </div>
-            ))}
-          </div>
-        ))}
+        <div
+          className="rd-marquee-row"
+          // One set, as a share of the whole track. Three copies slide
+          // a third, five slide a fifth. The keyframes read this.
+          style={{ '--rd-marquee-shift': `-${(100 / copies).toFixed(4)}%` }}
+        >
+          {/* Every copy after the first is aria-hidden: it is the same
+              reviews again, and a screen reader reading them three
+              times would be reporting eighteen. */}
+          {Array.from({ length: copies }, (_, copy) => (
+            <div
+              key={`copy-${copy}`}
+              className="rd-marquee-copy"
+              aria-hidden={copy > 0 ? 'true' : undefined}
+            >
+              {testimonials.map((t) => card(t, copy))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
