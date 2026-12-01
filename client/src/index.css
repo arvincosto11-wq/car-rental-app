@@ -1962,13 +1962,110 @@ body.dark .rd-home {
 /* Three across rather than four: a review is read, not scanned, and four
    columns makes each quote a narrow strip. auto-fit so one or two reviews
    fill the row instead of huddling at the left edge. */
-.rd-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+/* ── The reviews marquee ──────────────────────────────────────────────────
+   Two rows of cards sliding in opposite directions, looping with no seam.
+
+   HOW THE SEAM IS AVOIDED: each row renders its cards TWICE and the track
+   slides exactly -50% of its own width. At the moment the animation
+   restarts, the second copy is sitting precisely where the first copy
+   began, so the jump back is invisible. That is also why the duplicate
+   has to be an exact copy — drop one card from it and the loop stutters
+   once per cycle.
+
+   The track is wider than the page on purpose and the section runs
+   full-bleed, so cards leave and enter past the edge rather than popping
+   in at a container boundary. The mask fades both ends for the same
+   reason.
+
+   Opposite directions and different durations, rather than one speed:
+   with six reviews a single row comes back around quickly enough to
+   notice, and two rows drifting apart hide the repeat. */
+.rd-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  /* Fades the cards out at both ends instead of cutting them. Standard
+     property first for browsers that have it; -webkit- for Safari. */
+  mask-image: linear-gradient(90deg, transparent, #000 90px, #000 calc(100% - 90px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 90px, #000 calc(100% - 90px), transparent);
+}
+
+.rd-marquee-row {
+  display: flex;
+  width: max-content;
+  gap: 18px;
+  /* linear, not ease: a marquee that accelerates reads as broken rather
+     than as motion. */
+  animation: rd-marquee-left 64s linear infinite;
+}
+.rd-marquee-row.is-reverse { animation-name: rd-marquee-right; }
+.rd-marquee-row.is-slow { animation-duration: 82s; }
+
+/* Pause while somebody is reading it, which is the whole point of a
+   review. :focus-within as well as :hover so a keyboard can stop it. */
+.rd-marquee:hover .rd-marquee-row,
+.rd-marquee:focus-within .rd-marquee-row { animation-play-state: paused; }
+
+/* A class rather than an inline style, and that is not tidiness: the
+   reduced-motion block below has to be able to hide this, and an inline
+   display:contents would beat a stylesheet rule. It did, first time. */
+.rd-marquee-copy { display: contents; }
+
+.rd-marquee-card { width: 340px; flex: 0 0 340px; }
+
+@keyframes rd-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+/* Starts at -50% and ends at 0, so the right-hand row travels the other
+   way across exactly the same distance. */
+@keyframes rd-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* Nobody should have to chase a moving quote to read it. With reduced
+   motion the marquee stops being a marquee: the rows wrap into a plain
+   grid and sit still, and the mask goes so nothing is faded out at an
+   edge that no longer exists.
+
+   TWO THINGS HERE ARE EASY TO GET WRONG, and both were, first time.
+
+   The selectors repeat .is-reverse and .is-slow. Turning the animation
+   off with a bare .rd-marquee-row loses to .rd-marquee-row.is-reverse
+   above on specificity, so the second row carried on moving while the
+   first stopped — worse than not having tried.
+
+   And the duplicate set has to go. It exists only to make the loop
+   seamless; left in a static layout it is every review printed twice.
+   It is the aria-hidden child, which is exactly the right handle: the
+   copy that is decorative to a screen reader is the copy that is
+   decorative here too. */
+@media (prefers-reduced-motion: reduce) {
+  .rd-marquee {
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .rd-marquee-row,
+  .rd-marquee-row.is-reverse,
+  .rd-marquee-row.is-slow {
+    animation: none;
+    transform: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .rd-marquee-copy[aria-hidden="true"] { display: none; }
+  .rd-marquee-card { flex: 1 1 300px; width: auto; max-width: 420px; }
+}
+
 .rd-footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
 
 @media (max-width: 1040px) {
   .rd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rd-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rd-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rd-h1 { font-size: 54px; }
 }
 
@@ -2004,6 +2101,5 @@ body.dark .rd-home {
   .rd-search-row > button { grid-column: 1 / -1; }
   .rd-search-row > button { height: 56px; }
   .rd-steps,
-  .rd-reviews,
   .rd-footer-cols { grid-template-columns: minmax(0, 1fr); }
 }
