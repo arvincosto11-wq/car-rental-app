@@ -1216,6 +1216,17 @@ const CarDetail = () => {
     // Tighter than the paragraphs around it: the 1.8 that gives prose room
     // to breathe leaves three short lines floating apart.
     closeBtn: { marginTop: '16px', padding: '10px 24px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', width: '100%' },
+    // A way out that is not one of the two offers. Escape has always
+    // closed this, but nothing said so and a phone has no Escape key, so
+    // somebody who wanted neither "book separate dates" nor "keep it
+    // longer" had no move that did not commit them to something.
+    modalHead: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' },
+    modalDismiss: {
+      flexShrink: 0, width: '32px', height: '32px', marginTop: '-4px', marginRight: '-4px',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'transparent', border: 'none', borderRadius: '8px',
+      color: 'var(--rd-ink-faint)', fontSize: '22px', lineHeight: 1, cursor: 'pointer',
+    },
     refundNoticeActions: { display: 'flex', gap: '10px', marginTop: '20px' },
     refundNoticeCancel: { flex: 1, padding: '10px', background: 'var(--rd-chip)', color: 'var(--rd-ink)', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500' },
     refundNoticeConfirm: { flex: 1, padding: '10px', background: isDark ? GOLD_DARK : GOLD, color: ON_GOLD, border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '600' },
@@ -1323,7 +1334,17 @@ const CarDetail = () => {
       {showExtendHint && (
         <motion.div style={{ ...s.modal, zIndex: 1001 }} {...backdropMotion}>
           <motion.div style={s.modalContent} {...modalMotion} ref={extendHintModalRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="extend-hint-title">
-            <h2 id="extend-hint-title" style={s.modalTitle}>You already have this vehicle booked</h2>
+            <div style={s.modalHead}>
+              <h2 id="extend-hint-title" style={s.modalTitle}>You already have this vehicle booked</h2>
+              <button
+                type="button"
+                style={s.modalDismiss}
+                onClick={() => setShowExtendHint(false)}
+                aria-label="Close"
+              >
+                &times;
+              </button>
+            </div>
             <div style={s.modalText}>
               <p>
                 Your booking for {formatMoment(ownBooking.startDate, ownBooking.hasPickupTime, { month: 'long', day: 'numeric' })}
@@ -2308,7 +2329,7 @@ const CarDetail = () => {
           <div style={s.note}>
             <div style={s.noteHead}>Pay by card</div>
             <p style={s.noteBody}>
-              20% to reserve, or pay in full. Our office confirms every booking.
+              Paid in full when you book. Our office confirms every booking.
             </p>
           </div>
         </div>
