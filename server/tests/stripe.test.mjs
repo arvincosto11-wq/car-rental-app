@@ -124,20 +124,26 @@ export function paths() {
 
   const sent = [];
   globalThis.fetch = async (url, options = {}) => {
-    sent.push({ url, method: options.method || 'GET' });
+    sent.push({ url, method: options.method || 'GET', body: options.body || '' });
     return { ok: true, json: async () => reply };
   };
 
   const lastUrl = () => sent[sent.length - 1]?.url || '';
   const lastMethod = () => sent[sent.length - 1]?.method || '';
+  // Stripe takes form-encoded bodies, so this reads them back the same way
+  // Stripe would rather than trusting the object we thought we sent.
+  const lastBody = () => new URLSearchParams(sent[sent.length - 1]?.body || '');
 
   const ran = [];
+  const bodies = {};
   const call = async (label, fn, expectedPath, expectedMethod = 'POST') => {
     try {
       await fn();
       ran.push({ label, url: lastUrl(), method: lastMethod(), expectedPath, expectedMethod });
+      bodies[label] = lastBody();
     } catch (err) {
       ran.push({ label, url: `threw: ${err.message}`, method: '', expectedPath, expectedMethod });
+      bodies[label] = new URLSearchParams();
     }
   };
 
@@ -188,5 +194,60 @@ export function paths() {
     check('no request says checkout_sessions', underscored.length, 0);
     check('the checkout path has a slash in it',
       ran[0].url.includes('/checkout/sessions'), true);
+
+    // ── And what is inside them ──────────────────────────────────────
+    //
+    // Same reasoning as the addresses. Stripe rejects a body that is
+    // missing a field it requires or carries a value outside the set it
+    // allows, and none of that is visible from the outside until it
+    // fails on a real call. These are the fields whose absence or
+    // misspelling would stop the thing working entirely.
+
+    group('the checkout asks for what the rest of the system depends on');
+
+    const checkout = bodies['creating a checkout'];
+    check('money is in cents', checkout.get('line_items[0][price_data][unit_amount]'), '8338');
+    check('and in dollars', checkout.get('line_items[0][price_data][currency]'), 'usd');
+    check('it is a payment, not a subscription', checkout.get('mode'), 'payment');
+    // Without a customer and a saved card there is nothing for the hold
+    // at the counter to authorise against, and the deposit cannot be
+    // taken at all.
+    check('a customer is made', checkout.get('customer_creation'), 'always');
+    check('and the card is kept', checkout.get('payment_intent_data[setup_future_usage]'), 'off_session');
+    // Metadata on the session alone does not reach the PaymentIntent,
+    // and the refund path reads the booking id from there.
+    check('the booking id travels to the payment',
+      checkout.get('payment_intent_data[metadata][bookingId]'), 'b1');
+    check('and is on the session too', checkout.get('metadata[bookingId]'), 'b1');
+
+    group('the deposit hold reserves rather than takes');
+
+    const hold = bodies['placing the deposit hold'];
+    check('money is in cents', hold.get('amount'), '20000');
+    // The whole point of the hold: authorise, do not charge. Without
+    // this the renter is billed the deposit outright.
+    check('it is manual capture', hold.get('capture_method'), 'manual');
+    // The customer is at a counter, not a browser, so the payment has to
+    // go through without them confirming anything.
+    check('it confirms immediately', hold.get('confirm'), 'true');
+    check('with nobody present', hold.get('off_session'), 'true');
+    check('against the saved card', hold.get('payment_method'), 'pm_1');
+    check('belonging to the customer', hold.get('customer'), 'cus_1');
+
+    group('taking and releasing it');
+
+    check('a capture names the amount', bodies['taking the hold'].get('amount_to_capture'), '5000');
+    // One of Stripe's four allowed reasons; anything else is rejected.
+    check('a release gives a reason Stripe accepts',
+      ['duplicate', 'fraudulent', 'requested_by_customer', 'abandoned']
+        .includes(bodies['letting the hold go'].get('cancellation_reason')), true);
+
+    group('and a refund goes back to the right payment');
+
+    const refund = bodies['refunding a payment'];
+    check('it names the payment', refund.get('payment_intent'), 'pi_1');
+    check('money is in cents', refund.get('amount'), '8338');
+    check('with a reason Stripe accepts',
+      ['duplicate', 'fraudulent', 'requested_by_customer'].includes(refund.get('reason')), true);
   })();
 }
