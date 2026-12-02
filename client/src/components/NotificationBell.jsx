@@ -22,7 +22,14 @@ const timeAgo = (dateStr) => {
 // Bell icon + unread badge + dropdown, used in both the client/consignor
 // Navbar and the admin top bar. Notification data itself comes from
 // NotificationContext (shared with any nav item badges), not fetched here.
-const NotificationBell = ({ isDark, iconColor, btnBg, btnBorder }) => {
+// viewAllTo: where "View All" should go, when there is somewhere to go.
+//
+// The renter navbar passes /notifications and gets the page. The admin
+// top bar passes nothing and keeps the old behaviour of expanding this
+// panel, because the admin's own design is a separate piece of work and
+// half-moving them would leave the admin with a link to a page written
+// for somebody else's problem.
+const NotificationBell = ({ isDark, iconColor, btnBg, btnBorder, viewAllTo }) => {
   const navigate = useNavigate();
   const { notifications, unreadCount, markRead, markAllRead, deleteNotification } = useNotifications();
   const [open, setOpen] = useState(false);
@@ -51,7 +58,10 @@ const NotificationBell = ({ isDark, iconColor, btnBg, btnBorder }) => {
     deleteNotification(id);
   };
 
-  const handleViewAll = () => setShowAll(true);
+  const handleViewAll = () => {
+    if (viewAllTo) { setOpen(false); navigate(viewAllTo); return; }
+    setShowAll(true);
+  };
 
   const s = {
     wrap: { position: 'relative' },

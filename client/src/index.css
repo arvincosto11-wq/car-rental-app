@@ -1879,6 +1879,21 @@ body.dark .doc-dot:not(:disabled):focus-visible {
      active tab, a highlighted calendar day. Opaque in light mode because
      these sit on cards of two different shades and a translucent tint
      would come out as two different colours. */
+  /* Amber: "something to do", as distinct from the green accent (an
+     action you may take) and the red danger (something has gone wrong).
+     It was already the triage colour in MyBookings and the admin's
+     expiring-documents page, spelt out there as literals; these are the
+     same values given a name so the notification work can share them.
+
+     --rd-amber is a fill and --rd-amber-text is lettering, the same
+     split the accent needs and for the same reason: the fill clears 3:1
+     and the text clears 4.5:1, and one value cannot do both. */
+  --rd-amber: #b36b00;
+  --rd-amber-text: #7a4a00;
+  --rd-amber-line: #e4cca3;
+  /* The tint behind a notification nobody has opened. Barely there on
+     purpose — it marks a row without turning it into a card. */
+  --rd-unread: #fcf8f1;
   --rd-accent-tint: #e3efe0;
   --rd-accent-tint-border: #bcd9b5;
   --rd-danger: #b42318;
@@ -1895,7 +1910,11 @@ body.dark {
   --rd-surface: #27211a;
   --rd-ink: #f3e9d6;
   --rd-ink-muted: #bdae97;
-  --rd-ink-faint: #8f8370;
+  /* Lifted from #8f8370, which measured 3.46:1 on the unread tint and
+     4.28:1 on a card — under the 4.5 small text needs, and this is the
+     token the timestamps and the little uppercase labels use. #a89b84
+     reads 4.74:1 on the tint and 5.82:1 on a card. */
+  --rd-ink-faint: #a89b84;
   --rd-line: #3a3226;
   --rd-line-strong: #4a4031;
   /* Darker than the card in dark mode too, for the same reason: on a
@@ -1912,6 +1931,10 @@ body.dark {
   /* Translucent here, unlike light mode: a dark surface needs the tint to
      pick up whatever is under it or it reads as a lighter card rather
      than a highlight. */
+  --rd-amber: #e8b04a;
+  --rd-amber-text: #f2c26e;
+  --rd-amber-line: #4e3e24;
+  --rd-unread: #373129;
   --rd-accent-tint: rgba(140, 192, 122, 0.15);
   --rd-accent-tint-border: #2f4a2a;
   --rd-danger: #f97066;

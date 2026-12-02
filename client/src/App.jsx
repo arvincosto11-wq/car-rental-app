@@ -19,6 +19,7 @@ import ForgotPassword from './pages/ForgotPassword';
 import MyBookings from './pages/MyBookings';
 import RateBookings from './pages/RateBookings';
 import MyFavorites from './pages/MyFavorites';
+import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
 import ConsignmentRegister from './pages/ConsignmentRegister';
 import Help from './pages/Help';
@@ -115,6 +116,16 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={['user']}>
                   <><Navbar /><MyFavorites /></>
+                </ProtectedRoute>
+              }
+            />
+            {/* Not allowedRoles={['user']}: a host has notifications too,
+                and theirs are the ones about their own vehicles. */}
+            <Route
+              path="/notifications"
+              element={
+                <ProtectedRoute>
+                  <><Navbar /><Notifications /></>
                 </ProtectedRoute>
               }
             />

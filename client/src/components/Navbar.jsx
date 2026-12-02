@@ -209,7 +209,7 @@ const Navbar = () => {
           </button>
 
           {user && (
-            <NotificationBell isDark={isDark} iconColor={textColor} btnBg={btnBg} btnBorder={btnBorder} />
+            <NotificationBell isDark={isDark} iconColor={textColor} btnBg={btnBg} btnBorder={btnBorder} viewAllTo="/notifications" />
           )}
 
           {user ? (
