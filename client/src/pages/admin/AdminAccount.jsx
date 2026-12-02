@@ -10,6 +10,7 @@ import Skeleton from '../../components/Skeleton';
 import PasswordInput from '../../components/PasswordInput';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
 import { localeTag } from '../../utils/phTime';
+import { formatUsPhone } from '../../utils/inputMasks';
 
 // The admin's own account, which had no screen at all until recently — the
 // sidebar went straight from the last operations page to Logout.
@@ -554,9 +555,9 @@ const AdminAccount = () => {
                         id="aa-phone"
                         style={s.input}
                         value={profile.phone}
-                        placeholder="09XX XXX XXXX"
+                        placeholder="(602) 555-0142"
                         inputMode="tel"
-                        onChange={(e) => { setProfile((p) => ({ ...p, phone: e.target.value })); setJustSaved(false); }}
+                        onChange={(e) => { setProfile((p) => ({ ...p, phone: formatUsPhone(e.target.value) })); setJustSaved(false); }}
                       />
                       <span style={s.helper}>Optional</span>
                     </label>

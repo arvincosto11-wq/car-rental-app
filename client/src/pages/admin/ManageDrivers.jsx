@@ -5,7 +5,8 @@ import { useTheme } from '../../context/ThemeContext';
 import { useUIFeedback } from '../../context/UIFeedbackContext';
 import usePageTitle from '../../hooks/usePageTitle';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk } from '../../theme';
-import { driverProblem, tidyPhone, isWorking, ratingLabel } from '../../utils/drivers';
+import { driverProblem, isWorking, ratingLabel } from '../../utils/drivers';
+import { formatUsPhone } from '../../utils/inputMasks';
 import DriverAvatar from '../../components/DriverAvatar';
 import DriverCalendarPanel from '../../components/DriverCalendarPanel';
 import api from '../../api';
@@ -212,14 +213,14 @@ const ManageDrivers = () => {
         <div>
           <label style={s.label} htmlFor="dr-name">Name</label>
           <input id="dr-name" style={s.input} value={form.name} maxLength={80}
-            placeholder="e.g. Juan Dela Cruz"
+            placeholder="e.g. Marcus Lee"
             onChange={(e) => setForm({ ...form, name: e.target.value })} />
         </div>
         <div>
           <label style={s.label} htmlFor="dr-phone">Mobile number</label>
           <input id="dr-phone" style={s.input} value={form.phone} inputMode="tel"
-            placeholder="e.g. 09171234567"
-            onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+            placeholder="(602) 555-0142"
+            onChange={(e) => setForm({ ...form, phone: formatUsPhone(e.target.value) })} />
           <p style={s.hint}>Only you see this. Customers are shown the name alone.</p>
         </div>
       </div>
@@ -244,7 +245,11 @@ const ManageDrivers = () => {
         <DriverAvatar driver={driver} isDark={isDark} size={40} />
         <div style={{ minWidth: 0 }}>
           <div style={s.name}>{driver.name}</div>
-          <div style={s.meta}>{tidyPhone(driver.phone)} · {ratingLabel(driver)}</div>
+          {/* formatUsPhone, not tidyPhone. tidyPhone exists to make two
+              spellings of one number compare equal before storing — it
+              strips the spaces OUT, which is the opposite of what a list
+              somebody reads wants. */}
+          <div style={s.meta}>{formatUsPhone(driver.phone)} · {ratingLabel(driver)}</div>
           {driver.note ? <div style={s.note}>{driver.note}</div> : null}
         </div>
       </div>

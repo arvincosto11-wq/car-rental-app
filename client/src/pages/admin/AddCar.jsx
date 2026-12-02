@@ -545,7 +545,7 @@ const AddCar = () => {
                 <label style={s.label} htmlFor="ac-model">Model</label>
                 <Autocomplete id="ac-model" isDark={isDark} value={form.model} onChange={handleModelChange}
                   options={modelOptions}
-                  placeholder={form.brand ? 'Start typing — e.g. Vios' : 'Brand first'}
+                  placeholder={form.brand ? 'Start typing — e.g. Corolla' : 'Brand first'}
                   disabled={!String(form.brand || '').trim()}
                   emptyHint="Not on our list — it will still be saved exactly as typed." />
               </div>
