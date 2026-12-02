@@ -1224,8 +1224,11 @@ const CarDetail = () => {
     modalDismiss: {
       flexShrink: 0, width: '32px', height: '32px', marginTop: '-4px', marginRight: '-4px',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'transparent', border: 'none', borderRadius: '8px',
-      color: 'var(--rd-ink-faint)', fontSize: '22px', lineHeight: 1, cursor: 'pointer',
+      border: 'none', borderRadius: '8px',
+      fontSize: '22px', lineHeight: 1, cursor: 'pointer',
+      // Background and colour live in .rd-dismiss, not here: an inline
+      // style beats a stylesheet rule whatever its specificity, so a
+      // background set here would mean the hover never shows.
     },
     refundNoticeActions: { display: 'flex', gap: '10px', marginTop: '20px' },
     refundNoticeCancel: { flex: 1, padding: '10px', background: 'var(--rd-chip)', color: 'var(--rd-ink)', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', fontWeight: '500' },
@@ -1338,6 +1341,7 @@ const CarDetail = () => {
               <h2 id="extend-hint-title" style={s.modalTitle}>You already have this vehicle booked</h2>
               <button
                 type="button"
+                className="rd-dismiss"
                 style={s.modalDismiss}
                 onClick={() => setShowExtendHint(false)}
                 aria-label="Close"

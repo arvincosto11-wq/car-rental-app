@@ -156,6 +156,27 @@ button.icon-toggle-btn:not(:disabled):active {
   box-shadow: none;
 }
 
+/* The × that dismisses a dialog. Same reasoning as .icon-toggle-btn
+   above: the page-wide lift and shadow are sized for a call to action,
+   and on a 32px glyph in the corner of a card they make it look like a
+   separate floating chip that has come away from the dialog. It answers
+   by filling quietly instead, which is all a dismiss needs to say. */
+button.rd-dismiss {
+  background: transparent;
+  color: var(--rd-ink-faint);
+}
+button.rd-dismiss:not(:disabled) {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+button.rd-dismiss:not(:disabled):hover,
+button.rd-dismiss:not(:disabled):active {
+  filter: none;
+  box-shadow: none;
+  transform: none;
+  background: var(--rd-chip);
+  color: var(--rd-ink);
+}
+
 /* The calendar's month arrows. Same reasoning as .icon-toggle-btn above —
    the page-wide lift and shadow are sized for a call to action, and on a
    32px circle beside a month name they read as a wobble. They answer by
