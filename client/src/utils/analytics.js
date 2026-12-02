@@ -321,13 +321,31 @@ export const demand = (bookings, range, discountFrom = null) => {
   let long = 0;
 
   for (const b of counted) {
-    // The weekday is read in Philippine time: a 7am pickup in Manila is
+    // The weekday is read in the business's timezone: a 7am pickup is
     // the night before in UTC, and would land on the wrong bar.
     byDay[new Date(`${phYmd(b.startDate)}T00:00:00Z`).getUTCDay()] += 1;
-    const lead = Math.round(
-      (new Date(`${phYmd(b.startDate)}T00:00:00Z`).getTime() - new Date(`${phYmd(b.createdAt)}T00:00:00Z`).getTime()) / DAY,
-    );
-    byLead[leadBucket(lead)] += 1;
+
+    // HOW FAR AHEAD THEY BOOKED, and only when that is knowable.
+    //
+    // phYmd throws on a date it cannot read — it calls toISOString on an
+    // Invalid Date — so a booking with no createdAt took the whole page
+    // down with "Invalid time value", not just this one bar. Mongoose
+    // stamps createdAt on everything it writes, but a record inserted
+    // straight into the collection by a script or an import has
+    // whatever that script gave it.
+    //
+    // A booking with no createdAt still counts for the weekday and the
+    // trip length. Only its lead time is unknown, so only its lead time
+    // is skipped: the bars below are a distribution, and leaving one
+    // booking out of one of them is honest, while guessing a lead time
+    // would not be.
+    const made = b.createdAt ? new Date(b.createdAt) : null;
+    if (made && !Number.isNaN(made.getTime())) {
+      const lead = Math.round(
+        (new Date(`${phYmd(b.startDate)}T00:00:00Z`).getTime() - new Date(`${phYmd(made)}T00:00:00Z`).getTime()) / DAY,
+      );
+      byLead[leadBucket(lead)] += 1;
+    }
     const days = b.totalDays || Math.max(1, Math.round((new Date(b.endDate) - new Date(b.startDate)) / DAY));
     byTrip[tripBucket(days)] += 1;
     if (discountFrom && days >= discountFrom) long += 1;

@@ -223,6 +223,30 @@ export default function run() {
   // machine's own clock lands it on the wrong bar.
   check('the weekday is the local one', demand([booking({ startDate: instantFrom('2026-10-05', 7) })], thisMonth).byDay[1], 1);
 
+  // A booking with no createdAt used to take the whole Analytics page
+  // down, not just this one bar: phYmd calls toISOString on the Invalid
+  // Date it gets, which throws "Invalid time value", and nothing above
+  // it caught that. Mongoose stamps createdAt on what it writes, but a
+  // record inserted straight into the collection by a script or an
+  // import has whatever that script gave it.
+  const undated = demand([
+    booking({ _id: 'd3', createdAt: undefined }),
+    booking({ _id: 'd4', createdAt: instantFrom('2026-10-05', 10) }),
+  ], thisMonth);
+  check('a booking with no createdAt does not throw', undated.total, 2);
+  check('it still counts for the weekday', undated.byDay[2], 2);
+  check('and for the trip length', undated.byTrip[0], 2);
+  // One lead time is knowable, the other is not, so only one is counted.
+  // Guessing the missing one would put a made-up booking in a real bar.
+  check('only the knowable lead time is counted',
+    undated.byLead.reduce((sum, n) => sum + n, 0), 1);
+  check('and it is in the right bucket', undated.byLead[1], 1);
+
+  // Garbage in the field is the same problem wearing a different hat.
+  check('an unreadable createdAt is skipped too',
+    demand([booking({ _id: 'd5', createdAt: 'not a date' })], thisMonth)
+      .byLead.reduce((sum, n) => sum + n, 0), 0);
+
   group('who comes back');
   const twice = { _id: 'u2', name: 'Repeat', ratingCount: 2, avgRating: 4.6 };
   const once = { _id: 'u3', name: 'New', ratingCount: 0, avgRating: 0 };
