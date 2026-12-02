@@ -409,9 +409,20 @@ const Analytics = () => {
             <Empty>No pickups in this range, so nothing was earned.</Empty>
           ) : (
             <>
+              {/* The tallest column, worked out once rather than once per
+                  column. It used to be computed inside the map and off
+                  `money.columns` — but `money` is the currency formatter
+                  imported at the top of this file, not a variable, so
+                  `money.columns` was undefined and `.map` on it took the
+                  whole page down.
+                  
+                  It survived because of the guard directly above: with no
+                  pickups in the range this branch never runs, which is
+                  every empty database and was every test. It only fires
+                  once there is money to draw. */}
               <div style={s.columns}>
                 {takings.columns.map((c) => {
-                  const max = Math.max(...money.columns.map((x) => x.revenue), 1);
+                  const max = Math.max(...takings.columns.map((x) => x.revenue), 1);
                   const collected = Math.round(((c.revenue - c.due) / max) * 170);
                   const due = Math.round((c.due / max) * 170);
                   return (
