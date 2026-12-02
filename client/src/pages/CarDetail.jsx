@@ -161,6 +161,7 @@ const CarDetail = () => {
   // the second map only appears for the people who don't.
   const [returnSame, setReturnSame] = useState(true);
   const [deliverySettings, setDeliverySettings] = useState(null);
+  const [holdSettings, setHoldSettings] = useState(null);
   const [showBookingModal, setShowBookingModal] = useState(false);
   // Phone only: the footer carries the two figures that matter and this
   // opens the rest. On a narrow screen the breakdown would otherwise sit
@@ -354,6 +355,18 @@ const CarDetail = () => {
     api.get('/settings/delivery')
       .then((res) => setDeliverySettings(res.data))
       .catch(() => setDeliverySettings(null));
+  }, []);
+
+  // Whether a hold is taken at pickup, and how much.
+  //
+  // Asked rather than assumed: holds are a setting an admin can switch
+  // off, so a line that simply stated an amount would be right until
+  // somebody changed it. On a failure the page says nothing about the
+  // hold, which is incomplete but never wrong.
+  useEffect(() => {
+    api.get('/settings/hold')
+      .then((res) => setHoldSettings(res.data))
+      .catch(() => setHoldSettings(null));
   }, []);
 
   // Fire the burst on the transition INTO qualifying, not on every render
@@ -2334,6 +2347,13 @@ const CarDetail = () => {
             <div style={s.noteHead}>Pay by card</div>
             <p style={s.noteBody}>
               Paid in full when you book. Our office confirms every booking.
+              {holdSettings?.enabled && holdSettings.amount > 0 && (
+                <>
+                  {' '}
+                  At pickup we hold {money(holdSettings.amount)} on your card — reserved,
+                  not charged, and released when the vehicle is back.
+                </>
+              )}
             </p>
           </div>
         </div>

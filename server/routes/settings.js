@@ -6,6 +6,7 @@ import { appointmentSettings } from '../utils/appointments.js';
 import { clampPercent } from '../utils/revenueShare.js';
 import { fail } from '../utils/respond.js';
 import { roundMoney } from '../utils/money.js';
+import { holdEnabled, holdAmountFor } from '../utils/securityHold.js';
 import { applyBrandOverrides } from '../config/brand.js';
 import { BRAND_FIELDS } from '../utils/brandOverrides.js';
 import { USER_AGENT } from '../config/brand.js';
@@ -64,6 +65,32 @@ router.get('/delivery', async (req, res) => {
     // anything, so serving them is correct rather than a fallback.
     console.error('Settings read failed, serving defaults:', err.message);
     res.json(deliverySettings(null));
+  }
+});
+
+// The hold taken on a card at pickup: whether it happens at all, and how
+// much. Public for the same reason the delivery rate is — it is money the
+// customer's card has reserved on it, and finding that out at the counter
+// is finding out too late.
+//
+// It has to be asked rather than assumed because holds are a setting an
+// admin can switch off. A vehicle page that simply stated "a $200 hold at
+// pickup" would be right until somebody changed it, and then it would be a
+// promise the system does not keep.
+//
+// Only these two fields. The rest of what settings holds is none of the
+// browser's business.
+router.get('/hold', async (req, res) => {
+  try {
+    const saved = await Settings.current();
+    res.json({ enabled: holdEnabled(saved), amount: holdAmountFor(saved) });
+  } catch (err) {
+    // Same reasoning as /delivery: a settings read must never take the
+    // vehicle page down. Saying nothing about the hold is the safe
+    // failure — a page that stays quiet is merely incomplete, where one
+    // that guesses an amount is wrong.
+    console.error('Hold settings read failed:', err.message);
+    res.json({ enabled: false, amount: 0 });
   }
 });
 
