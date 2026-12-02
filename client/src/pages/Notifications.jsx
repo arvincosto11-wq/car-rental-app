@@ -1,12 +1,12 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useNotifications } from '../context/NotificationContext';
 import BackButton from '../components/BackButton';
 import Skeleton from '../components/Skeleton';
 import { WarnGlyph } from '../components/Glyphs';
 import usePageTitle from '../hooks/usePageTitle';
-import api from '../api';
-import { isLive, stepOf, toneOf, sentenceFor, actionKeysFor } from '../utils/myBookings';
+import { stepOf, sentenceFor } from '../utils/myBookings';
+import useRenterFocus from '../hooks/useRenterFocus';
 import { formatPhDate } from '../utils/phTime';
 
 // What a renter sees when they tap the bell.
@@ -35,21 +35,6 @@ import { formatPhDate } from '../utils/phTime';
 // step the office has not taken yet would be a promise we did not make.
 const STEPS = ['Booked', 'Confirmed', 'Picked up', 'Returned'];
 
-// What the renter can do about a booking, in the words they need, with
-// where it happens. Only keys actionKeysFor actually returns.
-//
-// NOTHING HERE INVENTS A FLOW. The reference design asked for "Add a
-// driver licence photo" with an upload button; there is no licence
-// upload in this system and there deliberately never was — only the
-// expiry date is held, and the licence itself is read at the counter
-// (see utils/documents.js). A button for a screen that does not exist
-// is worse than no button.
-const ACTIONS = {
-  pay: { label: 'Finish paying', to: '/my-bookings', why: 'Your card payment did not finish.' },
-  offer: { label: 'Choose new dates', to: '/my-bookings', why: 'Those dates are no longer free. Pick new ones or take a refund.' },
-  rate: { label: 'Rate this trip', to: '/my-bookings/rate', why: 'Tell us how it went. It takes a minute.' },
-};
-
 // How many updates to show before asking. "A short list" in the design,
 // and a real account is the reason it has to be a number: this renter has
 // 51 notifications, which rendered as a 6,886px page — a scroll with no
@@ -72,37 +57,13 @@ const Notifications = () => {
   usePageTitle('Notifications');
   const navigate = useNavigate();
   const { notifications, loaded, markRead, markAllRead, unreadCount } = useNotifications();
-  const [bookings, setBookings] = useState([]);
   const [showAll, setShowAll] = useState(false);
-  // Whether the bookings have been asked for yet, so the top of the page
-  // can hold its shape instead of appearing a second late and pushing
-  // everything down. On a cold server that second is nearer three.
-  const [loadedBookings, setLoadedBookings] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    api.get('/bookings/my')
-      .then((res) => { if (alive) setBookings(Array.isArray(res.data) ? res.data : (res.data?.bookings || [])); })
-      .catch(() => { if (alive) setBookings([]); })
-      .finally(() => { if (alive) setLoadedBookings(true); });
-    return () => { alive = false; };
-  }, []);
-
-  // The one booking worth putting at the top: live, and the soonest of
-  // those. Somebody with three trips booked cares about the next one.
-  const booking = useMemo(() => {
-    const now = new Date();
-    return bookings
-      .filter((b) => isLive(b, now))
-      .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))[0] || null;
-  }, [bookings]);
-
-  const tone = booking ? toneOf(booking) : null;
-  const action = useMemo(() => {
-    if (!booking) return null;
-    const key = actionKeysFor(booking).find((k) => ACTIONS[k]);
-    return key ? { key, ...ACTIONS[key] } : null;
-  }, [booking]);
+  // Which booking matters and what to do about it — from the hook the
+  // bell's panel uses, so the two can never contradict each other.
+  // `loadedBookings` is how the top of the page holds its shape instead
+  // of appearing a second late and pushing everything down; on a cold
+  // server that second is nearer three.
+  const { booking, action, needsYou, loaded: loadedBookings } = useRenterFocus();
 
   const s = {
     page: { minHeight: '100vh', background: 'var(--rd-app-bg)' },
@@ -218,7 +179,7 @@ const Notifications = () => {
           </div>
         )}
 
-        {loadedBookings && action && (tone === 'amber' || tone === 'red') && (
+        {loadedBookings && needsYou && (
           <div style={s.actionCard}>
             <div style={s.actionHead}>
               <WarnGlyph size={15} />
