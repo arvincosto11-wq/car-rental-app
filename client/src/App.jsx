@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useBrandVersion } from './context/brandVersion';
 import { MotionConfig } from 'motion/react';
+import ErrorBoundary from './components/ErrorBoundary';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { UIFeedbackProvider } from './context/UIFeedbackContext';
@@ -76,6 +77,9 @@ function App() {
         <NotificationProvider>
         <AdminPendingCountsProvider>
         <BrowserRouter>
+          {/* Inside the Router, because it keys itself on the path so a
+              crash on one page does not follow somebody to the next. */}
+          <ErrorBoundary>
           <Suspense fallback={<PageLoading />}>
           <Routes>
             {/* Public Routes */}
@@ -348,6 +352,7 @@ function App() {
             <Route path="*" element={<><Navbar /><NotFound /></>} />
           </Routes>
           </Suspense>
+          </ErrorBoundary>
         </BrowserRouter>
         </AdminPendingCountsProvider>
         </NotificationProvider>
