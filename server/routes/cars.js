@@ -352,7 +352,7 @@ router.post('/:id/blocked-dates', protect, activeAccount, async (req, res) => {
     await car.save();
 
     if (isConsignor) {
-      await notifyAdmins('New Blocked Date Request', `A host requested to block dates on "${car.brand} ${car.model}".`, '/admin/availability-requests');
+      await notifyAdmins('New blocked-date request', `A host requested to block dates on "${car.brand} ${car.model}".`, '/admin/availability-requests');
     }
 
     res.json(car);
@@ -545,9 +545,9 @@ router.put('/:id/blocked-dates/:blockId/decision', protect, adminOnly, async (re
     await car.save();
 
     if (decision === 'approved') {
-      await notifyUser(car.owner, 'Blocked Dates Approved', `Your blocked dates for "${car.brand} ${car.model}" have been approved.`, '/host');
+      await notifyUser(car.owner, 'Blocked dates approved', `Your blocked dates for "${car.brand} ${car.model}" have been approved.`, '/host');
     } else {
-      await notifyUser(car.owner, 'Blocked Dates Declined', `Your blocked-date request for "${car.brand} ${car.model}" was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/host');
+      await notifyUser(car.owner, 'Blocked dates declined', `Your blocked-date request for "${car.brand} ${car.model}" was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/host');
     }
 
     res.json(car);
@@ -1244,7 +1244,7 @@ router.put('/:id/toggle', protect, consignorOnly, activeAccount, async (req, res
     const requestType = car.isAvailable ? 'unavailable' : 'available';
     car.availabilityRequest = { status: 'pending', type: requestType, reason: req.body.reason || '', requestedAt: new Date(), adminNotes: '' };
     await car.save();
-    await notifyAdmins('New Availability Request', `A host requested to mark "${car.brand} ${car.model}" ${requestType}.`, '/admin/availability-requests');
+    await notifyAdmins('New availability request', `A host requested to mark "${car.brand} ${car.model}" ${requestType}.`, '/admin/availability-requests');
     res.json(car);
   } catch (err) {
     fail(res, err);
@@ -1274,9 +1274,9 @@ router.put('/:id/availability-request', protect, adminOnly, async (req, res) => 
     await car.save();
 
     if (decision === 'approved') {
-      await notifyUser(car.owner, 'Availability Request Approved', `Your request to mark "${car.brand} ${car.model}" ${requestType} has been approved.`, '/host');
+      await notifyUser(car.owner, 'Availability request approved', `Your request to mark "${car.brand} ${car.model}" ${requestType} has been approved.`, '/host');
     } else {
-      await notifyUser(car.owner, 'Availability Request Declined', `Your request to mark "${car.brand} ${car.model}" ${requestType} was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/host');
+      await notifyUser(car.owner, 'Availability request declined', `Your request to mark "${car.brand} ${car.model}" ${requestType} was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/host');
     }
 
     res.json(car);

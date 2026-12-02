@@ -23,7 +23,7 @@ export const checkAndNotifyExpiringDocs = async (user) => {
       const expired = user.licenseExpiry < new Date();
       await notifyUser(
         user._id,
-        expired ? 'Your Driver’s License Has Expired' : 'Your Driver’s License Is Expiring Soon',
+        expired ? 'Your driver’s license has expired' : 'Your driver’s license is expiring soon',
         expired
           ? 'Your driver’s license on file has expired. Please update it in your Profile — you won’t be able to book self-drive until it’s renewed.'
           : `Your driver's license on file expires on ${user.licenseExpiry.toLocaleDateString()}. Please update it in your Profile before it expires.`,

@@ -419,9 +419,9 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
     await consignment.save();
 
     if (decision === 'approved') {
-      await notifyUser(consignment.owner, 'Application Approved', `Your vehicle application for ${consignment.brand} ${consignment.model} has been approved and is now live.`, '/host');
+      await notifyUser(consignment.owner, 'Application approved', `Your vehicle application for ${consignment.brand} ${consignment.model} has been approved and is now live.`, '/host');
     } else {
-      await notifyUser(consignment.owner, 'Application Declined', `Your vehicle application for ${consignment.brand} ${consignment.model} was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/host');
+      await notifyUser(consignment.owner, 'Application declined', `Your vehicle application for ${consignment.brand} ${consignment.model} was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/host');
     }
 
     res.json(consignment);

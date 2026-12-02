@@ -449,7 +449,7 @@ export async function confirmExtension(booking) {
     { email: true }
   );
   await notifyAdmins(
-    'Booking Extended',
+    'Booking extended',
     `A client extended a booking by ${pending.days} day${pending.days === 1 ? '' : 's'} and paid ${money(pending.amount)}.`,
     '/admin/manage-bookings'
   );

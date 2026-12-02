@@ -244,7 +244,7 @@ export async function cancelBookingWithRefund(booking, { reason, cause = 'unfore
     } catch (err) {
       console.error('Refund failed for booking', booking._id.toString(), err.message);
       await notifyAdmins(
-        'Manual Refund Needed',
+        'Manual refund needed',
         `Automatic refund of ${money(amount)} failed for a booking cancelled by our team — please refund it manually.`,
         '/admin/manage-bookings'
       );
@@ -257,7 +257,7 @@ export async function cancelBookingWithRefund(booking, { reason, cause = 'unfore
   // not happening.
   await notifyUser(
     booking.user,
-    reason === 'vehicle_unavailable' ? 'Booking Cancelled: Vehicle Unavailable' : 'Booking Cancelled',
+    reason === 'vehicle_unavailable' ? 'Booking cancelled: vehicle unavailable' : 'Booking Cancelled',
     extra ? `${message} ${extra}` : message,
     '/my-bookings',
     { email: true }

@@ -81,11 +81,11 @@ async function reconcileBookingPayment(bookingId) {
     }
     await booking.save();
     // A receipt for money that has left their account.
-    await notifyUser(booking.user._id, 'Payment Received', 'Your card payment was received. Your booking is still awaiting admin confirmation.', '/my-bookings', { email: true });
+    await notifyUser(booking.user._id, 'Payment received', 'Your card payment was received. Your booking is still awaiting admin confirmation.', '/my-bookings', { email: true });
     // Only notify admin once there's actually a paid booking to act on —
     // Manage Bookings doesn't show unpaid ones, so pinging admin any
     // earlier would point them at something they can't find.
-    await notifyAdmins('New Booking Request', `${booking.user?.name || 'A client'} paid for a booking on ${booking.car?.brand || ''} ${booking.car?.model || ''}.`.replace(/\s+/g, ' '), '/admin/manage-bookings');
+    await notifyAdmins('New booking request', `${booking.user?.name || 'A client'} paid for a booking on ${booking.car?.brand || ''} ${booking.car?.model || ''}.`.replace(/\s+/g, ' '), '/admin/manage-bookings');
   } else if (!session.paid && booking.payment === 'awaiting_payment') {
     // They backed out of the payment page or it expired.
     booking.payment = 'offline';
@@ -109,7 +109,7 @@ async function reconcileBookingRefund(refundId) {
     booking.stripeRefundStatus = status;
     await booking.save();
     if (status === 'failed') {
-      await notifyAdmins('Manual Refund Needed', `A card refund for ${booking.user?.name || 'a client'}'s booking failed after being created and needs manual follow-up (refund ${refundId}).`, '/admin/manage-bookings');
+      await notifyAdmins('Manual refund needed', `A card refund for ${booking.user?.name || 'a client'}'s booking failed after being created and needs manual follow-up (refund ${refundId}).`, '/admin/manage-bookings');
     }
   }
   return booking;

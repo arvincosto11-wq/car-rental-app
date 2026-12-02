@@ -125,7 +125,7 @@ async function autoNoShowAbandonedBookings() {
 
     await notifyUser(
       booking.user,
-      'Booking Marked as No-Show',
+      'Booking marked as a no-show',
       'Your booking was cancelled because the vehicle was never picked up. The amount you paid has been '
       + 'forfeited as a no-show fee, per our booking terms.',
       '/my-bookings',
@@ -177,7 +177,7 @@ async function autoCompleteExpiredBookings() {
     // conclude from nothing having been said about it.
     if (!booking.returnedAt) booking.returnedAt = booking.endDate;
     await booking.save();
-    await notifyUser(booking.user, 'Vehicle Returned', 'Your vehicle return has been recorded. You can now rate your experience.', '/my-bookings/rate');
+    await notifyUser(booking.user, 'Vehicle returned', 'Your vehicle return has been recorded. You can now rate your experience.', '/my-bookings/rate');
   }
 }
 
@@ -834,7 +834,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
           await refundBookingPayment(booking);
         } catch (err) {
           console.error('Auto-refund failed for booking', booking._id.toString(), err.message);
-          await notifyAdmins('Manual Refund Needed', `Automatic card refund failed for a cancelled booking — please refund ${money(booking.amountPaid)} manually.`, '/admin/manage-bookings');
+          await notifyAdmins('Manual refund needed', `Automatic card refund failed for a cancelled booking — please refund ${money(booking.amountPaid)} manually.`, '/admin/manage-bookings');
         }
         await booking.save();
 
@@ -842,7 +842,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
           ? 'Your booking request could not be confirmed because the vehicle is blocked for those dates. It has been cancelled and automatically approved for a refund.'
           : 'Your booking request could not be confirmed because the vehicle was already booked for those dates. It has been cancelled and automatically approved for a refund.';
         // Money moving the other way, on a booking they thought they had.
-        await notifyUser(booking.user, 'Booking Cancelled & Refunded', clientMessage, '/my-bookings', { email: true });
+        await notifyUser(booking.user, 'Booking cancelled and refunded', clientMessage, '/my-bookings', { email: true });
 
         return res.json({
           ...booking.toObject(),
@@ -883,7 +883,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
           await refundBookingPayment(pending);
         } catch (err) {
           console.error('Auto-refund failed for booking', pending._id.toString(), err.message);
-          await notifyAdmins('Manual Refund Needed', `Automatic card refund failed for a cancelled booking — please refund ${money(pending.amountPaid)} manually.`, '/admin/manage-bookings');
+          await notifyAdmins('Manual refund needed', `Automatic card refund failed for a cancelled booking — please refund ${money(pending.amountPaid)} manually.`, '/admin/manage-bookings');
         }
         await pending.save();
       }
@@ -898,13 +898,13 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
       // on this answer, and it carries the pickup time they need.
       await notifyUser(
         booking.user,
-        'Booking Confirmed',
+        'Booking confirmed',
         `Your ${car.brand} ${car.model} booking is confirmed. Pickup: ${pickupStr}. Return: ${returnStr}. ${pickupReminder}`,
         '/my-bookings',
         { email: true }
       );
       if (car.owner) {
-        await notifyUser(car.owner, 'Vehicle Booked', `Your vehicle ${car.brand} ${car.model} has a new confirmed booking.`, '/host');
+        await notifyUser(car.owner, 'Vehicle booked', `Your vehicle ${car.brand} ${car.model} has a new confirmed booking.`, '/host');
       }
 
       // A with-driver booking that is now on, with nobody to drive it.
@@ -1024,7 +1024,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
       // Overdue is the opposite case and still chases daily: the client is
       // not there, they have our vehicle, and a message is the only way to
       // reach them. See utils/overdueReturns.js.
-      await notifyUser(booking.user, 'Vehicle Returned', 'Your vehicle return has been recorded. You can now rate your experience.', '/my-bookings/rate');
+      await notifyUser(booking.user, 'Vehicle returned', 'Your vehicle return has been recorded. You can now rate your experience.', '/my-bookings/rate');
 
       // The owner hears about their own vehicle coming back marked. Facts
       // only @ what happened and what it looks like. What it was charged for
@@ -1075,7 +1075,7 @@ router.put('/:id/collect-balance', protect, adminOnly, async (req, res) => {
     booking.amountPaid = booking.totalPrice;
     await booking.save();
 
-    await notifyUser(booking.user, 'Balance Received', `We've recorded your remaining balance of ${money(collected)} as paid. Thanks!`, '/my-bookings');
+    await notifyUser(booking.user, 'Balance received', `We've recorded your remaining balance of ${money(collected)} as paid. Thanks!`, '/my-bookings');
 
     res.json(booking);
   } catch (err) {
@@ -1495,7 +1495,7 @@ router.put('/:id/no-show', protect, adminOnly, async (req, res) => {
 
     await notifyUser(
       booking.user,
-      'Booking Marked as No-Show',
+      'Booking marked as a no-show',
       'Your booking was cancelled because the vehicle was not picked up. The amount you paid has been forfeited as a no-show fee, per our booking terms.',
       '/my-bookings',
       // Their money is gone. A line in a notification bell they may never
@@ -1545,7 +1545,7 @@ router.post('/:id/refund', protect, async (req, res) => {
 
     recordActivity(booking, 'client', 'refund requested');
     await booking.save();
-    await notifyAdmins('New Refund Request', 'A client has requested a refund for a booking.', '/admin/manage-bookings');
+    await notifyAdmins('New refund request', 'A client has requested a refund for a booking.', '/admin/manage-bookings');
 
     res.json(booking);
   } catch (err) {
@@ -1582,7 +1582,7 @@ router.delete('/:id/refund', protect, async (req, res) => {
 
     recordActivity(booking, 'client', 'refund request withdrawn');
     await booking.save();
-    await notifyAdmins('Refund Request Withdrawn', 'A client has withdrawn their refund request.', '/admin/manage-bookings');
+    await notifyAdmins('Refund request withdrawn', 'A client has withdrawn their refund request.', '/admin/manage-bookings');
     res.json(booking);
   } catch (err) {
     fail(res, err);
@@ -1607,7 +1607,7 @@ router.delete('/:id/reschedule', protect, async (req, res) => {
 
     recordActivity(booking, 'client', 'reschedule request withdrawn');
     await booking.save();
-    await notifyAdmins('Reschedule Request Withdrawn', 'A client has withdrawn their reschedule request.', '/admin/manage-bookings');
+    await notifyAdmins('Reschedule request withdrawn', 'A client has withdrawn their reschedule request.', '/admin/manage-bookings');
     res.json(booking);
   } catch (err) {
     fail(res, err);
@@ -1648,9 +1648,9 @@ router.put('/:id/refund', protect, adminOnly, async (req, res) => {
     await booking.save();
 
     if (decision === 'approved') {
-      await notifyUser(booking.user, 'Refund Approved', `Your refund of ${money(booking.refundAmount)} has been approved.`, '/my-bookings', { email: true });
+      await notifyUser(booking.user, 'Refund approved', `Your refund of ${money(booking.refundAmount)} has been approved.`, '/my-bookings', { email: true });
     } else if (decision === 'declined') {
-      await notifyUser(booking.user, 'Refund Declined', 'Your refund request has been declined.', '/my-bookings', { email: true });
+      await notifyUser(booking.user, 'Refund declined', 'Your refund request has been declined.', '/my-bookings', { email: true });
     }
 
     res.json(booking);
@@ -1748,7 +1748,7 @@ router.post('/:id/reschedule', protect, async (req, res) => {
 
     recordActivity(booking, 'client', 'reschedule requested');
     await booking.save();
-    await notifyAdmins('New Reschedule Request', 'A client has requested to reschedule a booking.', '/admin/manage-bookings');
+    await notifyAdmins('New reschedule request', 'A client has requested to reschedule a booking.', '/admin/manage-bookings');
 
     res.json(booking);
   } catch (err) {
@@ -1782,7 +1782,7 @@ router.put('/:id/reschedule', protect, adminOnly, async (req, res) => {
           ? 'Automatically declined: those dates are blocked.'
           : 'Automatically declined: those dates were booked by someone else in the meantime.';
         await booking.save();
-        await notifyUser(booking.user, 'Reschedule Declined', 'Your reschedule request could not be approved because those dates are no longer available. Your original dates are unchanged.', '/my-bookings', { email: true });
+        await notifyUser(booking.user, 'Reschedule declined', 'Your reschedule request could not be approved because those dates are no longer available. Your original dates are unchanged.', '/my-bookings', { email: true });
         return res.json(booking);
       }
 
@@ -1790,17 +1790,17 @@ router.put('/:id/reschedule', protect, adminOnly, async (req, res) => {
       booking.endDate = booking.rescheduleRequest.newEndDate;
       booking.rescheduleRequest.status = 'approved';
       await booking.save();
-      await notifyUser(booking.user, 'Reschedule Approved', 'Your booking has been moved to the new dates you requested.', '/my-bookings', { email: true });
+      await notifyUser(booking.user, 'Reschedule approved', 'Your booking has been moved to the new dates you requested.', '/my-bookings', { email: true });
 
       const car = await Car.findById(booking.car).select('brand model owner');
       if (car?.owner) {
-        await notifyUser(car.owner, 'Booking Rescheduled', `A booking for your vehicle ${car.brand} ${car.model} was moved to new dates.`, '/host');
+        await notifyUser(car.owner, 'Booking rescheduled', `A booking for your vehicle ${car.brand} ${car.model} was moved to new dates.`, '/host');
       }
     } else {
       booking.rescheduleRequest.status = 'declined';
       booking.rescheduleRequest.adminNotes = adminNotes || '';
       await booking.save();
-      await notifyUser(booking.user, 'Reschedule Declined', `Your reschedule request was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/my-bookings', { email: true });
+      await notifyUser(booking.user, 'Reschedule declined', `Your reschedule request was declined.${adminNotes ? ` Reason: ${adminNotes}` : ''}`, '/my-bookings', { email: true });
     }
 
     res.json(booking);
