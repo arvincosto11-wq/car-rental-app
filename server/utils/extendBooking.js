@@ -316,7 +316,7 @@ export async function confirmExtension(booking) {
   const pending = booking.pendingExtension;
   if (!pending?.checkoutSessionId) return { ok: false, message: 'There is no extension waiting on this booking.' };
 
-  const session = await stripeFetch(`/checkout_sessions/${pending.checkoutSessionId}`);
+  const session = await stripeFetch(`/checkout/sessions/${pending.checkoutSessionId}`);
   const paid = (session.data.attributes.payments || []).find((p) => p.attributes?.status === 'paid');
 
   if (!paid) {

@@ -656,7 +656,7 @@ export async function confirmTopUp(booking) {
   const topUp = booking.adjustOffer?.topUp;
   if (!topUp?.checkoutSessionId) return { ok: false, message: 'There is no payment waiting on this booking.' };
 
-  const session = await stripeFetch(`/checkout_sessions/${topUp.checkoutSessionId}`);
+  const session = await stripeFetch(`/checkout/sessions/${topUp.checkoutSessionId}`);
   const paid = (session.data.attributes.payments || []).find((p) => p.attributes?.status === 'paid');
 
   if (!paid) {

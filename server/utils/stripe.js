@@ -71,7 +71,7 @@ export async function stripeFetch(path, { method = 'POST', body } = {}) {
 export async function createCardCheckout({
   amount, name, description, reference, metadata, successUrl, cancelUrl,
 }) {
-  const session = await stripeFetch('/checkout_sessions', {
+  const session = await stripeFetch('/checkout/sessions', {
     body: {
       mode: 'payment',
       line_items: [{
@@ -104,7 +104,7 @@ export async function createCardCheckout({
 // it is an intention to collect one, and `payment_status` is the only
 // honest answer to "did the money arrive".
 export async function retrieveCheckoutSession(sessionId) {
-  const session = await stripeFetch(`/checkout_sessions/${sessionId}`, { method: 'GET' });
+  const session = await stripeFetch(`/checkout/sessions/${sessionId}`, { method: 'GET' });
   return {
     id: session.id,
     paid: session.payment_status === 'paid',

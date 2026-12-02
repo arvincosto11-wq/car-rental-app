@@ -37,7 +37,7 @@ import revenueShare from './revenueShare.test.mjs';
 import payouts from './payouts.test.mjs';
 import moneySuite from './money.test.mjs';
 import calendarDay from './calendarDay.test.mjs';
-import stripeSuite from './stripe.test.mjs';
+import stripeSuite, { paths as stripePaths } from './stripe.test.mjs';
 import securityHold from './securityHold.test.mjs';
 import usRentalRules from './usRentalRules.test.mjs';
 import locations from './locations.test.mjs';
@@ -54,8 +54,10 @@ setTimezone('America/Phoenix');
 setTimeLocale('en-US');
 setDistanceUnit('mi');
 
-const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite, calendarDay, stripeSuite, securityHold, usRentalRules, locations, brand, palette, needsYou];
+const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite, calendarDay, stripeSuite, stripePaths, securityHold, usRentalRules, locations, brand, palette, needsYou];
 
-for (const run of suites) run();
+// Awaited: most suites are plain functions, but one stubs fetch and has
+// to finish before the next suite runs or the tally is taken.
+for (const run of suites) await run();
 
 process.exit(report());

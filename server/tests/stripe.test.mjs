@@ -1,6 +1,10 @@
 import crypto from 'crypto';
 import { suite, group, check, checkRefused } from './harness.mjs';
-import { constructStripeEvent, paymentSources, WEBHOOK_TOLERANCE_SECONDS } from '../utils/stripe.js';
+import {
+  constructStripeEvent, paymentSources, WEBHOOK_TOLERANCE_SECONDS,
+  createCardCheckout, retrieveCheckoutSession,
+  placeHold, captureHold, releaseHold, refundOnePayment,
+} from '../utils/stripe.js';
 
 export default function run() {
   suite('Stripe · webhooks and refund sources');
@@ -86,4 +90,103 @@ export default function run() {
   });
   check('an abandoned top-up is ignored', halfDone.length, 1);
   check('and does not shrink the original', halfDone[0].amount, 500);
+}
+
+// ── Where each request is actually sent ────────────────────────────────
+//
+// Added because card payment had never worked and nothing here noticed.
+// The checkout address was written `/v1/checkout_sessions`, with an
+// underscore; Stripe's is `/v1/checkout/sessions`, with a slash. Stripe
+// answered "Unrecognized request URL" to every attempt, in all four
+// places that address was used, from the day the code was written.
+//
+// The suite could not have caught it. Everything above tests what these
+// functions DO with an answer, against a fake Stripe that replies to
+// whatever it is asked — so the one thing never checked was whether a
+// real Stripe would recognise the question.
+//
+// These checks stub fetch and look only at the URL and the verb. They
+// cannot tell us a path is right; Stripe decides that. They can tell us a
+// path has CHANGED, which is what a typo looks like from in here.
+export function paths() {
+  suite('Stripe · the addresses requests are sent to');
+
+  const realFetch = globalThis.fetch;
+  const realKey = process.env.STRIPE_SECRET_KEY;
+  process.env.STRIPE_SECRET_KEY = 'sk_test_not_a_real_key';
+
+  // Enough of a reply for each caller to get through its own parsing.
+  const reply = {
+    id: 'cs_test_1', url: 'https://checkout.stripe.com/c/pay/cs_test_1',
+    payment_status: 'paid', payment_intent: 'pi_1', customer: 'cus_1',
+    amount_total: 8338, status: 'succeeded',
+  };
+
+  const sent = [];
+  globalThis.fetch = async (url, options = {}) => {
+    sent.push({ url, method: options.method || 'GET' });
+    return { ok: true, json: async () => reply };
+  };
+
+  const lastUrl = () => sent[sent.length - 1]?.url || '';
+  const lastMethod = () => sent[sent.length - 1]?.method || '';
+
+  const ran = [];
+  const call = async (label, fn, expectedPath, expectedMethod = 'POST') => {
+    try {
+      await fn();
+      ran.push({ label, url: lastUrl(), method: lastMethod(), expectedPath, expectedMethod });
+    } catch (err) {
+      ran.push({ label, url: `threw: ${err.message}`, method: '', expectedPath, expectedMethod });
+    }
+  };
+
+  return (async () => {
+    await call('creating a checkout',
+      () => createCardCheckout({
+        amount: 83.38, name: 'Toyota Corolla rental', description: 'Booking b1',
+        reference: 'b1', metadata: { bookingId: 'b1' },
+        successUrl: 'https://example.test/ok', cancelUrl: 'https://example.test/no',
+      }),
+      'https://api.stripe.com/v1/checkout/sessions');
+
+    await call('reading one back',
+      () => retrieveCheckoutSession('cs_test_1'),
+      'https://api.stripe.com/v1/checkout/sessions/cs_test_1', 'GET');
+
+    await call('placing the deposit hold',
+      () => placeHold({ amount: 200, customerId: 'cus_1', paymentMethodId: 'pm_1', description: 'Hold', metadata: {} }),
+      'https://api.stripe.com/v1/payment_intents');
+
+    await call('taking the hold',
+      () => captureHold('pi_1', 50),
+      'https://api.stripe.com/v1/payment_intents/pi_1/capture');
+
+    await call('letting the hold go',
+      () => releaseHold('pi_1'),
+      'https://api.stripe.com/v1/payment_intents/pi_1/cancel');
+
+    await call('refunding a payment',
+      () => refundOnePayment({ paymentId: 'pi_1', amount: 83.38, notes: 'test' }),
+      'https://api.stripe.com/v1/refunds');
+
+    globalThis.fetch = realFetch;
+    if (realKey === undefined) delete process.env.STRIPE_SECRET_KEY;
+    else process.env.STRIPE_SECRET_KEY = realKey;
+
+    group('every call goes where Stripe expects');
+    for (const r of ran) {
+      check(`${r.label} → ${r.expectedPath.replace('https://api.stripe.com', '')}`, r.url, r.expectedPath);
+      check(`${r.label} uses ${r.expectedMethod}`, r.method, r.expectedMethod);
+    }
+
+    group('and the one that was wrong stays spelled right');
+
+    // The actual typo, named so that reintroducing it reads as a failure
+    // rather than a mystery.
+    const underscored = ran.filter((r) => String(r.url).includes('checkout_sessions'));
+    check('no request says checkout_sessions', underscored.length, 0);
+    check('the checkout path has a slash in it',
+      ran[0].url.includes('/checkout/sessions'), true);
+  })();
 }
