@@ -234,8 +234,28 @@ const Analytics = () => {
       border: dashed ? `1px dashed ${gold}` : 'none', boxSizing: 'border-box',
     }),
 
-    columns: { display: 'flex', alignItems: 'flex-end', gap: '14px', minHeight: '210px' },
-    column: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', flex: 1, minWidth: 0 },
+    // THE COLUMNS DO NOT STRETCH TO FILL THE PANEL, and that is the
+    // whole of this chart's layout.
+    //
+    // They used to: each column was flex: 1, so two months on a wide
+    // screen took half the panel each and put a 72px bar in the middle
+    // of a 670px cell. Two bars, six hundred pixels apart, which is a
+    // pair of rectangles rather than a chart — you cannot compare two
+    // heights that are not near each other.
+    //
+    // Now a column is about as wide as its bar and they pack from the
+    // left. Twelve months still fill the panel; two sit together and
+    // read as two. The baseline is what they stand on, so a short bar
+    // still has a line to be short against.
+    columns: {
+      display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-start',
+      gap: '14px', minHeight: '210px',
+      borderBottom: `1px solid ${line}`, paddingBottom: '10px',
+    },
+    column: {
+      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
+      flex: '0 1 92px', minWidth: 0,
+    },
     columnStack: { display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', width: '100%', maxWidth: '72px' },
     columnLabel: { fontSize: '12px', color: text3, whiteSpace: 'nowrap' },
     columnValue: { fontSize: '12px', fontWeight: '600', color: text2, fontVariantNumeric: 'tabular-nums' },
