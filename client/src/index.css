@@ -1754,6 +1754,33 @@ body.dark .doc-dot:not(:disabled):focus-visible {
   }
 }
 
+/* ── The renter's notifications page ─────────────────────────────────────
+   Drawn for a 390px phone, which is where it replaced a dropdown almost
+   as wide as the screen. The bell goes here at every width though, so it
+   needs a shape for a desktop too — and the phone column centred in a
+   1920px window is a narrow strip with a lot of nothing either side.
+
+   Wider, and the two cards that belong together sit side by side: the
+   booking and the one thing to do about it are a pair, read together and
+   then done with. The updates stay one column underneath, because a list
+   of sentences is read down, not across. */
+.rd-notif { max-width: 520px; margin: 0 auto; }
+.rd-notif-top { display: flex; flex-direction: column; }
+
+@media (min-width: 880px) {
+  .rd-notif { max-width: 940px; }
+  .rd-notif-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    /* start, not stretch: the action card is shorter than the booking
+       card and should stay its own height rather than growing a gap
+       under its button. */
+    align-items: start;
+  }
+  .rd-notif-updates { max-width: 640px; }
+}
+
 /* ── Signing out ──────────────────────────────────────────────────────────
    Covers the swap from a page built for one person to the public
    homepage. See components/SignOutVeil.jsx for why this is not a loading

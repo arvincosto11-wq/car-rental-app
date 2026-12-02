@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useNotifications } from '../context/NotificationContext';
 import BackButton from '../components/BackButton';
+import Skeleton from '../components/Skeleton';
 import { WarnGlyph } from '../components/Glyphs';
 import usePageTitle from '../hooks/usePageTitle';
 import api from '../api';
@@ -73,12 +74,17 @@ const Notifications = () => {
   const { notifications, loaded, markRead, markAllRead, unreadCount } = useNotifications();
   const [bookings, setBookings] = useState([]);
   const [showAll, setShowAll] = useState(false);
+  // Whether the bookings have been asked for yet, so the top of the page
+  // can hold its shape instead of appearing a second late and pushing
+  // everything down. On a cold server that second is nearer three.
+  const [loadedBookings, setLoadedBookings] = useState(false);
 
   useEffect(() => {
     let alive = true;
     api.get('/bookings/my')
       .then((res) => { if (alive) setBookings(Array.isArray(res.data) ? res.data : (res.data?.bookings || [])); })
-      .catch(() => { if (alive) setBookings([]); });
+      .catch(() => { if (alive) setBookings([]); })
+      .finally(() => { if (alive) setLoadedBookings(true); });
     return () => { alive = false; };
   }, []);
 
@@ -100,7 +106,7 @@ const Notifications = () => {
 
   const s = {
     page: { minHeight: '100vh', background: 'var(--rd-app-bg)' },
-    wrap: { maxWidth: '520px', margin: '0 auto', padding: '16px 16px 48px' },
+    wrap: { padding: '16px 16px 48px' },
     h1: {
       fontFamily: 'var(--rd-font-display)', fontWeight: 600, fontSize: '26px',
       letterSpacing: '-0.015em', color: 'var(--rd-ink)', margin: '8px 0 18px',
@@ -173,11 +179,23 @@ const Notifications = () => {
 
   return (
     <div className="rd-page" style={s.page}>
-      <div style={s.wrap}>
+      <div className="rd-notif" style={s.wrap}>
         <BackButton onClick={() => navigate(-1)} />
         <h1 style={s.h1}>Notifications</h1>
 
-        {booking && (
+        <div className="rd-notif-top">
+        {/* The booking's shape while it is on its way, so the updates
+            below do not jump down when it lands. */}
+        {!loadedBookings && (
+          <div style={s.card} aria-hidden="true">
+            <Skeleton width="90px" height="11px" />
+            <Skeleton width="60%" height="21px" style={{ margin: '10px 0 8px' }} />
+            <Skeleton width="80%" height="13px" />
+            <Skeleton height="4px" style={{ margin: '18px 0 20px' }} />
+            <Skeleton width="45%" height="13px" />
+          </div>
+        )}
+        {loadedBookings && booking && (
           <div style={s.card}>
             <span style={s.bookingRef}>Your booking</span>
             <div style={s.vehicle}>
@@ -200,7 +218,7 @@ const Notifications = () => {
           </div>
         )}
 
-        {action && (tone === 'amber' || tone === 'red') && (
+        {loadedBookings && action && (tone === 'amber' || tone === 'red') && (
           <div style={s.actionCard}>
             <div style={s.actionHead}>
               <WarnGlyph size={15} />
@@ -214,6 +232,9 @@ const Notifications = () => {
           </div>
         )}
 
+        </div>
+
+        <div className="rd-notif-updates">
         <div style={s.sectionRow}>
           <span style={s.section}>Updates</span>
           {unreadCount > 0 && (
@@ -258,6 +279,7 @@ const Notifications = () => {
             )}
           </div>
         )}
+        </div>
 
       </div>
     </div>

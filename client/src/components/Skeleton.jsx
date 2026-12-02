@@ -1,14 +1,17 @@
 // Shimmering placeholder block used while data is loading.
-const Skeleton = ({ width = '100%', height = '16px', radius = '6px', isDark, style = {} }) => (
+// No isDark any more: the tokens know which theme they are in, and the
+// greys below were the last of the old palette in a loading state —
+// they survived the repaint because they live inside a gradient string
+// rather than in an isDark ternary, so nothing matched them. Callers may
+// still pass isDark; it goes nowhere and harms nothing.
+const Skeleton = ({ width = '100%', height = '16px', radius = '6px', style = {} }) => (
   <div
     className="skeleton"
     style={{
       width,
       height,
       borderRadius: radius,
-      background: isDark
-        ? 'linear-gradient(90deg, #242526 25%, #3a3b3c 37%, #242526 63%)'
-        : 'linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 37%, #e5e7eb 63%)',
+      background: 'linear-gradient(90deg, var(--rd-sunk) 25%, var(--rd-chip) 37%, var(--rd-sunk) 63%)',
       backgroundSize: '400% 100%',
       ...style,
     }}
