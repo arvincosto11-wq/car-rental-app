@@ -70,7 +70,7 @@ const timeAgo = (iso) => {
 const Notifications = () => {
   usePageTitle('Notifications');
   const navigate = useNavigate();
-  const { notifications, markRead, markAllRead, unreadCount } = useNotifications();
+  const { notifications, loaded, markRead, markAllRead, unreadCount } = useNotifications();
   const [bookings, setBookings] = useState([]);
   const [showAll, setShowAll] = useState(false);
 
@@ -223,7 +223,9 @@ const Notifications = () => {
           )}
         </div>
 
-        {notifications.length === 0 ? (
+        {/* Only once we have actually asked. "Nothing new" during the
+            first second is a lie to somebody with fifty of them. */}
+        {!loaded ? null : notifications.length === 0 ? (
           <div style={s.empty}>
             <div style={s.emptyTitle}>Nothing new</div>
             <p style={s.emptyBody}>

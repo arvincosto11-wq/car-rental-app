@@ -11,6 +11,12 @@ const NotificationContext = createContext();
 export const NotificationProvider = ({ children }) => {
   const { user } = useAuth();
   const [notifications, setNotifications] = useState([]);
+  // Whether the first fetch has come back, win or lose.
+  //
+  // Without it, anything reading this context cannot tell "no
+  // notifications" from "not asked yet", and an empty state shown during
+  // the first second says "Nothing new" to somebody who has fifty.
+  const [loaded, setLoaded] = useState(false);
 
   const fetchNotifications = useCallback(async () => {
     if (!user) { setNotifications([]); return; }
@@ -19,6 +25,8 @@ export const NotificationProvider = ({ children }) => {
       setNotifications(res.data);
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoaded(true);
     }
   }, [user]);
 
@@ -75,7 +83,7 @@ export const NotificationProvider = ({ children }) => {
 
   return (
     <NotificationContext.Provider value={{
-      notifications, unreadCount, unreadCountFor, markReadByLinkPrefix,
+      notifications, loaded, unreadCount, unreadCountFor, markReadByLinkPrefix,
       markRead, markAllRead, deleteNotification, refetch: fetchNotifications,
     }}>
       {children}

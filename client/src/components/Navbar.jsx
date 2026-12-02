@@ -5,7 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import { isReturningVisit } from '../utils/navigationType';
 import { useNotifications } from '../context/NotificationContext';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk} from '../theme';
-import NotificationBell from './NotificationBell';
+import RenterBell from './RenterBell';
 import NeedsYouBell from './NeedsYouBell';
 import { MenuCloseIcon } from './AnimatedStateIcons';
 import { BRAND } from '../brand';
@@ -218,7 +218,7 @@ const Navbar = () => {
               office is none of their business. */}
           {user && (user.role === 'admin'
             ? <NeedsYouBell iconColor={textColor} btnBg={btnBg} btnBorder={btnBorder} />
-            : <NotificationBell isDark={isDark} iconColor={textColor} btnBg={btnBg} btnBorder={btnBorder} viewAllTo="/notifications" />
+            : <RenterBell iconColor={textColor} btnBg={btnBg} btnBorder={btnBorder} />
           )}
 
           {user ? (

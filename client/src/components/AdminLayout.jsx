@@ -5,8 +5,8 @@ import { useTheme } from '../context/ThemeContext';
 import { GOLD, GOLD_DARK, GOLD_TINT, GOLD_TINT_DARK, ON_GOLD, goldInk} from '../theme';
 // The admin bell is a different component from the renter's, because it
 // answers a different question: what is waiting on the office, rather
-// than what has happened to one booking. NotificationBell stays for the
-// renter navbar.
+// than what has happened to one booking. The renter's is RenterBell,
+// which is a way to their notifications page rather than a panel.
 import NeedsYouBell from './NeedsYouBell';
 import { MenuCloseIcon } from './AnimatedStateIcons';
 import useAdminPendingCounts from '../hooks/useAdminPendingCounts';
