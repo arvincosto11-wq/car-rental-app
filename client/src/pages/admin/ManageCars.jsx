@@ -1521,7 +1521,7 @@ const ManageCars = ({ view = 'active' }) => {
                     <label style={styles.label} htmlFor="mc-edit-model">Model</label>
                     <Autocomplete id="mc-edit-model" isDark={isDark} value={editForm.model}
                       onChange={handleEditModelChange} options={editModelOptions}
-                      placeholder={editForm.brand ? 'Start typing — e.g. Vios' : 'Brand first'}
+                      placeholder={editForm.brand ? 'Start typing — e.g. Corolla' : 'Brand first'}
                       disabled={!String(editForm.brand || '').trim()}
                       emptyHint="Not on our list — it will still be saved exactly as typed." />
                   </div>

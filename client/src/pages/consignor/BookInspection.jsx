@@ -96,7 +96,7 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
     setForm({ ...form, brand: '', model: '' });
   };
 
-  // Changing the brand drops the model: a Vios under Honda is somebody
+  // Changing the brand drops the model: a Corolla under Honda is somebody
   // halfway through changing their mind.
   const changeBrand = (value) => setForm({ ...form, brand: value, model: '' });
 
@@ -425,7 +425,7 @@ const BookInspection = ({ stage, onBooked, suspension, onBack }) => {
                 value={form.model}
                 onChange={(v) => setForm({ ...form, model: v })}
                 options={modelOptions}
-                placeholder={form.brand ? 'Start typing — e.g. Vios' : 'Brand first'}
+                placeholder={form.brand ? 'Start typing — e.g. Corolla' : 'Brand first'}
                 disabled={!String(form.brand || '').trim()}
                 emptyHint={knownBrand
                   ? "Not on our list for that brand — that's fine, we'll check it when you come in."

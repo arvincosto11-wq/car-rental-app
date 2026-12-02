@@ -120,7 +120,7 @@ const AddCar = () => {
     );
   };
 
-  // A new brand drops the model: a Vios under Honda is somebody halfway
+  // A new brand drops the model: a Corolla under Honda is somebody halfway
   // through changing their mind.
   const handleBrandChange = (value) => setForm({
     ...form, brand: value, model: '', category: vehicleType === 'motorcycle' ? 'Motorcycle' : '',
