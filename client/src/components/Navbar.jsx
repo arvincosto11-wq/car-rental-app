@@ -6,6 +6,7 @@ import { isReturningVisit } from '../utils/navigationType';
 import { useNotifications } from '../context/NotificationContext';
 import { GOLD, GOLD_DARK, ON_GOLD, goldInk} from '../theme';
 import NotificationBell from './NotificationBell';
+import NeedsYouBell from './NeedsYouBell';
 import { MenuCloseIcon } from './AnimatedStateIcons';
 import { BRAND } from '../brand';
 
@@ -208,8 +209,16 @@ const Navbar = () => {
             <ThemeIcon dark={isDark} />
           </button>
 
-          {user && (
-            <NotificationBell isDark={isDark} iconColor={textColor} btnBg={btnBg} btnBorder={btnBorder} viewAllTo="/notifications" />
+          {/* THE BELL FOLLOWS THE PERSON, NOT THE CHROME.
+              An admin reading the public site is still an admin, and this
+              bar is where they will see it from — swapping only the one
+              inside AdminLayout left them the old "9+" panel everywhere
+              except the dashboard, which is most of the site. A renter
+              and a host get the renter's bell, because what needs the
+              office is none of their business. */}
+          {user && (user.role === 'admin'
+            ? <NeedsYouBell iconColor={textColor} btnBg={btnBg} btnBorder={btnBorder} />
+            : <NotificationBell isDark={isDark} iconColor={textColor} btnBg={btnBg} btnBorder={btnBorder} viewAllTo="/notifications" />
           )}
 
           {user ? (

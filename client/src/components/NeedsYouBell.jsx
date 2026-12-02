@@ -159,7 +159,9 @@ const NeedsYouBell = ({ iconColor, btnBg, btnBorder }) => {
         type="button"
         style={s.btn}
         onClick={() => setOpen((v) => !v)}
-        aria-label={badge.count ? `${badge.count} things need you` : 'Notifications'}
+        aria-label={badge.count
+          ? `${badge.count} thing${badge.count === 1 ? '' : 's'} need${badge.count === 1 ? 's' : ''} you`
+          : (unreadCount > 0 ? 'Recent activity' : 'Nothing needs you')}
       >
         <AnimatedNotificationIcon active={badge.count > 0} showDot={false} size={20} />
         {badge.count > 0 && <span style={s.badge}>{badge.count}</span>}
