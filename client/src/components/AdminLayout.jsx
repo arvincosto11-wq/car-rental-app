@@ -3,7 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { GOLD, GOLD_DARK, GOLD_TINT, GOLD_TINT_DARK, ON_GOLD, goldInk} from '../theme';
-import NotificationBell from './NotificationBell';
+// The admin bell is a different component from the renter's, because it
+// answers a different question: what is waiting on the office, rather
+// than what has happened to one booking. NotificationBell stays for the
+// renter navbar.
+import NeedsYouBell from './NeedsYouBell';
 import { MenuCloseIcon } from './AnimatedStateIcons';
 import useAdminPendingCounts from '../hooks/useAdminPendingCounts';
 import { SunGlyph, MoonGlyph } from './Glyphs';
@@ -148,8 +152,7 @@ const AdminLayout = ({ children, activePage }) => {
         </div>
         <div style={s.topRight}>
           <span className="admin-welcome-text" style={s.welcome}>Welcome, {user?.name}</span>
-          <NotificationBell
-            isDark={isDark}
+          <NeedsYouBell
             iconColor={'var(--rd-ink)'}
             btnBg={'var(--rd-sunk)'}
             btnBorder={'var(--rd-line-strong)'}

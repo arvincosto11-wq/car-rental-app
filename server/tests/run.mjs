@@ -43,6 +43,7 @@ import usRentalRules from './usRentalRules.test.mjs';
 import locations from './locations.test.mjs';
 import brand from './brand.test.mjs';
 import palette from './palette.test.mjs';
+import needsYou from './needsYou.test.mjs';
 
 // These checks are written in US dollars. Said out loud rather than left
 // to the default in utils/money.js, because an expectation of "$2,000"
@@ -53,7 +54,7 @@ setTimezone('America/Phoenix');
 setTimeLocale('en-US');
 setDistanceUnit('mi');
 
-const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite, calendarDay, stripeSuite, securityHold, usRentalRules, locations, brand, palette];
+const suites = [phTime, availability, pricing, longRental, refunds, adjustOffer, handover, dwell, delivery, appointments, email, drivers, noShow, adminToday, analytics, expiryRisk, plates, lateness, myBookings, priority, bookingQuote, bookingWindow, revenueShare, payouts, moneySuite, calendarDay, stripeSuite, securityHold, usRentalRules, locations, brand, palette, needsYou];
 
 for (const run of suites) run();
 

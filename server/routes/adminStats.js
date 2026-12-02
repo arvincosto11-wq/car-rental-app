@@ -10,7 +10,8 @@ import { remindStalePendingBookings } from '../utils/pendingReminders.js';
 import { expireAdjustOffers } from '../utils/adjustOffer.js';
 import { APPOINTMENT_OPEN } from '../utils/appointments.js';
 import { fail } from '../utils/respond.js';
-import { isOverdue } from '../utils/overdue.js';
+import { isOverdue, daysOverdue } from '../utils/overdue.js';
+import { needsYouCards, badgeFor } from '../utils/needsYou.js';
 import { phYmd, phDayStart, addDays, instantFrom, formatDateInZone } from '../utils/phTime.js';
 import {
   balanceDue, lateFeeSoFar, unsettledCharges, vehicleState, comparePeriods,
@@ -49,8 +50,9 @@ router.get('/pending-counts', protect, adminOnly, async (req, res) => {
     // even if no client happens to load a page — the dashboard poll is the
     // one thing that runs reliably.
     await expireAdjustOffers();
+    const now = new Date();
     const expiryCutoff = new Date(Date.now() + EXPIRY_WINDOW_DAYS * 24 * 60 * 60 * 1000);
-    const [pendingBookings, refundRequests, rescheduleRequests, needsDriver, unsentRefunds, pendingConsignments, openAppointments, pendingAvailability, pendingBlockedDates, expiringRegistrations] = await Promise.all([
+    const [pendingBookings, refundRequests, rescheduleRequests, needsDriver, unsentRefunds, pendingConsignments, openAppointments, pendingAvailability, pendingBlockedDates, expiringRegistrations, out] = await Promise.all([
       Booking.countDocuments({ status: 'pending', payment: 'paid', 'adjustOffer.status': { $ne: 'open' } }),
       Booking.countDocuments({ refundStatus: 'requested' }),
       Booking.countDocuments({ 'rescheduleRequest.status': 'pending' }),
@@ -97,13 +99,64 @@ router.get('/pending-counts', protect, adminOnly, async (req, res) => {
         { registrationExpiry: { $ne: null, $lte: expiryCutoff } },
         { insuranceExpiry: { $ne: null, $lte: expiryCutoff } },
       ] }),
+      // Every vehicle currently out, not the late ones: isOverdue
+      // decides which of those is late, and narrowing it here would be a
+      // second copy of that rule in a place nobody would think to update.
+      // The set is small by definition — a vehicle can only be out once.
+      //
+      // The select has to carry every field isOverdue reads. It did not,
+      // first time: with status, collectedAt and returnedAt left out the
+      // rule saw undefined for all three, said "not late" about
+      // everything, and the card silently never appeared.
+      Booking.find({ returnedAt: null, collectedAt: { $ne: null } })
+        .select('status collectedAt returnedAt endDate car')
+        .populate('car', 'brand model')
+        .lean(),
     ]);
+    // Which of them is late, and by how much — both read from
+    // utils/overdue.js rather than recomputed here. I did write the day
+    // arithmetic out by hand first, which would have been a second
+    // description of "a day late" sitting next to the real one.
+    const overdue = out
+      .filter((b) => isOverdue(b, now))
+      .map((b) => ({
+        label: b.car ? `${b.car.brand} ${b.car.model}` : 'A vehicle',
+        days: daysOverdue(b, now),
+      }))
+      .sort((a, b) => b.days - a.days);
+
+    const cards = needsYouCards({
+      counts: {
+        pendingBookings,
+        refundRequests,
+        rescheduleRequests,
+        needsDriver,
+        unsentRefunds,
+        pendingConsignments,
+        openAppointments,
+        pendingAvailability,
+        pendingBlockedDates: pendingBlockedDates[0]?.count || 0,
+        expiringRegistrations,
+      },
+      overdue,
+    });
+
     res.json({
+      // The sidebar badges, unchanged. Keyed by route because that is
+      // what AdminPendingCountsContext looks them up by, and nothing
+      // below is allowed to disturb them.
       '/admin/manage-bookings': pendingBookings + refundRequests + rescheduleRequests + needsDriver + unsentRefunds,
       '/admin/manage-consignments': pendingConsignments,
       '/admin/appointments': openAppointments,
       '/admin/availability-requests': pendingAvailability + (pendingBlockedDates[0]?.count || 0),
       '/admin/expiring-documents': expiringRegistrations,
+
+      // The bell. Added here rather than in an endpoint of its own so
+      // there is one set of queries and one answer: a second endpoint
+      // asking the same questions is a second answer that can disagree,
+      // and this one is already polled from every admin page.
+      needsYou: cards,
+      badge: badgeFor(cards),
     });
   } catch (err) {
     fail(res, err);
