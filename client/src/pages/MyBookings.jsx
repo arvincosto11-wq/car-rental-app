@@ -1899,7 +1899,9 @@ const MyBookings = () => {
                       </div>
                     ))}
                     <div style={{ ...mb.receiptRow, ...mb.paidRow }}>
-                      <span style={mb.receiptLabel}>You&apos;ve paid</span>
+                      <span style={mb.receiptLabel}>
+                        {ticket.money.settled ? 'You’ve paid' : 'Total to pay'}
+                      </span>
                       <span style={mb.leader} />
                       <span style={{ ...mb.receiptAmount(), fontWeight: '700' }}>{money(ticket.money.paid)}</span>
                     </div>

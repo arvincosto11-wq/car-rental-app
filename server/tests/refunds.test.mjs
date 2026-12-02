@@ -1,5 +1,6 @@
 import { suite, group, check } from './harness.mjs';
-import { refundPercentage, refundAmountFor, isUnderway, reasonUnavailable, CANCEL_REASONS, unusedDayRefund } from '../utils/cancelBooking.js';
+import { refundPercentage, refundAmountFor, isUnderway, reasonUnavailable, collectedFrom, CANCEL_REASONS, unusedDayRefund } from '../utils/cancelBooking.js';
+import { moneyFor } from '../utils/myBookings.js';
 import { paymentSources } from '../utils/stripe.js';
 import { instantFrom } from '../utils/phTime.js';
 import { noticeBand, refundOutcome } from '../utils/refundPolicy.js';
@@ -236,4 +237,42 @@ export default function run() {
   check('full band pays everything', refundPercentage(settled(24 * 30), now), 100);
   check('half band pays half', refundPercentage(settled(48), now), 50);
   check('mistakeOnly band pays nothing on notice', refundPercentage(settled(5), now), 0);
+
+  // ── money taken, not money owed ─────────────────────────────────────
+  //
+  // amountPaid is set to the whole price the moment a booking is created,
+  // before any card is touched. It only becomes true once payment reaches
+  // 'paid'. Read on its own it reports money nobody has handed over, and
+  // two auto-cancellations did exactly that: they recorded a full refund
+  // against a booking that was never paid for, and told the renter their
+  // money was on its way back. It never was, because there was no payment
+  // to reverse — so they waited for nothing.
+
+  group('what a booking has actually taken off a card');
+
+  const awaiting = { amountPaid: 83.38, payment: 'awaiting_payment' };
+  const settledUp = { amountPaid: 83.38, payment: 'paid' };
+
+  check('a paid booking has taken its amount', collectedFrom(settledUp), 83.38);
+  check('one still awaiting payment has taken nothing', collectedFrom(awaiting), 0);
+  check('nor has one marked offline', collectedFrom({ amountPaid: 83.38, payment: 'offline' }), 0);
+  check('a missing booking is nothing, not a crash', collectedFrom(null), 0);
+  check('and a negative amount cannot be given back', collectedFrom({ amountPaid: -5, payment: 'paid' }), 0);
+
+  group('so nothing is promised back that was never collected');
+
+  // vehicle_unavailable is the reason both auto-cancellations use: the
+  // business pulled the vehicle, so it is always the full amount — of
+  // whatever was actually taken.
+  check('a paid booking gets it all back',
+    refundAmountFor(settledUp, 'vehicle_unavailable', now), 83.38);
+  check('an unpaid one gets nothing back',
+    refundAmountFor(awaiting, 'vehicle_unavailable', now), 0);
+  check('and asking as a client changes nothing about that',
+    refundAmountFor(awaiting, 'client_requested', now), 0);
+
+  group('and the receipt does not claim money that has not arrived');
+
+  check('a paid booking reads as settled', moneyFor(settledUp).settled, true);
+  check('one awaiting payment does not', moneyFor(awaiting).settled, false);
 }

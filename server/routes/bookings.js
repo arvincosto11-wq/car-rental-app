@@ -16,7 +16,7 @@ import { quoteBooking } from '../utils/bookingQuote.js';
 import { revenueShareSettings } from '../utils/revenueShare.js';
 import { remindStalePendingBookings } from '../utils/pendingReminders.js';
 import { openAdjustOffer, acceptAdjustOffer, startTopUp, confirmTopUp, declineAdjustOffer, expireAdjustOffers } from '../utils/adjustOffer.js';
-import { cancelBookingWithRefund, refundPercentage, CANCEL_REASONS, reasonUnavailable } from '../utils/cancelBooking.js';
+import { cancelBookingWithRefund, refundPercentage, collectedFrom, CANCEL_REASONS, reasonUnavailable } from '../utils/cancelBooking.js';
 import { busySpans, firstConflict, bookingSpan } from '../utils/availability.js';
 import { registrationProblem, registrationMessage } from '../utils/registration.js';
 import { latestPossibleEnd, quoteExtension, startExtension, confirmExtension, hasCollectedVehicle, extendBlocker } from '../utils/extendBooking.js';
@@ -824,25 +824,45 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         // real card refund below succeeds — a failure there just gets
         // flagged for admin to handle manually.
         booking.status = 'cancelled';
-        booking.refundStatus = 'approved';
-        booking.refundReason = blockedRange
-          ? 'Automatically refunded: this vehicle is blocked for these dates.'
-          : 'Automatically refunded: this vehicle was already booked for overlapping dates by another confirmed reservation.';
-        booking.refundAmount = booking.amountPaid;
+        // Only money actually taken comes back. A booking still awaiting
+        // its card payment has had nothing taken, however much amountPaid
+        // says — and promising a refund of it left the renter waiting for
+        // money that was never going to arrive.
+        const givingBack = collectedFrom(booking);
+        const why = blockedRange
+          ? 'this vehicle is blocked for these dates.'
+          : 'this vehicle was already booked for overlapping dates by another confirmed reservation.';
+        booking.refundStatus = givingBack > 0 ? 'approved' : 'none';
+        booking.refundAmount = givingBack;
+        booking.refundReason = givingBack > 0
+          ? `Automatically refunded: ${why}`
+          : `Automatically cancelled: ${why}`;
         if (booking.payment === 'awaiting_payment') booking.payment = 'offline';
-        try {
-          await refundBookingPayment(booking);
-        } catch (err) {
-          console.error('Auto-refund failed for booking', booking._id.toString(), err.message);
-          await notifyAdmins('Manual refund needed', `Automatic card refund failed for a cancelled booking — please refund ${money(booking.amountPaid)} manually.`, '/admin/manage-bookings');
+        if (givingBack > 0) {
+          try {
+            await refundBookingPayment(booking);
+          } catch (err) {
+            console.error('Auto-refund failed for booking', booking._id.toString(), err.message);
+            await notifyAdmins('Manual refund needed', `Automatic card refund failed for a cancelled booking — please refund ${money(givingBack)} manually.`, '/admin/manage-bookings');
+          }
         }
         await booking.save();
 
-        const clientMessage = blockedRange
-          ? 'Your booking request could not be confirmed because the vehicle is blocked for those dates. It has been cancelled and automatically approved for a refund.'
-          : 'Your booking request could not be confirmed because the vehicle was already booked for those dates. It has been cancelled and automatically approved for a refund.';
-        // Money moving the other way, on a booking they thought they had.
-        await notifyUser(booking.user, 'Booking cancelled and refunded', clientMessage, '/my-bookings', { email: true });
+        const cause = blockedRange
+          ? 'the vehicle is blocked for those dates'
+          : 'the vehicle was already booked for those dates';
+        const clientMessage = givingBack > 0
+          ? `Your booking request could not be confirmed because ${cause}. It has been cancelled and automatically approved for a refund.`
+          : `Your booking request could not be confirmed because ${cause}. It has been cancelled, and nothing was charged.`;
+        // Money moving the other way, on a booking they thought they had —
+        // or, when none was taken, the plain fact that it is off.
+        await notifyUser(
+          booking.user,
+          givingBack > 0 ? 'Booking cancelled and refunded' : 'Booking cancelled',
+          clientMessage,
+          '/my-bookings',
+          { email: true },
+        );
 
         return res.json({
           ...booking.toObject(),
@@ -875,15 +895,22 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         if (await openAdjustOffer(pending, { reason: 'booking_conflict' })) continue;
 
         pending.status = 'cancelled';
-        pending.refundStatus = 'approved';
-        pending.refundReason = 'Automatically refunded: another booking for overlapping dates was confirmed first.';
-        pending.refundAmount = pending.amountPaid;
+        // Same rule as above: give back what was taken, which for a
+        // booking still awaiting its card payment is nothing.
+        const givingBack = collectedFrom(pending);
+        pending.refundStatus = givingBack > 0 ? 'approved' : 'none';
+        pending.refundAmount = givingBack;
+        pending.refundReason = givingBack > 0
+          ? 'Automatically refunded: another booking for overlapping dates was confirmed first.'
+          : 'Automatically cancelled: another booking for overlapping dates was confirmed first.';
         if (pending.payment === 'awaiting_payment') pending.payment = 'offline';
-        try {
-          await refundBookingPayment(pending);
-        } catch (err) {
-          console.error('Auto-refund failed for booking', pending._id.toString(), err.message);
-          await notifyAdmins('Manual refund needed', `Automatic card refund failed for a cancelled booking — please refund ${money(pending.amountPaid)} manually.`, '/admin/manage-bookings');
+        if (givingBack > 0) {
+          try {
+            await refundBookingPayment(pending);
+          } catch (err) {
+            console.error('Auto-refund failed for booking', pending._id.toString(), err.message);
+            await notifyAdmins('Manual refund needed', `Automatic card refund failed for a cancelled booking — please refund ${money(givingBack)} manually.`, '/admin/manage-bookings');
+          }
         }
         await pending.save();
       }

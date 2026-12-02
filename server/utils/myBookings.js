@@ -95,7 +95,16 @@ export function moneyFor(b, now = new Date()) {
     ? 0
     : Math.max(0, (b.totalPrice || 0) - paid) + unsettled(b) + accruing;
 
-  return { lines, cost, paid, owe, back, oweWhen: oweWhen(b) };
+  // Whether `paid` is money that has actually arrived.
+  //
+  // amountPaid is set to the whole price when the booking is created,
+  // before any card is touched, so on a booking still awaiting payment it
+  // is the amount DUE wearing the word "paid". The receipt was printing it
+  // under "You've paid" next to the line "Nothing has been charged yet",
+  // which is two contradictory claims about the same money.
+  const settled = b.payment === 'paid';
+
+  return { lines, cost, paid, owe, back, settled, oweWhen: oweWhen(b) };
 }
 
 const oweWhen = (b) => {

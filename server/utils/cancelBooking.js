@@ -98,8 +98,23 @@ export function reasonUnavailable(booking, reason) {
 // refund just by messaging admin instead of using the app.
 // `now` is injectable so the tiers can actually be checked — a rule about
 // money that reads the clock itself can only ever be tested by waiting.
+// What this booking has actually taken off a card.
+//
+// `amountPaid` does not mean what it says. It is set to the whole price the
+// moment a booking is created, before any card is touched, and only becomes
+// true once `payment` reaches 'paid'. Read on its own it reports money
+// nobody has handed over, which is how two auto-cancellations came to
+// record full refunds against bookings that were never paid for — and tell
+// the renter so.
+//
+// Anything deciding what to give back goes through this rather than reading
+// the field.
+export const collectedFrom = (booking) => (
+  booking?.payment === 'paid' ? Math.max(0, booking.amountPaid || 0) : 0
+);
+
 export function refundAmountFor(booking, reason, now = new Date()) {
-  if (booking.payment !== 'paid' || booking.amountPaid <= 0) return 0;
+  if (collectedFrom(booking) <= 0) return 0;
   if (reason === 'vehicle_unavailable') return booking.amountPaid;
   if (reason === 'client_requested') {
     return Math.round(booking.amountPaid * (refundPercentage(booking, now) / 100));
