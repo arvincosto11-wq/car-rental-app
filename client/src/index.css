@@ -212,13 +212,35 @@ button.dropdown-item-btn:not(:disabled):active {
 button.compact-btn:not(:disabled) {
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
-button.compact-btn:not(:disabled):hover,
-button.compact-btn:not(:disabled):active {
+/* Hover picks up the accent — but NOT on a button that is already
+   selected, because a selected one is filled WITH the accent and the
+   label would be the same colour as the thing behind it. That is
+   exactly what happened to the range picker on Analytics: "All time"
+   went blank the moment the pointer rested on it, which is always,
+   since you have just clicked it.
+
+   Older than the palette, not caused by it: gold-on-gold was invisible
+   too. Nobody saw it because the pointer has to be on the selected
+   button, and a screenshot usually is not taken that way.
+
+   aria-pressed is the right handle: a button that reports its own
+   selected state is one with a fill to clash with, and a compact button
+   without the attribute still gets the hover. */
+button.compact-btn:not(:disabled):not([aria-pressed="true"]):hover,
+button.compact-btn:not(:disabled):not([aria-pressed="true"]):active {
   filter: none;
   box-shadow: none;
   transform: none;
   border-color: var(--gold) !important;
   color: var(--gold) !important;
+}
+
+/* A selected one still answers the pointer, just not by recolouring
+   text it is sitting behind. */
+button.compact-btn:not(:disabled)[aria-pressed="true"]:hover {
+  filter: brightness(0.94);
+  box-shadow: none;
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   button.compact-btn:not(:disabled) { transition: none; }

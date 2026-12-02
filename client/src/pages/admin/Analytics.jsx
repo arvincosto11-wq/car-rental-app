@@ -247,16 +247,28 @@ const Analytics = () => {
     // left. Twelve months still fill the panel; two sit together and
     // read as two. The baseline is what they stand on, so a short bar
     // still has a line to be short against.
+    // GROW FIRST, THEN SPREAD, and the order is what makes this work at
+    // both ends.
+    //
+    // Each column grows from a 92px basis up to a 170px cap, so a few
+    // months get WIDER bars rather than only standing further apart —
+    // widening is what actually uses the space. Once they hit the cap,
+    // space-evenly hands out what is left, which is why four months
+    // reach across the panel instead of huddling at one end.
+    //
+    // Twelve months never reach the cap: they shrink past the basis and
+    // pack, and space-evenly has nothing left to give away, so it stops
+    // mattering on its own.
     columns: {
-      display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-start',
-      gap: '14px', minHeight: '210px',
+      display: 'flex', alignItems: 'flex-end', justifyContent: 'space-evenly',
+      gap: '20px', minHeight: '210px',
       borderBottom: `1px solid ${line}`, paddingBottom: '10px',
     },
     column: {
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
-      flex: '0 1 92px', minWidth: 0,
+      flex: '1 1 92px', maxWidth: '170px', minWidth: 0,
     },
-    columnStack: { display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', width: '100%', maxWidth: '72px' },
+    columnStack: { display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', width: '100%', maxWidth: '110px' },
     columnLabel: { fontSize: '12px', color: text3, whiteSpace: 'nowrap' },
     columnValue: { fontSize: '12px', fontWeight: '600', color: text2, fontVariantNumeric: 'tabular-nums' },
 
