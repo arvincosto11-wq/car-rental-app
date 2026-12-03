@@ -113,6 +113,29 @@ export const collectedFrom = (booking) => (
   booking?.payment === 'paid' ? Math.max(0, booking.amountPaid || 0) : 0
 );
 
+// What a renter is told when a clash cancels their booking for them.
+//
+// Three places end a booking this way — the vehicle was blocked, the dates
+// were already taken, or somebody else's request was confirmed first — and
+// they had drifted apart. Two of them told the renter and one did not, so
+// the worst case, the one that runs only when there is nothing else we can
+// offer them, was the one that said nothing at all. The renter found out
+// by opening My Bookings and seeing their trip gone.
+//
+// One wording for all three, and it reads `collected` rather than
+// amountPaid so it cannot promise a refund of money that never arrived.
+export function clashCancelWording({ collected, cause }) {
+  const refunded = collected > 0;
+  return {
+    title: refunded ? 'Booking cancelled and refunded' : 'Booking cancelled',
+    message: `Your booking could not be confirmed because ${cause}. It has been cancelled`
+      + (refunded
+        ? ', and a refund has been approved and is on its way back to your card.'
+        : ', and nothing was charged.'),
+    reason: `${refunded ? 'Automatically refunded' : 'Automatically cancelled'}: ${cause}.`,
+  };
+}
+
 export function refundAmountFor(booking, reason, now = new Date()) {
   if (collectedFrom(booking) <= 0) return 0;
   if (reason === 'vehicle_unavailable') return booking.amountPaid;

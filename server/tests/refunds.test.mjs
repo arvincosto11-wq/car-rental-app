@@ -1,5 +1,5 @@
 import { suite, group, check } from './harness.mjs';
-import { refundPercentage, refundAmountFor, isUnderway, reasonUnavailable, collectedFrom, CANCEL_REASONS, unusedDayRefund } from '../utils/cancelBooking.js';
+import { refundPercentage, refundAmountFor, isUnderway, reasonUnavailable, collectedFrom, clashCancelWording, CANCEL_REASONS, unusedDayRefund } from '../utils/cancelBooking.js';
 import { moneyFor } from '../utils/myBookings.js';
 import { paymentSources } from '../utils/stripe.js';
 import { instantFrom } from '../utils/phTime.js';
@@ -275,4 +275,41 @@ export default function run() {
 
   check('a paid booking reads as settled', moneyFor(settledUp).settled, true);
   check('one awaiting payment does not', moneyFor(awaiting).settled, false);
+
+  // ── and the renter is actually told ─────────────────────────────────
+  //
+  // Three places cancel a booking because of a clash. Two told the renter
+  // and the third did not, so the worst case — the one that runs only
+  // when there is nothing else we can offer them — was the one that said
+  // nothing. They found out by opening My Bookings and seeing their trip
+  // gone. One wording now serves all three.
+
+  group('what a renter is told when a clash ends their booking');
+
+  const taken = clashCancelWording({ collected: 83.38, cause: 'the vehicle is blocked for those dates' });
+  const nothing = clashCancelWording({ collected: 0, cause: 'another booking for those dates was confirmed first' });
+
+  check('money back says so in the title', taken.title, 'Booking cancelled and refunded');
+  check('and no money does not', nothing.title, 'Booking cancelled');
+  check('a refund is promised only when there is one',
+    taken.message.includes('refund') && !nothing.message.includes('refund'), true);
+  check('and silence about the charge is replaced by saying there was none',
+    nothing.message.includes('nothing was charged'), true);
+  check('the reason names what happened', taken.reason.startsWith('Automatically refunded:'), true);
+  check('and does not call a cancellation a refund',
+    nothing.reason.startsWith('Automatically cancelled:'), true);
+  // The cause is the renter's own answer to "why?", so it has to survive
+  // into both halves rather than being swallowed by the template.
+  check('the cause reaches the message', nothing.message.includes('confirmed first'), true);
+  check('and the reason', nothing.reason.includes('confirmed first'), true);
+
+  // The thing that made the original bug possible: reading amountPaid
+  // instead of what was collected. Wired together here so the wording
+  // cannot promise a refund on an unpaid booking.
+  const unpaidWording = clashCancelWording({
+    collected: collectedFrom({ amountPaid: 83.38, payment: 'awaiting_payment' }),
+    cause: 'the vehicle is blocked for those dates',
+  });
+  check('an unpaid booking is never told a refund is coming',
+    unpaidWording.message.includes('refund'), false);
 }

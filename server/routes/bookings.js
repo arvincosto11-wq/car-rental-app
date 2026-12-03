@@ -16,7 +16,7 @@ import { quoteBooking } from '../utils/bookingQuote.js';
 import { revenueShareSettings } from '../utils/revenueShare.js';
 import { remindStalePendingBookings } from '../utils/pendingReminders.js';
 import { openAdjustOffer, acceptAdjustOffer, startTopUp, confirmTopUp, declineAdjustOffer, expireAdjustOffers } from '../utils/adjustOffer.js';
-import { cancelBookingWithRefund, refundPercentage, collectedFrom, CANCEL_REASONS, reasonUnavailable } from '../utils/cancelBooking.js';
+import { cancelBookingWithRefund, refundPercentage, collectedFrom, clashCancelWording, CANCEL_REASONS, reasonUnavailable } from '../utils/cancelBooking.js';
 import { busySpans, firstConflict, bookingSpan } from '../utils/availability.js';
 import { registrationProblem, registrationMessage } from '../utils/registration.js';
 import { latestPossibleEnd, quoteExtension, startExtension, confirmExtension, hasCollectedVehicle, extendBlocker } from '../utils/extendBooking.js';
@@ -829,14 +829,15 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         // says — and promising a refund of it left the renter waiting for
         // money that was never going to arrive.
         const givingBack = collectedFrom(booking);
-        const why = blockedRange
-          ? 'this vehicle is blocked for these dates.'
-          : 'this vehicle was already booked for overlapping dates by another confirmed reservation.';
+        const said = clashCancelWording({
+          collected: givingBack,
+          cause: blockedRange
+            ? 'the vehicle is blocked for those dates'
+            : 'the vehicle was already booked for those dates',
+        });
         booking.refundStatus = givingBack > 0 ? 'approved' : 'none';
         booking.refundAmount = givingBack;
-        booking.refundReason = givingBack > 0
-          ? `Automatically refunded: ${why}`
-          : `Automatically cancelled: ${why}`;
+        booking.refundReason = said.reason;
         if (booking.payment === 'awaiting_payment') booking.payment = 'offline';
         if (givingBack > 0) {
           try {
@@ -848,21 +849,9 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         }
         await booking.save();
 
-        const cause = blockedRange
-          ? 'the vehicle is blocked for those dates'
-          : 'the vehicle was already booked for those dates';
-        const clientMessage = givingBack > 0
-          ? `Your booking request could not be confirmed because ${cause}. It has been cancelled and automatically approved for a refund.`
-          : `Your booking request could not be confirmed because ${cause}. It has been cancelled, and nothing was charged.`;
         // Money moving the other way, on a booking they thought they had —
         // or, when none was taken, the plain fact that it is off.
-        await notifyUser(
-          booking.user,
-          givingBack > 0 ? 'Booking cancelled and refunded' : 'Booking cancelled',
-          clientMessage,
-          '/my-bookings',
-          { email: true },
-        );
+        await notifyUser(booking.user, said.title, said.message, '/my-bookings', { email: true });
 
         return res.json({
           ...booking.toObject(),
@@ -898,11 +887,13 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
         // Same rule as above: give back what was taken, which for a
         // booking still awaiting its card payment is nothing.
         const givingBack = collectedFrom(pending);
+        const told = clashCancelWording({
+          collected: givingBack,
+          cause: 'another booking for those dates was confirmed first',
+        });
         pending.refundStatus = givingBack > 0 ? 'approved' : 'none';
         pending.refundAmount = givingBack;
-        pending.refundReason = givingBack > 0
-          ? 'Automatically refunded: another booking for overlapping dates was confirmed first.'
-          : 'Automatically cancelled: another booking for overlapping dates was confirmed first.';
+        pending.refundReason = told.reason;
         if (pending.payment === 'awaiting_payment') pending.payment = 'offline';
         if (givingBack > 0) {
           try {
@@ -913,6 +904,12 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
           }
         }
         await pending.save();
+        // This is the half that was missing. Losing the race ends somebody
+        // else's trip, and until now it ended it in silence: no bell, no
+        // email, nothing until they opened My Bookings and found it gone.
+        // Emailed, like the other two, because a cancelled trip is not
+        // news that can wait for their next visit to the site.
+        await notifyUser(pending.user, told.title, told.message, '/my-bookings', { email: true });
       }
 
       const longDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
