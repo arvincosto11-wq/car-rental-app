@@ -651,7 +651,13 @@ router.get('/reviews/all', protect, adminOnly, async (req, res) => {
 // per-car reviews endpoint below.
 router.get('/reviews/featured', async (req, res) => {
   try {
+    // Only reviews of vehicles somebody can still rent. A glowing review of
+    // a vehicle that has been archived sends a visitor looking for a car
+    // that is not in the list. The review itself is untouched: it still
+    // counts on that vehicle, and comes back if the vehicle is restored.
+    const rentable = await Car.find({ archived: { $ne: true }, status: { $ne: 'draft' } }).distinct('_id');
     const bookings = await Booking.find({
+      car: { $in: rentable },
       'carRating.ratedAt': { $exists: true },
       'carRating.hidden': { $ne: true },
       'carRating.overall': { $gte: 4 },
