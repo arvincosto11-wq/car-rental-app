@@ -22,10 +22,24 @@ import { useEffect } from 'react';
 // Delays are per element and relative to that element entering the view,
 // which is what makes a row of cards arrive as a row rather than as a
 // queue timed from when the section began.
+//
+// Options, all optional — called as useReveal(ref) it behaves exactly as it
+// always has, which is how the parked sections still call it:
+//
+//   duration  ms                     (350)
+//   lift      px it rises from       (14)
+//   easing    one curve for both     (ease-out for the fade, a gentle
+//             the fade and the lift   cubic for the lift, as before)
+//   watch     re-scan for new [data-reveal] elements when this changes —
+//             for a section whose content arrives after the first paint,
+//             like a list fetched from the server. Anything already
+//             revealed is left alone, so nothing is shown twice.
 const DURATION = 350;
 const LIFT = 14;
 
-export default function useReveal(rootRef) {
+export default function useReveal(rootRef, {
+  duration = DURATION, lift = LIFT, easing = null, watch = null,
+} = {}) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root || typeof IntersectionObserver === 'undefined') return undefined;
@@ -39,10 +53,11 @@ export default function useReveal(rootRef) {
         if (!entry.isIntersecting) return;
         const el = entry.target;
         const delay = Number(el.getAttribute('data-reveal-delay')) || 0;
-        el.style.transition = `opacity ${DURATION}ms ease-out ${delay}ms, `
-          + `transform ${DURATION}ms cubic-bezier(.2,.7,.2,1) ${delay}ms`;
+        el.style.transition = `opacity ${duration}ms ${easing || 'ease-out'} ${delay}ms, `
+          + `transform ${duration}ms ${easing || 'cubic-bezier(.2,.7,.2,1)'} ${delay}ms`;
         el.style.opacity = '1';
         el.style.transform = 'none';
+        el.setAttribute('data-revealed', '');
         // Once seen, it stays seen. Re-animating on the way back up reads
         // as the page forgetting what it had already shown somebody.
         observer.unobserve(el);
@@ -50,10 +65,10 @@ export default function useReveal(rootRef) {
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
     const hidden = [];
-    root.querySelectorAll('[data-reveal]').forEach((el) => {
+    root.querySelectorAll('[data-reveal]:not([data-revealed])').forEach((el) => {
       if (el.getBoundingClientRect().top < viewport * 0.92) return;
       el.style.opacity = '0';
-      el.style.transform = `translateY(${LIFT}px)`;
+      el.style.transform = `translateY(${lift}px)`;
       hidden.push(el);
       observer.observe(el);
     });
@@ -68,5 +83,5 @@ export default function useReveal(rootRef) {
         el.style.transition = '';
       });
     };
-  }, [rootRef]);
+  }, [rootRef, duration, lift, easing, watch]);
 }

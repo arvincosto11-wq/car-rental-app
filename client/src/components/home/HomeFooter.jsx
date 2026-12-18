@@ -16,7 +16,9 @@ import { HOME_ICONS } from './desertIcons';
 const HomeFooter = () => {
   const Icon = HOME_ICONS;
   const s = {
-    footer: { background: 'var(--rd-surface)', borderTop: '1px solid var(--rd-line)', marginTop: '72px' },
+    // 96px above, as the Desert drive design spaces it. The rest of the
+    // footer was already at the design's measurements.
+    footer: { background: 'var(--rd-surface)', borderTop: '1px solid var(--rd-line)', marginTop: '96px' },
     inner: { maxWidth: '1280px', margin: '0 auto', padding: '56px 32px 40px' },
     cols: { display: 'grid', gap: '32px' },
     wordmark: {
@@ -30,7 +32,7 @@ const HomeFooter = () => {
     row: { display: 'flex', gap: '8px', alignItems: 'center' },
     small: {
       margin: '36px 0 0', paddingTop: '20px', borderTop: '1px solid var(--rd-line)',
-      color: 'var(--rd-ink-muted)', fontSize: '13px', maxWidth: '760px', lineHeight: 1.6,
+      color: 'var(--rd-ink-muted)', fontSize: '13px', maxWidth: '780px', lineHeight: 1.6,
     },
   };
 

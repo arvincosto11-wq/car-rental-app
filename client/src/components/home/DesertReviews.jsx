@@ -1,139 +1,91 @@
-import StarRating from '../StarRating';
+import { useRef } from 'react';
 import { BRAND } from '../../brand';
+import DdIcon from './ddIcons';
+import useReducedMotion from './useReducedMotion';
 
-// What people who have actually rented say, in the Desert Neighbour
-// direction.
+// What people who have actually rented say.
 //
-// The old ReviewsSection is parked beside this one and carries the same
-// data from the same endpoint. This is a new file rather than a repaint
-// of that one because the two designs disagree about more than colour:
-// that version led with a vehicle thumbnail in a 60x44 box, this one
-// leads with the words.
+// Up to three reviews from GET /cars/reviews/featured, each shown once: a
+// three-column grid on a desktop, a snap scroller with Previous and Next on
+// a phone. This replaces the marquee this file used to be — two copies of
+// every card sliding past, which made each quote something to chase rather
+// than read.
 //
-// THE CARDS LEAD WITH THE VEHICLE, NOT THE REVIEWER. A name masked to an
-// initial tells somebody nothing; "Toyota Corolla" is the thing they are
-// deciding about.
+// What carried over from the marquee, unchanged:
 //
-// NOTHING HERE IS WRITTEN BY US. Every quote comes from a finished
-// rental. If there are none, the section does not render — a reviews
-// heading over an empty grid is worse than no reviews heading.
-// These two have to match .rd-marquee-card and the row's gap in
-// index.css. They are here because the copy count below is arithmetic on
-// them, and there is no way to ask CSS a question like that before the
-// first paint.
-const CARD_WIDTH = 340;
-const CARD_GAP = 18;
+//   NOTHING HERE IS WRITTEN BY US. Every quote comes from a finished
+//   rental, through Home, which fetches the list. If there are none, or
+//   the request fails, the section does not render — a reviews heading
+//   over an empty grid is worse than no reviews heading.
+//
+//   THE CARD LEADS WITH THE VEHICLE, NOT THE REVIEWER. The endpoint masks
+//   reviewer names to an initial ("J****"), which tells somebody nothing,
+//   so the caption says which vehicle it was and that it came from a
+//   finished rental, as the design does. "Toyota Corolla" is the thing
+//   they are deciding about.
+const SHOWN = 3;
 
-// The widest screen this is expected to loop seamlessly on.
-const WIDEST = 2600;
+function Stars({ value }) {
+  const n = Math.max(0, Math.min(5, Math.round(Number(value) || 0)));
+  return (
+    <div className="dd-stars-row" role="img" aria-label={`${n} out of 5`}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <span key={i} className={i < n ? undefined : 'dd-star-off'}><DdIcon name="star" size={17} /></span>
+      ))}
+    </div>
+  );
+}
 
 const DesertReviews = ({ testimonials }) => {
+  const trackRef = useRef(null);
+  const reduced = useReducedMotion();
   if (!testimonials?.length) return null;
+  const shown = testimonials.slice(0, SHOWN);
 
-  // HOW MANY TIMES THE SET IS REPEATED, and why it is not simply twice.
-  //
-  // A marquee loops without a seam when the track still covers the
-  // screen at the instant it jumps back. It jumps back by exactly one
-  // set, so the track has to be at least one screen PLUS one set wide.
-  // Two copies of three cards is about 2,100px; on a 1,920px screen
-  // that left roughly 850px of empty page sweeping across once a cycle,
-  // which is what the glitch was.
-  //
-  // So the count comes from the content. WIDEST is the biggest screen
-  // this is expected to look right on — past it the gap returns, and
-  // 2,600 covers every laptop and most desktops without stacking up
-  // pointless copies for the common case.
-  const setWidth = testimonials.length * CARD_WIDTH + (testimonials.length - 1) * CARD_GAP;
-  const copies = Math.max(2, Math.ceil(WIDEST / setWidth) + 1);
-
-  const s = {
-    // Full width, unlike every other section on this page. A marquee
-    // that stops at a 1280 column has cards appearing out of nothing at
-    // a line you can see; running to the edge means they arrive from
-    // off-screen, which is what makes it read as a passing stream. The
-    // heading above it keeps the column.
-    section: { margin: '88px 0 0' },
-    head: { textAlign: 'center', maxWidth: '620px', margin: '0 auto 36px', padding: '0 32px' },
-    h2: {
-      fontFamily: 'var(--rd-font-display)', fontWeight: 600, lineHeight: 1.1,
-      margin: 0, letterSpacing: '-0.015em', textWrap: 'balance',
-    },
-    lead: { margin: '12px 0 0', color: 'var(--rd-ink-muted)', fontSize: '18px' },
-    card: {
-      background: 'var(--rd-surface)', borderRadius: 'var(--rd-radius-card)',
-      padding: '28px', margin: 0, minWidth: 0,
-      display: 'flex', flexDirection: 'column', gap: '14px',
-    },
-    quote: {
-      margin: 0, fontFamily: 'var(--rd-font-display)', fontWeight: 500,
-      fontSize: '19px', lineHeight: 1.45, letterSpacing: '-0.01em',
-      color: 'var(--rd-ink)', textWrap: 'pretty',
-    },
-    foot: { display: 'flex', alignItems: 'center', gap: '12px', marginTop: 'auto' },
-    thumb: {
-      width: '48px', height: '48px', borderRadius: '50%', flexShrink: 0,
-      objectFit: 'cover', background: 'var(--rd-bg)',
-    },
-    noThumb: {
-      width: '48px', height: '48px', borderRadius: '50%', flexShrink: 0,
-      background: 'var(--rd-bg)', border: '1px solid var(--rd-line)',
-    },
-    vehicle: { fontWeight: 800, fontSize: '15px', color: 'var(--rd-ink)' },
-    who: { fontSize: '14px', color: 'var(--rd-ink-muted)' },
+  // One card's width at a time: 86% of the track is the card, as in the
+  // design, so a press lands the next card where the last one was.
+  const step = (dir) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollBy({ left: dir * track.clientWidth * 0.86, behavior: reduced ? 'auto' : 'smooth' });
   };
 
-  // One card. Taken out of the loop because it is now rendered four
-  // times — two rows, each twice — and a copy of this inline in each
-  // would be four places to forget.
-  const card = (t, copy) => (
-    <figure key={`${t._id}-${copy}`} className="rd-marquee-card" style={s.card}>
-      {/* The stars first, then the words. Somebody skimming reads the
-          score; somebody interested reads the quote. */}
-      <StarRating value={t.overall} size={15} readOnly />
-      {t.comment && <blockquote style={s.quote}>&ldquo;{t.comment}&rdquo;</blockquote>}
-      <figcaption style={s.foot}>
-        {t.car?.image
-          ? <img src={t.car.image} alt="" loading="lazy" style={s.thumb} />
-          : <span style={s.noThumb} aria-hidden="true" />}
-        <span style={{ minWidth: 0 }}>
-          <span style={{ ...s.vehicle, display: 'block' }}>
-            {t.car ? `${t.car.brand} ${t.car.model}` : BRAND.name}
-          </span>
-          <span style={{ ...s.who, display: 'block' }}>{t.reviewerName}</span>
-        </span>
-      </figcaption>
-    </figure>
-  );
-
   return (
-    <section style={s.section} aria-labelledby="home-reviews">
-      <div style={s.head}>
-        <h2 className="rd-h2" id="home-reviews" style={s.h2}>What renters say</h2>
-        <p style={s.lead}>
-          Every one of these is from somebody who booked a vehicle here and brought it back.
-        </p>
-      </div>
+    <section className="dd-sec" aria-labelledby="home-reviews">
+      <div className="dd-wrap">
+        <div className="dd-sh" data-reveal>
+          <h2 id="home-reviews">What renters say</h2>
+          <p>Every review comes from somebody who booked a vehicle here and brought it back.</p>
+        </div>
 
-      <div className="rd-marquee">
-        <div
-          className="rd-marquee-row"
-          // One set, as a share of the whole track. Three copies slide
-          // a third, five slide a fifth. The keyframes read this.
-          style={{ '--rd-marquee-shift': `-${(100 / copies).toFixed(4)}%` }}
-        >
-          {/* Every copy after the first is aria-hidden: it is the same
-              reviews again, and a screen reader reading them three
-              times would be reporting eighteen. */}
-          {Array.from({ length: copies }, (_, copy) => (
-            <div
-              key={`copy-${copy}`}
-              className="rd-marquee-copy"
-              aria-hidden={copy > 0 ? 'true' : undefined}
-            >
-              {testimonials.map((t) => card(t, copy))}
+        {/* Focusable so a keyboard can scroll it on a phone, where it is a
+            horizontal scroller; on a desktop it is a plain grid and the
+            focus ring is the only sign of that. */}
+        <div className="dd-rg" ref={trackRef} tabIndex={0} role="region" aria-label="Reviews">
+          {shown.map((t, i) => (
+            <div key={t._id} className="dd-rc-wrap" data-reveal data-reveal-delay={i * 90}>
+              <figure className="dd-rc">
+                <Stars value={t.overall} />
+                {t.comment && <blockquote>{t.comment}</blockquote>}
+                <figcaption>
+                  <b>{t.car ? `${t.car.brand} ${t.car.model}` : BRAND.name}</b>
+                  <span>From a finished rental</span>
+                </figcaption>
+              </figure>
             </div>
           ))}
         </div>
+
+        {shown.length > 1 && (
+          <div className="dd-rnav">
+            <button type="button" aria-label="Previous review" onClick={() => step(-1)}>
+              <DdIcon name="prev" />
+            </button>
+            <button type="button" aria-label="Next review" onClick={() => step(1)}>
+              <DdIcon name="next" />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

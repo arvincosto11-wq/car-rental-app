@@ -2010,6 +2010,27 @@ body.dark {
   --rd-line: #dccdb0;
   --rd-sunk: #e9ddc3;
   --rd-chip: #e6d8bb;
+  /* The homepage's one easing curve. See the Desert drive section below. */
+  --rd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The hero picture's own tints, as the design drew them. Not palette:
+     nothing outside the picture should reach for a mesa brown or a body-
+     panel grey-blue. The same both-themes rule as the four above applies,
+     for the same reason. */
+  --rd-scene-sky: #f6e3bd;
+  --rd-scene-sun: #f2c777;
+  --rd-scene-far: #e9c9a2;
+  --rd-scene-near: #d8b284;
+  --rd-scene-ground: #cda070;
+  --rd-scene-road: #b98c5e;
+  --rd-scene-dusk: #eeb07f;
+  --rd-scene-civic: #7d909a;
+  --rd-scene-crv: #527c4b;
+  --rd-scene-wr: #cfc6b6;
+  --rd-scene-glass: #fbf1dc;
+  --rd-scene-cl: #2a2118;
+  --rd-scene-rim: #d8c3a0;
+  --rd-scene-lamp: #fff7e0;
+  --rd-scene-beam: #fff1c2;
 }
 
 body.dark .rd-home {
@@ -2017,6 +2038,21 @@ body.dark .rd-home {
   --rd-line: #3a3226;
   --rd-sunk: #211b15;
   --rd-chip: #332b21;
+  --rd-scene-sky: #241d15;
+  --rd-scene-sun: #e9dcc0;
+  --rd-scene-far: #3a2f22;
+  --rd-scene-near: #4a3b28;
+  --rd-scene-ground: #54432c;
+  --rd-scene-road: #3d3124;
+  --rd-scene-dusk: #2e2218;
+  --rd-scene-civic: #5f717a;
+  --rd-scene-crv: #5f8754;
+  --rd-scene-wr: #5b5447;
+  --rd-scene-glass: #3a3226;
+  --rd-scene-cl: #120e09;
+  --rd-scene-rim: #6b5c45;
+  --rd-scene-lamp: #ffe9a8;
+  --rd-scene-beam: #f6e7b0;
 }
 
 .rd-page {
@@ -2032,158 +2068,445 @@ body.dark .rd-home {
 .rd-page button { font: inherit; }
 .rd-page *:focus-visible { outline: 2px solid var(--rd-accent-text); outline-offset: 2px; }
 
-/* The vehicle stack caps itself at 600px wide, so the only way to make it
-   bigger is to give it a column that reaches the cap. 1.3fr of a 1280
-   page does: the stack gets its full 600 instead of the 529 it had, and
-   the headline keeps just over 500 to wrap in. Widening the column inside
-   a 1160 page would have hit the cap only by squeezing the headline to
-   448, which is three words a line at this type size. */
-.rd-hero { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
-/* The strip the search card is allowed to overlap. The card is pulled up
-   58px; this reserves more than that below the paragraph so it can never
-   land on a line of text, however the headline happens to wrap. */
-/* Nothing overlaps the copy any more — the search card sits below the
-   hero rather than being pulled up over it, because what is beside the
-   copy now is the vehicle stack and covering the front card would cover
-   the one thing on it that is clickable. */
-.rd-hero-copy { padding-bottom: 0; }
-.rd-hero-stack { min-width: 0; }
-.rd-h1 { font-size: 68px; }
-.rd-h2 { font-size: 46px; }
-.rd-search-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 14px; align-items: end; }
-.rd-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-/* Three across rather than four: a review is read, not scanned, and four
-   columns makes each quote a narrow strip. auto-fit so one or two reviews
-   fill the row instead of huddling at the left edge. */
-/* ── The reviews marquee ──────────────────────────────────────────────────
-   Two rows of cards sliding in opposite directions, looping with no seam.
-
-   HOW THE SEAM IS AVOIDED: each row renders its cards TWICE and the track
-   slides exactly -50% of its own width. At the moment the animation
-   restarts, the second copy is sitting precisely where the first copy
-   began, so the jump back is invisible. That is also why the duplicate
-   has to be an exact copy — drop one card from it and the loop stutters
-   once per cycle.
-
-   The track is wider than the page on purpose and the section runs
-   full-bleed, so cards leave and enter past the edge rather than popping
-   in at a container boundary. The mask fades both ends for the same
-   reason.
-
-   One row, not two. Two rows of three left each track too short to
-   cover the screen, which is what put a moving band of empty page
-   through it; and six quotes stacked two deep took most of a screen to
-   say one thing. */
-.rd-marquee {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  overflow: hidden;
-  /* Fades the cards out at both ends instead of cutting them. Standard
-     property first for browsers that have it; -webkit- for Safari. */
-  mask-image: linear-gradient(90deg, transparent, #000 90px, #000 calc(100% - 90px), transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 90px, #000 calc(100% - 90px), transparent);
-}
-
-.rd-marquee-row {
-  display: flex;
-  width: max-content;
-  gap: 18px;
-  /* linear, not ease: a marquee that accelerates reads as broken rather
-     than as motion. */
-  animation: rd-marquee-left 64s linear infinite;
-}
-
-/* Pause while somebody is reading it, which is the whole point of a
-   review. :focus-within as well as :hover so a keyboard can stop it. */
-.rd-marquee:hover .rd-marquee-row,
-.rd-marquee:focus-within .rd-marquee-row { animation-play-state: paused; }
-
-/* A class rather than an inline style, and that is not tidiness: the
-   reduced-motion block below has to be able to hide this, and an inline
-   display:contents would beat a stylesheet rule. It did, first time. */
-.rd-marquee-copy { display: contents; }
-
-.rd-marquee-card { width: 340px; flex: 0 0 340px; }
-
-/* The distance is ONE SET, not half the track, and the component works
-   it out: with three copies it is -33.333%, with five it is -20%. Half
-   is only right when there are exactly two copies, and two copies are
-   only enough when the set is already wider than the screen. */
-@keyframes rd-marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(var(--rd-marquee-shift, -50%)); }
-}
-
-/* Nobody should have to chase a moving quote to read it. With reduced
-   motion the marquee stops being a marquee: the rows wrap into a plain
-   grid and sit still, and the mask goes so nothing is faded out at an
-   edge that no longer exists.
-
-   ONE THING HERE IS EASY TO GET WRONG, and it was, first time.
-
-   The duplicate sets have to go. It exists only to make the loop
-   seamless; left in a static layout it is every review printed twice.
-   It is the aria-hidden child, which is exactly the right handle: the
-   copy that is decorative to a screen reader is the copy that is
-   decorative here too. */
-@media (prefers-reduced-motion: reduce) {
-  .rd-marquee {
-    overflow: visible;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .rd-marquee-row {
-    animation: none;
-    transform: none;
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .rd-marquee-copy[aria-hidden="true"] { display: none; }
-  .rd-marquee-row { --rd-marquee-shift: 0; }
-  .rd-marquee-card { flex: 1 1 300px; width: auto; max-width: 420px; }
-}
-
+/* The footer's columns. The rest of what used to sit here was the previous
+   homepage — its hero grid, search row, steps and reviews marquee — and
+   went with it when the Desert drive page replaced it on 2026-12-18. */
 .rd-footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
 
 @media (max-width: 1040px) {
-  .rd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rd-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rd-h1 { font-size: 54px; }
 }
 
-/* The phone layout from the comp: the illustration moves below the search
-   rather than beside the headline, because a 420px picture above the fold
-   on a phone pushes the thing people came to do off the screen. */
 @media (max-width: 760px) {
-  /* The whole top of the page becomes one column so its four parts can be
-     reordered. .rd-hero dissolves with display:contents, which lifts the
-     copy and the illustration up to be siblings of the search card — they
-     are in different containers otherwise, and `order` cannot move a child
-     past its parent.
-
-     The order matters: the illustration goes LAST. It is the thing people
-     came to look at least, and 420px of picture above the search box is
-     420px of somebody scrolling to find the thing they came to do. */
-  .rd-top { display: flex; flex-direction: column; }
-  .rd-hero { display: contents; }
-  .rd-hero-copy { order: 1; padding-bottom: 0; }
-  /* Search first, vehicles second. On a desktop the stack sits beside the
-     headline and costs nothing; stacked on a phone it is 520px tall, and
-     putting it above the search box pushed the one thing people came to
-     do a whole screen down. The vehicles are still right there, under a
-     form that takes four seconds. */
-  .rd-search { order: 2; }
-  .rd-trust { order: 3; }
-  .rd-hero-stack { order: 4; margin-top: 28px; }
-  .rd-h1 { font-size: 44px; line-height: 1.06; }
-  .rd-h2 { font-size: 34px; }
-  .rd-search { margin: 20px 0 0 !important; }
-  .rd-search-row { grid-template-columns: 1fr 1fr; }
-  .rd-search-row > label:nth-child(3),
-  .rd-search-row > button { grid-column: 1 / -1; }
-  .rd-search-row > button { height: 56px; }
-  .rd-steps,
   .rd-footer-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── Desert drive: the homepage ───────────────────────────────────────────
+   From design/landing/rentdrive-home-reference.html, values copied, every
+   class prefixed dd- so nothing here can collide with a rule elsewhere in
+   this one global stylesheet. Each rule is also scoped under .rd-home,
+   which lifts it above .rd-page's own resets (`.rd-page a` would otherwise
+   win the colour of every link-shaped button on the page).
+
+   The reference's short token names map one to one onto the palette:
+   --bg is --rd-bg, --surf --rd-surface, --card --rd-photo, --line2
+   --rd-line-strong, --acc --rd-accent, --acct --rd-accent-text, and so on.
+   Its picture tints are --rd-scene-*, on .rd-home above.
+
+   MOTION. One curve, --rd-ease, for everything except the two constant-
+   speed loops (the road dashes and the wheels), which are linear. Only
+   transform and opacity are animated, plus SVG fill for day and night, so
+   nothing here causes layout work per frame. */
+
+.rd-home {
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  /* The scene's layers are drawn 8% wider than the screen for the
+     parallax, and the closing band's little SUV drives past the right
+     edge. clip, not hidden: hidden would make this a scroll container and
+     break nothing today but everything sticky tomorrow. */
+  overflow-x: clip;
+  transition: background-color 0.5s var(--rd-ease), color 0.5s var(--rd-ease);
+}
+body.dark .rd-home { color-scheme: dark; }
+
+.rd-home h1,
+.rd-home h2,
+.rd-home h3 {
+  font-family: var(--rd-font-display);
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+.rd-home p { margin: 0; text-wrap: pretty; }
+.rd-home *:focus-visible { outline-offset: 3px; }
+
+.rd-home .dd-wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+.rd-home .dd-ico {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.rd-home .dd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px; padding: 0 24px; border-radius: var(--rd-radius-pill); border: 0;
+  background: var(--rd-accent); color: var(--rd-on-accent);
+  font-weight: 800; cursor: pointer; position: relative; white-space: nowrap;
+  transition: transform 0.25s var(--rd-ease), filter 0.25s var(--rd-ease);
+}
+.rd-home .dd-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.rd-home .dd-btn:active { transform: scale(0.98); }
+
+/* ── The drawn vehicles (VehicleArt.jsx) ── */
+.rd-home .dd-veh .dd-v-b { fill: var(--dd-vc); stroke: var(--rd-scene-cl); stroke-width: 2.4; stroke-linejoin: round; }
+.rd-home .dd-v-civic { --dd-vc: var(--rd-scene-civic); }
+.rd-home .dd-v-crv { --dd-vc: var(--rd-scene-crv); }
+.rd-home .dd-v-wr { --dd-vc: var(--rd-scene-wr); }
+.rd-home .dd-veh .dd-v-g { fill: var(--rd-scene-glass); stroke: var(--rd-scene-cl); stroke-width: 2; stroke-linejoin: round; }
+.rd-home .dd-veh .dd-v-d { fill: none; stroke: var(--rd-scene-cl); stroke-width: 1.8; stroke-linecap: round; opacity: 0.55; }
+.rd-home .dd-veh .dd-v-l { fill: var(--rd-scene-lamp); stroke: var(--rd-scene-cl); stroke-width: 1.6; }
+.rd-home .dd-veh .dd-v-t { fill: #b0542e; stroke: var(--rd-scene-cl); stroke-width: 1.4; }
+.rd-home .dd-veh .dd-v-sh { fill: var(--rd-scene-cl); opacity: 0.16; }
+.rd-home .dd-veh .dd-beam { fill: var(--rd-scene-beam); opacity: 0; transition: opacity 0.35s var(--rd-ease); }
+.rd-home .dd-lights .dd-beam { opacity: 0.5; }
+.rd-home .dd-lights .dd-v-l { fill: #ffe08a; }
+.rd-home .dd-wheel { transform-box: fill-box; transform-origin: center; transition: transform 0.7s var(--rd-ease); }
+@keyframes dd-spin { to { transform: rotate(360deg); } }
+
+/* ── The hero scene (DesertDrive.jsx) ── */
+.rd-home .dd-scene {
+  position: relative;
+  height: min(88vh, 800px);
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--rd-scene-sky);
+  transition: background-color 1.6s var(--rd-ease);
+}
+.rd-home .dd-ly { position: absolute; left: -4%; width: 108%; bottom: 0; height: 100%; }
+.rd-home .dd-ly-front { overflow: visible; }
+.rd-home .dd-scene rect,
+.rd-home .dd-scene path,
+.rd-home .dd-scene circle,
+.rd-home .dd-scene polygon,
+.rd-home .dd-scene ellipse { transition: fill 1.6s var(--rd-ease), opacity 1s var(--rd-ease); }
+
+/* The stars come out one by one, from 1.1s into the sunset, 90ms apart.
+   Going back to day they all go at once. */
+.rd-home .dd-stars circle { fill: #f3e9d6; opacity: 0; transition: opacity 0.6s var(--rd-ease); }
+body.dark .rd-home .dd-stars circle { opacity: 0.85; transition-delay: calc(1.1s + var(--i) * 90ms); }
+
+.rd-home .dd-dashes { fill: var(--rd-scene-sky); opacity: 0.7; }
+.rd-home .dd-loop { animation: dd-road 1.1s linear infinite; }
+@keyframes dd-road { to { transform: translateX(-128px); } }
+.rd-home .dd-paused .dd-loop,
+.rd-home .dd-paused .dd-wheel { animation-play-state: paused !important; }
+
+/* The vehicle swap: waiting off to the left, on the road, or gone to the
+   right. dd-pre parks one at the left with no transition, so it can be
+   released to drive in. */
+.rd-home .dd-sv { opacity: 0; transform: translateX(-900px); transition: transform 1.1s var(--rd-ease), opacity 0.5s var(--rd-ease); }
+.rd-home .dd-sv.dd-cur { opacity: 1; transform: none; }
+.rd-home .dd-sv.dd-out { opacity: 0; transform: translateX(900px); }
+.rd-home .dd-sv.dd-pre { transition: none; }
+.rd-home .dd-drive .dd-sv .dd-wheel { animation: dd-spin 0.5s linear infinite; }
+
+/* The headlights switch on last, 1.2s into the sunset. */
+body.dark .rd-home .dd-sv .dd-beam { opacity: 0.45; transition: opacity 0.6s var(--rd-ease) 1.2s; }
+body.dark .rd-home .dd-sv .dd-v-l { fill: #ffe08a; transition: fill 0.6s var(--rd-ease) 1.2s; }
+
+.rd-home .dd-drive { cursor: pointer; outline: none; }
+.rd-home .dd-drive:focus-visible { outline: none; }
+.rd-home .dd-drive:focus-visible .dd-v-b { stroke: var(--rd-accent-text); stroke-width: 4; }
+.rd-home .dd-hop { animation: dd-hop 0.5s var(--rd-ease); }
+@keyframes dd-hop { 40% { transform: translateY(-10px); } }
+
+/* The sun and moon on one arc. Written as translate-rotate-translate with
+   transform-origin 0 0, EXACTLY as the reference has it: a plain
+   transform-origin on the SVG group paints in the wrong place in Chromium
+   on first load. Do not "simplify" it. */
+.rd-home .dd-arc {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translate(720px, 900px) rotate(0deg) translate(-720px, -900px);
+  transition: transform 2.2s var(--rd-ease);
+}
+body.dark .rd-home .dd-arc { transform: translate(720px, 900px) rotate(180deg) translate(-720px, -900px); }
+.rd-home .dd-glow.dd-glow-go { animation: dd-glow 2.2s var(--rd-ease); }
+@keyframes dd-glow { 0% { opacity: 0; } 45% { opacity: 0.55; } 100% { opacity: 0; } }
+/* The land follows the sky: 2s, starting 0.3s in. */
+.rd-home .dd-scene .dd-ly rect,
+.rd-home .dd-scene .dd-ly path { transition-duration: 2s; transition-delay: 0.3s; }
+
+/* Nothing animates until the page has painted once in the theme it loaded
+   in, and nothing animates while the hero is out of view. Last in this
+   group and !important, because it has to beat every delay above. */
+.rd-home .dd-scene.dd-still,
+.rd-home .dd-scene.dd-still * { transition: none !important; }
+
+.rd-home .dd-copy { position: absolute; inset: 0; padding-top: 128px; pointer-events: none; }
+.rd-home .dd-copy .dd-wrap > * { pointer-events: auto; }
+.rd-home .dd-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--rd-surface); color: var(--rd-accent-text);
+  font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: var(--rd-radius-pill);
+}
+.rd-home .dd-h1 { font-size: clamp(40px, 5.6vw, 70px); line-height: 1.02; letter-spacing: -0.025em; max-width: 720px; margin-top: 20px; }
+.rd-home .dd-lead { font-size: 19px; color: var(--rd-ink-muted); max-width: 540px; margin-top: 18px; }
+
+.rd-home .dd-pz {
+  position: absolute; right: 20px; top: 96px; z-index: 3;
+  min-height: 44px; padding: 0 14px; border-radius: var(--rd-radius-pill); border: 0;
+  background: var(--rd-photo); color: var(--rd-ink);
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 800; font-size: 14px; cursor: pointer;
+  transition: transform 0.25s var(--rd-ease), background-color 0.25s var(--rd-ease);
+}
+.rd-home .dd-pz:hover { background: var(--rd-chip); }
+.rd-home .dd-pz:active { transform: scale(0.96); }
+
+/* ── Search and the rental gauge (HomeSearch.jsx, RentalGauge.jsx) ── */
+.rd-home .dd-over { position: relative; z-index: 5; margin-top: -96px; }
+.rd-home .dd-dash { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+
+.rd-home .dd-sc {
+  background: var(--rd-photo); border: 1px solid var(--rd-line); border-radius: 24px;
+  padding: 20px; position: relative;
+  box-shadow: 0 24px 48px -30px rgba(40, 25, 5, 0.45);
+}
+body.dark .rd-home .dd-sc { box-shadow: none; }
+
+.rd-home .dd-tg {
+  display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px;
+  background: var(--rd-chip); border-radius: var(--rd-radius-pill);
+  margin-bottom: 16px; position: relative;
+}
+.rd-home .dd-tg button {
+  position: relative; z-index: 1; height: 44px; padding: 0 16px; border: 0;
+  background: transparent; border-radius: var(--rd-radius-pill);
+  font-weight: 800; font-size: 14px; cursor: pointer; color: var(--rd-ink-muted);
+  transition: color 0.35s var(--rd-ease);
+}
+.rd-home .dd-tg button:hover { color: var(--rd-ink); }
+.rd-home .dd-tg button[aria-pressed="true"] { color: var(--rd-on-accent); }
+.rd-home .dd-tg button:active { transform: scale(0.98); }
+.rd-home .dd-tg i {
+  position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: 44px;
+  border-radius: var(--rd-radius-pill); background: var(--rd-accent);
+  transition: transform 0.5s var(--rd-ease);
+}
+.rd-home .dd-tg.dd-drv i { transform: translateX(100%); }
+
+/* Three fields and the button. The design had four fields two by two; with
+   the city left out, the type takes a whole row so the card keeps the
+   design's height and the button keeps its full width. */
+.rd-home .dd-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+.rd-home .dd-row .dd-f-wide,
+.rd-home .dd-row .dd-btn { grid-column: 1 / -1; }
+.rd-home .dd-f { display: flex; flex-direction: column; gap: 6px; }
+.rd-home .dd-f > span { font-size: 14px; font-weight: 700; color: var(--rd-ink-muted); }
+.rd-home .dd-f input,
+.rd-home .dd-f select {
+  height: 52px; border: 1.5px solid var(--rd-line-strong); background: var(--rd-bg); color: var(--rd-ink);
+  border-radius: var(--rd-radius-field); padding: 0 14px;
+  font-size: 16px; font-weight: 600; width: 100%;
+  transition: border-color 0.25s var(--rd-ease);
+}
+.rd-home .dd-f input:hover,
+.rd-home .dd-f select:hover { border-color: var(--rd-ink-faint); }
+.rd-home .dd-f [aria-invalid="true"] { border-color: var(--rd-danger); }
+.rd-home .dd-err { color: var(--rd-danger); font-size: 15px; font-weight: 700; margin-top: 12px; }
+
+.rd-home .dd-sum {
+  background: var(--rd-photo); border: 1px solid var(--rd-line); border-radius: 24px;
+  padding: 20px 24px; display: flex; gap: 20px; align-items: center;
+}
+.rd-home .dd-gauge { width: 150px; flex: none; }
+.rd-home .dd-gauge line { stroke: var(--rd-line-strong); stroke-width: 2.5; stroke-linecap: round; }
+.rd-home .dd-nd { transition: transform 1.1s var(--rd-ease); }
+.rd-home .dd-sumh { display: block; font-size: 14px; color: var(--rd-ink-muted); }
+.rd-home .dd-totline { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.rd-home .dd-from { font-size: 16px; font-weight: 700; color: var(--rd-ink-muted); }
+.rd-home .dd-tot {
+  font-family: var(--rd-font-display); font-weight: 600; font-size: 44px; line-height: 1.1;
+  display: inline-flex; font-variant-numeric: tabular-nums;
+}
+.rd-home .dd-dg { display: inline-block; height: 1em; overflow: hidden; }
+.rd-home .dd-dg i { display: flex; flex-direction: column; font-style: normal; transition: transform 1s var(--rd-ease); }
+/* Fraunces has no tabular figures, so each column is as wide as its "0";
+   centring keeps a narrow "1" from leaving a gap on one side only. */
+.rd-home .dd-dg i span { display: block; height: 1em; line-height: 1; text-align: center; }
+.rd-home .dd-sump { font-size: 14px; color: var(--rd-ink-muted); margin-top: 4px; }
+
+.rd-home .dd-trust { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; justify-content: center; }
+.rd-home .dd-trust > span {
+  display: inline-flex; gap: 8px; align-items: center;
+  border: 1.5px solid var(--rd-line); border-radius: var(--rd-radius-pill);
+  padding: 7px 14px; font-weight: 600; font-size: 15px;
+}
+
+/* ── Sections ── */
+.rd-home .dd-sec { padding-top: 112px; }
+.rd-home .dd-sh { max-width: 660px; margin: 0 0 36px; }
+.rd-home .dd-sh h2 { font-size: clamp(32px, 4vw, 48px); }
+.rd-home .dd-sh p { margin-top: 12px; color: var(--rd-ink-muted); font-size: 18px; }
+
+/* The statement (HomeStatement.jsx). Full colour at rest; the fade is only
+   applied once the script has added .dd-js and can bring it back. */
+.rd-home .dd-st { padding: 150px 0 30px; }
+.rd-home .dd-st p {
+  font-family: var(--rd-font-display); font-weight: 500;
+  font-size: clamp(34px, 5.4vw, 68px); line-height: 1.06;
+  max-width: 1000px; letter-spacing: -0.025em;
+}
+.rd-home .dd-st p.dd-js .dd-w { opacity: 0.26; transition: opacity 0.6s var(--rd-ease); }
+.rd-home .dd-st p.dd-js .dd-w.dd-on { opacity: 1; }
+
+/* How it works (MileMarkers.jsx). */
+.rd-home .dd-road { position: relative; margin-top: 8px; }
+.rd-home .dd-ln { position: absolute; left: 0; right: 0; top: 23px; height: 4px; border-radius: 4px; background: var(--rd-line); }
+.rd-home .dd-ln i { display: block; height: 100%; background: var(--rd-accent); transform-origin: left; transform: scaleX(0); }
+.rd-home .dd-mk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; position: relative; list-style: none; margin: 0; padding: 0; }
+.rd-home .dd-mp { display: flex; flex-direction: column; gap: 12px; }
+.rd-home .dd-post {
+  width: 50px; height: 50px; border-radius: 14px;
+  background: var(--rd-photo); border: 2px solid var(--rd-line-strong);
+  display: grid; place-items: center;
+  font-family: var(--rd-font-display); font-weight: 700; font-size: 20px;
+  transition: background-color 0.5s var(--rd-ease), color 0.5s var(--rd-ease), border-color 0.5s var(--rd-ease);
+}
+.rd-home .dd-mp.dd-on .dd-post { background: var(--rd-accent); color: var(--rd-on-accent); border-color: var(--rd-accent); }
+.rd-home .dd-mp h3 { font-size: 23px; }
+.rd-home .dd-mp p { color: var(--rd-ink-muted); }
+
+/* Vehicles on the books (FeaturedVehicles.jsx). The reveal is on the
+   wrapper div; the lift is on the card inside it. */
+.rd-home .dd-vg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.rd-home .dd-vg > div { display: flex; }
+.rd-home .dd-vc {
+  flex: 1; background: var(--rd-surface); border-radius: 24px; padding: 14px 14px 20px;
+  display: flex; flex-direction: column; gap: 12px; text-align: left; cursor: pointer;
+  transition: transform 0.6s var(--rd-ease);
+}
+.rd-home .dd-vc:hover,
+.rd-home .dd-vc:focus-visible { transform: translateY(-6px); }
+.rd-home .dd-vc:active { transform: translateY(-3px); }
+.rd-home .dd-stage {
+  background: var(--rd-photo); border-radius: 16px; aspect-ratio: 16 / 9;
+  display: grid; place-items: center; overflow: hidden;
+}
+.rd-home .dd-vc .dd-vsvg { width: 80%; transition: transform 0.8s var(--rd-ease); }
+.rd-home .dd-vphoto { width: 100%; height: 100%; object-fit: contain; transition: transform 0.8s var(--rd-ease); }
+.rd-home .dd-vc:hover .dd-vsvg,
+.rd-home .dd-vc:focus-visible .dd-vsvg { transform: translateX(7%); }
+.rd-home .dd-vc:hover .dd-vphoto,
+.rd-home .dd-vc:focus-visible .dd-vphoto { transform: translateX(5%); }
+.rd-home .dd-vc:hover .dd-wheel,
+.rd-home .dd-vc:focus-visible .dd-wheel { transform: rotate(220deg); }
+.rd-home .dd-vn { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 6px; }
+.rd-home .dd-h3 { font-family: var(--rd-font-display); font-weight: 600; font-size: 22px; }
+.rd-home .dd-price { font-family: var(--rd-font-display); font-weight: 600; font-size: 26px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rd-home .dd-price small { font-family: var(--rd-font-body); font-size: 14px; color: var(--rd-ink-muted); font-weight: 700; }
+.rd-home .dd-vm { color: var(--rd-ink-muted); font-size: 15px; padding: 0 6px; }
+/* Skeletons hold still: the only looping motion on this page is the drive. */
+.rd-home .dd-vc-skel { cursor: default; }
+.rd-home .dd-vc-skel:hover { transform: none; }
+.rd-home .dd-skel-line { display: block; height: 18px; width: 40%; margin: 0 6px; border-radius: 9px; background: var(--rd-chip); }
+.rd-home .dd-skel-wide { height: 22px; width: 70%; }
+
+/* What renters say (DesertReviews.jsx). */
+.rd-home .dd-rg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.rd-home .dd-rc-wrap { display: flex; }
+.rd-home .dd-rc {
+  flex: 1; background: var(--rd-surface); border-radius: 24px; padding: 28px;
+  display: flex; flex-direction: column; gap: 14px; margin: 0;
+}
+.rd-home .dd-stars-row { display: flex; gap: 2px; color: var(--rd-amber); }
+.rd-home .dd-star-off { opacity: 0.3; }
+.rd-home .dd-rc blockquote { margin: 0; font-family: var(--rd-font-display); font-size: 19px; line-height: 1.45; }
+.rd-home .dd-rc figcaption { margin-top: auto; font-size: 15px; }
+.rd-home .dd-rc figcaption b { display: block; }
+.rd-home .dd-rc figcaption span { color: var(--rd-ink-muted); }
+.rd-home .dd-rnav { display: none; gap: 8px; margin-top: 16px; }
+.rd-home .dd-rnav button {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--rd-line-strong); background: transparent; color: var(--rd-ink);
+  display: grid; place-items: center; cursor: pointer;
+  transition: background-color 0.25s var(--rd-ease), transform 0.25s var(--rd-ease);
+}
+.rd-home .dd-rnav button:hover { background: var(--rd-chip); }
+.rd-home .dd-rnav button:active { transform: scale(0.94); }
+
+/* Questions people ask first (HomeFaq.jsx). */
+.rd-home .dd-fq { max-width: 880px; }
+.rd-home .dd-fq details { border-top: 1px solid var(--rd-line); }
+.rd-home .dd-fq details:last-child { border-bottom: 1px solid var(--rd-line); }
+.rd-home .dd-fq summary {
+  list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 22px 4px; font-family: var(--rd-font-display); font-size: 21px; font-weight: 600; cursor: pointer;
+  transition: color 0.25s var(--rd-ease);
+}
+.rd-home .dd-fq summary::-webkit-details-marker { display: none; }
+.rd-home .dd-fq summary:hover { color: var(--rd-accent-text); }
+.rd-home .dd-pm {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--rd-chip); flex: none; transition: transform 0.5s var(--rd-ease);
+}
+.rd-home .dd-fq details[open] .dd-pm { transform: rotate(45deg); }
+.rd-home .dd-a { padding: 0 4px 24px; color: var(--rd-ink-muted); max-width: 680px; font-size: 17px; animation: dd-fqin 0.6s var(--rd-ease); }
+@keyframes dd-fqin { from { opacity: 0; transform: translateY(-8px); } }
+.rd-home .dd-ph { background: var(--rd-chip); padding: 2px 8px; border-radius: 6px; color: var(--rd-ink); font-weight: 700; }
+
+/* The closing band (FinalCta.jsx). */
+.rd-home .dd-cta {
+  margin-top: 120px; background: var(--rd-accent); color: var(--rd-on-accent);
+  border-radius: 32px; padding: 56px;
+  display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap;
+  position: relative; overflow: hidden;
+}
+/* color: inherit, or the site-wide h1-h6 rule paints it dark on the green. */
+.rd-home .dd-cta h2 { font-size: clamp(30px, 4vw, 46px); max-width: 640px; position: relative; color: inherit; }
+.rd-home .dd-btn-inv { background: var(--rd-on-accent); color: var(--rd-accent); }
+.rd-home .dd-mini { position: absolute; inset: auto 0 0 0; height: 60px; pointer-events: none; }
+.rd-home .dd-mini svg { position: absolute; bottom: 6px; width: 150px; left: -160px; transition: transform 2.6s var(--rd-ease); }
+.rd-home .dd-cta.dd-in .dd-mini svg { transform: translateX(calc(100vw + 200px)); }
+
+/* ── Narrower screens ── */
+@media (max-width: 1100px) {
+  .rd-home .dd-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  .rd-home .dd-dash { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .rd-home .dd-pz { top: auto; bottom: 150px; right: 12px; width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .rd-home .dd-pz span { display: none; }
+  .rd-home .dd-scene { height: auto; min-height: 760px; }
+  .rd-home .dd-copy { padding-top: 112px; }
+  .rd-home .dd-sec { padding-top: 80px; }
+  .rd-home .dd-mk { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .rd-home .dd-ln { display: none; }
+  .rd-home .dd-vg { grid-template-columns: 1fr; }
+  .rd-home .dd-rg {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    gap: 14px; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none;
+  }
+  .rd-home .dd-rg::-webkit-scrollbar { display: none; }
+  .rd-home .dd-rc-wrap { flex: 0 0 86%; scroll-snap-align: center; }
+  .rd-home .dd-rnav { display: flex; }
+}
+@media (max-width: 600px) {
+  .rd-home .dd-wrap { padding: 0 20px; }
+  .rd-home .dd-st { padding: 110px 0 10px; }
+  .rd-home .dd-cta { padding: 36px 24px; border-radius: 24px; }
+}
+@media (max-width: 560px) {
+  .rd-home .dd-scene { min-height: 720px; }
+  .rd-home .dd-over { margin-top: -120px; }
+  .rd-home .dd-mk { grid-template-columns: 1fr; }
+  .rd-home .dd-sum { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .rd-home .dd-row { grid-template-columns: 1fr; }
+  .rd-home .dd-tg { display: grid; }
+}
+
+/* Reduced motion: no loops, no parallax (that is JavaScript, and it
+   checks too), no sunset — the theme simply switches — and every reveal,
+   the road line and the statement drawn at their final state. Scoped to
+   the homepage so it changes nothing on any other page. The pause button
+   goes, because there is no drive left to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .rd-home *,
+  .rd-home *::before,
+  .rd-home *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rd-home .dd-pz { display: none; }
 }
