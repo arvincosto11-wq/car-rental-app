@@ -27,11 +27,21 @@ const ScrollToDrive = ({ steps }) => {
   const rootRef = useRef(null);
   const videoRef = useRef(null);
   const [src, setSrc] = useState(null);
+  // The poster too waits until the section is near: it is 180 KB the first
+  // screen does not need. Under reduced motion it is the whole picture.
+  const [still, setStill] = useState(null);
 
   useGSAP(() => {
     const root = rootRef.current;
     const video = videoRef.current;
     const items = [...root.querySelectorAll('.rr-st3')];
+    ScrollTrigger.create({
+      trigger: root,
+      start: 'top bottom+=100%',
+      once: true,
+      onEnter: () => setStill(poster('hood')),
+    });
+
     const mm = gsap.matchMedia();
 
     mm.add(MM.motion, () => {
@@ -102,7 +112,7 @@ const ScrollToDrive = ({ steps }) => {
           <video
             ref={videoRef}
             src={src || undefined}
-            poster={poster('hood')}
+            poster={still || undefined}
             muted
             playsInline
             // Nothing until the src is set; then the whole clip, because a

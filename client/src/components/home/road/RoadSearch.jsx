@@ -52,6 +52,21 @@ const RoadSearch = ({
   }), [pickupDate, returnDate, category, vehicles]);
   const live = days > 0 && rate !== null;
   const photo = typePhotoFor(category);
+  // The type photos that have been asked for so far. Only those are given a
+  // source: the other three are 500 KB the first visit may never need. Kept
+  // once loaded, so going back to a type is a crossfade, not a fetch.
+  const [seen, setSeen] = useState(() => new Set([photo]));
+  if (!seen.has(photo)) setSeen(new Set(seen).add(photo));
+  // Which photo is showing: the chosen one once it has loaded, and until
+  // then the one before it, so a first visit to a type fades in from the
+  // last picture rather than from an empty box.
+  const [loaded, setLoaded] = useState(() => new Set());
+  const [showing, setShowing] = useState(photo);
+  if (showing !== photo && loaded.has(photo)) setShowing(photo);
+  const onLoaded = (k) => {
+    setLoaded((prev) => new Set(prev).add(k));
+    if (k === photo) setShowing(k);
+  };
 
   const clear = () => setError(null);
 
@@ -155,12 +170,13 @@ const RoadSearch = ({
 
         <div className="rr-quote" aria-live="polite">
           <div className="rr-qph">
-            {/* Every type photo is in the page and the one for the chosen
-                type is shown, so a change is a crossfade, not a load. */}
-            {TYPE_PHOTOS.map((k) => (
+            {/* One image per type, stacked; the chosen one is shown, and a
+                change crossfades. A type nobody has picked yet has no source. */}
+            {TYPE_PHOTOS.filter((k) => seen.has(k)).map((k) => (
               <img
                 key={k}
-                className={k === photo ? 'rr-on' : undefined}
+                className={k === showing ? 'rr-on' : undefined}
+                onLoad={() => onLoaded(k)}
                 srcSet={srcSet(k)}
                 src={src(k)}
                 sizes="(max-width: 900px) 100vw, 520px"

@@ -127,7 +127,9 @@ const RoadHero = () => {
             muted
             loop
             playsInline
-            preload="auto"
+            // The whole clip, so it loops without stalling — unless it is
+            // not going to play, in which case only the poster is fetched.
+            preload={startPaused ? 'none' : 'auto'}
             aria-hidden="true"
           />
         </div>

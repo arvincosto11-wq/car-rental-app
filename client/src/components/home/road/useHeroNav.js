@@ -31,10 +31,15 @@ export default function useHeroNav(heroSelector) {
     });
 
     let last = window.scrollY;
+    // Only a real move changes anything: browsers send a second scroll
+    // event at the same position (after a smooth scroll lands, or when
+    // ScrollTrigger re-measures), and "not further down" is not "up".
     const onScroll = () => {
       const y = window.scrollY;
-      const menuOpen = nav.querySelector('.navbar-mobile-menu.open, [data-menu-open]');
-      nav.classList.toggle('rd-nav-hide', !menuOpen && y > last && y > HIDE_AFTER);
+      if (y === last) return;
+      const menuOpen = nav.querySelector('.navbar-mobile-menu.open');
+      if (y > last && y > HIDE_AFTER && !menuOpen) nav.classList.add('rd-nav-hide');
+      else if (y < last || y <= HIDE_AFTER) nav.classList.remove('rd-nav-hide');
       last = y;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
