@@ -19,7 +19,8 @@
 // The existing Honda Civic is updated where it stands rather than
 // duplicated, which keeps its bookings and reviews attached to it.
 //
-// NOTHING IS DELETED. A vehicle outside the line-up is archived, the same
+// NOTHING IS DELETED. A company vehicle outside the line-up is archived
+// (a host's vehicle is left as it is; see below), the same
 // two fields PUT /cars/:id/archive sets, so it leaves every listing while
 // its past bookings, receipts and reviews keep working, and Archived
 // vehicles in the admin can bring it back. The dry run lists any upcoming
@@ -184,6 +185,10 @@ async function run() {
     }
 
     keep.add(String(car._id));
+    if (car.owner) {
+      console.log(`LEAVE   ${label(car)}  matches the line-up but is a host's vehicle: not changed`);
+      continue;
+    }
     if (matches.length > 1) {
       console.log(`  note: ${matches.length} records are ${wanted.brand} ${wanted.model}; using the one listed first, the others are treated as old vehicles.`);
     }
@@ -203,16 +208,25 @@ async function run() {
     }
   }
 
-  const old = all.filter((c) => !keep.has(String(c._id)) && c.archived !== true);
+  const outside = all.filter((c) => !keep.has(String(c._id)) && c.archived !== true);
+  // A host's vehicle is listed under the host's agreement with the
+  // business, not the business's own say-so. Taking it off the site is the
+  // host's call (or the admin's, one vehicle at a time, through the
+  // screens that already handle consignments), so this leaves them alone.
+  const hosts = outside.filter((c) => c.owner);
+  const old = outside.filter((c) => !c.owner);
   console.log();
+  for (const car of hosts) {
+    console.log(`LEAVE   ${label(car)}  ${car.category || 'no type'}, a host's vehicle: not archived`);
+  }
   if (!old.length) console.log('Nothing to archive.');
   for (const car of old) {
     const upcoming = await Booking.countDocuments({
       car: car._id, status: { $in: ['pending', 'confirmed'] }, endDate: { $gte: now },
     });
     const past = await Booking.countDocuments({ car: car._id });
-    const who = car.owner ? 'a host\'s vehicle' : 'company vehicle';
-    console.log(`ARCHIVE ${label(car)}  ${car.category || 'no type'}, ${who}, ${past} booking${past === 1 ? '' : 's'} on record`
+    const state = car.status === 'draft' ? 'draft' : 'listed';
+    console.log(`ARCHIVE ${label(car)}  ${car.category || 'no type'}, ${state}${car.plateNumber ? `, plate ${car.plateNumber}` : ''}, ${past} booking${past === 1 ? '' : 's'} on record`
       + (upcoming ? `, ${upcoming} STILL UPCOMING (archiving does not cancel ${upcoming === 1 ? 'it' : 'them'})` : ''));
     if (apply) await Car.updateOne({ _id: car._id }, { $set: { archived: true, archivedAt: now } });
   }
