@@ -14,10 +14,9 @@ import PhotoCredit from './PhotoCredit';
 // parallax. The price counts up from 0 the first time a panel comes in.
 //
 // THE PHOTO IS THE VEHICLE'S OWN when it has one. When it has none, the
-// stock photo for its type stands in, and the panel says so in words:
-// "Photo shows the type of vehicle". A stock Jeep under a vehicle we do not
-// own a picture of would otherwise be a picture of something we do not
-// rent.
+// stock photo for its type stands in. Either way the panel says "Photo
+// shows the type of vehicle": the vehicle photos are stock pictures of the
+// right model, not pictures of the exact vehicle the renter will collect.
 //
 // Seats come from the data. Bags do not: nothing in the system records
 // them, so the panel does not claim any.
@@ -44,7 +43,7 @@ function Panel({ car }) {
       <div className="rr-ptop">
         {facts && <span className="rr-pn">{facts}</span>}
         <h3>{name}</h3>
-        {!car.image && <p className="rr-ln">Photo shows the type of vehicle</p>}
+        <p className="rr-ln">Photo shows the type of vehicle</p>
       </div>
       <div className="rr-specs">
         <span className="rr-pr">
