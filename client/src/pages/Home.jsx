@@ -1,60 +1,66 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
-import DesertDrive from '../components/home/DesertDrive';
-import HomeSearch from '../components/home/HomeSearch';
-import RentalGauge from '../components/home/RentalGauge';
+import { gsap, ScrollTrigger, useGSAP, EASE, T, MM } from '../components/home/road/gsapSetup';
+import RoadHero from '../components/home/road/RoadHero';
+import RoadSearch from '../components/home/road/RoadSearch';
 import HomeStatement from '../components/home/HomeStatement';
-import MileMarkers from '../components/home/MileMarkers';
-import FeaturedVehicles from '../components/home/FeaturedVehicles';
-import DesertReviews from '../components/home/DesertReviews';
-import HomeFaq from '../components/home/HomeFaq';
-import FinalCta from '../components/home/FinalCta';
+import RideGarage from '../components/home/road/RideGarage';
+import ScrollToDrive from '../components/home/road/ScrollToDrive';
+import CityStack from '../components/home/road/CityStack';
+import HomeNumbers from '../components/home/road/HomeNumbers';
+import RoadReviews from '../components/home/road/RoadReviews';
+import RoadFaq from '../components/home/road/RoadFaq';
+import RoadCta from '../components/home/road/RoadCta';
 import HomeFooter from '../components/home/HomeFooter';
-import DdIcon from '../components/home/ddIcons';
-import { vehicleKindFor } from '../components/home/homeRules';
-import { createScrollLoop } from '../components/home/scrollLoop';
-import useReveal from '../hooks/useReveal';
+import useHeroNav from '../components/home/road/useHeroNav';
 import useScrollMemory from '../hooks/useScrollMemory';
 import usePageTitle from '../hooks/usePageTitle';
 import api from '../api';
-import { BRAND } from '../brand';
 import { MIN_SELF_DRIVE_AGE, MIN_ACCOUNT_AGE } from '../utils/renterAge';
 
-// The homepage: "Desert drive with the sunset ride".
+// The homepage: "Real road".
 //
-// Built from design/landing/rentdrive-home-reference.html and the brief
-// beside it. A vehicle drives a desert road; switching the theme sets the
-// sun behind the mesas and brings up the moon, the stars and the
-// headlights. Under it, the search beside a gauge that shows the days and
-// a "from" total, then the promise, the steps on a road, the vehicles, the
-// reviews, the questions and a closing band.
+// Built from design/landing-real/rentdrive-real-road-reference.html and the
+// brief beside it. Real footage and photographs of the road where the
+// Desert drive page had a drawing: a drone shot of a desert highway that
+// shrinks into a card as you scroll, the search, the promise, the vehicles
+// on a pinned sideways track, a clip over a car's hood that you drive by
+// scrolling, the three cities stacked like cards, three figures, the
+// reviews, the questions, and Monument Valley to close.
 //
 // WHAT IS REAL. Everything that states a fact reads it from where the
-// system keeps it. The rating chip and the reviews come from the database
-// and are absent when there is nothing to show — an empty claim is worse
-// than no claim. The vehicles and the gauge's rate come from
-// /cars/featured. The phone, cities and hours come from brand.js, which an
-// operator edits on the Brand screen. The ages come from
-// utils/renterAge.js and the cancellation wording from
-// utils/refundPolicy.js, so the page cannot drift from what the booking
-// form and the refund button actually do.
+// system keeps it, exactly as on the page before. The rating and the
+// reviews come from the database and are absent when there is nothing to
+// show. The vehicles and the search card's "from" rate come from
+// /cars/featured. The phone, cities and hours are brand.js, the ages
+// utils/renterAge.js, the hours utils/phTime.js and the cancellation
+// wording utils/refundPolicy.js.
 //
 // WHAT DID NOT CHANGE. The search: same fields, same checks, same words,
-// same /cars address — only its errors moved from a toast to the field
-// they are about. The navbar, which is transparent and fixed over the hero
-// as before. The footer.
+// same /cars address. The navbar, except that it goes translucent over the
+// hero and slides away while you scroll down (useHeroNav). The footer,
+// which now also credits the photographers.
 //
-// THE PALETTE. The neutrals and the green are the Desert Neighbour tokens
-// (--rd-*). The picture has its own tints, --rd-scene-*, set on .rd-home
-// in index.css with both themes written out — see the comment there for
-// why both have to be.
+// THE MEDIA is in client/public/landing/ with CREDITS.md; who took what is
+// in components/home/road/media.js.
+//
+// MOTION. GSAP only, registered once in road/gsapSetup.js, each section
+// with its own useGSAP scope so everything is undone when the page goes.
+// Desktop and phone layouts, and reduced motion, are gsap.matchMedia
+// conditions. Under reduced motion nothing autoplays, pins, scrubs or
+// drifts, and every section rests in its final state.
+//
+// The Desert drive sections this replaces are parked, not deleted — see
+// components/home/PARKED.md.
 
-// One curve for every reveal and every one-off movement on this page; the
-// loops (road, wheels) are linear. The same value is in index.css.
-const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-
-const HEADLINE = 'A clean, well-kept vehicle, waiting for you.';
+// Three of the four steps from the page before, in its words.
+const STEPS = [
+  ['Pick dates and a vehicle', 'Choose your pick-up and return dates and the kind of vehicle you need. We\u2019ll show what\u2019s free.'],
+  ['Pick up, with your ID', 'Every renter is ID-verified. At pickup we place a hold on the same card for fuel and damage.'],
+  ['Drive, then bring it back',
+    `Drive yourself from ${MIN_SELF_DRIVE_AGE}, or have one of our drivers take the wheel. `
+    + `Accounts and driver bookings start at ${MIN_ACCOUNT_AGE}.`],
+];
 
 const Home = () => {
   const [rating, setRating] = useState(null);
@@ -65,23 +71,16 @@ const Home = () => {
   const [pickupDate, setPickupDate] = useState('');
   const [returnDate, setReturnDate] = useState('');
   const [searchCategory, setSearchCategory] = useState('');
-  // Which way they intend to rent. It does not filter anything — it sets
-  // the expectation and carries the age that applies.
+  // Which way they intend to rent. It filters nothing — it sets the
+  // expectation and carries the age that applies.
   const [driving, setDriving] = useState('self-drive');
-  const [scroll] = useState(createScrollLoop);
   const rootRef = useRef(null);
   const navigate = useNavigate();
-  const { isDark } = useTheme();
   usePageTitle();
+  useHeroNav('.rr-hero');
 
-  useEffect(() => {
-    scroll.start();
-    return () => scroll.stop();
-  }, [scroll]);
-
-  // Real social proof rather than borrowed logos: the rating across every
-  // vehicle, weighted by review count so one five-star review on one car
-  // cannot outweigh twenty on another.
+  // The rating across every vehicle, weighted by review count so one
+  // five-star review on one car cannot outweigh twenty on another.
   useEffect(() => {
     api.get('/cars')
       .then(({ data }) => {
@@ -95,8 +94,7 @@ const Home = () => {
   }, []);
 
   // Real quotes from finished rentals. A failure leaves the section
-  // unrendered, which is the same thing that happens when there are no
-  // reviews yet — and the right outcome either way.
+  // unrendered, which is what happens when there are none yet too.
   useEffect(() => {
     api.get('/cars/reviews/featured')
       .then(({ data }) => setTestimonials(Array.isArray(data) ? data : []))
@@ -104,7 +102,7 @@ const Home = () => {
       .finally(() => setReviewsLoaded(true));
   }, []);
 
-  // The vehicles on the cards, and the rates the gauge quotes "from".
+  // The vehicles on the panels, and the rates the search card quotes "from".
   useEffect(() => {
     api.get('/cars/featured')
       .then(({ data }) => setFeatured(Array.isArray(data) ? data : []))
@@ -112,18 +110,37 @@ const Home = () => {
       .finally(() => setFeaturedLoading(false));
   }, []);
 
-  // Two sections arrive after the first paint and change the page's
-  // height, so the browser cannot put somebody back where they were on a
-  // refresh until both are in. See hooks/useScrollMemory.js and PARKED.md,
-  // which said this would come back if a late section did.
+  // Two sections arrive after the first paint and change the page's height,
+  // so a refresh cannot put somebody back where they were until both are in.
   useScrollMemory('home', reviewsLoaded && !featuredLoading);
 
-  useReveal(rootRef, {
-    duration: 800,
-    lift: 32,
-    easing: EASE,
-    watch: `${featuredLoading}:${featured.length}:${testimonials.length}`,
+  // The reveals: section headings and the figures rise in once, in batches,
+  // as they arrive. Measured again whenever a late section lands, and once
+  // the fonts and the photos have their real sizes, because every trigger
+  // below a pinned section depends on how tall everything above it is.
+  useGSAP(() => {
+    gsap.matchMedia().add(MM.motion, () => {
+      const els = gsap.utils.toArray('[data-rr-up]');
+      gsap.set(els, { opacity: 0, y: 32 });
+      ScrollTrigger.batch(els, {
+        start: 'top 88%',
+        once: true,
+        onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: T.story, ease: EASE, stagger: T.stagger }),
+      });
+    });
+    ScrollTrigger.refresh();
+  }, {
+    scope: rootRef,
+    dependencies: [featuredLoading, featured.length, testimonials.length, Boolean(rating)],
+    revertOnUpdate: true,
   });
+
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refresh);
+    document.fonts?.ready.then(refresh);
+    return () => window.removeEventListener('load', refresh);
+  }, []);
 
   const handleSearch = () => {
     const params = new URLSearchParams();
@@ -133,69 +150,30 @@ const Home = () => {
     navigate(`/cars${params.toString() ? `?${params}` : ''}`);
   };
 
-  const STEPS = [
-    ['Pick dates and a vehicle', 'Choose your pick-up and return dates and the kind of vehicle you need. We\u2019ll show what\u2019s free.'],
-    ['Book and pay by card', 'You pay in full when you book. The price you see is the price you pay.'],
-    ['Pick up, with your ID', 'Every renter is ID-verified. At pickup we place a hold on the same card for fuel and damage.'],
-    ['Drive, then bring it back',
-      `Drive yourself from ${MIN_SELF_DRIVE_AGE}, or have one of our drivers take the wheel. `
-      + `Accounts and driver bookings start at ${MIN_ACCOUNT_AGE}.`],
-  ];
-
-  const lead = `We\u2019re a small Arizona operator. Ordinary vehicles, looked after properly, ready for `
-    + `pickup in ${BRAND.locations.slice(0, -1).join(', ')} or ${BRAND.locations.at(-1)}.`;
-
   return (
-    <div className="rd-page rd-home" ref={rootRef}>
-      <DesertDrive
-        kind={vehicleKindFor(searchCategory)}
-        isDark={isDark}
-        headline={HEADLINE}
-        lead={lead}
+    <div className="rd-page rd-home rr-home" ref={rootRef}>
+      <RoadHero />
+      <RoadSearch
+        pickupDate={pickupDate}
+        returnDate={returnDate}
+        category={searchCategory}
+        driving={driving}
+        vehicles={featured}
+        rating={rating}
+        onPickup={setPickupDate}
+        onReturn={setReturnDate}
+        onCategory={setSearchCategory}
+        onDriving={setDriving}
+        onSearch={handleSearch}
       />
-
-      <div className="dd-wrap dd-over">
-        <div className="dd-dash">
-          <HomeSearch
-            pickupDate={pickupDate}
-            returnDate={returnDate}
-            category={searchCategory}
-            driving={driving}
-            onPickup={setPickupDate}
-            onReturn={setReturnDate}
-            onCategory={setSearchCategory}
-            onDriving={setDriving}
-            onSearch={handleSearch}
-          />
-          <RentalGauge
-            pickupDate={pickupDate}
-            returnDate={returnDate}
-            category={searchCategory}
-            vehicles={featured}
-          />
-        </div>
-
-        <div className="dd-trust">
-          {/* Shown only when there is something to report. A site that says
-              "0 reviews" has told you something it did not mean to. */}
-          {rating && (
-            <span>
-              <DdIcon name="star" />
-              {rating.average.toFixed(1)} · {rating.count} review{rating.count === 1 ? '' : 's'}
-            </span>
-          )}
-          <span><DdIcon name="shield" />ID-verified renters</span>
-          <span><DdIcon name="receipt" />No hidden fees</span>
-          <span><DdIcon name="clock" />Open {BRAND.hours}</span>
-        </div>
-      </div>
-
-      <HomeStatement scroll={scroll} />
-      <MileMarkers steps={STEPS} scroll={scroll} />
-      <FeaturedVehicles vehicles={featured} loading={featuredLoading} />
-      <DesertReviews testimonials={testimonials} />
-      <HomeFaq />
-      <FinalCta />
+      <HomeStatement />
+      <RideGarage vehicles={featured} loading={featuredLoading} />
+      <ScrollToDrive steps={STEPS} />
+      <CityStack />
+      <HomeNumbers rating={rating} />
+      <RoadReviews testimonials={testimonials} />
+      <RoadFaq />
+      <RoadCta />
       <HomeFooter />
     </div>
   );

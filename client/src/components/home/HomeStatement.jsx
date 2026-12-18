@@ -1,53 +1,62 @@
-import { useEffect, useRef } from 'react';
-import useReducedMotion from './useReducedMotion';
+import { useRef } from 'react';
+import { gsap, ScrollTrigger, useGSAP, MM } from './road/gsapSetup';
 
-// "Ordinary vehicles, looked after properly. Priced up front. Picked up in
-// your city." — lit word by word as it is read.
+// "Keys in hand, miles ahead. The price you see is the price you pay, and
+// every renter is ID-verified." — lit word by word as it scrolls past.
 //
-// Each word sits at about a quarter strength and comes up to full as it
-// passes 62% of the way down the screen. The words are spans written once
-// at render; scrolling only adds or removes a class on them, so nothing is
-// laid out again on the way past.
+// Each word starts at a fifth of full strength, and more of them come up
+// as the sentence moves from 80% of the way down the screen to 45%. The
+// words are spans written once; scrolling only toggles a class on them, so
+// nothing is laid out again on the way past. "price" and "ID-verified" —
+// the two promises — light in the green.
 //
-// The resting state is FULL colour, not faded. The fade is applied by the
-// .dd-js class this component adds once it is running, so a page whose
-// script never ran — or somebody who asked for reduced motion — reads the
-// sentence at full strength rather than a ghost of it.
-const STATEMENT = 'Ordinary vehicles, looked after properly. Priced up front. Picked up in your city.';
+// THE RESTING STATE IS FULL STRENGTH. The fade belongs to .rr-js, added
+// only once the scroll effect is running, so a page whose script never
+// ran, or somebody who asked for reduced motion, reads the whole sentence.
+//
+// This was the Desert drive page's statement, on its own scroll loop; it
+// now runs on ScrollTrigger like everything else on the page.
+const STATEMENT = 'Keys in hand, miles ahead. The price you see is the price you pay, and every renter is ID-verified.';
 const WORDS = STATEMENT.split(' ');
-const LINE = 0.62;
+const ACCENT = /^(price|ID-verified)/;
 
-const HomeStatement = ({ scroll }) => {
-  const textRef = useRef(null);
-  const reduced = useReducedMotion();
+const HomeStatement = () => {
+  const rootRef = useRef(null);
 
-  useEffect(() => {
-    const p = textRef.current;
-    if (!p || reduced || !scroll) return undefined;
-    const words = [...p.querySelectorAll('.dd-w')];
-    p.classList.add('dd-js');
-    const stop = scroll.subscribe((y, vh) => {
-      words.forEach((w) => w.classList.toggle('dd-on', w.getBoundingClientRect().top < vh * LINE));
+  useGSAP(() => {
+    const p = rootRef.current.querySelector('p');
+    const words = [...p.querySelectorAll('.rr-sw')];
+    gsap.matchMedia().add(MM.motion, () => {
+      p.classList.add('rr-js');
+      const st = ScrollTrigger.create({
+        trigger: p,
+        start: 'top 80%',
+        end: 'bottom 45%',
+        onUpdate: (self) => {
+          const n = Math.round(self.progress * words.length);
+          words.forEach((w, i) => w.classList.toggle('rr-on', i < n));
+        },
+      });
+      return () => {
+        st.kill();
+        p.classList.remove('rr-js');
+      };
     });
-    return () => {
-      stop();
-      p.classList.remove('dd-js');
-    };
-  }, [scroll, reduced]);
+  }, { scope: rootRef });
 
   return (
-    <section className="dd-st" aria-label="What we promise">
-      <div className="dd-wrap">
-        {/* The words are split for the effect only; a screen reader gets
-            the sentence whole, from the hidden copy. Index keys are right
-            here: it is a fixed sentence that never reorders. */}
-        <p ref={textRef}>
-          <span className="sr-only">{STATEMENT}</span>
-          {WORDS.map((w, i) => (
-            <span key={i} className="dd-w" aria-hidden="true">{w}{i < WORDS.length - 1 ? ' ' : ''}</span>
-          ))}
-        </p>
-      </div>
+    <section className="rr-stmt rr-wrap" aria-label="Our promise" ref={rootRef}>
+      {/* Split for the effect only; a screen reader gets the sentence whole.
+          Index keys are right: a fixed sentence that never reorders. */}
+      <p>
+        <span className="sr-only">{STATEMENT}</span>
+        {WORDS.map((w, i) => (
+          <span key={i} aria-hidden="true">
+            <span className={`rr-sw${ACCENT.test(w) ? ' rr-acc' : ''}`}>{w}</span>
+            {i < WORDS.length - 1 ? ' ' : ''}
+          </span>
+        ))}
+      </p>
     </section>
   );
 };

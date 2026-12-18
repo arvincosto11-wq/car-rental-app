@@ -140,8 +140,10 @@ const Navbar = () => {
     { to: '/help', label: 'Help' },
   ];
 
+  // rd-navbar is only a hook: the homepage finds the bar by it to make it
+  // translucent over its hero video (components/home/road/useHeroNav.js).
   return (
-    <nav style={{
+    <nav className="rd-navbar" style={{
       position: isHome ? 'fixed' : 'sticky',
       top: 0,
       left: 0,

@@ -34,6 +34,7 @@ const HomeFooter = () => {
       margin: '36px 0 0', paddingTop: '20px', borderTop: '1px solid var(--rd-line)',
       color: 'var(--rd-ink-muted)', fontSize: '13px', maxWidth: '780px', lineHeight: 1.6,
     },
+    credits: { margin: '10px 0 0', color: 'var(--rd-ink-faint)', fontSize: '12px', maxWidth: '780px', lineHeight: 1.7 },
   };
 
   return (
@@ -87,6 +88,14 @@ const HomeFooter = () => {
           Self-drive renters must be 21. To hold an account and book with a driver, 18. Rentals are
           paid in full by card at booking, with a hold placed on the same card at pickup for fuel
           and damage.
+        </p>
+
+        {/* Who made the homepage's pictures, from public/landing/CREDITS.md.
+            Neither site asks for credit; we give it anyway. */}
+        <p style={s.credits}>
+          Videos from Pexels: desert highway drone shot by RDNE Stock project, hood view by Denys
+          Gromov. Photos from Unsplash by Tyke Jones, Ysmay Walsh, Jim Witkowski, Fabrizio Coco,
+          TopSphere Media, Kushan Pancholi, Alain Gehri and UAVWRIGHT Productions.
         </p>
       </div>
     </footer>

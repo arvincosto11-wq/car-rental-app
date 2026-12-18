@@ -33,8 +33,39 @@ and the steps before that was dropped as well. The drawing is good and it is
 the direction's own artwork, so it stays on disk: a band, a page header or a
 link preview could still want it. Nothing imports it today.
 
+## The Desert drive homepage, parked 2026-12-18
+
+The "Real road" homepage (`components/home/road/`) replaced the Desert drive
+page the same day it went live. These are no longer imported by anything that
+runs, and stay on disk for the same reason as the four above:
+
+- **DesertDrive** — the drawn hero: the desert road, the three drawn vehicles
+  that followed the type select, the sunset when dark mode came on.
+- **HomeSearch** and **RentalGauge** — the search card and the gauge beside it.
+  Their rules carried over unchanged into `road/RoadSearch.jsx`: the same two
+  checks and words, the same "from" rate (`homeRules.js`, still in use).
+- **MileMarkers** — how it works as four markers on a road line. The new page
+  shows three of the four steps over the hood video (`road/ScrollToDrive.jsx`).
+- **FeaturedVehicles** — three vehicle cards, a drawing where there was no photo.
+- **DesertReviews** — up to three reviews in a grid, a snap scroller on phones.
+- **HomeFaq** — seven questions as `<details>`, the cancellation answer written
+  in words ("three days"). The new one (`road/RoadFaq.jsx`) has the design's
+  five questions and says the hours as numbers.
+- **FinalCta** — the closing green band with the small SUV driving across.
+- **VehicleArt** — the three vehicle drawings. Only the parked files above use it.
+- **scrollLoop** — the one shared scroll listener those sections ran on. The new
+  page runs on GSAP's ScrollTrigger instead.
+- `hooks/useReveal.js` — now used only by the parked files at the top of this
+  note. The new page reveals with `ScrollTrigger.batch`.
+
+Their `dd-` styles stay in `index.css` with them. `HomeStatement`, `ddIcons`,
+`homeRules`, `useReducedMotion` and `HomeFooter` are still in use.
+
+## Scroll memory
+
 One behaviour went with them and is worth knowing about: the old homepage used
 `useScrollMemory`, because the page grew by about 900px when the reviews
 arrived and somebody's scroll position had to survive that. The new page has no
 late-arriving block, so there is nothing to restore. If a section that loads
-after first paint comes back, the scroll memory comes back with it.
+after first paint comes back, the scroll memory comes back with it. It did, with
+the Desert drive page's vehicles and reviews, and the Real road page keeps it.

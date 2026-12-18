@@ -11,7 +11,9 @@
     "check:jsx": "node scripts/check-jsx.mjs"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "axios": "^1.15.0",
+    "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "motion": "^13.1.1",
     "react": "^19.2.4",
