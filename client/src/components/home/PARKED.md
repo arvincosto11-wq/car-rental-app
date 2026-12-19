@@ -61,6 +61,14 @@ runs, and stay on disk for the same reason as the four above:
 Their `dd-` styles stay in `index.css` with them. `HomeStatement`, `ddIcons`,
 `homeRules`, `useReducedMotion` and `HomeFooter` are still in use.
 
+## The draggable reviews, parked 2026-12-19
+
+- `road/RoadReviews.jsx` and its `rr-rv…` rules in `index.css` (`.rr-revs`,
+  `.rr-rvctl`, `.rr-rvvp`, `.rr-rvtr`, `.rr-rv`, `.rr-stars`, `.rr-star-off`,
+  `.rr-who`, `.rr-dragtip`). Replaced by `road/RoadLanesReviews.jsx`, the
+  "On the road with us" scene. It was the only user of GSAP's `Draggable` and
+  `InertiaPlugin`, which are still registered in `road/gsapSetup.js`.
+
 ## Scroll memory
 
 One behaviour went with them and is worth knowing about: the old homepage used

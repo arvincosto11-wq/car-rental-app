@@ -2943,3 +2943,77 @@ body.dark .rd-home { --rr-card: #2b2419; }
   .rd-home .rr-city { position: relative; top: auto; }
   .rd-navbar { transition: none !important; }
 }
+
+/* ── On the road with us: the home page reviews (RoadLanesReviews.jsx) ──────
+   A dark dusk band in both themes. The markup is a plain grid of cards
+   under the headline; the pinned scene with the road lanes is switched on
+   by .rl-live, which the component adds only when motion is allowed and
+   there are three reviews or more. */
+.rd-home .rl-revs {
+  --rl-bg: #1b1711;
+  --rl-surface: #27211a;
+  --rl-line: #3a3226;
+  --rl-ink: #f3e9d6;
+  --rl-muted: #bdae97;
+  --rl-amber: #e8b04a;
+  position: relative;
+  padding: 96px 24px;
+  background: radial-gradient(70% 45% at 50% 52%, rgba(238, 176, 127, 0.22), transparent 70%), var(--rl-bg);
+  color: var(--rl-ink);
+}
+.rd-home .rl-road { display: none; }
+.rd-home .rl-head { position: relative; text-align: center; margin-bottom: 48px; }
+.rd-home .rl-head h2 {
+  font-family: var(--rd-font-display); font-weight: 600;
+  font-size: clamp(52px, 9vw, 128px); line-height: .95;
+  color: var(--rl-ink); text-wrap: balance;
+}
+.rd-home .rl-head h2 span { display: block; color: var(--rl-amber); }
+.rd-home .rl-head p { margin: 16px auto 0; max-width: 620px; font-size: 18px; line-height: 28px; color: var(--rl-muted); text-wrap: pretty; }
+.rd-home .rl-cards {
+  position: relative; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  max-width: 1120px; margin: 0 auto;
+}
+.rd-home .rl-card {
+  position: relative; padding: 20px; border-radius: 18px;
+  background: var(--rl-surface); border: 1px solid var(--rl-line); color: var(--rl-ink);
+}
+.rd-home .rl-card::before {
+  content: ""; position: absolute; top: -6px; left: 24px; right: 24px; height: 6px;
+  border-radius: 6px 6px 0 0; background: var(--rl-amber); opacity: .85;
+}
+.rd-home .rl-lights { position: absolute; bottom: -4px; left: 22px; right: 22px; display: flex; justify-content: space-between; }
+.rd-home .rl-lights i { width: 18px; height: 4px; border-radius: 2px; background: #f97066; opacity: .7; }
+.rd-home .rl-stars { display: flex; gap: 2px; color: var(--rl-amber); }
+.rd-home .rl-star-off { opacity: 0.25; }
+.rd-home .rl-card blockquote { margin: 10px 0 0; font-size: 17px; line-height: 25px; font-weight: 600; color: var(--rl-ink); text-wrap: pretty; }
+.rd-home .rl-who { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
+.rd-home .rl-who img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
+.rd-home .rl-name { font-size: 14px; line-height: 20px; font-weight: 800; color: var(--rl-ink); }
+.rd-home .rl-trip { font-size: 13px; line-height: 18px; color: var(--rl-muted); }
+
+/* The scene. */
+.rd-home .rl-revs.rl-live { height: 100vh; padding: 0; overflow: hidden; }
+.rd-home .rl-live .rl-road {
+  display: block; position: absolute; top: -10%; bottom: -10%; left: 50%;
+  width: min(980px, 96vw); transform: translateX(-50%); z-index: 0;
+}
+.rd-home .rl-edge { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(243, 233, 214, 0.08); }
+.rd-home .rl-l { left: 0; }
+.rd-home .rl-r { right: 0; }
+/* Taller than the band by more than the 600px it travels, so the top of the
+   line never comes into view while it moves. */
+.rd-home .rl-dash {
+  position: absolute; top: -700px; bottom: -200px; width: 4px;
+  background: repeating-linear-gradient(to bottom, rgba(232, 176, 74, 0.35) 0 40px, transparent 40px 100px);
+  will-change: transform;
+}
+.rd-home .rl-d1 { left: 33.3%; }
+.rd-home .rl-d2 { left: 66.6%; }
+.rd-home .rl-live .rl-head {
+  position: absolute; inset: 0; margin: 0; padding: 0 24px; z-index: 1;
+  display: grid; place-items: center; pointer-events: none; will-change: filter, opacity;
+}
+.rd-home .rl-live .rl-cards { position: absolute; inset: 0; display: block; max-width: none; margin: 0; z-index: 2; }
+.rd-home .rl-live .rl-card { position: absolute; top: 0; left: 0; width: min(340px, 78vw); will-change: transform; }

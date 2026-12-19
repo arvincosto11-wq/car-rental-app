@@ -8,7 +8,7 @@ import RideGarage from '../components/home/road/RideGarage';
 import ScrollToDrive from '../components/home/road/ScrollToDrive';
 import CityStack from '../components/home/road/CityStack';
 import HomeNumbers from '../components/home/road/HomeNumbers';
-import RoadReviews from '../components/home/road/RoadReviews';
+import RoadLanesReviews from '../components/home/road/RoadLanesReviews';
 import RoadFaq from '../components/home/road/RoadFaq';
 import RoadCta from '../components/home/road/RoadCta';
 import HomeFooter from '../components/home/HomeFooter';
@@ -171,7 +171,7 @@ const Home = () => {
       <ScrollToDrive steps={STEPS} />
       <CityStack />
       <HomeNumbers rating={rating} />
-      <RoadReviews testimonials={testimonials} />
+      <RoadLanesReviews testimonials={testimonials} />
       <RoadFaq />
       <RoadCta />
       <HomeFooter />
