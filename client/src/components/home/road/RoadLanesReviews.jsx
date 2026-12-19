@@ -74,12 +74,37 @@ const RoadLanesReviews = ({ testimonials }) => {
         return (W - rw) / 2 + lane * LANE[i] + (lane - cw) / 2;
       };
 
+      // ON A PHONE the two sides overlap: a card is 78% of the screen wide,
+      // so the left and right ones share the middle. Real reviews run to
+      // four or five lines, and with the desktop's spacing the next card
+      // arrives on top of the last one. So on a phone the cards drive in
+      // convoy instead: all at one speed, each setting off once the one
+      // ahead has moved its own height plus a gap, and the scroll grows to
+      // fit however many there are. The desktop keeps the reference's lanes,
+      // speeds and stagger exactly.
+      const PHONE_DUR = 0.45;
+      const PHONE_GAP = 24;
+      let starts = cards.map((_, i) => i * 0.09);
+      let total = Math.max(...cards.map((_, i) => starts[i] + SPEED[i]));
+      if (narrow) {
+        const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+        const travel = window.innerHeight + 40 + tallest + 80;
+        starts = [0];
+        cards.slice(0, -1).forEach((c, i) => {
+          starts.push(starts[i] + ((c.offsetHeight + PHONE_GAP) / travel) * PHONE_DUR);
+        });
+        total = starts[starts.length - 1] + PHONE_DUR;
+      }
+      // The headline blurs and sharpens at the same share of the timeline
+      // as the reference's, whose run of cards ends at about 1.
+      const k = narrow ? Math.max(1, total) : 1;
+
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: root,
           start: 'top top',
-          end: narrow ? '+=260%' : '+=300%',
+          end: narrow ? `+=${Math.round(260 * k)}%` : '+=300%',
           pin: true,
           scrub: 1,
           anticipatePin: 1,
@@ -88,14 +113,18 @@ const RoadLanesReviews = ({ testimonials }) => {
       });
 
       cards.forEach((card, i) => {
-        tl.fromTo(card,
-          { x: () => xFor(i, card), y: () => window.innerHeight + 40 + (i % 3) * 30 },
-          { x: () => xFor(i, card), y: () => -card.offsetHeight - 80, duration: SPEED[i] },
-          i * 0.09);
+        const from = narrow
+          ? { x: () => xFor(i, card), y: () => window.innerHeight + 40 }
+          : { x: () => xFor(i, card), y: () => window.innerHeight + 40 + (i % 3) * 30 };
+        const to = narrow
+          ? { x: () => xFor(i, card), y: () => -Math.max(...cards.map((c) => c.offsetHeight)) - 80, duration: PHONE_DUR }
+          : { x: () => xFor(i, card), y: () => -card.offsetHeight - 80, duration: SPEED[i] };
+        tl.fromTo(card, from, to, starts[i]);
       });
 
-      tl.to(head, { filter: 'blur(10px)', opacity: 0.35, duration: 0.14 }, 0.16);
-      tl.to(head, { filter: 'blur(0px)', opacity: 1, duration: 0.12 }, 0.78);
+      tl.to(head, { filter: 'blur(10px)', opacity: 0.35, duration: 0.14 * k }, 0.16 * k);
+      tl.to(head, { filter: 'blur(0px)', opacity: 1, duration: 0.12 * k },
+        narrow ? Math.max(0.78 * k, total - 0.12 * k) : 0.78);
       tl.fromTo(dashes, { y: 0 }, { y: 600, duration: tl.duration() }, 0);
 
       // This pin is made when the reviews arrive, which can be after the
