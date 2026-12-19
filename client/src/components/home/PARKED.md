@@ -69,6 +69,14 @@ Their `dd-` styles stay in `index.css` with them. `HomeStatement`, `ddIcons`,
   "On the road with us" scene. It was the only user of GSAP's `Draggable` and
   `InertiaPlugin`, which are still registered in `road/gsapSetup.js`.
 
+## Three type photos, parked 2026-12-19
+
+`public/landing/suv-*.jpg` (a Honda CR-V), `wr-*.jpg` (a Jeep Wrangler) and
+`moto-*.jpg` (a delivery scooter) showed vehicles RentDrive does not rent. The
+search card and the vehicle panels now use the photos of the six vehicles it
+does, in `public/vehicles/`. Their entries stay in `road/media.js` and their
+credits in `public/landing/CREDITS.md`; nothing on the page shows them.
+
 ## Scroll memory
 
 One behaviour went with them and is worth knowing about: the old homepage used

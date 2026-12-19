@@ -191,7 +191,10 @@ const RoadSearch = ({
             <p className="rr-qt">
               {live ? `${days} day${days === 1 ? '' : 's'} from ${money(rate)} a day` : 'Pick your dates'}
             </p>
-            <p className="rr-tot">
+            {/* No dates, no amount: a big $0 under "Pick your dates" reads
+                as a price. Hidden rather than removed, so the card keeps its
+                height and nothing jumps when the dates go in. */}
+            <p className="rr-tot" style={live ? undefined : { visibility: 'hidden' }} aria-hidden={!live || undefined}>
               {live && <span className="rr-from">from</span>}
               <Odometer value={live ? days * rate : 0} />
             </p>

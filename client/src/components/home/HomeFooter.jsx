@@ -90,12 +90,14 @@ const HomeFooter = () => {
           and damage.
         </p>
 
-        {/* Who made the homepage's pictures, from public/landing/CREDITS.md.
+        {/* Who made the homepage's pictures, from public/landing/CREDITS.md
+            and public/vehicles/CREDITS.md.
             Neither site asks for credit; we give it anyway. */}
         <p style={s.credits}>
           Videos from Pexels: desert highway drone shot by RDNE Stock project, hood view by Denys
           Gromov. Photos from Unsplash by Tyke Jones, Ysmay Walsh, Jim Witkowski, Fabrizio Coco,
-          TopSphere Media, Kushan Pancholi, Alain Gehri and UAVWRIGHT Productions.
+          TopSphere Media, Bestami Sarıkaya, Krish Parmar, Isaac Martin, Caleb White and amanda
+          cropper.
         </p>
       </div>
     </footer>
